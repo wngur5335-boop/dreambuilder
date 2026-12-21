@@ -28,8 +28,7 @@ window.DBWorld3D=function(THREE,o){
   ground.position.set(0,-.7,0);ground.receiveShadow=true;ground.userData.ground=1;scene.add(ground);hit.push(ground);
   var under=mesh(new THREE.BoxGeometry(S+.6,1.2,S+.6),M('#B48A61'),0,-1.9,0,0);scene.add(under);
   function slab(w,d,x,z,c){var s2=mesh(new THREE.BoxGeometry(w,.06,d),M(c),x,.03,z,2);s2.userData.ground=1;scene.add(s2);hit.push(s2)}
-  var PATH='#F3EAD8';(function(){var a=[];for(var h=8.5;h+4.9<=H;h+=4.5)a.push(h-2.2);return a})().forEach(function(r){slab(2*r+.9,.9,0,-r,PATH);slab(2*r+.9,.9,0,r,PATH);slab(.9,2*r+.9,-r,0,PATH);slab(.9,2*r+.9,r,0,PATH)});
-  slab(.95,S+1.6,0,0,PATH);slab(S+1.6,.95,0,0,PATH);
+  var PATH='#F3EAD8';
   var pc=P(PC.x,PC.y);
   var plaza=mesh(new THREE.CylinderGeometry(4.6,4.6,.09,32),M('#FBF7EE'),pc.x,.05,pc.z,2);plaza.userData.ground=1;scene.add(plaza);hit.push(plaza);
   var rim=mesh(new THREE.TorusGeometry(4.6,.08,6,48),M('#D9C9A8'),pc.x,.1,pc.z,0);rim.rotation.x=Math.PI/2;scene.add(rim);
@@ -102,13 +101,18 @@ window.DBWorld3D=function(THREE,o){
       if(t===4){g.add(mesh(new THREE.CylinderGeometry(.04,.04,1.2,6),M('#5A6B80'),-.5,h+.7,0));g.add(mesh(new THREE.SphereGeometry(.12,8,6),M('#FF5A5A',{emissive:'#FF2A2A',emissiveIntensity:.6}),-.5,h+1.3,0,0))}
       h+=.3}
     sign(g,(o2.mine?'⭐ ':'')+String(o2.name).slice(0,8),TN[t],h+.8,o2.mine,.9)}
+  var regG=new THREE.Group(),regKey='';scene.add(regG);
+  function regions(list){var k=JSON.stringify(list);if(k===regKey)return;regKey=k;regG.children.slice().forEach(function(c){regG.remove(c)});
+    list.forEach(function(r){var p=P(r.x,r.y),g=new THREE.Group();g.position.copy(p);regG.add(g);
+      var pa=mesh(new THREE.BoxGeometry(r.w,.05,r.h),M(r.id==='etc'?'#E6EEDF':'#CFE6BE'),0,.025,0,2);pa.userData.ground=1;hit.push(pa);g.add(pa);
+      var tx=signTex(r.name,null),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx.t,transparent:true,depthWrite:false,opacity:.95}));sp.scale.set(.7*tx.a,.7,1);sp.position.set(0,.5,-r.h/2-.2);g.add(sp)});wake()}
   function offices(list){var k=JSON.stringify(list);if(k===offKey)return;offKey=k;hit=hit.filter(function(m){return m.userData.office==null});
     offG.children.slice().forEach(function(c){offG.remove(c);c.traverse(function(n){if(n.geometry&&!n.isSprite)n.geometry.dispose();if(n.material&&n.material.map){n.material.map.dispose();n.material.dispose()}})});
-    list.forEach(function(o2){var g=new THREE.Group();g.position.copy(P(o2.x,o2.y));offG.add(g);g.lookAt(pc.x,0,pc.z);buildOffice(g,o2)});wake()}
+    list.forEach(function(o2){var g=new THREE.Group();g.position.copy(P(o2.x,o2.y));offG.add(g);buildOffice(g,o2)});wake()}
   // 소품
   var trunkG=new THREE.CylinderGeometry(.13,.18,.8,6),leafG=new THREE.IcosahedronGeometry(.85,0),leafG2=new THREE.IcosahedronGeometry(.6,0);
   (function(){var T=[],e=H-.7,i;for(i=-H+1.5;i<=H-1.5;i+=3.6){T.push([i,-e]);T.push([-e,i]);if(i<H-7)T.push([e+.1,i])}T.push([e,H-6]);
-    [[8.6,-4.3],[-8.6,4.3],[4.3,8.6],[-4.3,-8.6]].forEach(function(q){T.push(q)});
+    
     T.forEach(function(t,i){if(Math.abs(t[0])<1.2||Math.abs(t[1])<1.2)return;var g=new THREE.Group();g.position.set(t[0],0,t[1]);scene.add(g);
       g.add(mesh(trunkG,M('#9A6A44'),0,.4,0));var l=mesh(leafG,M(['#5FB565','#4FA45E','#74C26A'][i%3],{flatShading:true}),0,1.25,0);l.rotation.y=i;g.add(l);
       g.add(mesh(leafG2,M(['#74C26A','#5FB565','#86CF77'][i%3],{flatShading:true}),.15,1.85,.05));g.scale.setScalar(.85+(i%3)*.15)})})();
@@ -213,6 +217,6 @@ window.DBWorld3D=function(THREE,o){
   function onVis(){if(!document.hidden)wake()}document.addEventListener('visibilitychange',onVis);
   var ro=window.ResizeObserver?new ResizeObserver(function(){var w=el.clientWidth,h=el.clientHeight;if(!w||!h||(w===cw&&h===ch))return;cw=w;ch=h;renderer.setSize(cw,ch,false);fit();wake()}):null;if(ro)ro.observe(el);
   wake();
-  return {sync:sync,go:go,say:say,emo:emo,offices:offices,mode:'3d',destroy:function(){cancelAnimationFrame(raf);clearTimeout(idleT);if(io)io.disconnect();if(ro)ro.disconnect();document.removeEventListener('visibilitychange',onVis);
+  return {sync:sync,go:go,say:say,emo:emo,offices:offices,regions:regions,mode:'3d',destroy:function(){cancelAnimationFrame(raf);clearTimeout(idleT);if(io)io.disconnect();if(ro)ro.disconnect();document.removeEventListener('visibilitychange',onVis);
     scene.traverse(function(n){if(n.geometry)n.geometry.dispose();if(n.material){(Array.isArray(n.material)?n.material:[n.material]).forEach(function(m){if(m.map)m.map.dispose();m.dispose()})}});renderer.dispose();try{renderer.forceContextLoss()}catch(e){}canvas.remove();lab.remove();fx1.remove()}};
 };

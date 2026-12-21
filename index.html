@@ -245,6 +245,8 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .offs .off{width:9%;padding:1px;font-size:8px}.offs .off i{font-size:15px}.offs .off small{display:none}.offs .off.te{opacity:.35}
 .bld.pond{width:16%}
 .wsnd{font-size:18px;background:var(--bl);border-radius:9px;padding:4px 8px;line-height:1.2}
+.regs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.regs button{background:var(--bl);color:var(--bd);font-weight:700;font-size:13px;border-radius:10px;padding:10px 4px;line-height:1.25}.regs button.on{background:var(--b);color:#fff}
+.regs2 span{position:absolute;transform:translate(-50%,-100%);font-size:8px;font-weight:800;color:#3F6B33;white-space:nowrap;pointer-events:none}
 [hidden]{display:none!important}
 .tb{display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:#fff;padding:1px 7px;border-radius:999px;vertical-align:middle;margin-left:2px}
 .xnb{display:flex;gap:10px;align-items:center;background:var(--bl);border-radius:14px;padding:10px 14px;margin:4px 0 10px;color:var(--t)}.xnb em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--b);border-radius:999px;padding:2px 9px}.xnb span{flex:1;display:flex;flex-direction:column;min-width:0}.xnb b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xnb i{font-style:normal;color:var(--b);font-weight:800}
@@ -630,7 +632,7 @@ function track(){if(!ON.ch||!ON.sub)return;clearTimeout(trkT);var go=function(){
 function walk(el,x,y){y=y/(W.ys||1);var ox=parseFloat(el.style.left),oy=parseFloat(el.style.top);if(isNaN(ox)){ox=x;oy=y}var d=Math.sqrt((x-ox)*(x-ox)+(y-oy)*(y-oy)*1.8),ms=Math.round(Math.min(2200,Math.max(150,d*38)));
   el.style.transition='left '+ms+'ms linear,top '+ms+'ms linear';el.style.left=x+'%';el.style.top=y+'%';el.style.zIndex=10+Math.round(y);el.classList.toggle('flip',x<ox);return ms}
 function standAt(z){if(z.id==='pond'){var S=W.S||36;return {x:z.x-6.6/S*100,y:z.y+1.2}}var dx=50-z.x,dy=44-z.y,l=Math.sqrt(dx*dx+dy*dy)||1;return {x:clamp(z.x+dx/l*12,5,95),y:clamp(z.y+dy/l*12,8,95)}}
-var NPC=[{id:'npc1',name:'체험 대표님 A',look:'1,1,2',x:44,y:58,p:12},{id:'npc2',name:'체험 대표님 B',look:'4,2,3',x:58,y:44,p:30},{id:'npc3',name:'체험 대표님 C',look:'6,0,4',x:42,y:45,p:4}],NPCBY={};NPC.forEach(function(n){NPCBY[n.id]=n});
+var NPC=[{id:'npc1',name:'체험 대표님 A',look:'1,1,2',x:44,y:58,p:12,reg:'gimpo'},{id:'npc2',name:'체험 대표님 B',look:'4,2,3',x:58,y:44,p:30,reg:'busan'},{id:'npc3',name:'체험 대표님 C',look:'6,0,4',x:42,y:45,p:4,reg:'daegu'}],NPCBY={};NPC.forEach(function(n){NPCBY[n.id]=n});
 var NSAY=['안녕하세요!','오늘 현장 어떠셨어요?','요석 제거 팁 있으세요?','커피 한 판 하실래요?','줄눈은 뭐 쓰세요?','오늘도 고생 많으셨어요'];
 function wName(u){if(u===meId())return C.ready?((C.me&&C.me.nick)||'나'):'나';if(NPCBY[u])return NPCBY[u].name;return (C.members[u]&&C.members[u].nick)||'이름 없는 대표님'}
 /* 2D 화면(가벼운 모드) */
@@ -645,7 +647,8 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
     if(!el){el=document.createElement('div');el.className='pp';el.setAttribute('data-who',o.id);el.innerHTML='<div class="fig"></div><span class="nm"></span><span class="tt"></span>';el.style.left=o.x+'%';el.style.top=o.y+'%';layer.appendChild(el);P[o.id]=el}
     if(el._lk!==o.look){el.querySelector('.fig').innerHTML=avatarSVG(o.look);el._lk=o.look}
     el.querySelector('.nm').textContent=o.name;var t=el.querySelector('.tt');t.textContent=o.title||'';t.hidden=!o.title;el.classList.toggle('away',!!o.away);el.classList.toggle('me',!!o.me);walk(el,o.x,o.y)}
-  return {mode:'2d',offices:function(list){var k=JSON.stringify(list);if(k===offK)return;offK=k;offs.innerHTML=list.map(function(o){return '<button class="off t'+(o.empty?'e':o.tier)+(o.mine?' mine':'')+'" data-o="'+esc(o.id)+'" style="left:'+o.x+'%;top:'+Y(o.y)+'%"><i>'+(o.empty?'🏗️':['🏚️','🏠','🏪','🏢','🏙️'][o.tier])+'</i>'+esc(o.empty?'':String(o.name).slice(0,6))+(o.empty?'':'<small>'+OFFN[o.tier]+'</small>')+'</button>'}).join('')},sync:function(list){var seen={};list.forEach(function(o){person(o);seen[o.id]=1});Object.keys(P).forEach(function(u){if(!seen[u]){P[u].remove();delete P[u]}})},
+  var regs=document.createElement('div');regs.className='regs2';map.insertBefore(regs,offs);
+  return {mode:'2d',regions:function(list){regs.innerHTML=list.map(function(r){return '<span style="left:'+r.x+'%;top:'+(r.y-r.h/2/(W.S||45)*100)+'%">'+esc(r.name)+'</span>'}).join('')},offices:function(list){var k=JSON.stringify(list);if(k===offK)return;offK=k;offs.innerHTML=list.map(function(o){return '<button class="off t'+(o.empty?'e':o.tier)+(o.mine?' mine':'')+'" data-o="'+esc(o.id)+'" style="left:'+o.x+'%;top:'+Y(o.y)+'%"><i>'+(o.empty?'🏗️':['🏚️','🏠','🏪','🏢','🏙️'][o.tier])+'</i>'+esc(o.empty?'':String(o.name).slice(0,6))+(o.empty?'':'<small>'+OFFN[o.tier]+'</small>')+'</button>'}).join('')},sync:function(list){var seen={};list.forEach(function(o){person(o);seen[o.id]=1});Object.keys(P).forEach(function(u){if(!seen[u]){P[u].remove();delete P[u]}})},
     go:function(id,x,y){return P[id]?walk(P[id],x,y):0},
     say:function(id,t){var el=P[id];if(!el)return;var old=el.querySelector('.say');if(old)old.remove();var d=document.createElement('div');d.className='say';d.textContent=t;el.appendChild(d);setTimeout(function(){d.remove()},6500)},
     emo:function(id,e){var el=P[id];if(!el)return;var d=document.createElement('div');d.className='emo';d.textContent=e;el.appendChild(d);setTimeout(function(){d.remove()},1700)},
@@ -654,7 +657,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=9')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=10')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -671,7 +674,7 @@ function wList(){var me=meId(),L=[{id:me,x:W.me.x,y:W.me.y,look:myLook(),name:wN
   Object.keys(ON.meta||{}).forEach(function(u){if(u===me)return;var m=ON.meta[u]||{},p=m.w?{x:clamp(+m.x||50,4,96),y:clamp(+m.y||50,4,96)}:spot(m.z,u);
     L.push({id:u,x:p.x,y:p.y,look:m.lk||(C.members[u]||{}).look||defLook(u),name:wName(u),title:titleFor(u,m.tt),away:!m.w})});
   if(!C.ready)NPC.forEach(function(n){L.push({id:n.id,x:n.x,y:n.y,look:n.look,name:n.name,title:'체험용'})});return L}
-function wDraw(){if(!W.on)return;if(W.R){W.R.sync(wList());if(W.R.offices)W.R.offices(officeList())}
+function wDraw(){if(!W.on)return;if(W.R){W.R.sync(wList());if(W.R.offices)W.R.offices(officeList());if(W.R.regions)W.R.regions(regionList())}
   if(G&&C.ready&&G.host!==meId()&&!ON.meta[G.host]){G=null;cgDraw()}
   var c=$('wCnt');if(!c)return;if(!C.ready){c.textContent='미리보기';return}
   var n=Math.max(1,ON.ids.length),here=Object.keys(ON.meta||{}).filter(function(u){return u!==meId()&&ON.meta[u].w}).length+1;c.textContent='지금 '+n+'명 · 광장에 '+here+'명'}
@@ -689,41 +692,58 @@ function renderWorld(){
     '<div class="wmid"><div class="wstage" id="wStage"></div><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
     '<div class="wbot"><div class="emos">'+WEMO.map(function(e){return '<button data-emo="'+e+'">'+e+'</button>'}).join('')+'<button class="look">꾸미기</button></div>'+
     '<div class="wrow"><form class="wbar" id="wSayF" autocomplete="off"><input name="t" maxlength="40" enterkeyhint="send" placeholder="'+(C.ready?'광장에 한마디 (40자)':'한마디 (미리보기라 나만 보여요)')+'"><button class="btn p" type="submit">말하기</button></form><button class="cgbtn" id="cgBtn">☕ 커피</button></div></div>';
-  var RR=ringsFor(lotCount());W.S=Math.round(2*(RR[RR.length-1]+5));setZones();officeList();
+  W.S=45;setZones();officeList();
   W.on=true;W.cgOpen=false;modeBtn();bgmBtn();if(BGM.ctx&&BGM.on)bgmStart();ptDraw();clearInterval(W.pt);W.pt=setInterval(ptDraw,30000);cgDraw();wLog();wStart($('wStage'));track();
   setTimeout(giftCheck,1400);
   if(C.ready)cgSend({op:'hello'});else{npcStart();if(!sessionStorage.getItem('db-wtip')){sessionStorage.setItem('db-wtip','1');setTimeout(function(){if(W.on)toast('바닥을 누르면 걸어가요 · 건물을 누르면 그 주제로')},900)}}}
 /* 내 사무실 */
 var OFFN=['허름한 창고','작은 사무실','2층 상가','빌딩','고층 빌딩'],OFFP=[0,3,8,25,60];
-function ringsFor(need){var R=[],n=0,h=8.5;while(n<need||!R.length){R.push(h);var m=0;for(var t=2.15;t<h-1.5;t+=4.3)m++;n+=4+8*m-3;h+=4.5}return R}
-function lotCount(){return C.ready?Math.max(52,Object.keys(C.members).length+6):52}
-function genLots(S){var H=S/2,pw=H-3.8,out=[];for(var h=8.5;h+4.9<=H;h+=4.5){var L=[],ts=[];for(var t=2.15;t<h-1.5;t+=4.3){ts.push(t);ts.push(-t)}
-    ts.forEach(function(t){L.push([t,h]);L.push([t,-h]);L.push([h,t]);L.push([-h,t])});[[h,h],[-h,h],[h,-h],[-h,-h]].forEach(function(c){L.push(c)});
-    L.sort(function(a,b){return (b[1]-a[1])||(Math.abs(a[0])-Math.abs(b[0]))});L.forEach(function(q){if(Math.hypot(q[0]-pw,q[1]-pw)<5.4)return;out.push({x:(q[0]/S+.5)*100,y:(q[1]/S+.5)*100})})}
-  return out.slice(0,lotCount())}
+/* 지역: 대략 한국 지도 배치 (x 동쪽, z 남쪽, 광장 가운데) */
+var REG=[['gimpo','김포',-15,-18],['goyang','고양·파주',-8,-19],['uijeongbu','의정부·남양주',0,-18],['gangwon','강원',13,-15],
+  ['incheon','인천',-18,-11],['seoul','서울',-9,-12],['seongnam','성남·용인·하남',-2,-10],['chungbuk','충북',10,-6],
+  ['bucheon','부천',-16,-4],['anyang','안양·안산·시흥·광명',-9,-5],['suwon','수원·화성·오산',-8,3],['daegu','대구·경북',14,1],
+  ['chungnam','충남·대전·세종',-16,5],['pyeongtaek','평택·안성·이천',-3,8],['etc','지역 미정',6,6],
+  ['jeonbuk','전북',-12,12],['gyeongnam','경남·울산',5,13],['jeonnam','광주·전남',-14,19],['jeju','제주',-4,20],['busan','부산',12,19]],REGBY={};
+REG.forEach(function(r){REGBY[r[0]]=r});
+function lookReg(lk){var a=String(lk||'').split(',');return REGBY[a[3]]?a[3]:''}
+function myRegion(){var r=lookReg(C.me&&C.me.look);return r||(REGBY[localStorage.getItem('db-region')]?localStorage.getItem('db-region'):'')}
+function regionOf(u){if(u===meId())return myRegion();if(NPCBY[u])return NPCBY[u].reg;return lookReg((ON.meta[u]||{}).lk)||lookReg((C.members[u]||{}).look)}
+function lotCount(){return 52}
+function clusterPts(n){var pts=[[-1.75,-1.75],[1.75,-1.75],[-1.75,1.75],[1.75,1.75],[-5.25,-1.75],[-5.25,1.75],[5.25,-1.75],[5.25,1.75],[-1.75,5.25],[1.75,5.25],[-1.75,-5.25],[1.75,-5.25]];return pts.slice(0,Math.min(n,pts.length))}
 function offFront(o){var S=W.S||36,X=(o.x/100-.5)*S,Z=(o.y/100-.5)*S,l=Math.hypot(X,Z)||1,k=2.6;return {x:((X-X/l*k)/S+.5)*100,y:((Z-Z/l*k)/S+.5)*100}}
 function tierOf(p){for(var i=OFFP.length-1;i>=0;i--)if(p>=OFFP[i])return i;return 0}
-function ptsOf(u){if(NPCBY[u])return NPCBY[u].p;var s=stat(u);return s.n+s.l*2}
-function officeList(){var L=[],me=meId(),lots=genLots(W.S||36);
-  if(!C.ready){L.push({id:me,name:'내 사무실',p:0,mine:1});NPC.forEach(function(n){L.push({id:n.id,name:n.name,p:n.p})})}
-  else{Object.keys(C.members).map(function(u){var m=C.members[u];return {u:u,j:m.joined_at||m.created_at||'9999'}}).sort(function(a,b){return a.j<b.j?-1:a.j>b.j?1:(a.u<b.u?-1:1)})
-    .slice(0,lots.length).forEach(function(o){var u=o.u;L.push({id:u,name:u===me?((C.me&&C.me.nick)||'내 사무실'):wName(u),p:ptsOf(u),mine:u===me?1:0})})}
-  L.forEach(function(o,i){o.tier=tierOf(o.p);o.x=+lots[i].x.toFixed(2);o.y=+lots[i].y.toFixed(2);o.col=WCOL[hash(o.id)%8]});
-  for(var i=L.length;i<lots.length;i++)L.push({id:'empty'+i,empty:1,x:+lots[i].x.toFixed(2),y:+lots[i].y.toFixed(2)});W.offL=L;return L}
+function ptsOf(u){if(NPCBY[u])return NPCBY[u].p;var s=stat(u);return s.n+s.l*2+Math.floor(((C.mins||{})[u]||0)/30)}
+function officeList(){var S=W.S||45,me=meId(),by={},L=[];REG.forEach(function(r){by[r[0]]=[]});
+  var ids=C.ready?Object.keys(C.members).map(function(u){var m=C.members[u];return {u:u,j:m.joined_at||m.created_at||'9999'}}).sort(function(a,b){return a.j<b.j?-1:a.j>b.j?1:(a.u<b.u?-1:1)}).map(function(o){return o.u}):[me].concat(NPC.map(function(n){return n.id}));
+  ids.forEach(function(u){var r=regionOf(u);if(!r&&u!==me&&!C.ready)return;if(!r){if(u===me&&!myRegion())return;r='etc'}by[r].push(u)});
+  REG.forEach(function(r){var us=by[r[0]],n=Math.min(12,Math.max(r[0]==='etc'?2:3,us.length+(r[0]==='etc'?0:1))),pts=clusterPts(n);r.n=n;
+    pts.forEach(function(q,k){var X=r[2]+q[0],Z=r[3]+q[1],o,u=us[k];var x=+((X/S+.5)*100).toFixed(2),y=+((Z/S+.5)*100).toFixed(2);
+      if(u)o={id:u,name:u===me?((C.me&&C.me.nick)||'내 사무실'):wName(u),p:ptsOf(u),mine:u===me?1:0,x:x,y:y,reg:r[0]};else o={id:'empty-'+r[0]+k,empty:1,x:x,y:y,reg:r[0]};
+      if(!o.empty){o.tier=tierOf(o.p);o.col=WCOL[hash(o.id)%8]}L.push(o)})});
+  W.offL=L;return L}
+function regionList(){var S=W.S||45;return REG.map(function(r){var n=r.n||3,w=n>4?10.5:7,h=n>8?10.5:7;return {id:r[0],name:r[1],x:+((r[2]/S+.5)*100).toFixed(2),y:+((r[3]/S+.5)*100).toFixed(2),w:w,h:h}})}
+function regionSheet(after){W.regAfter=after||null;
+  sheet('<h2 style="margin:0 0 4px">📍 주 활동 지역을 골라 주세요</h2><p class="wsub">마을 지도에서 그 지역에 사무실이 생겨요. 정확한 주소는 받지 않아요.</p><div class="regs">'+
+    REG.filter(function(r){return r[0]!=='etc'}).map(function(r){return '<button data-reg="'+r[0]+'" class="'+(myRegion()===r[0]?'on':'')+'">'+esc(r[1])+'</button>'}).join('')+'</div>'+
+    '<button class="btn s" style="width:100%;margin-top:10px" data-reg="etc">나중에 고를게요</button>')}
+function setRegion(r){if(!REGBY[r])return;localStorage.setItem('db-region',r==='etc'?'':r);var L=parseLook(myLook()),lk=L.c+','+L.h+','+L.i+(r==='etc'?'':','+r);
+  localStorage.setItem('db-look',lk);if(C.me)C.me.look=lk;if(C.ready)C.sb.rpc('set_look',{look_:lk,title_:myTitleRaw()}).then(function(){},function(){});
+  closeSheet();wDraw();track();var f=W.regAfter;W.regAfter=null;if(f)setTimeout(f,250);else if(r!=='etc')setTimeout(function(){wTapOffice(meId())},250)}
 function wTapOffice(id){var o=(W.offL||[]).filter(function(x){return x.id===id})[0];if(!o)return;var f=offFront(o);W.me.x=f.x;W.me.y=f.y;var ms=W.R?W.R.go(meId(),f.x,f.y):0;track();clearTimeout(W.zt);W.zt=setTimeout(function(){if(W.on)officeSheet(o)},Math.min(3000,ms)+120)}
-function officeSheet(o){if(o.empty){sheet('<h2 style="margin:0 0 6px">🏗️ 빈 부지</h2><p class="wsub">'+(C.ready?'새로 들어온 대표님께 이 빈 부지가 사무실(창고부터)로 바로 배정돼요.':'단톡방 대표님이 처음 들어오면 빈 부지 하나가 그분 사무실(창고부터)로 바로 배정돼요.')+'</p>');return}
+function officeSheet(o){if(o.empty){sheet('<h2 style="margin:0 0 6px">🏗️ '+(REGBY[o.reg]?esc(REGBY[o.reg][1])+' ':'')+'빈 부지</h2><p class="wsub">'+(C.ready?'새로 들어온 대표님께 이 빈 부지가 사무실(창고부터)로 바로 배정돼요.':'단톡방 대표님이 처음 들어오면 빈 부지 하나가 그분 사무실(창고부터)로 바로 배정돼요.')+'</p>');return}
   var t=o.tier,nx=t<4?OFFP[t+1]:0,pct=t<4?Math.round((o.p-OFFP[t])/(nx-OFFP[t])*100):100,mine=o.mine;
   var ps=C.ready&&!NPCBY[o.id]?C.posts.filter(function(p){return p.uid===o.id}).slice(-4).reverse():[];
-  sheet('<h2 style="margin:0 0 2px">'+['🏚️','🏠','🏪','🏢','🏙️'][t]+' '+esc(mine?'내 사무실':o.name+'님 사무실')+'</h2><p class="wsub">지금 <b>'+OFFN[t]+'</b> · 활동 '+o.p+'점</p>'+
+  sheet('<h2 style="margin:0 0 2px">'+['🏚️','🏠','🏪','🏢','🏙️'][t]+' '+esc(mine?'내 사무실':o.name+'님 사무실')+'</h2><p class="wsub">'+(REGBY[o.reg]?'📍 '+esc(REGBY[o.reg][1])+' · ':'')+'지금 <b>'+OFFN[t]+'</b> · 활동 '+o.p+'점'+(mine?' · <a href="#" id="regGo" onclick="return false">지역 바꾸기</a>':'')+'</p>'+
     '<div class="tbar"><i style="width:'+Math.max(4,pct)+'%"></i></div><p class="wsub">'+(t<4?'다음 단계 <b>'+OFFN[t+1]+'</b>까지 '+(nx-o.p)+'점 남았어요.':'가장 높은 단계예요.')+'</p>'+
     '<div class="tsteps">'+OFFN.map(function(n,i){return '<span class="'+(i<=t?'on':'')+'">'+n+'<small>'+OFFP[i]+'점</small></span>'}).join('')+'</div>'+
-    '<p class="wsub" style="margin-top:8px">글·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점이에요. 활동할수록 창고가 빌딩으로 커져요.</p>'+
+    '<p class="wsub" style="margin-top:8px">글·답 1개는 1점, 도움돼요 1개는 2점, 접속 30분마다 1점이에요. 따로 할 일 없이 활동한 만큼 저절로 커져요.</p>'+
     (ps.length?'<b class="lbl2">올린 글</b>'+ps.map(function(p){return '<a class="frow" href="#/q/p'+p.id+'" data-close><span><b>'+(p.kind==='tip'?'✍️ ':'❓ ')+esc(p.title)+'</b></span><em>›</em></a>'}).join(''):'')+
     (mine?(C.ready?'<a class="btn p" style="display:block;text-align:center;margin-top:10px" href="#/tip" data-close>노하우 올리고 사무실 키우기</a><a class="btn s" style="display:block;text-align:center;margin-top:8px" href="#/house/'+C.uid+'" data-close>사무실 안 꾸미기</a>':'<p class="wsub" style="margin-top:6px">서버를 연결하면 대표님 활동대로 사무실이 커져요.</p>'):'<button class="btn s" style="width:100%;margin-top:10px" data-wave="'+esc(o.id)+'">👋 손 흔들기</button>'+(C.ready&&!NPCBY[o.id]?'<a class="btn s" style="display:block;text-align:center;margin-top:8px" href="#/house/'+esc(o.id)+'" data-close>사무실 안 구경하기</a>':'')))}
-function giftCheck(){if(!W.on)return;var k='db-gift-'+meId();if(localStorage.getItem(k))return;localStorage.setItem(k,'1');
-  sheet('<div style="text-align:center"><div style="font-size:54px;line-height:1.2">🎁</div><h2 style="margin:4px 0">입장 선물이에요</h2><p class="wsub">드림빌더 마을에 오신 걸 환영해요!<br><b>허름한 창고 1채</b>를 드렸어요.</p>'+
-    '<p class="wsub">글·답을 올리고 도움돼요를 받을수록 창고가 작은 사무실, 2층 상가, 빌딩, 고층 빌딩으로 커져요.</p><button class="btn p" style="width:100%;margin-top:8px" id="giftGo">내 창고 보러 가기</button></div>')}
-/* 낚시터 */
+function giftCheck(){if(!W.on)return;var k='db-gift-'+meId();if(localStorage.getItem(k))return;
+  var give=function(){localStorage.setItem(k,'1');var r=REGBY[myRegion()];
+    sheet('<div style="text-align:center"><div style="font-size:54px;line-height:1.2">🎁</div><h2 style="margin:4px 0">입장 선물이에요</h2><p class="wsub">드림빌더 마을에 오신 걸 환영해요!<br>'+(r?'<b>'+esc(r[1])+'</b>에 ':'')+'<b>허름한 창고 1채</b>를 드렸어요.</p>'+
+      '<p class="wsub">글·답을 올리고 도움돼요를 받을수록 창고가 작은 사무실, 2층 상가, 빌딩, 고층 빌딩으로 커져요.</p><button class="btn p" style="width:100%;margin-top:8px" id="giftGo">내 창고 보러 가기</button></div>')};
+  if(!myRegion())regionSheet(give);else give()}
 var PFISH=[['붕어',15,38],['잉어',30,72],['메기',25,60],['송어',25,52],['금붕어',6,14],['쏘가리',20,48],['향어',30,65]],PJUNK=['낡은 장화','빈 깡통','걸레 한 장','스펀지 하나'],PF={st:0};
 function fishSheet(){var best=null;try{best=JSON.parse(localStorage.getItem('db-fish')||'null')}catch(e){}clearTimeout(PF.t);PF={st:0};
   sheet('<h2 style="margin:0 0 4px">🎣 낚시터</h2><p class="wsub">찌를 던지고 "입질!"이 뜨면 바로 당기세요. 너무 빨리 당기면 놓쳐요.</p>'+
@@ -849,7 +869,7 @@ function wProfile(u){var me=u===meId();if(NPCBY[u]){sheet('<h2 style="margin:0 0
 function wSend(t,sys){t=String(t||'').replace(/\s+/g,' ').trim().slice(0,40);if(!t)return;if(!sys&&Date.now()-W.last<1200){toast('조금 천천히 말해 주세요');return}W.last=Date.now();
   wSay(meId(),t);if(C.ready&&ON.ch)ON.ch.send({type:'broadcast',event:'say',payload:{u:C.uid,t:t}})}
 function wEmoSend(e){wEmo(meId(),e);if(C.ready&&ON.ch)ON.ch.send({type:'broadcast',event:'emo',payload:{u:C.uid,e:e}})}
-function saveLook(lk,tt){localStorage.setItem('db-look',lk);localStorage.setItem('db-title',tt);
+function saveLook(lk,tt){var rg=myRegion();lk=String(lk).split(',').slice(0,3).join(',')+(rg?','+rg:'');localStorage.setItem('db-look',lk);localStorage.setItem('db-title',tt);
   if(!C.ready){closeSheet();if(W.on){var el=W.people[meId()];if(el){el._lk=null}wDraw()}toast('저장했어요');return}
   C.sb.rpc('set_look',{look_:lk,title_:tt}).then(function(r){if(r.error)throw r.error;if(C.me){C.me.look=lk;C.me.title=tt}closeSheet();wDraw();track();toast('저장했어요')}).catch(function(){toast('저장하지 못했어요')})}
 document.addEventListener('click',function(e){var b;
@@ -863,6 +883,8 @@ document.addEventListener('click',function(e){var b;
     if(op==='replay'){if(G&&G.loser!=null)cgPlay(G,true);return}
     return}
   if(e.target.id==='wSnd'){BGM.on=!BGM.on;localStorage.setItem('db-bgm',BGM.on?'1':'0');bgmBtn();if(BGM.on)bgmStart();else bgmStop();toast(BGM.on?'음악을 켰어요':'음악을 껐어요');return}
+  if((b=e.target.closest('[data-reg]'))){setRegion(b.getAttribute('data-reg'));return}
+  if(e.target.id==='regGo'){regionSheet();return}
   if(e.target.id==='giftGo'){closeSheet();wTapOffice(meId());return}
   if(e.target.id==='fBtn'){fishTap();return}
   if(e.target.id==='cgBtn'){sheet('<div class="cg" id="cgBox"></div>'+(C.ready?'':'<p class="wsub" style="margin-top:8px">미리보기에서는 체험 대표님들이 같이 참가해요.</p>'));cgDraw();return}
