@@ -345,7 +345,7 @@ function renderDet(id){
     (x.asker?'<span>'+av(x.asker,'sm')+'</span><span>'+esc(x.asker)+' 질문</span>':'')+(x.date?'<span>· '+esc(x.date.replace(/-/g,'.'))+(x.src==='chat'?' 단톡방':'')+'</span>':'')+
     (canDelQ?'<button class="dq" data-delq="'+x.pid+'" style="color:#D23B3B;font-size:13px;margin-left:auto">질문 지우기</button>':'')+'</div>'+
     (x.body?'<div class="bub" style="margin-top:10px;background:var(--bl)">'+esc(x.body)+'</div>':'')+
-    glance(x)+((x.products||[]).length?'<div class="prod">'+x.products.map(function(p){return '<button data-kw2="'+esc(p)+'">'+esc(p)+'</button>'}).join('')+'</div>':'')+
+    prodChips(x)+
     '<div class="chat"><p class="lbl">대표님 '+uniq(a).length+'명의 답 '+a.length+'개</p>'+
     (a.length?a.map(function(y){return bubble(y)}).join(''):'<p class="lbl">아직 답이 없어요. 첫 답을 남겨 주세요.</p>')+'</div>'+composer(x)+
     '<div class="btns"><button class="btn p" data-share="'+esc(x.id)+'">이 질문 공유</button><a class="btn s" href="#/t/'+esc(x.topic)+'">같은 주제 더 보기</a></div>'+
@@ -353,6 +353,10 @@ function renderDet(id){
   vDet.innerHTML=h;
 }
 var ALIAS={'파워픽스젤':['파워픽스젤','파픽젤','파겔'],'티크린':['티크린'],'엘록사프리마':['엘록사'],'키엘 제트액티브':['제트액티브','제트']};
+function prodChips(x){if(!(x.products||[]).length)return '';var a=x._a;
+  var c=x.products.map(function(p){var al=(ALIAS[p]||[p]).map(norm);return {p:p,n:a.filter(function(y){var t=norm(y.text);return al.some(function(k){return t.indexOf(k)>-1})}).length}});
+  if(a.length>1)c.sort(function(m,n){return n.n-m.n});
+  return '<div class="prod">'+(a.length>1&&c.some(function(o){return o.n})?'<span style="border:0;padding:3px 2px;color:var(--t2);font-weight:600">답에 나온 제품</span>':'')+c.map(function(o){return '<button data-kw2="'+esc(o.p)+'">'+esc(o.p)+(a.length>1&&o.n?' '+o.n:'')+'</button>'}).join('')+'</div>'}
 function glance(x){var a=x._a;if(a.length<2||!(x.products||[]).length)return '';
   var c=x.products.map(function(p){var al=(ALIAS[p]||[p]).map(norm);var n=a.filter(function(y){var t=norm(y.text);return al.some(function(k){return t.indexOf(k)>-1})}).length;return {p:p,n:n}}).filter(function(o){return o.n>0}).sort(function(m,n){return n.n-m.n});
   if(!c.length)return '';return '<div class="glance"><b>답에 나온 제품</b>'+c.map(function(o){return esc(o.p)+' '+o.n+'번'}).join(' · ')+'</div>'}
