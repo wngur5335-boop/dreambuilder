@@ -616,7 +616,7 @@ function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
       zones:ZONES.map(function(z){return {id:z.id,x:z.x,y:z.y,em:z.em,name:z.name,sub:z.id==='price'?(D.prices||[]).length+'건':(T[z.id]?'질문 '+QS.filter(function(x){return x.topic===z.id}).length:'')}}),
       onGround:wTapGround,onZone:wTapZone,onPerson:wTapPerson,
       onSlow:function(){localStorage.setItem('db-w2d','1');toast('이 폰에서는 가벼운 화면으로 보여 드릴게요');wStart(st);modeBtn()}});
-    wDraw()}).catch(function(e){console.warn('3d',e);if(!W.on||$('wStage')!==st)return;if(W.R){try{W.R.destroy()}catch(_){}W.R=null}st.innerHTML='';W.R=R2D(st);wDraw()})}
+    wDraw()}).catch(function(e){console.warn('3d',e);if(!W.on||$('wStage')!==st)return;if(W.R){try{W.R.destroy()}catch(_){}W.R=null}st.innerHTML='';W.R=R2D(st);wDraw();var tl=document.querySelector('.wtool span');if(tl)tl.textContent='이 기기에서는 3D를 띄우지 못해 가벼운 화면으로 보여요'+(/dbg/.test(location.search)?' ('+(e&&e.message||e)+')':'')})}
 function modeBtn(){var b=$('wMode');if(b)b.textContent=localStorage.getItem('db-w2d')==='1'?'3D로 보기':'가볍게 2D로'}
 function wList(){var me=meId(),L=[{id:me,x:W.me.x,y:W.me.y,look:myLook(),name:wName(me),title:titleFor(me,myTitleRaw()),me:true}];
   Object.keys(ON.meta||{}).forEach(function(u){if(u===me)return;var m=ON.meta[u]||{},p=m.w?{x:clamp(+m.x||50,4,96),y:clamp(+m.y||50,8,97)}:spot(m.z,u);
