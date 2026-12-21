@@ -90,8 +90,7 @@ h2{font-size:18px;margin:22px 2px 10px;letter-spacing:-.3px}
 .gate button{padding:0 18px;border-radius:12px;background:var(--b);color:#fff;font-weight:700}
 .gate button:disabled{opacity:.6}
 .gate .err{color:#D23B3B;font-size:14px;margin-top:8px;min-height:20px}
-.warn{margin:14px 0 0;border:1px solid #F3D9A4;background:#FFF9EC;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6B5310;line-height:1.55}
-.warn b{color:#5A4300}
+.warn{margin:18px 2px 0;font-size:12px;line-height:1.5;color:#98A2B3}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -162,9 +161,9 @@ var saved='';try{saved=localStorage.getItem(KEY)||''}catch(_){}
 if(saved){unlock(saved).then(app).catch(function(){try{localStorage.removeItem(KEY)}catch(_){}showGate('입장 코드가 바뀌었어요. 단톡방 공지의 새 코드를 넣어 주세요.')})}else{showGate()}
 })();
 function app(D){
-var NOTE_HOME='<div class="warn"><b>읽기 전에 꼭 봐 주세요.</b> 여기 있는 노하우는 대표님들이 각자 현장에서 써 본 방법을 나눠 주신 예시예요. 현장마다 소재와 상황이 달라서 같은 방법도 결과가 다를 수 있어요. 작업 방법을 고르고 적용하는 책임은 작업하는 분께 있어요.</div>';
-var NOTE_ITEM='<b>참고용 예시예요.</b> 한 대표님의 추천 방식일 뿐이고, 현장 상황에 따라 결과가 다를 수 있어요. 적용과 그 결과에 대한 책임은 각자에게 있어요. 처음 해 보는 방법은 눈에 안 띄는 작은 부분에 먼저 시험해 보세요.';
-var NOTE_PROD='약품·장비는 제품 설명서와 안전 수칙(환기, 장갑·보안경 같은 보호구, 세제끼리 섞지 않기)을 먼저 확인해 주세요.';
+var NOTE_HOME='<p class="warn">노하우는 대표님들이 각자 현장에서 써 본 방법을 나눠 주신 참고용 예시예요. 현장마다 결과가 다를 수 있고, 적용 책임은 작업하는 분께 있어요.</p>';
+var NOTE_ITEM='참고용 예시예요. 현장마다 결과가 다를 수 있고, 적용 책임은 작업하는 분께 있어요. 처음이면 작은 부분에 먼저 시험해 보세요.';
+var NOTE_PROD='약품·장비는 설명서와 안전 수칙(환기·보호구·혼합 금지)을 먼저 확인하세요.';
 D=D||{topics:[],items:[]};
 document.getElementById('searchWrap').hidden=false;document.getElementById('info').hidden=false;document.getElementById('vMain').hidden=false;
 var T={};D.topics.forEach(function(t){T[t.id]=t});
@@ -202,9 +201,9 @@ chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b
   location.hash=t?'#/t/'+t:(q.value.trim()?'#/s':'#/');if(!t&&!q.value.trim())curTopic='';route()});
 function renderHome(){
   var recent=D.items.slice().sort(function(a,b){return ((b.date||b.added)||'').localeCompare((a.date||a.added)||'')||b.id.localeCompare(a.id)}).slice(0,8);
-  vMain.innerHTML=NOTE_HOME+'<h2>주제별로 보기</h2><div class="grid">'+D.topics.map(function(t){var n=count(t.id);
+  vMain.innerHTML='<h2>주제별로 보기</h2><div class="grid">'+D.topics.map(function(t){var n=count(t.id);
     return '<a class="topic" href="#/t/'+t.id+'"><b>'+esc(t.name)+'</b><span>'+esc(t.sub||'')+'</span><i class="'+(n?'':'zero')+'">'+(n?n+'개':'곧 채워져요')+'</i></a>'}).join('')+'</div>'+
-    '<h2>최근에 모은 노하우</h2><div class="list">'+(recent.length?recent.map(function(i){return card(i,[])}).join(''):'<div class="empty"><b>아직 모은 글이 없어요</b>곧 채워집니다.</div>')+'</div>';
+    '<h2>최근에 모은 노하우</h2><div class="list">'+(recent.length?recent.map(function(i){return card(i,[])}).join(''):'<div class="empty"><b>아직 모은 글이 없어요</b>곧 채워집니다.</div>')+'</div>'+NOTE_HOME;
 }
 function renderList(){
   var str=q.value.trim(),words=str?str.split(/\s+/):[];
@@ -225,8 +224,8 @@ function renderDet(id){
   vDet.innerHTML='<a class="back" href="#/t/'+esc(it.topic)+'">‹ '+esc(t.name)+'</a>'+
     '<h1>'+esc(it.title)+'</h1><div class="meta">'+(it.who?'<span class="who" style="margin:0">알려 주신 분: '+esc(it.who)+'</span>':'<span class="who" style="margin:0">알려 주신 분: 정리 중</span>')+(it.status==='soon'?'<span class="soon" style="margin:0">내용 정리 중</span>':'')+(it.date?'<span>'+esc(it.date.replace(/-/g,'.'))+' 단톡방</span>':'')+'</div>'+
     ((it.products||[]).length?'<div class="prod">'+it.products.map(function(p){return '<span>'+esc(p)+'</span>'}).join('')+'</div>':'')+
-    '<div class="body">'+esc(it.body)+'</div>'+(it.more?'<div class="more">'+esc(it.more)+'</div>':'')+'<div class="warn">'+NOTE_ITEM+((it.topic==='chem'||it.topic==='tool'||(it.products||[]).length)?' '+NOTE_PROD:'')+'</div>'+
-    '<div class="btns"><button class="btn p" data-share="'+esc(it.id)+'">이 글 공유</button><a class="btn s" href="#/t/'+esc(it.topic)+'">같은 주제 더 보기</a></div>';
+    '<div class="body">'+esc(it.body)+'</div>'+(it.more?'<div class="more">'+esc(it.more)+'</div>':'')+
+    '<div class="btns"><button class="btn p" data-share="'+esc(it.id)+'">이 글 공유</button><a class="btn s" href="#/t/'+esc(it.topic)+'">같은 주제 더 보기</a></div>'+'<p class="warn">'+NOTE_ITEM+((it.topic==='chem'||it.topic==='tool'||(it.products||[]).length)?' '+NOTE_PROD:'')+'</p>';
 }
 function route(){
   var h=location.hash||'#/',m;
