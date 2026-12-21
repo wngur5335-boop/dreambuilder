@@ -129,7 +129,7 @@ window.DBWorld3D=function(THREE,o){
       if(L<.08){a.wait=1.5+Math.random()*4;petGoal(a);g.position.y=0;return}d.normalize();g.position.addScaledVector(d,Math.min(L,a.sp*dt));g.rotation.y=Math.atan2(d.x,d.z);a.ph+=dt*(a.hop?9:13);
       g.position.y=a.hop?Math.abs(Math.sin(a.ph))*.12:0;a.legs.forEach(function(l,i){l.rotation.x=Math.sin(a.ph+(i%2?Math.PI:0))*.6})})}
   // 오피스 거리
-  var offG=new THREE.Group(),offKey='';scene.add(offG);var TN=['창고','작은 사무실','2층 상가','빌딩','고층 빌딩'];
+  var offG=new THREE.Group(),offKey='';scene.add(offG);var TN=['무너진 창고','작은 사무실','2층 상가','빌딩','고층 빌딩'];
   function winRow(g,w,y,z,n,col,tag){for(var i=0;i<n;i++){var x=-w/2+(i+.5)*w/n;g.add(tag(mesh(new THREE.BoxGeometry(w/n*.6,.42,.05),M(col,{emissive:col,emissiveIntensity:.2}),x,y,z,0)))}}
   function buildOffice(g,o2){function tag(n){n.userData.office=o2.id;hit.push(n);return n}
     g.add(tag(mesh(new THREE.BoxGeometry(3.1,.08,3.1),M(o2.empty?'#E8E0CF':'#E1D8C6'),0,.04,0,2)));
