@@ -219,6 +219,15 @@ body.wfull{overflow:hidden}body.wfull header.top,body.wfull .fab,body.wfull .tab
 .tabbar i{font-style:normal;font-size:21px;line-height:1.1;filter:grayscale(.6);opacity:.75}.tabbar .on{color:var(--b)}.tabbar .on i{filter:none;opacity:1}
 .tabbar em{position:absolute;top:3px;left:55%;width:9px;height:9px;border-radius:50%;background:#E0541E}
 body.hastb .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}body.hastb .fab{bottom:calc(78px + env(safe-area-inset-bottom))}
+.ym .ymh{display:flex;align-items:center;gap:8px;margin:6px 0 2px}.ym .ymh b{font-size:18px}.ymon{margin-left:auto;padding:9px 16px;border-radius:12px;background:var(--b);color:#fff;font-weight:800}.ymon.on{background:#14243B}
+.ymnote{font-size:12.5px;color:var(--t2);margin:2px 2px 6px}.ymb{border:1px solid var(--line);border-radius:14px;margin-top:8px;background:#fff;overflow:hidden}
+.ymbh{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;text-align:left;background:#F7FAFE}.ymbh i{width:12px;height:12px;border-radius:50%;flex:none}.ymbh span{flex:1;min-width:0}.ymbh b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ymbh small{color:var(--t2);font-size:12px}.ymbh em{font-style:normal;color:var(--t2)}
+.ymr{display:flex;align-items:center;gap:8px;padding:7px 10px;border-top:1px solid var(--line)}.ymr.dn{background:#F3F4F6;color:#9AA3AE}.ymr.dn .ymnm{text-decoration:line-through}
+.ymck{width:30px;height:30px;flex:none;border-radius:9px;border:2px solid #C9D3DF;background:#fff;color:#fff;font-weight:900}.ymck.on{background:#9AA3AE;border-color:#9AA3AE}
+.ymrm{min-width:58px;padding:5px 6px;border-radius:8px;background:var(--bl);color:var(--bd);font-weight:800;font-size:14px}.ymr.dn .ymrm{background:#E5E7EB;color:#9AA3AE}
+.ymnm{flex:1;min-width:0;font-size:14px;font-weight:600}.ymnm small{display:block;font-weight:400;font-size:11.5px;color:var(--t2)}.ymdt{font-size:11.5px;color:#9AA3AE;white-space:nowrap}
+.ymadd{display:block;width:100%;padding:9px;border-top:1px dashed var(--line);color:var(--b);font-weight:700;font-size:13.5px}
+.ymmap{height:58vh;border-radius:16px;overflow:hidden;margin-top:8px;border:1px solid var(--line)}.ymlg{font-size:12px;color:var(--t2);display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;margin:8px 2px 0}.ymlg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px}
 .mnu h3{margin:14px 2px 6px;font-size:13px;color:var(--t2)}.mnu .mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mnu .mg a,.mnu .mg button{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--t);font:inherit;font-weight:700;font-size:14px;text-align:left}
 .mnu .mg span{font-size:22px}.mnu .mg small{display:block;font-weight:500;font-size:11.5px;color:var(--t2)}.mnu .tps{display:flex;flex-wrap:wrap;gap:6px}.mnu .tps a{padding:7px 11px;border-radius:999px;background:var(--bl);color:var(--bd);font-weight:700;font-size:13px}
 body.wfull #vWorld{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#DCEDFC;height:100vh;height:100dvh}
@@ -342,7 +351,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261221133100';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261221224725';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -705,7 +714,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=46')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=47')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1504,10 +1513,14 @@ function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.statu
   sheet('<div class="mnu"><h2 style="margin:0 0 4px">전체 메뉴</h2>'+
     '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제별')+it('','📷','얼룩 사진으로 찾기','AI가 오염을 읽어요','mPhoto')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+'</div>'+
     '<div class="tps" style="margin-top:8px">'+D.topics.map(function(t){return '<a href="#/t/'+t.id+'" data-close>'+(EM[t.id]||'')+' '+esc(SHORT[t.id]||t.name)+'</a>'}).join('')+'</div>'+
-    '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/price','💰','정기청소 단가표')+'</div>'+
+    '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/price','💰','정기청소 단가표')+it('#/ymap','🗺️','영맵 체험','제안서 넣은 곳 기록')+'</div>'+
     '<h3>광장</h3><div class="mg">'+it('#/w','🏘️','드림빌더 광장','같이 있는 대표님')+it('#/shop','🛍️','꾸미기 상점','옷·탈것·펫')+it('#/notice','📢','공지사항')+'</div>'+
     '<h3>나</h3><div class="mg">'+(C.ready?it('#/me','👤','내 정보'):'')+it('','🔗','링크 공유','단톡방에 보내기','mShare')+'</div></div>')}
-function route(){
+var YM=null;function ymStop(){if(YM){try{YM.destroy()}catch(e){}YM=null}}
+function renderYmap(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div id="ymRoot"><p class="cnt">불러오는 중…</p></div>';
+  if(!C.ready){$('ymRoot').innerHTML='<div class="empty" style="margin-top:12px"><b>입장한 회원만 쓸 수 있어요</b>제안서 넣은 곳을 지도에 기록하는 영맵을 30일 동안 써 볼 수 있어요.</div>';return}
+  (window.YMap?Promise.resolve():loadScript('ymap.js?v=20261221224725')).then(function(){if(location.hash!=='#/ymap'||!$('ymRoot'))return;ymStop();YM=window.YMap({el:$('ymRoot'),sb:C.sb,uid:C.uid,admin:isAdmin(),esc:esc,toast:toast,kakao:window.DREAM_KAKAO_JS||''})}).catch(function(){$('ymRoot').innerHTML='<div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
+function route(){ymStop();
   var h=location.hash||'#/',m;
   $('onWrap').hidden=true;vDet.hidden=true;vForm.hidden=true;vWorld.hidden=true;wLeave();stopFish();stopClean();closeSheet();vMain.hidden=false;$('searchWrap').hidden=false;$('info').hidden=false;$('hq').hidden=true;$('fab').hidden=!C.ready;document.title='청소업 드림빌더';
   document.body.classList.toggle('wfull',h==='#/w');tabSet(h);
@@ -1517,6 +1530,7 @@ function route(){
   if(h==='#/town'||h==='#/fish'||h==='#/game'||/^#\/house\//.test(h)){location.replace('#/');return}
   if(h==='#/shop'&&C.ready){W.openShop=1;location.replace('#/w');return}
   if(h==='#/notice'||h==='#/town'||h==='#/shop'||h==='#/fish'||h==='#/game'||(m=h.match(/^#\/house\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/notice')renderNotice();else if(h==='#/town')renderTown();else if(h==='#/shop')renderShop();else if(h==='#/fish')renderFish();else if(h==='#/game')renderGame();else{if(!HED||HED.uid!==m[1])HED=null;renderHouse(m[1])}window.scrollTo(0,0);return}
+  if(h==='#/ymap'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='영맵 체험 · 청소업 드림빌더';renderYmap();window.scrollTo(0,0);return}
   if(h==='#/biz'||h==='#/jobs'||h==='#/sites'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title=(h==='#/sites'?'회원 가게':'업체·일감')+' · 청소업 드림빌더';if(h==='#/biz')renderBiz();else if(h==='#/sites')renderSites();else renderJobs();window.scrollTo(0,0);return}
   if(h==='#/ask'||h==='#/tip'||h==='#/me'||h==='#/price'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/ask')renderAsk();else if(h==='#/tip')renderTip();else if(h==='#/price')renderPrice();else{renderMe();if(isAdmin())loadVisits()}window.scrollTo(0,0);return}
   if((m=h.match(/^#\/t\/(.+)$/))){curTopic=T[m[1]]?m[1]:''}
