@@ -671,7 +671,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=30')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=31')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -683,8 +683,8 @@ function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
       onGround:wTapGround,onZone:wTapZone,onPerson:wTapPerson,onOffice:wTapOffice,onBoat:boatSheet,
       onSlow:function(){W.slow2d=1;toast('이 폰에서는 가벼운 화면으로 보여 드릴게요');wStart(st);modeBtn()}});
     wDraw()}).catch(function(e){console.warn('3d',e);if(!W.on||$('wStage')!==st)return;if(W.R){try{W.R.destroy()}catch(_){}W.R=null}st.innerHTML='';W.R=R2D(st);wDraw();var tl=document.querySelector('.wtool span');if(tl)tl.textContent='이 기기에서는 3D를 띄우지 못해 가벼운 화면으로 보여요'+(/dbg/.test(location.search)?' ('+(e&&e.message||e)+')':'')})}
-function wViewOf(){return localStorage.getItem('db-view')==='top'?'top':'near'}
-function viewBtn(){var b=$('wView');if(!b)return;var is3=!!(W.R&&W.R.setView);b.hidden=!is3;b.textContent=wViewOf()==='near'?'🗺️ 전체 보기':'📍 내 주변'}
+function wViewOf(){var v=localStorage.getItem('db-view');return v==='top'||v==='fp'?v:'near'}
+function viewBtn(){var b=$('wView');if(!b)return;var is3=!!(W.R&&W.R.setView);b.hidden=!is3;b.textContent={near:'👀 내 시점',fp:'🗺️ 전체 보기',top:'📍 내 주변'}[wViewOf()]}
 function modeBtn(){var b=$('wMode');if(b)b.textContent=(localStorage.getItem('db-w2d')==='2'||W.slow2d)?'3D로 보기':'가볍게 2D로'}
 function wList(){var me=meId(),L=[{id:me,x:W.me.x,y:W.me.y,look:myLook(),name:wName(me),title:titleFor(me,myTitleRaw()),me:true}];
   Object.keys(ON.meta||{}).forEach(function(u){if(u===me)return;var m=ON.meta[u]||{},p=m.w?{x:clamp(+m.x||50,4,96),y:clamp(+m.y||50,4,96)}:spot(m.z,u);
@@ -1062,7 +1062,7 @@ document.addEventListener('click',function(e){var b;
   if((b=e.target.closest('[data-jbdel]'))){jbDel(+b.getAttribute('data-jbdel'));return}
   if(e.target.id==='phDrop'){PHASK=null;renderAsk();return}
   if(e.target.id==='phAsk'){var tt=e.target.getAttribute('data-t');closeSheet();if(tt)q.value=tt;location.hash='#/ask';return}
-  if(e.target.id==='wView'){var nv=wViewOf()==='near'?'top':'near';localStorage.setItem('db-view',nv);if(W.R&&W.R.setView)W.R.setView(nv);viewBtn();toast(nv==='near'?'내 주변을 크게 봐요. 두 손가락으로 확대·축소해요':'마을 전체를 봐요');return}
+  if(e.target.id==='wView'){var nv={near:'fp',fp:'top',top:'near'}[wViewOf()];localStorage.setItem('db-view',nv);if(W.R&&W.R.setView)W.R.setView(nv);viewBtn();toast({near:'내 주변을 크게 봐요. 두 손가락으로 확대·축소해요',fp:'내 캐릭터 눈으로 봐요. 좌우로 끌면 고개를 돌리고, 바닥을 누르면 걸어가요',top:'마을 전체를 봐요'}[nv]);return}
   if(e.target.id==='capW'){capWrite();return}
   if(e.target.id==='capB'){capBury();return}
   if(e.target.id==='capDone'){capSetDone(+e.target.getAttribute('data-y'),e.target.checked);return}
