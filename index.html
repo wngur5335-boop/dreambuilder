@@ -41,6 +41,7 @@ header.top{position:sticky;top:0;z-index:6;background:rgba(255,255,255,.96);back
 .search{position:sticky;top:57px;z-index:5;background:#fff;padding:8px 0 10px}
 .sbox{display:flex;align-items:center;gap:8px;border:2px solid var(--b);border-radius:16px;padding:0 6px 0 14px;background:#fff;box-shadow:0 4px 14px rgba(30,123,230,.12)}
 .sbox input{flex:1;border:0;outline:0;font-size:17px;padding:14px 0;background:none;color:var(--t);min-width:0}
+.sbox input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .sbox .x{width:36px;height:36px;border-radius:10px;color:var(--t2);display:none}
 .sbox.has .x{display:grid;place-items:center}
 .chips{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:10px -16px 0;padding:0 16px 2px;scrollbar-width:none}
@@ -120,6 +121,8 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
 .me-box p{margin:0 0 8px;font-size:14px;color:var(--t2)}
 .lvls{font-size:13px;color:var(--t2);margin:8px 0 0;padding-left:18px}
 .info{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--t2)}
+.info summary{cursor:pointer;color:var(--t2);font-weight:600;padding:4px 0}
+.info[open] summary{margin-bottom:10px}
 .info p{margin:0 0 10px}
 .info b{color:var(--t)}
 .install{display:none;margin-top:14px;width:100%;padding:13px;border-radius:12px;background:var(--b);color:#fff;font-weight:700}
@@ -170,12 +173,13 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
   <section id="vDet" class="det" hidden></section>
   <section id="vForm" hidden></section>
 
-  <section class="info" id="info" hidden>
+  <details class="info" id="info" hidden>
+    <summary>이용 안내 · 홈 화면에 추가하기</summary>
     <p><b>답마다 이름을 달아요.</b> 단톡방에서 나온 답은 그 대표님 상호로 보여요. 내 답을 빼고 싶으면 부방장에게 말씀 주세요. 바로 빼 드려요.</p>
     <p><b>앱처럼 쓰기:</b> 안드로이드 크롬은 오른쪽 위 ⋮ 메뉴에서 '홈 화면에 추가', 아이폰 사파리는 공유 버튼에서 '홈 화면에 추가'를 누르면 돼요. 카톡 안에서 열었다면 오른쪽 위 메뉴에서 '다른 브라우저로 열기'를 먼저 눌러 주세요.</p>
     <p>운영: 단톡방 부방장 · 마지막 정리 <span id="upd"></span></p>
     <button class="install" id="installBtn">홈 화면에 추가하기</button>
-  </section>
+  </details>
 </main>
 <a class="fab" id="fab" href="#/ask" hidden>+ 질문하기</a>
 <div class="toast" id="toast"></div>
@@ -210,7 +214,7 @@ if(saved){unlock(saved).then(function(D){app(D,saved)}).catch(function(){try{loc
 
 function app(D,CODE){
 var $=function(id){return document.getElementById(id)};
-var NOTE='<p class="warn">대표님들이 각자 현장에서 해 본 방법을 나눈 참고용 예시예요. 현장마다 결과가 다를 수 있고, 적용 책임은 작업하는 분께 있어요. 처음이면 작은 부분에 먼저 시험해 보세요.</p>';
+var NOTE_TXT='참고용 예시예요. 현장마다 결과가 다를 수 있고, 적용 책임은 작업하는 분께 있어요.';var NOTE='<p class="warn">'+NOTE_TXT+'</p>';
 var NOTE_PROD=' 약품·장비는 설명서와 안전 수칙(환기·보호구·혼합 금지)을 먼저 확인하세요.';
 var EM={sten:'🛗',toilet:'🚽',floor:'🧹',glass:'🪟',fabric:'🛋️',chem:'🧴',tool:'🔧',biz:'💼',etc:'🏠'};
 var SHORT={sten:'스텐',toilet:'화장실',floor:'바닥',glass:'유리',fabric:'소파',chem:'약품',tool:'장비',biz:'운영',etc:'기타'};
@@ -269,10 +273,14 @@ function answersOf(x){var a=(x.answers||[]).slice();if(C.ready){appAnswers(x.id)
 function reindex(){QS.forEach(function(x){var t=T[x.topic]||{};x._a=answersOf(x);x._h=norm([x.q,x.tip,x.body,x.asker,(x.products||[]).join(' '),(x.tags||[]).join(' '),t.name,t.sub,x._a.map(function(a){return a.who+' '+a.text}).join(' ')].join(' '));x._q=norm(x.q+' '+(x.tags||[]).join(' '))})}
 reindex();
 function search(str){
-  var words=String(str).trim().split(/\s+/).filter(Boolean);
-  var res=QS.filter(function(x){if(curTopic&&x.topic!==curTopic)return false;return words.every(function(w){return expand(w).some(function(e){return x._h.indexOf(e)>-1})})});
-  res.forEach(function(x){x._s=words.reduce(function(s,w){return s+(expand(w).some(function(e){return x._q.indexOf(e)>-1})?10:0)},0)+x._a.length});
-  return res.sort(function(a,b){return b._s-a._s});
+  var words=String(str).trim().split(/\s+/).filter(Boolean).map(norm);
+  var pool=QS.filter(function(x){return !curTopic||x.topic===curTopic});
+  var exact=pool.filter(function(x){return words.every(function(w){return x._h.indexOf(w)>-1})});
+  exact.forEach(function(x){x._s=words.reduce(function(s,w){return s+(x._q.indexOf(w)>-1?100:0)},0)+x._a.length});
+  exact.sort(function(a,b){return b._s-a._s});
+  var near=pool.filter(function(x){return exact.indexOf(x)<0&&words.every(function(w){return expand(w).some(function(e){return x._q.indexOf(e)>-1})})}).sort(function(a,b){return b._a.length-a._a.length});
+  if(!exact.length){near.near=[];return near}
+  exact.near=near;return exact;
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function hl(s,words){var h=esc(s);if(!words.length)return h;
@@ -313,8 +321,10 @@ function renderList(){
   var t=T[curTopic];
   var head=t?'<h2>'+(EM[t.id]||'')+' '+esc(t.name)+' <small>'+esc(t.sub||'')+'</small></h2>':'';
   var body;
+  var near=(res.near||[]).slice(0,6);
   if(res.length){body='<p class="cnt">'+(str?'"'+esc(str)+'" ':'')+'상황 '+res.length+'개</p><div class="list">'+res.map(function(x){return card(x,words)}).join('')+'</div>'}
-  else{body='<div class="empty"><b>"'+esc(str)+'"에 맞는 질문이 아직 없어요</b>'+(C.ready?'<a class="btn p" style="display:block;margin-top:12px" href="#/ask">이 내용으로 질문하기</a>':'단톡방에 물어봐 주세요. 좋은 답이 나오면 여기에 모아 둘게요.')+'</div>'}
+  else{body='<div class="empty"><b>"'+esc(str)+'"에 맞는 질문이 아직 없어요</b>'+(C.ready?'<a class="btn p" style="display:block;margin-top:12px" href="#/ask">이 내용으로 질문하기</a>':'단톡방에 물어보면 답이 모여요.<button class="btn p" style="display:block;width:100%;margin-top:12px" data-copyq="'+esc(str)+'">단톡방에 물어볼 글 복사</button>')+'</div>'}
+  if(str&&near.length)body+='<h2>비슷한 상황</h2><div class="list">'+near.map(function(x){return card(x,[])}).join('')+'</div>';
   vMain.innerHTML=head+body+NOTE;
 }
 function find(id){return QS.filter(function(x){return x.id===id})[0]}
@@ -332,7 +342,7 @@ function renderDet(id){
     '<div class="chat"><p class="lbl">대표님 '+uniq(a).length+'명의 답 '+a.length+'개</p>'+
     (a.length?a.map(function(y){return bubble(y)}).join(''):'<p class="lbl">아직 답이 없어요. 첫 답을 남겨 주세요.</p>')+'</div>'+composer(x)+
     '<div class="btns"><button class="btn p" data-share="'+esc(x.id)+'">이 질문 공유</button><a class="btn s" href="#/t/'+esc(x.topic)+'">같은 주제 더 보기</a></div>'+
-    '<p class="warn" style="margin-top:14px">대표님들이 각자 현장에서 해 본 방법을 나눈 참고용 예시예요. 현장마다 결과가 다를 수 있고, 적용 책임은 작업하는 분께 있어요. 처음이면 작은 부분에 먼저 시험해 보세요.'+((x.topic==='chem'||x.topic==='tool'||(x.products||[]).length)?NOTE_PROD:'')+'</p>';
+    '<p class="warn" style="margin-top:14px">'+NOTE_TXT+'</p>';
   vDet.innerHTML=h;
 }
 function uniq(a){var n=[];a.forEach(function(y){if(n.indexOf(y.who)<0)n.push(y.who)});return n}
@@ -399,6 +409,8 @@ document.addEventListener('click',function(e){
   if((b=e.target.closest('[data-delq]'))){if(!confirm('이 질문과 달린 답을 모두 지울까요? 되돌릴 수 없어요.'))return;var pid=+b.getAttribute('data-delq');
     C.sb.from('answers').delete().eq('target','p'+pid).then(function(){return C.sb.from('posts').delete().eq('id',pid)}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('지웠어요');location.hash='#/'}).catch(function(){toast('지우지 못했어요')});return}
   if((b=e.target.closest('[data-vip]'))){C.sb.rpc('set_vip',{target:b.getAttribute('data-vip'),on_:b.getAttribute('data-on')==='1'}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(route).catch(function(){toast('바꾸지 못했어요')});return}
+  if((b=e.target.closest('[data-copyq]'))){var w=b.getAttribute('data-copyq'),txt='[드림빌더 질문] '+w+' 관련해서 대표님들은 어떻게 하세요? 현장 상황: ';
+    var ok=function(){toast('복사했어요. 단톡방에 붙여 넣으세요')};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){prompt('복사해서 단톡방에 붙여 넣으세요',txt)})}else{prompt('복사해서 단톡방에 붙여 넣으세요',txt)}return}
   if((b=e.target.closest('[data-share]'))){var x=find(b.getAttribute('data-share'));share((x?x.q+' · ':'')+'청소업 드림빌더',base+'#/q/'+b.getAttribute('data-share'))}
 });
 document.addEventListener('input',function(e){if(e.target.matches('.compose textarea')){e.target.style.height='auto';e.target.style.height=Math.min(160,e.target.scrollHeight)+'px'}});
