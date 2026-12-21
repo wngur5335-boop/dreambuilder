@@ -383,7 +383,7 @@ function cInit(){
     return C.sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session});
   }).then(function(s){C.uid=s.user.id;C.token=s.access_token;return C.sb.rpc('join_app',{code:CODE})})
   .then(function(r){if(r.error)throw r.error;C.sb.rpc('log_visit').then(function(){},function(){});return cLoad()})
-  .then(function(){startPresence()})
+  .then(function(){startPresence();setTimeout(nameAsk,900)})
   .catch(function(e){console.warn('community',e);C.err=true});
 }
 function cLoad(){
@@ -604,7 +604,7 @@ function renderMe(){
   vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><h2 style="margin-top:8px">내 정보</h2><div class="me-box">'+
     '<p>이름: <b>'+esc(me.nick||'아직 안 정했어요')+'</b> '+(me.nick?badges(C.uid).replace(/<em/g,'<em style="font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;margin-left:4px"'):'')+'</p>'+
     '<p>남긴 질문·답 '+s.n+'개 · 받은 도움돼요 '+s.l+'개</p>'+
-    '<form class="form" id="nickF"><label>이름(상호) 바꾸기</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="예: OO클린"><button class="btn s" type="submit">저장</button></form>'+
+    '<form class="form" id="nickF"><label>이름 바꾸기 (처음엔 단톡방 카톡 이름 그대로)</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="단톡방 카톡 이름"><button class="btn s" type="submit">저장</button></form>'+
     '<ul class="lvls"><li>새싹 → 일꾼 → 고수 → 달인 순서로 올라가요.</li><li>질문·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점, 접속 30분마다 1점(하루 최대 2점)이에요. 8점 일꾼, 25점 고수, 60점 달인.</li><li>등급이 오르면 내 사무실이 커지고, 꾸미기 소품·상점 물건이 풀리고, 코인을 더 받아요(일꾼 +10% · 고수 +20% · 달인 +30% · VIP +50%).</li><li>내 코인 <b>'+myCoins()+'</b> · <a href="#/house/'+C.uid+'" style="color:var(--b)">내 사무실 가기 ›</a></li><li>VIP는 운영진이 정해요.</li></ul></div>'+
     (isAdmin()?'<h2>관리자: 방문자</h2><div class="me-box" id="visitBox"><p>불러오는 중이에요…</p></div><h2>관리자: 광장 타임</h2><form class="form me-box" id="ptF"><label>매일 시작 시각</label><input type="time" name="t" value="'+ptCfg().t+'"><label>몇 분 동안</label><input type="number" name="m" min="10" max="240" value="'+ptCfg().m+'"><button class="btn s" type="submit">저장</button></form><h2>관리자: VIP 정하기</h2><div class="list">'+list.map(function(m){return '<div class="qc" style="display:flex;align-items:center;gap:10px">'+av(m.nick)+'<b style="flex:1;margin:0">'+esc(m.nick)+'</b><button class="btn s" style="flex:0 0 auto;padding:8px 12px" data-vip="'+m.uid+'" data-on="'+(m.vip?0:1)+'">'+(m.vip?'VIP 빼기':'VIP 주기')+'</button></div>'}).join('')+'</div>':'');
 }
@@ -1086,9 +1086,11 @@ document.addEventListener('submit',function(e){if(e.target.id==='ptF'){e.prevent
   if(C.ready&&!(C.me&&C.me.nick)){askNick().then(function(ok){if(ok){wSend(t);i.value=''}});return}wSend(t);i.value=''});
 
 /* ---------- 동작 ---------- */
+function nameAsk(){if(!C.ready||!C.me||C.me.nick||location.hash==='#/w')return;
+  sheet('<h2 style="margin:0 0 4px">👋 드림빌더에 오신 걸 환영해요</h2><p class="wsub">단톡방에서 쓰는 카톡 이름을 그대로 적어 주세요. 다른 대표님들이 알아볼 수 있게요. 나중에 "내 정보"에서 언제든 바꿀 수 있어요.</p><form class="form" id="nameF"><input name="nick" maxlength="20" placeholder="단톡방 카톡 이름" required><button class="btn p" type="submit">이 이름으로 시작하기</button></form>')}
 function askNick(){
   if(C.me&&C.me.nick)return Promise.resolve(true);
-  var n=prompt('답에 보일 이름(상호)을 정해 주세요. 예: OO클린');
+  var n=prompt('단톡방에서 쓰는 카톡 이름을 그대로 적어 주세요. 나중에 "내 정보"에서 바꿀 수 있어요.');
   n=(n||'').trim().slice(0,20);if(!n)return Promise.resolve(false);
   return C.sb.rpc('set_nick',{nick:n}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){return true});
 }
@@ -1114,6 +1116,7 @@ document.addEventListener('submit',function(e){
   if(f.id==='priceF'){e.preventDefault();var E=f.elements,row={kind:E.kind.value,scale:E.scale.value.trim(),freq:E.freq.value.trim(),price:E.price.value.trim(),region:E.region.value.trim()||null,note:E.note.value.trim()||null};
     if(!row.scale||!row.price){toast('규모와 금액을 적어 주세요');return}busy(f,true);
     C.sb.from('prices').insert(row).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('익명으로 올렸어요');renderPrice()}).catch(function(){toast('올리지 못했어요')}).finally(function(){busy(f,false)})}
+  if(f.id==='nameF'){e.preventDefault();var n0=f.elements.nick.value.trim().slice(0,20);if(!n0)return;busy(f,true);C.sb.rpc('set_nick',{nick:n0}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){closeSheet();toast(n0+' 대표님, 반가워요');route()}).catch(function(){toast('저장하지 못했어요')}).finally(function(){busy(f,false)});return}
   if(f.id==='nickF'){e.preventDefault();var n=f.elements.nick.value.trim().slice(0,20);if(!n)return;busy(f,true);
     C.sb.rpc('set_nick',{nick:n}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('이름을 바꿨어요');route()}).catch(function(){toast('저장하지 못했어요')}).finally(function(){busy(f,false)})}
 });
