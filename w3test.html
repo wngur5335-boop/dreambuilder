@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>3D 시험</title>
 <style>
 body{margin:0;font-family:system-ui,sans-serif;background:#fff}
-#s{position:relative;width:360px;height:396px;margin:10px;border-radius:18px;overflow:hidden;border:1px solid #DDE7F2;background:linear-gradient(#AFD3F4,#D9E9FA 55%,#FBE4EA)}
+#s{position:relative;width:360px;height:640px;margin:10px;border-radius:18px;overflow:hidden;border:1px solid #DDE7F2;background:linear-gradient(#AFD3F4,#D9E9FA 55%,#FBE4EA)}
 .w3c{display:block;width:100%;height:100%;touch-action:none}
 .w3fx{position:absolute;inset:0;pointer-events:none}.w3fx i{position:absolute;left:0;right:0}.w3fx .tt1{top:0;height:20%;backdrop-filter:blur(1.3px);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
 .w3fx .tt2{bottom:0;height:18%;backdrop-filter:blur(1.3px);-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}.w3fx .vg{inset:0;background:radial-gradient(ellipse at 50% 48%,transparent 58%,rgba(60,40,80,.16))}
@@ -13,16 +13,16 @@ body{margin:0;font-family:system-ui,sans-serif;background:#fff}
 .say{width:max-content;max-width:150px;margin:0 auto 4px;background:#fff;border:1px solid #BBD7F5;border-radius:12px;padding:4px 8px;font-size:12px;font-weight:600}
 #o{font-size:12px;margin:10px}
 </style></head><body><div id="s"></div><div id="o">loading</div>
-<script src="world3d.js?v=t2"></script>
+<script src="world3d.js?v=t3"></script>
 <script>
-var Z=[{id:'toilet',x:17,y:11,em:'🚽',name:'화장실',sub:'질문 14'},{id:'floor',x:50,y:9,em:'🧹',name:'바닥',sub:'질문 12'},{id:'sten',x:83,y:11,em:'🛗',name:'스텐',sub:'질문 3'},{id:'glass',x:14,y:36,em:'🪟',name:'유리',sub:'질문 7'},{id:'chem',x:86,y:36,em:'🧴',name:'약품',sub:'질문 8'},{id:'tool',x:14,y:60,em:'🔧',name:'장비',sub:'질문 7'},{id:'fabric',x:86,y:60,em:'🛋️',name:'소파',sub:'질문 2'},{id:'biz',x:17,y:85,em:'💼',name:'사장님 사무실',sub:'질문 13'},{id:'price',x:50,y:86,em:'💰',name:'단가 게시판',sub:'52건'},{id:'etc',x:83,y:85,em:'🏠',name:'기타',sub:'질문 3'},{id:'fame',x:50,y:63,em:'🏆',name:'명예의 전당'}];
+var Z=[{id:'toilet',x:17,y:11,em:'🚽',name:'화장실',sub:'질문 14'},{id:'floor',x:50,y:9,em:'🧹',name:'바닥',sub:'질문 12'},{id:'sten',x:83,y:11,em:'🛗',name:'스텐',sub:'질문 3'},{id:'glass',x:14,y:36,em:'🪟',name:'유리',sub:'질문 7'},{id:'chem',x:86,y:36,em:'🧴',name:'약품',sub:'질문 8'},{id:'tool',x:14,y:60,em:'🔧',name:'장비',sub:'질문 7'},{id:'fabric',x:86,y:60,em:'🛋️',name:'소파',sub:'질문 2'},{id:'biz',x:17,y:85,em:'💼',name:'사장님 사무실',sub:'질문 13'},{id:'price',x:50,y:86,em:'💰',name:'단가 게시판',sub:'52건'},{id:'etc',x:83,y:85,em:'🏠',name:'기타',sub:'질문 3'},{id:'fame',x:50,y:63,em:'🏆',name:'명예의 전당'},{id:'pond',x:83,y:121,em:'🎣',name:'낚시터'}];
 var COLS=['#1E7BE6','#14A37F','#F08C2B','#E0527A','#7A5AF0','#2C3E5A','#D9A400','#0FA3B1'];
 function parse(s){var a=String(s).split(',').map(Number);return {c:a[0],h:a[1],i:a[2]}}
 import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js').then(function(T){
   var t0=performance.now();
   var R=window.DBWorld3D(T,{el:document.getElementById('s'),zones:Z,cols:COLS,parse:parse,onGround:function(x,y){R.go('me',x,y)},onZone:function(id){document.getElementById('o').textContent='zone '+id},onPerson:function(id){document.getElementById('o').textContent='person '+id}});
   R.sync([{id:'me',x:50,y:58,look:'0,0,1',name:'나',title:'새로 온 대표님',me:true},{id:'a',x:40,y:60,look:'1,1,2',name:'체험 대표님 A',title:'체험용'},{id:'b',x:62,y:30,look:'4,2,3',name:'체험 대표님 B',title:'체험용'},{id:'c',x:31,y:40,look:'6,3,6',name:'체험 대표님 C',title:'체험용',away:true}]);
-  window.R=R;document.getElementById('o').textContent='ok '+Math.round(performance.now()-t0)+'ms';
+  R.offices([{id:'me',name:'내 사무실',tier:0,mine:1,x:10,y:111,col:'#1E7BE6'},{id:'a',name:'체험 대표님 A',tier:2,x:27,y:111,col:'#14A37F'},{id:'b',name:'체험 대표님 B',tier:3,x:44,y:111,col:'#E0527A'},{id:'c',name:'체험 대표님 C',tier:1,x:61,y:111,col:'#7A5AF0'},{id:'d',name:'바른클린',tier:4,x:10,y:130,col:'#F08C2B'},{id:'e1',empty:1,x:27,y:130},{id:'e2',empty:1,x:44,y:130},{id:'e3',empty:1,x:61,y:130}]);window.R=R;document.getElementById('o').textContent='ok '+Math.round(performance.now()-t0)+'ms';
   setTimeout(function(){R.say('a','안녕하세요!');R.go('b',70,50)},500);
 }).catch(function(e){document.getElementById('o').textContent='err '+e});
 </script></body></html>
