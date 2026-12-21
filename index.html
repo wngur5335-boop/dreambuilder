@@ -646,7 +646,7 @@ function track(){if(!ON.ch||!ON.sub)return;clearTimeout(trkT);var go=function(){
 function walk(el,x,y){y=y/(W.ys||1);var ox=parseFloat(el.style.left),oy=parseFloat(el.style.top);if(isNaN(ox)){ox=x;oy=y}var d=Math.sqrt((x-ox)*(x-ox)+(y-oy)*(y-oy)*1.8),ms=Math.round(Math.min(2200,Math.max(150,d*38)));
   el.style.transition='left '+ms+'ms linear,top '+ms+'ms linear';el.style.left=x+'%';el.style.top=y+'%';el.style.zIndex=10+Math.round(y);el.classList.toggle('flip',x<ox);return ms}
 function standAt(z){if(z.id==='notice'){var S2=W.S||45;return {x:z.x,y:z.y+2.3/S2*100}}if(z.id==='pond'){var S=W.S||36;return {x:z.x-6.6/S*100,y:z.y+1.2}}var dx=50-z.x,dy=44-z.y,l=Math.sqrt(dx*dx+dy*dy)||1;return {x:clamp(z.x+dx/l*12,5,95),y:clamp(z.y+dy/l*12,8,95)}}
-var NPC=[{id:'npc1',name:'체험 대표님 A',look:'1,1,2',x:44,y:58,p:12,reg:'gimpo'},{id:'npc2',name:'체험 대표님 B',look:'4,2,3',x:58,y:44,p:30,reg:'busan'},{id:'npc3',name:'체험 대표님 C',look:'6,0,4',x:42,y:45,p:4,reg:'daegu'}],NPCBY={};NPC.forEach(function(n){NPCBY[n.id]=n});
+var NPC=[{id:'npc1',name:'체험 대표님 A',look:'1,1,2',x:44,y:58,p:70,reg:'gimpo'},{id:'npc2',name:'체험 대표님 B',look:'4,2,3',x:58,y:44,p:180,reg:'busan'},{id:'npc3',name:'체험 대표님 C',look:'6,0,4',x:42,y:45,p:25,reg:'daegu'}],NPCBY={};NPC.forEach(function(n){NPCBY[n.id]=n});
 var NSAY=['안녕하세요!','오늘 현장 어떠셨어요?','요석 제거 팁 있으세요?','커피 한 판 하실래요?','줄눈은 뭐 쓰세요?','오늘도 고생 많으셨어요'];
 function wName(u){if(u===meId())return C.ready?((C.me&&C.me.nick)||'나'):'나';if(NPCBY[u])return NPCBY[u].name;return (C.members[u]&&C.members[u].nick)||'이름 없는 대표님'}
 /* 2D 화면(가벼운 모드) */
@@ -714,7 +714,7 @@ function renderWorld(){
   setTimeout(giftCheck,1400);ntDraw();capLoad().then(function(){if(W.on)wDraw()});if(capDay())setTimeout(function(){if(W.on)toast('🎁 오늘은 타임캡슐 여는 날이에요. 연못가 종이배를 눌러 보세요')},2600);
   if(C.ready)cgSend({op:'hello'});else{npcStart();if(!sessionStorage.getItem('db-wtip')){sessionStorage.setItem('db-wtip','1');setTimeout(function(){if(W.on)toast('바닥을 누르면 걸어가요 · 건물을 누르면 그 주제로')},900)}}}
 /* 내 사무실 */
-var OFFN=['허름한 창고','작은 사무실','2층 상가','빌딩','고층 빌딩'],OFFP=[0,3,8,25,60];
+var OFFN=['허름한 창고','작은 사무실','2층 상가','빌딩','고층 빌딩'],OFFP=[0,20,60,150,400];
 /* 지역: 대략 한국 지도 배치 (x 동쪽, z 남쪽, 광장 가운데) */
 var REG=[['gimpo','김포',-15,-18],['goyang','고양·파주',-8,-19],['uijeongbu','의정부·남양주',0,-18],['gangwon','강원',13,-15],
   ['incheon','인천',-18,-11],['seoul','서울',-9,-12],['seongnam','성남·용인·하남',-2,-10],['chungbuk','충북',10,-6],
@@ -746,7 +746,7 @@ function lotCount(){return 52}
 function clusterPts(n){var pts=[[-1.75,-1.75],[1.75,-1.75],[-1.75,1.75],[1.75,1.75],[-5.25,-1.75],[-5.25,1.75],[5.25,-1.75],[5.25,1.75],[-1.75,5.25],[1.75,5.25],[-1.75,-5.25],[1.75,-5.25]];return pts.slice(0,Math.min(n,pts.length))}
 function offFront(o){var S=W.S||36,X=(o.x/100-.5)*S,Z=(o.y/100-.5)*S,l=Math.hypot(X,Z)||1,k=2.6;return {x:((X-X/l*k)/S+.5)*100,y:((Z-Z/l*k)/S+.5)*100}}
 function tierOf(p){for(var i=OFFP.length-1;i>=0;i--)if(p>=OFFP[i])return i;return 0}
-function ptsOf(u){if(NPCBY[u])return NPCBY[u].p;var s=stat(u);return s.n+s.l*2+Math.floor(((C.mins||{})[u]||0)/30)}
+function ptsOf(u){if(NPCBY[u])return NPCBY[u].p;var s=stat(u);return s.n+s.l*2+Math.floor(((C.mins||{})[u]||0)/60)}
 function officeList(){var S=W.S||45,me=meId(),by={},L=[];REG.forEach(function(r){by[r[0]]=[]});
   var ids=C.ready?Object.keys(C.members).map(function(u){var m=C.members[u];return {u:u,j:m.joined_at||m.created_at||'9999'}}).sort(function(a,b){return a.j<b.j?-1:a.j>b.j?1:(a.u<b.u?-1:1)}).map(function(o){return o.u}):[me].concat(NPC.map(function(n){return n.id}));
   var hq=C.ready&&isAdmin();ids.forEach(function(u){if(hq&&u===me)return;var r=regionOf(u);if(!r&&u!==me&&!C.ready)return;if(!r)r='etc';by[r].push(u)});if(hq)by[myRegion()||'gimpo'].unshift(me);
@@ -772,7 +772,7 @@ function officeSheet(o){if(o.empty){sheet('<h2 style="margin:0 0 6px">🏗️ '+
   sheet('<h2 style="margin:0 0 2px">'+['🏚️','🏠','🏪','🏢','🏙️'][t]+' '+esc(mine?'내 사무실':o.name+'님 사무실')+'</h2><p class="wsub">'+(REGBY[o.reg]?'📍 '+esc(REGBY[o.reg][1])+' · ':'')+'지금 <b>'+OFFN[t]+'</b> · 활동 '+o.p+'점'+(mine?' · <a href="#" id="regGo" onclick="return false">지역 바꾸기</a>':'')+'</p>'+
     '<div class="tbar"><i style="width:'+Math.max(4,pct)+'%"></i></div><p class="wsub">'+(t<4?'다음 단계 <b>'+OFFN[t+1]+'</b>까지 '+(nx-o.p)+'점 남았어요.':'가장 높은 단계예요.')+'</p>'+
     '<div class="tsteps">'+OFFN.map(function(n,i){return '<span class="'+(i<=t?'on':'')+'">'+n+'<small>'+OFFP[i]+'점</small></span>'}).join('')+'</div>'+
-    '<p class="wsub" style="margin-top:8px">글·답 1개는 1점, 도움돼요 1개는 2점, 접속 30분마다 1점이에요. 따로 할 일 없이 활동한 만큼 저절로 커져요.</p>'+
+    '<p class="wsub" style="margin-top:8px">글·답 1개는 1점, 도움돼요 1개는 2점, 접속 1시간마다 1점이에요. 꾸준히 활동해야 커져요. 고층 빌딩은 단톡방 고수급 활동이 쌓여야 올라가요.</p>'+
     (ps.length?'<b class="lbl2">올린 글</b>'+ps.map(function(p){return '<a class="frow" href="#/q/p'+p.id+'" data-close><span><b>'+(p.kind==='tip'?'✍️ ':'❓ ')+esc(p.title)+'</b></span><em>›</em></a>'}).join(''):'')+
     capBox(o)+
     (mine?(C.ready?'<a class="btn p" style="display:block;text-align:center;margin-top:10px" href="#/tip" data-close>노하우 올리고 사무실 키우기</a>':'<p class="wsub" style="margin-top:6px">서버를 연결하면 대표님 활동대로 사무실이 커져요.</p>'):'<button class="btn s" style="width:100%;margin-top:10px" data-wave="'+esc(o.id)+'">👋 손 흔들기</button>'))}
