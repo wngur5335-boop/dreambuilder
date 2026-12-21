@@ -250,6 +250,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .hidechk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-top:4px}.hidechk input{width:18px;height:18px}
 .capt{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#DDE6F2);border-radius:12px;padding:10px;font:inherit;margin:6px 0 4px;resize:vertical}.capr{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px;line-height:1.4}.capr b{margin-right:4px}.capd{margin:4px 0 2px;font-size:13px}.capd summary{color:var(--b);cursor:pointer}.capd p{margin:6px 0 0;white-space:pre-wrap}.capq{margin:6px 0;padding:10px 12px;border-radius:10px;background:var(--bl);font-size:13px;white-space:pre-wrap}.capl{color:var(--mut,#6B7A90);text-align:center}.capb small{white-space:pre-wrap}
 .boats2{position:absolute;transform:translate(-30%,-10%);display:flex;flex-wrap:wrap;width:16%;gap:0;z-index:6;pointer-events:none}.boats2 button{pointer-events:auto;border:0;background:none;padding:0;font-size:12px;line-height:1;opacity:.9}.boats2 button.mine{filter:drop-shadow(0 0 2px #F2C94C)}
+.wtop .wview{border:0;border-radius:999px;background:var(--bl);color:var(--bd);font:inherit;font-size:12px;font-weight:700;padding:6px 10px;white-space:nowrap}
 .lb3 .nm{background:rgba(255,255,255,.55)!important;box-shadow:none!important;text-shadow:0 0 3px #fff}.lb3.me .nm{background:rgba(255,255,255,.8)!important;box-shadow:0 0 0 1.5px var(--b)!important}
 .lb3 .tt{background:rgba(30,123,230,.55)!important}.lb3 .say{background:rgba(255,255,255,.72)!important;border-color:rgba(187,215,245,.6)!important;box-shadow:none!important}
 .wmid .wlog div{background:rgba(255,255,255,.45)!important;color:rgba(20,36,59,.85)}.wmid .wlog div:nth-last-child(n+4){display:none}.wmid .wlog div:nth-last-child(3){opacity:.55}.wmid .wlog div:nth-last-child(2){opacity:.8}
@@ -665,7 +666,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=16')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=17')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -677,12 +678,14 @@ function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
       onGround:wTapGround,onZone:wTapZone,onPerson:wTapPerson,onOffice:wTapOffice,onBoat:boatSheet,
       onSlow:function(){W.slow2d=1;toast('이 폰에서는 가벼운 화면으로 보여 드릴게요');wStart(st);modeBtn()}});
     wDraw()}).catch(function(e){console.warn('3d',e);if(!W.on||$('wStage')!==st)return;if(W.R){try{W.R.destroy()}catch(_){}W.R=null}st.innerHTML='';W.R=R2D(st);wDraw();var tl=document.querySelector('.wtool span');if(tl)tl.textContent='이 기기에서는 3D를 띄우지 못해 가벼운 화면으로 보여요'+(/dbg/.test(location.search)?' ('+(e&&e.message||e)+')':'')})}
+function wViewOf(){return localStorage.getItem('db-view')==='walk'?'walk':'top'}
+function viewBtn(){var b=$('wView');if(!b)return;var is3=!!(W.R&&W.R.setView);b.hidden=!is3;b.textContent=wViewOf()==='walk'?'🌐 전체 보기':'🚶 내 시점'}
 function modeBtn(){var b=$('wMode');if(b)b.textContent=(localStorage.getItem('db-w2d')==='2'||W.slow2d)?'3D로 보기':'가볍게 2D로'}
 function wList(){var me=meId(),L=[{id:me,x:W.me.x,y:W.me.y,look:myLook(),name:wName(me),title:titleFor(me,myTitleRaw()),me:true}];
   Object.keys(ON.meta||{}).forEach(function(u){if(u===me)return;var m=ON.meta[u]||{},p=m.w?{x:clamp(+m.x||50,4,96),y:clamp(+m.y||50,4,96)}:spot(m.z,u);
     L.push({id:u,x:p.x,y:p.y,look:m.lk||(C.members[u]||{}).look||defLook(u),name:wName(u),title:titleFor(u,m.tt),away:!m.w})});
   if(!C.ready)NPC.forEach(function(n){L.push({id:n.id,x:n.x,y:n.y,look:n.look,name:n.name,title:''})});return L}
-function wDraw(){if(!W.on)return;if(W.R){W.R.sync(wList());if(W.R.offices)W.R.offices(officeList());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null)}catch(e){}if(W.R.regions)W.R.regions(regionList())}
+function wDraw(){if(!W.on)return;if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null)}catch(e){}if(W.R.regions)W.R.regions(regionList())}
   if(G&&C.ready&&G.host!==meId()&&!ON.meta[G.host]){G=null;cgDraw()}
   var c=$('wCnt');if(!c)return;if(!C.ready){c.textContent='미리보기';return}
   var n=Math.max(1,ON.ids.length),here=Object.keys(ON.meta||{}).filter(function(u){return u!==meId()&&ON.meta[u].w}).length+1;c.textContent='지금 '+n+'명 · 광장에 '+here+'명'}
@@ -696,7 +699,7 @@ function wTapPerson(u){wProfile(u)}
 function npcStart(){clearInterval(W.npcT);W.npcT=setInterval(function(){if(!W.on||C.ready)return;var n=NPC[rint(NPC.length)];if(rint(100)<35){var o=(W.offL||[]).filter(function(x){return !x.empty})[rint(4)];if(o){var f=offFront(o);n.x=f.x;n.y=f.y}}else{var a=rint(360)*Math.PI/180,r=6+rint(7);n.x=50+Math.cos(a)*r;n.y=50+Math.sin(a)*r}if(W.R)W.R.go(n.id,n.x,n.y);if(rint(100)<30)wSay(n.id,NSAY[rint(NSAY.length)])},2600)}
 function wLeave(){bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
 function renderWorld(){
-  vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wSnd" class="wsnd"></button><button id="wMode"></button></div>'+
+  vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wSnd" class="wsnd"></button><button id="wView" class="wview" hidden></button><button id="wMode"></button></div>'+
     '<div class="wmid"><div class="wstage" id="wStage"></div><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
     '<div class="wbot"><div class="emos">'+WEMO.map(function(e){return '<button data-emo="'+e+'">'+e+'</button>'}).join('')+'<button class="look">꾸미기</button></div>'+
     '<div class="wrow"><form class="wbar" id="wSayF" autocomplete="off"><input name="t" maxlength="40" enterkeyhint="send" placeholder="'+(C.ready?'광장에 한마디 (40자)':'한마디 (미리보기라 나만 보여요)')+'"><button class="btn p" type="submit">말하기</button></form><button class="cgbtn" id="cgBtn">☕ 커피</button></div></div>';
@@ -951,6 +954,7 @@ document.addEventListener('click',function(e){var b;
     return}
   if(e.target.id==='wSnd'){BGM.on=!BGM.on;localStorage.setItem('db-bgm',BGM.on?'1':'0');bgmBtn();if(BGM.on)bgmStart();else bgmStop();toast(BGM.on?'음악을 켰어요':'음악을 껐어요');return}
   if(e.target.id==='rankHide'){setHide(e.target.checked);return}
+  if(e.target.id==='wView'){var nv=wViewOf()==='walk'?'top':'walk';localStorage.setItem('db-view',nv);if(W.R&&W.R.setView)W.R.setView(nv);viewBtn();toast(nv==='walk'?'내 시점이에요. 끌면 둘러보고, 바닥을 누르면 걸어가요':'전체 보기예요. 마을 전체가 보여요');return}
   if(e.target.id==='capW'){capWrite();return}
   if(e.target.id==='capB'){capBury();return}
   if(e.target.id==='capDone'){capSetDone(+e.target.getAttribute('data-y'),e.target.checked);return}
