@@ -332,7 +332,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261221065348';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261221065607';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,300000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -682,7 +682,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=34')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=35')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1195,7 +1195,7 @@ var TIERN=['새싹','일꾼','고수','달인','VIP'],TCOL=['#14A37F','#1E7BE6',
 function tierI(uid){var m=C.members[uid]||{};if(m.vip)return 4;return Math.max(0,TIERN.indexOf(level(uid)))}
 function tierB(uid){var i=tierI(uid);return '<em class="tb" style="background:'+TCOL[i]+'">'+TIERN[i]+'</em>'}
 function myCoins(){return C.wallet||0}
-function owns(item){return !!(C.inv&&C.inv[item])}
+function owns(item){return isAdmin()||!!(C.inv&&C.inv[item])}
 function weekAgo(t){return Date.now()-new Date(t).getTime()<7*864e5}
 function ago(t){var d=(Date.now()-new Date(t).getTime())/1e3;if(d<3600)return Math.max(1,Math.floor(d/60))+'분 전';if(d<86400)return Math.floor(d/3600)+'시간 전';if(d<604800)return Math.floor(d/86400)+'일 전';var x=new Date(t);return (x.getMonth()+1)+'월 '+x.getDate()+'일'}
 function dailyCoin(){var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),k='db-daily-'+meId();if(!C.ready||localStorage.getItem(k)===d)return;localStorage.setItem(k,d);
@@ -1299,7 +1299,7 @@ function renderShop(){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">�
     pic='<img class="thimg" alt="" data-th="'+(k==='v'?'veh|'+n+'|'+myLook():'av|0|'+lookStr(L2))+'"><span class="fb">'+fb+'</span>';
     return '<div class="xitem"><div class="pic">'+pic+'</div><b>'+esc(x.n)+'</b><span>'+x.p+' 코인</span>'+(have?(worn(x)?'<em class="tb" style="background:#14A37F">쓰는 중</em>':'<button class="btn s" data-eq="'+x.id+'">'+(k==='v'?'타기':'쓰기')+'</button>'):'<button class="btn s" data-buy="'+x.id+'"'+(c<x.p?' disabled':'')+'>사기</button>')+'</div>'};
   var sec=function(t,k){return '<h2>'+t+'</h2><div class="xshop">'+SHOP.filter(function(x){return x.k===k}).map(card).join('')+'</div>'};
-  var html='<h2 style="margin:0 0 6px">🛍️ 꾸미기 상점</h2><div class="me-box"><p>내 코인 <b style="font-size:22px;color:var(--b)">'+c+'</b></p>'+
+  var html='<h2 style="margin:0 0 6px">🛍️ 꾸미기 상점</h2><div class="me-box"><p>내 코인 <b style="font-size:22px;color:var(--b)">'+c+'</b>'+(isAdmin()?' · <em class="tb" style="background:#14243B">관리자: 전부 열림</em>':'')+'</p>'+
     '<p class="wsub">코인 모으는 법: 하루 첫 접속 10 · 글이나 답 1개 10 · 내 답에 도움돼요 5 (하루 최대 100). 광장 낚시터에서 코인을 걸고 불릴 수도 있어요. 코인은 돈으로 살 수 없고, 사무실 크기와는 상관없어요.</p></div>'+
     '<h2>🥚 펫 뽑기</h2><div class="me-box"><p class="wsub">100코인으로 하나 뽑아요. 일반 60% · 희귀 28% · 영웅 10% · 전설 2%. 부엉이·파랑새·용은 하늘을 날아다녀요. 이미 있는 펫이 나오면 30코인을 돌려받아요.</p>'+
     '<button class="btn p" id="petDraw" style="width:100%"'+(c<100?' disabled':'')+'>🥚 100코인으로 뽑기</button>'+
