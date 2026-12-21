@@ -758,7 +758,7 @@ function officeSheet(o){if(o.empty){sheet('<h2 style="margin:0 0 6px">🏗️ '+
     '<p class="wsub" style="margin-top:8px">글·답 1개는 1점, 도움돼요 1개는 2점, 접속 30분마다 1점이에요. 따로 할 일 없이 활동한 만큼 저절로 커져요.</p>'+
     (ps.length?'<b class="lbl2">올린 글</b>'+ps.map(function(p){return '<a class="frow" href="#/q/p'+p.id+'" data-close><span><b>'+(p.kind==='tip'?'✍️ ':'❓ ')+esc(p.title)+'</b></span><em>›</em></a>'}).join(''):'')+
     capBox(o)+
-    (mine?(C.ready?'<a class="btn p" style="display:block;text-align:center;margin-top:10px" href="#/tip" data-close>노하우 올리고 사무실 키우기</a><a class="btn s" style="display:block;text-align:center;margin-top:8px" href="#/house/'+C.uid+'" data-close>사무실 안 꾸미기</a>':'<p class="wsub" style="margin-top:6px">서버를 연결하면 대표님 활동대로 사무실이 커져요.</p>'):'<button class="btn s" style="width:100%;margin-top:10px" data-wave="'+esc(o.id)+'">👋 손 흔들기</button>'+(C.ready&&!NPCBY[o.id]?'<a class="btn s" style="display:block;text-align:center;margin-top:8px" href="#/house/'+esc(o.id)+'" data-close>사무실 안 구경하기</a>':'')))}
+    (mine?(C.ready?'<a class="btn p" style="display:block;text-align:center;margin-top:10px" href="#/tip" data-close>노하우 올리고 사무실 키우기</a>':'<p class="wsub" style="margin-top:6px">서버를 연결하면 대표님 활동대로 사무실이 커져요.</p>'):'<button class="btn s" style="width:100%;margin-top:10px" data-wave="'+esc(o.id)+'">👋 손 흔들기</button>'))}
 function monthKey(t){var d=new Date(new Date(t).getTime()+9*36e5);return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)}
 function monthTop(){var mk=monthKey(Date.now()),sc={},aid={};
   C.posts.forEach(function(p){if(monthKey(p.created_at)===mk)sc[p.uid]=(sc[p.uid]||0)+1});
@@ -1005,7 +1005,7 @@ function cgDraw(){var cb=$('cgBtn');if(cb){cb.textContent=!G?'☕ 커피':G.st==
 function needNick(){return C.ready&&!(C.me&&C.me.nick)?askNick():Promise.resolve(true)}
 function sheet(html){var s=$('sheet');s.innerHTML='<button class="sx" data-close aria-label="닫기">✕</button>'+html;s.hidden=false;$('shade').hidden=false}
 function closeSheet(){$('sheet').hidden=true;$('shade').hidden=true}
-function wZone(z){if(z.id==='notice'){noticeSheet();return}if(z.id==='pond'){if(C.ready&&typeof renderFish==='function'){location.hash='#/fish';return}fishSheet();return}var here=Object.keys(ON.meta||{}).filter(function(u){var m=ON.meta[u];return u!==meId()&&(m.z===z.id||(m.w&&Math.abs(m.x-z.x)<12&&Math.abs(m.y-z.y-8)<10))}).map(function(u){return (C.members[u]&&C.members[u].nick)||'이름 없는 대표님'});
+function wZone(z){if(z.id==='notice'){noticeSheet();return}if(z.id==='pond'){fishSheet();return}var here=Object.keys(ON.meta||{}).filter(function(u){var m=ON.meta[u];return u!==meId()&&(m.z===z.id||(m.w&&Math.abs(m.x-z.x)<12&&Math.abs(m.y-z.y-8)<10))}).map(function(u){return (C.members[u]&&C.members[u].nick)||'이름 없는 대표님'});
   var who=here.length?'<p class="wsub">여기 있는 대표님: '+here.map(esc).join(', ')+'</p>':'';
   if(z.id==='fame'){var mine=C.ready?Object.keys(C.members).map(function(u){var s=stat(u);return {u:u,p:s.n+s.l*2}}).filter(function(o){return o.p>0}).sort(function(a,b){return b.p-a.p}).slice(0,5):[];
     sheet('<h2 style="margin:0 0 4px">🏆 명예의 전당</h2><p class="wsub">답을 많이 남긴 대표님들이에요. 칭호는 남긴 답의 주제로 정해져요.</p>'+
@@ -1167,8 +1167,8 @@ function dash(){if(!C.ready)return '';
   var n=(C.notices||[]).slice(0,2);
   return (n.length?'<a class="xnb" href="#/notice"><em>공지</em><span>'+n.map(function(x){return '<b>'+esc(x.title)+'</b>'}).join('')+'</span><i>›</i></a>':'')+
     '<div class="xst"><div><span>이번 주 새 글</span><b>'+wk+'</b></div><div><span>답 기다리는 질문</span><b'+(wait?' class="o"':'')+'>'+wait+'</b></div><div><span>이번 주 답</span><b>'+wa+'</b></div><div><span>회원</span><b>'+mem.length+'</b><small>이번 주 +'+newM.length+'</small></div></div>'+
-    '<div class="xgo"><a href="#/town">🏡<b>마을·내 사무실</b></a><a href="#/fish">🎣<b>낚시터</b></a><a href="#/shop">🛍️<b>상점</b><small>'+myCoins()+'코인</small></a><a href="#/game">🧽<b>얼룩 청소왕</b></a></div>'+
-    (newM.length?'<h2>새로 들어온 대표님</h2><div class="xnew">'+newM.slice(0,8).map(function(m){return '<a href="#/house/'+m.uid+'">'+avatarSVG(m.look||defLook(m.uid))+'<b>'+esc(m.nick||'이름 없는 대표님')+'</b>'+tierB(m.uid)+'<small>'+ago(m.joined_at)+'</small></a>'}).join('')+'</div>':'');
+    '<div class="xgo"><a href="#/shop">🛍️<b>상점</b><small>'+myCoins()+'코인</small></a></div>'+
+    (newM.length?'<h2>새로 들어온 대표님</h2><div class="xnew">'+newM.slice(0,8).map(function(m){return '<a href="#/w">'+avatarSVG(m.look||defLook(m.uid))+'<b>'+esc(m.nick||'이름 없는 대표님')+'</b>'+tierB(m.uid)+'<small>'+ago(m.joined_at)+'</small></a>'}).join('')+'</div>':'');
 }
 
 /* 공지 */
@@ -1327,6 +1327,7 @@ function route(){
   if(h==='#/w'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vWorld.hidden=false;document.title='드림빌더 광장';renderWorld();window.scrollTo(0,0);return}
   track();
   if((m=h.match(/^#\/(?:q|k)\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vDet.hidden=false;renderDet(decodeURIComponent(m[1]));window.scrollTo(0,0);return}
+  if(h==='#/town'||h==='#/fish'||h==='#/game'||/^#\/house\//.test(h)){location.replace('#/');return}
   if(h==='#/notice'||h==='#/town'||h==='#/shop'||h==='#/fish'||h==='#/game'||(m=h.match(/^#\/house\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/notice')renderNotice();else if(h==='#/town')renderTown();else if(h==='#/shop')renderShop();else if(h==='#/fish')renderFish();else if(h==='#/game')renderGame();else{if(!HED||HED.uid!==m[1])HED=null;renderHouse(m[1])}window.scrollTo(0,0);return}
   if(h==='#/biz'||h==='#/jobs'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='업체·일감 · 청소업 드림빌더';if(h==='#/biz')renderBiz();else renderJobs();window.scrollTo(0,0);return}
   if(h==='#/ask'||h==='#/tip'||h==='#/me'||h==='#/price'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/ask')renderAsk();else if(h==='#/tip')renderTip();else if(h==='#/price')renderPrice();else{renderMe();if(isAdmin())loadVisits()}window.scrollTo(0,0);return}
