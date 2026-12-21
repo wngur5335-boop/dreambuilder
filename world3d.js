@@ -82,7 +82,7 @@ window.DBWorld3D=function(THREE,o){
     g.add(mesh(new THREE.BoxGeometry(.9,.12,.5),M('#FFFFFF'),0,.06,1.2,2));
     sign(g,z.em+' '+z.name,z.sub,3.55)});
   // 타임캡슐 종이 돛단배
-  function boats(list,day,fresh){var k=JSON.stringify([list,day,fresh]);if(k===boatKey||!pondG)return;boatKey=k;
+  function boats(list,day,fresh,fz){var k=JSON.stringify([list,day,fresh]);if(k===boatKey||!pondG)return;boatKey=k;
     if(boatG){pondG.remove(boatG);boatG.traverse(function(n){if(n.isSprite){n.material.map.dispose();n.material.dispose()}})}
     hit=hit.filter(function(m){return m.userData.boat==null});boatG=new THREE.Group();pondG.add(boatG);
     if(!hullG){hullG=new THREE.CylinderGeometry(.24,.13,.13,4);sailG=new THREE.ConeGeometry(.17,.38,3)}
@@ -94,10 +94,10 @@ window.DBWorld3D=function(THREE,o){
       var hl=tg(mesh(hullG,M(b.mine?'#FFF4C7':'#FFFFFF'),0,0,0,1));hl.rotation.y=Math.PI/4;hl.scale.set(1.5,1,.7);bg.add(hl);
       var sl=tg(mesh(sailG,M(b.mine?'#F4C22F':'#F7FBFF'),0,.27,0,1));sl.scale.z=.22;bg.add(sl);
       if(b.mine||N<=8){var lb=sign(bg,(b.mine?'⭐ ':'')+b.name,null,.62,b.mine,.36/sc);lb.userData.boat=b.id}
-      if(fresh&&b.id===fresh)bg.userData.fly=clock;boatG.add(bg)});
+      if(fresh&&b.id===fresh){bg.userData.fly=clock;bg.userData.z0=(fz==null?-11-0:Math.min(-2.6,fz-pondG.position.z))}boatG.add(bg)});
     if(day)sign(boatG,'🎁 타임캡슐 여는 날','종이배를 눌러 열어 보기',3.3,1);wake()}
   function boatTick(){if(!boatG)return;var awake=false;boatG.children.forEach(function(c){var u=c.userData;if(u.by==null)return;
-      if(u.fly!=null){var f=(clock-u.fly)/5;if(f<1){awake=true;var lx=H-1.5-pondG.position.x,zs=-10-pondG.position.z+(H-3.8)+0,z0=-11,z1=-2.2,zz;
+      if(u.fly!=null){var z0=u.z0==null?-11:u.z0,z1=-2.2,dur=Math.max(3,(z1-z0)*.38+2),f=(clock-u.fly)/dur;if(f<1){awake=true;var zz;
           if(f<.7){zz=z0+(z1-z0)*(f/.7);var wz=zz+pondG.position.z;c.position.set(H-2.2+Math.sin(wz*.32)*.55-pondG.position.x,.2,zz);c.rotation.y=Math.PI/2+Math.sin(clock*2)*.2}
           else{var g2=(f-.7)/.3,sx=H-2.2+Math.sin((z1+pondG.position.z)*.32)*.55-pondG.position.x;c.position.set(sx+(u.tx-sx)*g2,.2,z1+(u.tz-z1)*g2)}return}u.fly=null}
       c.position.y=u.by+Math.sin(clock*1.6+u.ph)*.03;c.rotation.z=Math.sin(clock*1.3+u.ph)*.06});return awake}

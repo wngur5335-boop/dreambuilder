@@ -408,7 +408,7 @@ function startPresence(){
       .on('broadcast',{event:'say'},function(m){var p=m&&m.payload;if(p&&p.u&&W.on)wSay(p.u,String(p.t||'').slice(0,40))})
       .on('broadcast',{event:'emo'},function(m){var p=m&&m.payload;if(p&&p.u&&W.on&&WEMO.indexOf(p.e)>-1)wEmo(p.u,p.e)})
       .on('broadcast',{event:'cg'},function(m){cgMsg(m&&m.payload)})
-      .on('broadcast',{event:'cap'},function(m){var p=m&&m.payload;if(p&&p.u)capArrive(p.u)});
+      .on('broadcast',{event:'cap'},function(m){var p=m&&m.payload;if(p&&p.u)capArrive(p.u,p.z)});
     ch.subscribe(function(st){if(ON.ch!==ch)return;if(st==='SUBSCRIBED'){ON.sub=true;track()}
       else if(priv&&(st==='CHANNEL_ERROR'||st==='TIMED_OUT')){ON.sub=false;try{C.sb.removeChannel(ch)}catch(e){}mk(false)}})}
   Promise.resolve(C.token&&C.sb.realtime&&C.sb.realtime.setAuth?C.sb.realtime.setAuth(C.token):0).catch(function(){}).then(function(){mk(true)});
@@ -671,7 +671,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=29')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=30')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -690,7 +690,7 @@ function wList(){var me=meId(),L=[{id:me,x:W.me.x,y:W.me.y,look:myLook(),name:wN
   Object.keys(ON.meta||{}).forEach(function(u){if(u===me)return;var m=ON.meta[u]||{},p=m.w?{x:clamp(+m.x||50,4,96),y:clamp(+m.y||50,4,96)}:spot(m.z,u);
     L.push({id:u,x:p.x,y:p.y,look:m.lk||(C.members[u]||{}).look||defLook(u),name:wName(u),title:titleFor(u,m.tt),away:!m.w})});
   if(!C.ready)NPC.forEach(function(n){L.push({id:n.id,x:n.x,y:n.y,look:n.look,name:n.name,title:''})});return L}
-function wDraw(){if(!W.on)return;if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null)}catch(e){}if(W.R.regions)W.R.regions(regionList())}
+function wDraw(){if(!W.on)return;if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null,W.capZ)}catch(e){}if(W.R.regions)W.R.regions(regionList())}
   if(G&&C.ready&&G.host!==meId()&&!ON.meta[G.host]){G=null;cgDraw()}
   var c=$('wCnt');if(!c)return;if(!C.ready){c.textContent='미리보기';return}
   var n=Math.max(1,ON.ids.length),here=Object.keys(ON.meta||{}).filter(function(u){return u!==meId()&&ON.meta[u].w}).length+1;c.textContent='지금 '+n+'명 · 광장에 '+here+'명'}
@@ -872,7 +872,7 @@ function capLoad(){if(!C.ready){C.capErr=0;var dy=capDay()?capDayYear():0;C.caps
     if(dy)C.caps.push({uid:'npc3',yr:dy,pub:true,done:true,opened:true,body:'정기 거래처 10곳 만들기'});return Promise.resolve()}
   return C.sb.rpc('capsule_list').then(function(r){if(r.error)throw r.error;C.capErr=0;C.caps=(r.data||[]).map(function(c){c.opened=capOpened(c.yr);return c})}).catch(function(){C.capErr=1;C.caps=[]})}
 function capMark(u){return capRows(u).some(function(c){return c.opened&&c.done})?'🏆':''}
-function boatList(){var dy=capDay()?capDayYear():0,me=meId();return (C.caps||[]).filter(function(c){return dy?c.yr===dy:!c.opened&&c.yr===capYear()}).map(function(c){return {id:c.uid,name:String(wName(c.uid)).slice(0,8),mine:c.uid===me?1:0}}).sort(function(a,b){return a.id<b.id?-1:1})}
+function boatList(){var dy=capDay()?capDayYear():0,me=meId();return (C.caps||[]).filter(function(c){return c.uid!==W.capHold&&(dy?c.yr===dy:!c.opened&&c.yr===capYear())}).map(function(c){return {id:c.uid,name:String(wName(c.uid)).slice(0,8),mine:c.uid===me?1:0}}).sort(function(a,b){return a.id<b.id?-1:1})}
 function capBox(o){var R=capRows(o.id),y=capYear(),cur=R.filter(function(c){return !c.opened})[0],op=R.filter(function(c){return c.opened}).sort(function(a,b){return b.yr-a.yr})[0],h='<b class="lbl2">⛵ 타임캡슐</b>';
   if(o.mine){if(C.capErr)return h+'<p class="wsub">타임캡슐은 서버 준비가 끝나면 열려요.</p>';
     if(op)h+='<div class="frow capb" style="display:block"><b>🎁 '+op.yr+'년에 띄운 목표</b><small>'+esc(op.body||'')+'</small><label class="hidechk"><input type="checkbox" id="capDone" data-y="'+op.yr+'"'+(op.done?' checked':'')+'> 이뤘어요 (사무실에 🏆 표시)</label></div>';
@@ -888,12 +888,14 @@ function capWrite(){var y=capYear();sheet('<h2 style="margin:0 0 4px">⛵ '+y+' 
   '<textarea id="capT" maxlength="300" rows="4" class="capt" placeholder="예: 정기 거래처 30곳, 직원 한 명 더 뽑기"></textarea>'+
   '<label class="capr"><input type="radio" name="capP" value="1" checked> <span><b>공개</b> 열리는 날 회원 모두 볼 수 있어요</span></label><label class="capr"><input type="radio" name="capP" value="0"> <span><b>나만 보기</b> 열려도 나만 봐요. 다른 분께는 배와 이름만 보여요</span></label>'+
   '<p class="wsub">띄우고 나면 열리는 날까지 고칠 수 없어요. 내 캡슐은 언제든 내 사무실에서 볼 수 있어요.</p><button class="btn p" style="width:100%" id="capB">⛵ 띄우기</button>')}
-function capFly(u){W.capFresh=u;W.capFreshT=Date.now();W.log.push({n:'⛵',t:u===meId()?'내 타임캡슐 종이배를 띄웠어요':wName(u)+'님이 타임캡슐을 띄웠어요'});if(W.log.length>6)W.log.shift();wLog();wDraw()}
+function capFly(u,z){W.capFresh=u;W.capFreshT=Date.now();W.capZ=z==null?null:+z;W.log.push({n:'⛵',t:u===meId()?'내 타임캡슐 종이배를 띄웠어요':wName(u)+'님이 타임캡슐을 띄웠어요'});if(W.log.length>6)W.log.shift();wLog();wDraw()}
 function capBury(){var t=($('capT').value||'').trim(),pub=!!document.querySelector('input[name=capP][value="1"]:checked'),y=capYear();if(!t){toast('목표를 적어 주세요');return}
-  function ok(){closeSheet();toast('⛵ 종이배를 띄웠어요. '+y+'년 12월 31일에 열려요');capFly(meId());if(C.ready&&ON.ch)ON.ch.send({type:'broadcast',event:'cap',payload:{u:C.uid}})}
+  function ok(){closeSheet();var S=W.S||45,H=S/2,wz=Math.max(-H+3,Math.min(H-7,(W.me.y/100-.5)*S)),bx=((H-4.3)/S+.5)*100,by=(wz/S+.5)*100;
+    W.capHold=meId();toast('⛵ 개울가로 가서 종이배를 띄울게요');W.me.x=bx;W.me.y=by;var ms=W.R?W.R.go(meId(),bx,by):0;track();wDraw();
+    setTimeout(function(){W.capHold=null;if(W.on)wEmo(meId(),'⛵');capFly(meId(),wz);toast('⛵ 종이배를 띄웠어요. '+y+'년 12월 31일에 열려요');if(C.ready&&ON.ch)ON.ch.send({type:'broadcast',event:'cap',payload:{u:C.uid,z:wz}})},Math.min(6000,ms||0)+350)}
   if(!C.ready){var L=capLocal().filter(function(c){return c.yr!==y});L.push({yr:y,body:t,pub:pub,done:false});localStorage.setItem('db-cap-'+meId(),JSON.stringify(L));capLoad().then(ok);return}
   C.sb.rpc('capsule_bury',{y:y,body_:t,pub_:pub}).then(function(r){if(r.error)throw r.error;return capLoad()}).then(ok).catch(function(){toast('띄우지 못했어요. 이미 띄웠는지 확인해 주세요')})}
-function capArrive(u){if(!W.on||u===meId())return;capLoad().then(function(){toast('⛵ '+wName(u)+'님이 타임캡슐을 띄웠어요');capFly(u)})}
+function capArrive(u,z){if(!W.on||u===meId())return;capLoad().then(function(){toast('⛵ '+wName(u)+'님이 타임캡슐을 띄웠어요');capFly(u,typeof z==='number'?z:null)})}
 function capSetDone(y,on){function ok(){toast(on?'🏆 축하해요! 사무실에 표시했어요':'표시를 뺐어요');wDraw()}
   if(!C.ready){var L=capLocal();L.forEach(function(c){if(c.yr===y)c.done=on});localStorage.setItem('db-cap-'+meId(),JSON.stringify(L));capLoad().then(ok);return}
   C.sb.rpc('capsule_done',{y:y,on_:on}).then(function(r){if(r.error)throw r.error;return capLoad()}).then(ok).catch(function(){toast('저장하지 못했어요')})}
