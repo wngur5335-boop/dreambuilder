@@ -245,7 +245,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .offs .off{width:9%;padding:1px;font-size:8px}.offs .off i{font-size:15px}.offs .off small{display:none}.offs .off.te{opacity:.35}
 .bld.pond{width:16%}
 .wsnd{font-size:18px;background:var(--bl);border-radius:9px;padding:4px 8px;line-height:1.2}
-.regs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.regs button{background:var(--bl);color:var(--bd);font-weight:700;font-size:13px;border-radius:10px;padding:10px 4px;line-height:1.25}.regs button.on{background:var(--b);color:#fff}
+.reghit button{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--bl);color:var(--bd);font-size:14px;border-radius:10px;padding:10px 12px;margin-top:6px}.regs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.regs button{background:var(--bl);color:var(--bd);font-weight:700;font-size:13px;border-radius:10px;padding:10px 4px;line-height:1.25}.regs button.on{background:var(--b);color:#fff}
 .regs2 span{position:absolute;transform:translate(-50%,-100%);font-size:8px;font-weight:800;color:#3F6B33;white-space:nowrap;pointer-events:none}
 .hidechk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-top:4px}.hidechk input{width:18px;height:18px}
 .capt{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#DDE6F2);border-radius:12px;padding:10px;font:inherit;margin:6px 0 4px;resize:vertical}.capr{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px;line-height:1.4}.capr b{margin-right:4px}.capd{margin:4px 0 2px;font-size:13px}.capd summary{color:var(--b);cursor:pointer}.capd p{margin:6px 0 0;white-space:pre-wrap}.capq{margin:6px 0;padding:10px 12px;border-radius:10px;background:var(--bl);font-size:13px;white-space:pre-wrap}.capl{color:var(--mut,#6B7A90);text-align:center}.capb small{white-space:pre-wrap}
@@ -722,6 +722,21 @@ var REG=[['gimpo','김포',-15,-18],['goyang','고양·파주',-8,-19],['uijeong
   ['chungnam','충남·대전·세종',-16,5],['pyeongtaek','평택·안성·이천',-3,8],['etc','지역 미정',6,6],
   ['jeonbuk','전북',-12,12],['gyeongnam','경남·울산',5,13],['jeonnam','광주·전남',-14,19],['jeju','제주',-4,30.8],['busan','부산',12,19]],REGBY={};
 REG.forEach(function(r){REGBY[r[0]]=r});
+var REGAL={gimpo:'김포,통진,고촌,한강신도시',goyang:'고양,일산,파주,운정',uijeongbu:'의정부,남양주,구리,양주,동두천,포천,연천,가평,다산,별내',
+  gangwon:'강원,춘천,원주,강릉,속초,동해,삼척,태백,홍천,횡성,평창,정선,영월,철원,화천,양구,인제,고성,양양',incheon:'인천,강화,옹진,송도,청라,검단,영종',
+  seoul:'서울,강남,송파,강서,마포,노원,구로,영등포,관악,성북,은평,강동,서초,동작,양천,중랑,광진,용산,종로,도봉,금천,동대문,서대문,성동,강북',
+  seongnam:'성남,분당,판교,위례,용인,수지,기흥,처인,하남,미사,경기광주,경기도 광주,광주시(경기),오포,곤지암,양평',
+  anyang:'안양,평촌,안산,시흥,배곧,광명,군포,산본,의왕,과천',suwon:'수원,광교,화성,동탄,봉담,병점,향남,오산',pyeongtaek:'평택,고덕,안성,이천,여주',
+  chungbuk:'충북,청주,오송,오창,충주,제천,음성,진천,괴산,증평,보은,옥천,영동,단양',
+  chungnam:'충남,대전,세종,천안,아산,당진,서산,논산,공주,보령,계룡,홍성,내포,예산,태안,부여,서천,금산,청양',
+  daegu:'대구,경북,포항,구미,경주,안동,김천,경산,영주,상주,문경,영천,칠곡,울진,영덕',jeonbuk:'전북,전주,익산,군산,정읍,남원,김제,완주',
+  gyeongnam:'경남,울산,창원,마산,진해,김해,진주,양산,거제,통영,사천,밀양',jeonnam:'광주광역시,광주(전라도),전남,목포,여수,순천,광양,나주,무안',
+  busan:'부산,해운대,기장',jeju:'제주,서귀포'};
+function regFind(q){q=(q||'').replace(/\s+/g,'').replace(/(특별|광역)?시$|군$|구$/,'');if(!q)return [];var out=[];
+  Object.keys(REGAL).forEach(function(id){REGAL[id].split(',').forEach(function(w){var k=w.replace(/\s+/g,'');if(k.indexOf(q)===0||(q.length>=2&&k.indexOf(q)>=0))out.push([w,id])})});
+  var seen={};return out.filter(function(h){if(seen[h[1]])return false;seen[h[1]]=1;return true}).slice(0,6)}
+function regQ(){var i=document.getElementById('regQ'),o=document.getElementById('regHit');if(!i||!o)return;var h=regFind(i.value);
+  o.innerHTML=!i.value.trim()?'':h.length?h.map(function(x){return '<button data-reg="'+x[1]+'">'+esc(x[0])+' → <b>'+esc(REGBY[x[1]][1])+'</b></button>'}).join(''):'<p class="wsub" style="margin:6px 0 0">못 찾았어요. 가장 가까운 지역을 아래에서 골라 주세요.</p>'}
 function lookHide(lk){return String(lk||'').split(',')[4]==='h'}
 function mkLook(base,reg,hide){var L=parseLook(base);return L.c+','+L.h+','+L.i+(reg||hide?','+(reg||''):'')+(hide?',h':'')}
 function lookReg(lk){var a=String(lk||'').split(',');return REGBY[a[3]]?a[3]:''}
@@ -742,9 +757,11 @@ function officeList(){var S=W.S||45,me=meId(),by={},L=[];REG.forEach(function(r)
   W.offL=L;return L}
 function regionList(){var S=W.S||45;return REG.map(function(r){var n=r.n||3,w=n>4?10.5:7,h=n>8?10.5:7;return {id:r[0],name:r[1],x:+((r[2]/S+.5)*100).toFixed(2),y:+((r[3]/S+.5)*100).toFixed(2),w:w,h:h}})}
 function regionSheet(after){W.regAfter=after||null;
-  sheet('<h2 style="margin:0 0 4px">📍 주 활동 지역을 골라 주세요</h2><p class="wsub">마을 지도에서 그 지역에 사무실이 생겨요. 정확한 주소는 받지 않아요.</p><div class="regs">'+
+  sheet('<h2 style="margin:0 0 4px">📍 주 활동 지역을 골라 주세요</h2><p class="wsub">마을 지도에서 그 지역에 사무실이 생겨요. 정확한 주소는 받지 않아요.</p>'+
+    '<input id="regQ" class="bzq" placeholder="시·군 이름으로 찾기 (예: 경기광주, 구리)" autocomplete="off" style="width:100%;margin-top:6px"><div id="regHit" class="reghit"></div><div class="regs">'+
     REG.filter(function(r){return r[0]!=='etc'}).map(function(r){return '<button data-reg="'+r[0]+'" class="'+(myRegion()===r[0]?'on':'')+'">'+esc(r[1])+'</button>'}).join('')+'</div>'+
-    '<button class="btn s" style="width:100%;margin-top:10px" data-reg="etc">나중에 고를게요</button>')}
+    '<button class="btn s" style="width:100%;margin-top:10px" data-reg="etc">나중에 고를게요</button>');
+  var q=document.getElementById('regQ');if(q)q.addEventListener('input',regQ)}
 function setRegion(r){if(!REGBY[r])return;localStorage.setItem('db-region',r==='etc'?'':r);var lk=mkLook(myLook(),r==='etc'?'':r,lookHide(myLook()));
   localStorage.setItem('db-look',lk);if(C.me)C.me.look=lk;if(C.ready)C.sb.rpc('set_look',{look_:lk,title_:myTitleRaw()}).then(function(){},function(){});
   closeSheet();wDraw();track();var f=W.regAfter;W.regAfter=null;if(f)setTimeout(f,250);else if(r!=='etc')setTimeout(function(){wTapOffice(meId())},250)}
