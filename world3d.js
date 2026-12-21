@@ -86,14 +86,14 @@ window.DBWorld3D=function(THREE,o){
     if(boatG){pondG.remove(boatG);boatG.traverse(function(n){if(n.isSprite){n.material.map.dispose();n.material.dispose()}})}
     hit=hit.filter(function(m){return m.userData.boat==null});boatG=new THREE.Group();pondG.add(boatG);
     if(!hullG){hullG=new THREE.CylinderGeometry(.24,.13,.13,4);sailG=new THREE.ConeGeometry(.17,.38,3)}
-    var N=list.length,sc=N>30?.62:N>16?.78:.95,pp=pondG.position;
+    var N=list.length,sc=N>30?.85:N>16?1.05:1.3,pp=pondG.position;
     list.forEach(function(b,i){var bg=new THREE.Group(),x,z,a,r;
       if(day){a=i/Math.max(1,N)*Math.PI*2+.3;x=Math.cos(a)*2.95*1.1;z=Math.sin(a)*2.95}else{r=.5+1.45*Math.sqrt((i+.5)/Math.max(N,1));a=((i*2.39996)%Math.PI)-Math.PI/2;x=Math.cos(a)*r*1.08+.15;z=Math.sin(a)*r}
       bg.userData={by:day?.22:.2,ph:i*.9,tx:x,tz:z};bg.position.set(x,bg.userData.by,z);bg.rotation.y=i*1.37;bg.scale.setScalar(sc);
       function tg(n){n.userData.boat=b.id;hit.push(n);return n}
       var hl=tg(mesh(hullG,M(b.mine?'#FFF4C7':'#FFFFFF'),0,0,0,1));hl.rotation.y=Math.PI/4;hl.scale.set(1.5,1,.7);bg.add(hl);
       var sl=tg(mesh(sailG,M(b.mine?'#F4C22F':'#F7FBFF'),0,.27,0,1));sl.scale.z=.22;bg.add(sl);
-      var lb=sign(bg,(b.mine?'⭐ ':'')+b.name,null,.78/sc,b.mine,.5/sc*.9);lb.userData.boat=b.id;
+      if(b.mine||N<=8){var lb=sign(bg,(b.mine?'⭐ ':'')+b.name,null,.62,b.mine,.36/sc);lb.userData.boat=b.id}
       if(fresh&&b.id===fresh)bg.userData.fly=clock;boatG.add(bg)});
     if(day)sign(boatG,'🎁 타임캡슐 여는 날','종이배를 눌러 열어 보기',3.3,1);wake()}
   function boatTick(){if(!boatG)return;var awake=false;boatG.children.forEach(function(c){var u=c.userData;if(u.by==null)return;
