@@ -244,6 +244,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .strm{position:absolute;right:2.5%;top:0;width:4%;height:84%;background:#7CC1F2;border-radius:8px;pointer-events:none}
 .offs .off{width:9%;padding:1px;font-size:8px}.offs .off i{font-size:15px}.offs .off small{display:none}.offs .off.te{opacity:.35}
 .bld.pond{width:16%}
+.wsnd{font-size:18px;background:var(--bl);border-radius:9px;padding:4px 8px;line-height:1.2}
 [hidden]{display:none!important}
 .tb{display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:#fff;padding:1px 7px;border-radius:999px;vertical-align:middle;margin-left:2px}
 .xnb{display:flex;gap:10px;align-items:center;background:var(--bl);border-radius:14px;padding:10px 14px;margin:4px 0 10px;color:var(--t)}.xnb em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--b);border-radius:999px;padding:2px 9px}.xnb span{flex:1;display:flex;flex-direction:column;min-width:0}.xnb b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xnb i{font-style:normal;color:var(--b);font-weight:800}
@@ -682,14 +683,14 @@ function wTapGround(x,y){W.me.x=clamp(x,4,96);W.me.y=clamp(y,4,96);if(W.R)W.R.go
 function wTapZone(id){var z=ZBY[id];if(!z)return;var s=standAt(z);W.me.x=s.x;W.me.y=s.y;var ms=W.R?W.R.go(meId(),s.x,s.y):0;track();clearTimeout(W.zt);W.zt=setTimeout(function(){if(W.on)wZone(z)},Math.min(2600,ms)+120)}
 function wTapPerson(u){wProfile(u)}
 function npcStart(){clearInterval(W.npcT);W.npcT=setInterval(function(){if(!W.on||C.ready)return;var n=NPC[rint(NPC.length)];if(rint(100)<35){var o=(W.offL||[]).filter(function(x){return !x.empty})[rint(4)];if(o){var f=offFront(o);n.x=f.x;n.y=f.y}}else{var a=rint(360)*Math.PI/180,r=6+rint(7);n.x=50+Math.cos(a)*r;n.y=50+Math.sin(a)*r}if(W.R)W.R.go(n.id,n.x,n.y);if(rint(100)<30)wSay(n.id,NSAY[rint(NSAY.length)])},2600)}
-function wLeave(){if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
+function wLeave(){bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
 function renderWorld(){
-  vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wMode"></button></div>'+
+  vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wSnd" class="wsnd"></button><button id="wMode"></button></div>'+
     '<div class="wmid"><div class="wstage" id="wStage"></div><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
     '<div class="wbot"><div class="emos">'+WEMO.map(function(e){return '<button data-emo="'+e+'">'+e+'</button>'}).join('')+'<button class="look">꾸미기</button></div>'+
     '<div class="wrow"><form class="wbar" id="wSayF" autocomplete="off"><input name="t" maxlength="40" enterkeyhint="send" placeholder="'+(C.ready?'광장에 한마디 (40자)':'한마디 (미리보기라 나만 보여요)')+'"><button class="btn p" type="submit">말하기</button></form><button class="cgbtn" id="cgBtn">☕ 커피</button></div></div>';
   var RR=ringsFor(lotCount());W.S=Math.round(2*(RR[RR.length-1]+5));setZones();officeList();
-  W.on=true;W.cgOpen=false;modeBtn();ptDraw();clearInterval(W.pt);W.pt=setInterval(ptDraw,30000);cgDraw();wLog();wStart($('wStage'));track();
+  W.on=true;W.cgOpen=false;modeBtn();bgmBtn();if(BGM.ctx&&BGM.on)bgmStart();ptDraw();clearInterval(W.pt);W.pt=setInterval(ptDraw,30000);cgDraw();wLog();wStart($('wStage'));track();
   setTimeout(giftCheck,1400);
   if(C.ready)cgSend({op:'hello'});else{npcStart();if(!sessionStorage.getItem('db-wtip')){sessionStorage.setItem('db-wtip','1');setTimeout(function(){if(W.on)toast('바닥을 누르면 걸어가요 · 건물을 누르면 그 주제로')},900)}}}
 /* 내 사무실 */
@@ -736,6 +737,28 @@ function fishTap(){var m=$('fMsg'),b=$('fBtn'),fl=$('fFloat');if(!m)return;
   var f=PFISH[rint(PFISH.length)],cm=f[1]+rint(f[2]-f[1]+1),best=null;try{best=JSON.parse(localStorage.getItem('db-fish')||'null')}catch(e){}
   var nb=!best||cm>best.cm;if(nb){localStorage.setItem('db-fish',JSON.stringify({n:f[0],cm:cm}));$('fBest').textContent='내 최고 기록: '+f[0]+' '+cm+'cm'}
   m.textContent='🐟 '+f[0]+' '+cm+'cm를 잡았어요!'+(nb?' 최고 기록이에요!':'');wEmo(meId(),'🐟');wSend('🎣 '+f[0]+' '+cm+'cm 잡았어요!'+(nb?' 🏆':''),true)}
+/* 광장 배경 음악 (직접 만든 곡, 웹오디오로 연주) */
+var BGM={on:localStorage.getItem('db-bgm')!=='0',ctx:null,tm:0,next:0,step:0,out:null,noise:null};
+var BGM_MEL=[69,72,77,0,76,72,74,72, 69,0,65,69,74,0,72,69, 70,74,77,0,74,70,72,74, 72,0,67,0,64,67,72,0, 77,76,77,81,79,77,76,72, 76,0,72,69,72,76,81,0, 79,77,74,70,76,0,79,76, 77,0,72,0,77,0,0,0];
+var BGM_CH=[[53,57,60],[50,53,57],[46,50,53],[48,52,55],[53,57,60],[45,48,52],[46,50,53],[53,57,60]],BGM_C7=[48,52,55];
+function mfreq(n){return 440*Math.pow(2,(n-69)/12)}
+function bTone(t,f,type,dur,vol,dest){var c=BGM.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(dest||BGM.out);o.start(t);o.stop(t+dur+.05)}
+function bHat(t,vol){var c=BGM.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=BGM.noise;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.05);s.connect(f);f.connect(g);g.connect(BGM.out);s.start(t);s.stop(t+.06)}
+function bKick(t){var c=BGM.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.16);o.connect(g);g.connect(BGM.out);o.start(t);o.stop(t+.2)}
+function bStep(t,i){var bar=(i>>3)%8,st=i%8,n=BGM_MEL[i%64],ch=(bar===6&&st>=4)?BGM_C7:BGM_CH[bar],sd=60/112/2;
+  if(n){bTone(t,mfreq(n),'triangle',.34,.32);bTone(t,mfreq(n+12),'sine',.18,.07)}
+  if(st%2===0){var root=ch[0]-12;bTone(t,mfreq(st%4===0?root:root+7),'sine',.32,.36);bTone(t,mfreq(st%4===0?root:root+7),'triangle',.2,.08)}
+  if(st===2||st===6)ch.forEach(function(c){bTone(t,mfreq(c+12),'triangle',.14,.05)});
+  if(st===0||st===4)bKick(t);if(st%2===1)bHat(t,.05);if(st===7&&bar===7)bHat(t+sd/2,.04)}
+function bgmTick(){if(!BGM.ctx)return;var sd=60/112/2,c=BGM.ctx;while(BGM.next<c.currentTime+.25){bStep(BGM.next,BGM.step);BGM.next+=sd;BGM.step=(BGM.step+1)%64}}
+function bgmStart(){if(!BGM.on||!W.on)return;try{if(!BGM.ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;BGM.ctx=new AC();var c=BGM.ctx;
+    BGM.out=c.createGain();BGM.out.gain.value=.16;var lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;BGM.out.connect(lp);lp.connect(c.destination);
+    var b=c.createBuffer(1,c.sampleRate*.1,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;BGM.noise=b}
+  if(BGM.ctx.state==='suspended')BGM.ctx.resume();if(!BGM.tm){BGM.next=BGM.ctx.currentTime+.08;BGM.tm=setInterval(bgmTick,60)}}catch(e){}}
+function bgmStop(){clearInterval(BGM.tm);BGM.tm=0;if(BGM.ctx&&BGM.ctx.state==='running')BGM.ctx.suspend()}
+function bgmBtn(){var b=$('wSnd');if(b){b.textContent=BGM.on?'🔊':'🔇';b.setAttribute('aria-label',BGM.on?'음악 끄기':'음악 켜기')}}
+document.addEventListener('visibilitychange',function(){if(document.hidden)bgmStop();else if(W.on&&BGM.on&&BGM.ctx)bgmStart()});
+document.addEventListener('pointerdown',function(e){if(W.on&&BGM.on&&!BGM.tm&&e.target.id!=='wSnd')bgmStart()},true);
 /* 광장 타임 */
 function ptCfg(){var s=C.settings||{},t=/^\d{1,2}:\d{2}$/.test(s.pt_time||'')?s.pt_time:'21:00';return {t:t,m:clamp(parseInt(s.pt_min,10)||60,10,240)}}
 function ptState(){var c=ptCfg(),n=new Date(Date.now()+9*36e5),now=n.getUTCHours()*60+n.getUTCMinutes()+n.getUTCSeconds()/60,p=c.t.split(':'),d=now-((+p[0])*60+(+p[1]));if(d<0)d+=1440;
@@ -839,6 +862,7 @@ document.addEventListener('click',function(e){var b;
     if(op==='again'){if(G&&G.host===meId())cgOpen(G.mode,G.players.slice());return}
     if(op==='replay'){if(G&&G.loser!=null)cgPlay(G,true);return}
     return}
+  if(e.target.id==='wSnd'){BGM.on=!BGM.on;localStorage.setItem('db-bgm',BGM.on?'1':'0');bgmBtn();if(BGM.on)bgmStart();else bgmStop();toast(BGM.on?'음악을 켰어요':'음악을 껐어요');return}
   if(e.target.id==='giftGo'){closeSheet();wTapOffice(meId());return}
   if(e.target.id==='fBtn'){fishTap();return}
   if(e.target.id==='cgBtn'){sheet('<div class="cg" id="cgBox"></div>'+(C.ready?'':'<p class="wsub" style="margin-top:8px">미리보기에서는 체험 대표님들이 같이 참가해요.</p>'));cgDraw();return}
