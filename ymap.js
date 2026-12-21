@@ -8,7 +8,7 @@ window.YMap=function(o){
   function dist(a,b){var R=6371e3,t=Math.PI/180,x=(b.lng-a.lng)*t*Math.cos((a.lat+b.lat)*t/2),y=(b.lat-a.lat)*t;return Math.sqrt(x*x+y*y)*R}
   function ago(t){var d=Math.floor((Date.now()-new Date(t).getTime())/DAY);return d<=0?'오늘':d+'일 전'}
   function md(t){var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()}
-  function stOf(r){if(!r||!r.done_at)return 'none';var d=(Date.now()-new Date(r.done_at).getTime())/DAY;var t=new Date(),dd=new Date(r.done_at);if(t.toDateString()===dd.toDateString())return 'today';return d<=30?'recent':'again'}
+  function stOf(r){if(!r||!r.done_at)return 'none';var d=(Date.now()-new Date(r.done_at).getTime())/DAY;var t=new Date(),dd=new Date(r.done_at);if(t.toDateString()===dd.toDateString())return 'today';return d<=182?'recent':'again'}
   var COL={none:'#1E7BE6',today:'#E53935',recent:'#14A37F',again:'#F08C2B'};
   function daysLeft(){if(o.admin)return 999;if(!S.start)return TRIAL;return Math.max(0,TRIAL-Math.floor((Date.now()-new Date(S.start).getTime())/DAY))}
   function locked(){return !o.admin&&S.start&&daysLeft()<=0}
@@ -64,14 +64,14 @@ window.YMap=function(o){
       '<span class="ymdt">'+(dn?md(r.done_at)+' 넣음':s==='again'?'지난번 '+md(r.done_at):'')+'</span></div>'}
   function draw(){head();if(S.tab==='map'){$('ymBody').innerHTML=legend();drawMap();return}$('ymMap').hidden=true;
     var B=buildings(),h='';
-    if(!S.pos&&!B.length)h='<div class="empty"><b>건물 앞에서 \'위치 켜기\'를 눌러 주세요</b>걸어 다니면 근처 병원·학원·사무실이 건물별로 모여요. 넣은 곳은 체크해 두면 회색으로 남고, 한 달 뒤 다시 보여요.</div>';
+    if(!S.pos&&!B.length)h='<div class="empty"><b>건물 앞에서 \'위치 켜기\'를 눌러 주세요</b>걸어 다니면 근처 병원·학원·사무실이 건물별로 모여요. 넣은 곳은 체크해 두면 회색으로 남고, 6개월 뒤 다시 보여요.</div>';
     if(S.busy)h+='<p class="cnt">근처 업체 찾는 중…</p>';if(S.err)h+='<p class="cnt" style="color:#C0392B">'+esc(S.err)+'</p>';
     if(S.pos&&!S.busy&&!B.length)h+='<div class="empty"><b>근처에서 찾은 곳이 없어요</b>지도에 없는 곳은 아래 버튼으로 직접 등록해요.</div>';
     h+=B.slice(0,40).map(function(b){var op=S.open[b.bkey]!==false;return '<div class="ymb"><button class="ymbh" data-ymb="'+esc(b.bkey)+'"><i style="background:'+COL[b.st]+'"></i><span><b>'+esc(b.bname||b.list[0].name)+'</b><small>'+(S.pos?Math.round(b.d)+'m · ':'')+b.done+'/'+b.list.length+' 넣음</small></span><em>'+(op?'▾':'▸')+'</em></button>'+
       (op?b.list.map(rowHTML).join('')+'<button class="ymadd" data-ymadd="'+esc(b.bkey)+'">+ 이 건물에 업체 추가</button>':'')+'</div>'}).join('');
     h+='<button class="btn p" style="width:100%;margin-top:10px" id="ymNew">+ 지도에 없는 곳 직접 등록</button>'+(S.pos?'<button class="btn s" style="width:100%;margin-top:6px" id="ymRe">이 자리에서 다시 찾기</button>':'');
     $('ymBody').innerHTML=h}
-  function legend(){return '<p class="ymlg"><i style="background:#1E7BE6"></i>안 넣음 <i style="background:#E53935"></i>오늘 <i style="background:#14A37F"></i>한 달 안 <i style="background:#F08C2B"></i>다시 넣을 때</p>'}
+  function legend(){return '<p class="ymlg"><i style="background:#1E7BE6"></i>안 넣음 <i style="background:#E53935"></i>오늘 <i style="background:#14A37F"></i>6개월 안 <i style="background:#F08C2B"></i>다시 넣을 때</p>'}
   function drawMap(){var m=$('ymMap');m.hidden=false;var go=function(){if(!S.map){S.map=L.map(m,{zoomControl:false,attributionControl:true}).setView(S.pos?[S.pos.lat,S.pos.lng]:[37.62,126.72],17);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(S.map);S.lay=L.layerGroup().addTo(S.map)}
       setTimeout(function(){S.map.invalidateSize()},60);S.lay.clearLayers();buildings().forEach(function(b){L.circleMarker([b.lat,b.lng],{radius:9,color:'#fff',weight:2,fillColor:COL[b.st],fillOpacity:.95}).bindPopup('<b>'+esc(b.bname||b.list[0].name)+'</b><br>'+b.done+'/'+b.list.length+' 넣음').addTo(S.lay)});
       if(S.pos){if(!S.meM)S.meM=L.circleMarker([S.pos.lat,S.pos.lng],{radius:7,color:'#fff',weight:3,fillColor:'#7A5AF0',fillOpacity:1}).addTo(S.map);else S.meM.setLatLng([S.pos.lat,S.pos.lng])}};
