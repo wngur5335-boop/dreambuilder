@@ -398,7 +398,7 @@ window.DBWorld3D=function(THREE,o){
   lab.addEventListener('click',function(e){var n=e.target.closest('.nm');if(n)o.onPerson(n.getAttribute('data-who'))});
   // 그리기
   var raf=0,last=0,vis=true,awake=3,fr=0,ft0=0,slowChecked=false,tmp=new THREE.Vector3(),clock=0;
-  function setView(v){view=v==='top'||v==='fp'?v:'near';if(view==='top')zoom=1;var fp=view==='fp';cam.fov=fp?70:30;cam.near=fp?.1:1;cam.far=fp?90:320*SF;cam.updateProjectionMatrix();scene.fog.near=fp?22:120*SF;scene.fog.far=fp?70:240*SF;regG.visible=!fp;for(var k in A)if(A[k].me){A[k].g.visible=!fp;if(fp)fYaw=A[k].g.rotation.y}wake()}
+  function setView(v){view=v==='top'||v==='fp'?v:'near';if(view==='top')zoom=1;var fp=view==='fp';cam.fov=fp?70:30;cam.near=fp?.1:1;cam.far=fp?90:320*SF;cam.updateProjectionMatrix();scene.fog.near=fp?22:120*SF;scene.fog.far=fp?70:240*SF;regG.visible=!fp;for(var k in A)if(A[k].me){A[k].g.visible=true;if(fp)fYaw=A[k].g.rotation.y}wake()}
   function wake(){awake=Math.max(awake,1.5);if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(loop)}
   function loop(now){raf=0;if(!vis||document.hidden)return;var dt=Math.min(.05,(now-(last||now))/1000);
     if(last&&now-last<30){raf=requestAnimationFrame(loop);return}last=now;clock+=dt;
@@ -415,11 +415,11 @@ window.DBWorld3D=function(THREE,o){
     spout.scale.setScalar(1+Math.sin(clock*4)*.08);if(streamM)streamM.emissiveIntensity=.18+Math.sin(clock*2.4)*.06;if(boatTick())wake();fishTick();petTick(dt);if(pondW){pondW.material.emissiveIntensity=.2+Math.sin(clock*1.7)*.05;var fp=(clock%7)/1.1;if(fp<1){fishJ.position.y=.2+Math.sin(fp*Math.PI)*.9;fishJ.rotation.z=(fp-.5)*2.4}else fishJ.position.y=-1}water.material.emissiveIntensity=.16+Math.sin(clock*2)*.04;
     if(markT>0){markT-=dt*1.6;mark.material.opacity=Math.max(0,markT)*.8;mark.scale.setScalar(1+(1-markT)*.8);any=true}
     var tl=(view==='near'&&meA)?tmp.set(meA.g.position.x,0,meA.g.position.z):tmp.set(0,0,meA&&meA.g.position.z>H?6:0);look.lerp(tl,Math.min(1,dt*(view==='near'?3:2)));
-    if(view==='fp'&&meA){var mp=meA.g.position;meA.g.visible=false;if(meMoving&&clock-fLast>1.2){var dfy=((meA.g.rotation.y-fYaw+Math.PI*3)%(Math.PI*2))-Math.PI;fYaw+=dfy*Math.min(1,dt*3);any=true}
-      cam.position.set(mp.x-Math.sin(fYaw)*.25,.78+mp.y,mp.z-Math.cos(fYaw)*.25);fLook.set(mp.x+Math.sin(fYaw)*6,.55+mp.y*.7,mp.z+Math.cos(fYaw)*6);cam.lookAt(fLook)}
+    if(view==='fp'&&meA){var mp=meA.g.position;meA.g.visible=true;if(meMoving&&clock-fLast>1.2){var dfy=((meA.g.rotation.y-fYaw+Math.PI*3)%(Math.PI*2))-Math.PI;fYaw+=dfy*Math.min(1,dt*3);any=true}
+      var bk=meA.riding&&meA.vk>=2?2.6:1.55;cam.position.set(mp.x-Math.sin(fYaw)*bk,1.2+mp.y+(bk-1.55)*.5,mp.z-Math.cos(fYaw)*bk);fLook.set(mp.x+Math.sin(fYaw)*6,.6+mp.y*.7,mp.z+Math.cos(fYaw)*6);cam.lookAt(fLook)}
     else{dir.copy(base).applyAxisAngle(UP,yaw);cam.position.copy(look).addScaledVector(dir,dist*(view==='near'?nZoom/SF:zoom));cam.lookAt(look)}
     renderer.render(scene,cam);
-    var rw=cw,rh=ch,LB=[];Object.keys(A).forEach(function(k){var a=A[k];tmp.copy(a.g.position);tmp.y+=1.45;tmp.project(cam);if(!a.lw){a.lw=Math.max(a.lb.querySelector('.nm').offsetWidth,a.lb.querySelector('.tt').offsetWidth)||60;a.lh=(a.lb.querySelector('.nm').offsetHeight+a.lb.querySelector('.tt').offsetHeight)||30}a.lb.style.visibility=tmp.z>1?'hidden':'';if(tmp.z>1)return;LB.push({a:a,x:(tmp.x+1)/2*rw,y:(1-tmp.y)/2*rh,z:tmp.z})});
+    var rw=cw,rh=ch,LB=[];Object.keys(A).forEach(function(k){var a=A[k];tmp.copy(a.g.position);tmp.y+=1.45;tmp.project(cam);if(!a.lw){a.lw=Math.max(a.lb.querySelector('.nm').offsetWidth,a.lb.querySelector('.tt').offsetWidth)||60;a.lh=(a.lb.querySelector('.nm').offsetHeight+a.lb.querySelector('.tt').offsetHeight)||30}var hid=tmp.z>1||(view==='fp'&&a.me);a.lb.style.visibility=hid?'hidden':'';if(hid)return;LB.push({a:a,x:(tmp.x+1)/2*rw,y:(1-tmp.y)/2*rh,z:tmp.z})});
     LB.sort(function(p,q){return (q.a.me?1:0)-(p.a.me?1:0)||p.z-q.z});var placed=[];
     LB.forEach(function(L){var w=L.a.lw+6,h=L.a.lh,y=L.y;for(var t=0;t<4;t++){var hitb=placed.some(function(b){return Math.abs(b.x-L.x)<(b.w+w)/2&&y>b.y-b.h&&y-h<b.y});if(!hitb)break;y-=h*.55}
       placed.push({x:L.x,y:y,w:w,h:h});L.a.lb.style.transform='translate('+L.x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';L.a.lb.style.zIndex=L.a.me?999:Math.round((1-L.z)*900)});

@@ -224,7 +224,7 @@ body.wfull .wstage.d2{display:flex;align-items:center;justify-content:center;bac
 .wmid .ptban{position:absolute;left:10px;right:10px;top:8px;margin:0;font-size:12px;padding:7px 10px;background:rgba(232,242,253,.93);z-index:3;pointer-events:none}.wmid .ptban.on{background:rgba(255,244,214,.96)}
 .wmid .wlog{position:absolute;left:10px;bottom:8px;max-width:72%;margin:0;z-index:3;pointer-events:none}.wmid .wlog div{display:table;margin-top:3px;padding:3px 8px;border-radius:9px;background:rgba(255,255,255,.88);font-size:12px}
 .wbot{background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-.wbot .emos{margin:0;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}.wbot .emos button{flex:0 0 auto;width:38px;height:36px;font-size:19px}.wbot .emos .look{width:auto}
+.wbot{position:relative}.wbot .emos{margin:0;flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none;align-items:center}.wbot .emos button{flex:0 0 auto;width:38px;height:38px;font-size:19px}.wbot .emos .look,.wbot .emos .toolb{width:auto;padding:0 12px;font-size:14px;font-weight:700;color:var(--bd);border-radius:12px;background:var(--bl)}.wbot .emos .look{margin-left:auto}.wbot .emos .shopb{width:auto;padding:0 16px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#F08C2B,#E0541E);border-radius:12px;box-shadow:0 2px 8px rgba(224,84,30,.35)}.emopop{position:absolute;left:8px;bottom:100%;margin-bottom:6px;display:flex;gap:4px;padding:6px;background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:5}.emopop button{font-size:22px;width:40px;height:40px;border-radius:10px;background:var(--bl)}
 .wrow{display:flex;gap:8px;margin-top:8px}.wrow .wbar{flex:1;margin:0;min-width:0}.wrow .wbar input{padding:10px}
 .cgbtn{flex:0 0 auto;font-weight:800;font-size:14px;color:#8A5A00;background:#FFF4D6;border:1.5px solid #F2C94C;border-radius:12px;padding:0 12px;white-space:nowrap}.cgbtn.on{animation:cgp 1.4s ease-in-out infinite}@keyframes cgp{50%{box-shadow:0 0 0 5px rgba(242,201,76,.35)}}
 body.wfull .sheet{z-index:41}body.wfull .shade{z-index:40}body.wfull .toast{z-index:42;bottom:calc(140px + env(safe-area-inset-bottom))}
@@ -259,6 +259,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .wmid .wlog div{background:rgba(255,255,255,.45)!important;color:rgba(20,36,59,.85)}.wmid .wlog div:nth-last-child(n+4){display:none}.wmid .wlog div:nth-last-child(3){opacity:.55}.wmid .wlog div:nth-last-child(2){opacity:.8}
 .pp .nm{background:rgba(255,255,255,.6)!important}.pp .say{background:rgba(255,255,255,.75)!important}
 [hidden]{display:none!important}
+.xitem .pic{position:relative}.gtag{position:absolute;top:4px;left:4px;margin:0}.xitem.ge{border-width:2px;background:linear-gradient(180deg,#F6F2FF,#fff)}.xitem.gl{border-width:2px;background:linear-gradient(180deg,#FFF4E6,#fff);box-shadow:0 0 0 2px rgba(240,140,43,.18)}.xitem.gr{border-width:2px}.glg{margin:6px 0}
 .tb{display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:#fff;padding:1px 7px;border-radius:999px;vertical-align:middle;margin-left:2px}
 .xnb{display:flex;gap:10px;align-items:center;background:var(--bl);border-radius:14px;padding:10px 14px;margin:4px 0 10px;color:var(--t)}.xnb em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--b);border-radius:999px;padding:2px 9px}.xnb span{flex:1;display:flex;flex-direction:column;min-width:0}.xnb b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xnb i{font-style:normal;color:var(--b);font-weight:800}
 .xst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}.xst div{background:var(--bl);border-radius:14px;padding:10px}.xst span{display:block;font-size:12px;color:var(--t2)}.xst b{display:block;font-size:24px;color:var(--bd);line-height:1.2}.xst b.o{color:#E0527A}.xst small{font-size:11px;color:var(--t3)}
@@ -332,7 +333,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261221071634';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261221071911';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -685,7 +686,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=41')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=42')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -737,7 +738,7 @@ function wLeave(){bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready
 function renderWorld(){
   vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wSnd" class="wsnd"></button><button id="wView" class="wview" hidden></button><button id="wMode"></button></div>'+
     '<div class="wmid"><div class="wstage" id="wStage"></div><div class="wxchip" id="wxChip" hidden></div><button class="ntban" id="ntBan" hidden></button><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
-    '<div class="wbot"><div class="emos">'+WEMO.map(function(e){return '<button data-emo="'+e+'">'+e+'</button>'}).join('')+'<button class="look" id="useTool" hidden></button><button class="look">꾸미기</button></div>'+
+    '<div class="wbot"><div class="emopop" id="emoPop" hidden>'+WEMO.map(function(e){return '<button data-emo="'+e+'">'+e+'</button>'}).join('')+'</div><div class="emos"><button class="emot" id="emoT" aria-label="감정 표현">😊</button><button class="shopb" id="wShop">🛍️ 상점</button><button class="toolb" id="useTool" hidden></button><button class="look">꾸미기</button></div>'+
     '<div class="wrow"><form class="wbar" id="wSayF" autocomplete="off"><input name="t" maxlength="40" enterkeyhint="send" placeholder="'+(C.ready?'광장에 한마디 (40자)':'한마디 (미리보기라 나만 보여요)')+'"><button class="btn p" type="submit">말하기</button></form><button class="cgbtn" id="cgBtn">☕ 커피</button></div></div>';
   W.S=67.5;setZones();officeList();
   W.on=true;W.cgOpen=false;modeBtn();bgmBtn();if(BGM.ctx&&BGM.on)bgmStart();ptDraw();clearInterval(W.pt);W.pt=setInterval(function(){ptDraw();wxLoad()},30000);setTimeout(wxLoad,900);cgDraw();wLog();wStart($('wStage'));track();
@@ -1149,7 +1150,9 @@ document.addEventListener('click',function(e){var b;
   if((b=e.target.closest('[data-stk]'))){PF.stake=+b.getAttribute('data-stk');[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});return}
   if(e.target.id==='cgBtn'){sheet('<div class="cg" id="cgBox"></div>'+(C.ready?'':'<p class="wsub" style="margin-top:8px">미리보기에서는 체험 대표님들이 같이 참가해요.</p>'));cgDraw();return}
   if(e.target.id==='wMode'){var to2=!(localStorage.getItem('db-w2d')==='2'||W.slow2d);W.slow2d=0;localStorage.setItem('db-w2d',to2?'2':'0');modeBtn();if(W.on)wStart($('wStage'));return}
-  if((b=e.target.closest('[data-emo]'))){wEmoSend(b.getAttribute('data-emo'));return}
+  if(e.target.id==='emoT'){var ep=$('emoPop');if(ep)ep.hidden=!ep.hidden;return}
+  if(e.target.id==='wShop'){renderShop();return}
+  if((b=e.target.closest('[data-emo]'))){wEmoSend(b.getAttribute('data-emo'));var ep2=$('emoPop');if(ep2)ep2.hidden=true;return}
   if((b=e.target.closest('.emos .look'))){wProfile(meId());return}
   if((b=e.target.closest('[data-wave]'))){wEmoSend('👋');closeSheet();return}
   if((b=e.target.closest('[data-fame]'))){closeSheet();q.value=b.getAttribute('data-fame');sbox.classList.add('has');location.hash='#/s';return}
@@ -1324,22 +1327,23 @@ function renderHouse(uid){if(!C.ready||!C.members[uid]){vForm.innerHTML='<a clas
 function renderShop(){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>입장하면 상점을 쓸 수 있어요</b></div>';return}
   var c=myCoins(),L=parseLook(myLook());
   var worn=function(x){var k=x.id.charAt(0),n=+x.id.slice(1);return k==='o'?L.o===n:k==='v'?L.v===n:k==='h'?L.h===n:L.i===n};
-  var card=function(x){var have=owns(x.id),k=x.id.charAt(0),n=+x.id.slice(1),pic;
+  var card=function(x){var have=owns(x.id),k=x.id.charAt(0),n=+x.id.slice(1),pic,gr=gradeOf(x.p),gc=PETRC[gr];
     var L2={c:L.c,h:L.h,i:L.i,o:L.o,v:0,p:0};if(k==='o')L2.o=n;else if(k==='h')L2.h=n;else if(k==='i')L2.i=n;
     var fb=k==='v'?'<div style="font-size:44px;line-height:64px">'+VEHE[n]+'</div>':avatarSVG(lookStr(L2));
     pic='<img class="thimg" alt="" data-th="'+(k==='v'?'veh|'+n+'|'+myLook():'av|0|'+lookStr(L2))+'"><span class="fb">'+fb+'</span>';
-    return '<div class="xitem"><div class="pic">'+pic+'</div><b>'+esc(x.n)+'</b><span>'+x.p+' 코인</span>'+(have?(worn(x)?'<em class="tb" style="background:#14A37F">쓰는 중</em>':'<button class="btn s" data-eq="'+x.id+'">'+(k==='v'?'타기':'쓰기')+'</button>'):'<button class="btn s" data-buy="'+x.id+'"'+(c<x.p?' disabled':'')+'>사기</button>')+'</div>'};
+    return '<div class="xitem g'+GRK[gr]+'" style="border-color:'+gc+'"><div class="pic">'+pic+'<em class="tb gtag" style="background:'+gc+'">'+gr+'</em></div><b>'+esc(x.n)+'</b><span>'+x.p+' 코인</span>'+(have?(worn(x)?'<em class="tb" style="background:#14A37F">쓰는 중</em>':'<button class="btn s" data-eq="'+x.id+'">'+(k==='v'?'타기':'쓰기')+'</button>'):'<button class="btn s" data-buy="'+x.id+'"'+(c<x.p?' disabled':'')+'>사기</button>')+'</div>'};
   var petGrid=function(t,sub,ids){return '<h2>'+t+'</h2><p class="wsub" style="margin:-4px 0 6px">'+sub+'</p><div class="xshop pets">'+ids.map(function(i){var h=PETN[i],have=owns('p'+i),rv=PRIDE[i];
       return '<div class="xitem'+(have?'':' locked')+'"><div class="pic">'+(have?'<img class="thimg" alt="" data-th="pet|'+i+'|"><span class="fb" style="font-size:52px">'+PETE[i]+'</span>':'<span style="font-size:44px;opacity:.35">❔</span>')+'</div><b>'+(have?h:'???')+'</b><em class="tb" style="background:'+PETRC[PETR[i]]+'">'+PETR[i]+(rv?' · 탈 수 있음':i>=8?' · 날아요':'')+'</em>'+
         (have?(rv?(vehOf(myLook())===rv?'<em class="tb" style="background:#14A37F">타는 중</em>':'<button class="btn s" data-ride="'+i+'">타기</button>'):(L.p===i?'<em class="tb" style="background:#14A37F">데리고 다니는 중</em>':'<button class="btn s" data-eq="p'+i+'">데리고 다니기</button>')):'')+'</div>'}).join('')+'</div>'};
-  var sec=function(t,k){return '<h2>'+t+'</h2><div class="xshop">'+SHOP.filter(function(x){return x.k===k}).map(card).join('')+'</div>'};
+  var sec=function(t,k){return '<h2>'+t+'</h2><div class="xshop">'+SHOP.filter(function(x){return x.k===k}).sort(function(a,b){return a.p-b.p}).map(card).join('')+'</div>'};
   var html='<h2 style="margin:0 0 6px">🛍️ 꾸미기 상점</h2><div class="me-box"><p>내 코인 <b style="font-size:22px;color:var(--b)">'+c+'</b>'+(isAdmin()?' · <em class="tb" style="background:#14243B">관리자: 전부 열림</em>':'')+'</p>'+
-    '<p class="wsub">코인 모으는 법: 하루 첫 접속 10 · 글이나 답 1개 10 · 내 답에 도움돼요 5 (하루 최대 100). 광장 낚시터에서 코인을 걸고 불릴 수도 있어요. 코인은 돈으로 살 수 없고, 사무실 크기와는 상관없어요.</p></div>'+
+    '<p class="glg">'+['일반','희귀','영웅','전설'].map(function(g){return '<em class="tb" style="background:'+PETRC[g]+'">'+g+'</em>'}).join(' ')+' <span class="wsub">값에 따라 등급이 나뉘어요</span></p><p class="wsub">코인 모으는 법: 하루 첫 접속 10 · 글이나 답 1개 10 · 내 답에 도움돼요 5 (하루 최대 100). 광장 낚시터에서 코인을 걸고 불릴 수도 있어요. 코인은 돈으로 살 수 없고, 사무실 크기와는 상관없어요.</p></div>'+
     '<h2>🥚 펫 뽑기</h2><div class="me-box"><p class="wsub">100코인으로 하나 뽑아요. 일반 60% · 희귀 28% · 영웅 10%(부엉이·파랑새·말) · 전설 2%(용). 용과 말은 타고 다닐 수 있어요. 이미 있는 펫이 나오면 30코인을 돌려받아요.</p>'+
     '<button class="btn p" id="petDraw" style="width:100%"'+(c<100?' disabled':'')+'>🥚 100코인으로 뽑기</button>'+
     '</div>'+petGrid('🏇 탈 수 있는 펫','용은 하늘을 날고, 말은 달려요. 타면 걷는 것보다 훨씬 빨라요.',[10,11])+petGrid('🐾 데리고 다니는 펫','광장에서 졸졸 따라다녀요. 부엉이·파랑새는 날아다녀요.',[1,2,3,4,5,6,7,8,9])+
     sec('🚗 탈것','veh')+sec('🧹 청소도구 (빗자루는 기본, 광장에서 \'쓰기\'로 써 봐요)','tool')+sec('👕 옷','cloth')+sec('🧢 모자·손에 드는 것','wear')+'<p class="wsub">산 물건은 여기서 바로 쓰거나, 광장의 \'꾸미기\'에서 바꿀 수 있어요.</p>';
   if(W.on){var sy=$('shopS')?$('sheet').scrollTop:0;sheet('<div id="shopS">'+html+'</div>');$('sheet').scrollTop=sy}else vForm.innerHTML='<a class="back" href="#/w">‹ 광장으로</a>'+html;thFill()}
+function gradeOf(p){return p>=800?'전설':p>=400?'영웅':p>=200?'희귀':'일반'}var GRK={'일반':'n','희귀':'r','영웅':'e','전설':'l'};
 function thFill(){if(!W.R||!W.R.thumb)return;var L=[].slice.call(document.querySelectorAll('img[data-th]:not(.ok)'));
   (function nx(){var im=L.shift();if(!im)return;if(document.body.contains(im)){var a=im.getAttribute('data-th').split('|'),u=W.R.thumb(a[0],+a[1],a[2]);if(u){im.src=u;im.classList.add('ok')}}setTimeout(nx,16)})()}
 
