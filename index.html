@@ -251,6 +251,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .capt{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#DDE6F2);border-radius:12px;padding:10px;font:inherit;margin:6px 0 4px;resize:vertical}.capr{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px;line-height:1.4}.capr b{margin-right:4px}.capd{margin:4px 0 2px;font-size:13px}.capd summary{color:var(--b);cursor:pointer}.capd p{margin:6px 0 0;white-space:pre-wrap}.capq{margin:6px 0;padding:10px 12px;border-radius:10px;background:var(--bl);font-size:13px;white-space:pre-wrap}.capl{color:var(--mut,#6B7A90);text-align:center}.capb small{white-space:pre-wrap}
 .boats2{position:absolute;transform:translate(-30%,-10%);display:flex;flex-wrap:wrap;width:16%;gap:0;z-index:6;pointer-events:none}.boats2 button{pointer-events:auto;border:0;background:none;padding:0;font-size:12px;line-height:1;opacity:.9}.boats2 button.mine{filter:drop-shadow(0 0 2px #F2C94C)}
 .wtop .wview{border:0;border-radius:999px;background:var(--bl);color:var(--bd);font:inherit;font-size:12px;font-weight:700;padding:6px 10px;white-space:nowrap}
+.phbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;font:inherit;cursor:pointer}.phprev{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:4px 0 8px}.phres{background:var(--bl);border-radius:12px;padding:10px 12px;margin-bottom:8px}.phres b{display:block;font-size:15px}.phres span{display:inline-block;margin-top:4px;background:#fff;color:var(--bd);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}.phres p{margin:6px 0 0;font-size:13px;line-height:1.5}.phres .phc{color:#8A5A00}.phask{display:flex;align-items:center;gap:10px}.phask img{width:72px;height:72px;object-fit:cover;border-radius:10px}.phask button{border:0;background:var(--bl);color:var(--bd);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px}
 .lb3 .nm{background:rgba(255,255,255,.55)!important;box-shadow:none!important;text-shadow:0 0 3px #fff}.lb3.me .nm{background:rgba(255,255,255,.8)!important;box-shadow:0 0 0 1.5px var(--b)!important}
 .lb3 .tt{background:rgba(30,123,230,.55)!important}.lb3 .say{background:rgba(255,255,255,.72)!important;border-color:rgba(187,215,245,.6)!important;box-shadow:none!important}
 .wmid .wlog div{background:rgba(255,255,255,.45)!important;color:rgba(20,36,59,.85)}.wmid .wlog div:nth-last-child(n+4){display:none}.wmid .wlog div:nth-last-child(3){opacity:.55}.wmid .wlog div:nth-last-child(2){opacity:.8}
@@ -472,7 +473,7 @@ chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b
 function renderHome(){
   var many=QS.slice().sort(function(a,b){return b._a.length-a._a.length||(b.date||'').localeCompare(a.date||'')}).slice(0,6);
   var recent=QS.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).filter(function(x){return many.indexOf(x)<0}).slice(0,6);
-  vMain.innerHTML=dash()+'<div class="kw">'+KW.map(function(k){return '<button data-kw="'+esc(k)+'">'+esc(k)+'</button>'}).join('')+'</div>'+
+  vMain.innerHTML=dash()+'<button class="qc phbtn" id="phBtn"><span style="font-size:28px">📷</span><span style="flex:1;text-align:left"><b style="margin:0">얼룩 사진으로 찾기</b><span style="font-size:13px;color:var(--t2)">사진을 찍으면 AI가 오염을 읽고 노하우를 찾아 줘요 · 하루 3회</span></span><span style="color:var(--b);font-weight:800">›</span></button><input type="file" id="phIn" accept="image/*" capture="environment" hidden>'+'<div class="kw">'+KW.map(function(k){return '<button data-kw="'+esc(k)+'">'+esc(k)+'</button>'}).join('')+'</div>'+
     '<a class="qc" href="#/price" style="margin-top:14px;display:flex;align-items:center;gap:12px"><span style="font-size:28px">💰</span><span style="flex:1"><b style="margin:0">정기청소 단가표</b><span style="font-size:13px;color:var(--t2)">단톡방에 나온 실제 금액 '+(D.prices||[]).length+'건 · 사무실·화장실·병원</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<a class="qc" href="#/w" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🏘️</span><span style="flex:1"><b style="margin:0">드림빌더 광장</b><span style="font-size:13px;color:var(--t2)">'+(ptState().on?'🔔 지금 광장 타임 · ':'')+(C.ready&&ON.ids.length?'지금 '+ON.ids.length+'명 들어와 있어요 · ':'')+'내 캐릭터로 다른 대표님들을 만나요</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<h2>대표님들 답이 많은 질문</h2><div class="list">'+many.map(function(x){return card(x,[])}).join('')+'</div>'+
@@ -588,6 +589,7 @@ function renderAsk(){
     '<form class="form" id="askF"><label>주제</label><select name="topic">'+D.topics.map(function(t){return '<option value="'+t.id+'"'+(t.id===curTopic?' selected':'')+'>'+(EM[t.id]||'')+' '+esc(t.name)+'</option>'}).join('')+'</select>'+
     '<label>어떤 상황인가요?</label><input name="title" maxlength="120" placeholder="예: 소변기 센서 건전지, 비용 받나요?" value="'+esc(q.value.trim())+'">'+
     '<label>자세히 (선택)</label><textarea name="body" maxlength="2000" placeholder="현장 상황, 써 본 제품 등"></textarea>'+
+    (PHASK?'<label>사진</label><div class="phask"><img src="'+PHASK.url+'" alt=""><button type="button" id="phDrop">빼기</button></div>':'')+
     '<button class="btn p" type="submit">올리기</button></form>';
 }
 function loadVisits(){C.sb.rpc('visit_stats').then(function(r){var b=$('visitBox');if(!b)return;if(r.error||!r.data){b.innerHTML='<p>방문자 수를 불러오지 못했어요.</p>';return}var d=r.data;
@@ -666,7 +668,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=18')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=19')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -766,6 +768,23 @@ function rankBox(){var T=monthTop(),d=new Date(Date.now()+9*36e5),me=lookHide(my
 function noticeSheet(){var L=(C.notices||[]).slice(0,3);
   sheet('<h2 style="margin:0 0 6px">📢 공지사항</h2>'+(C.ready?(L.length?L.map(function(n){return '<div class="frow" style="display:block"><b>'+esc(n.title||'')+'</b><small>'+esc(String(n.body||'').slice(0,80))+'</small></div>'}).join(''):'<p class="wsub">아직 공지가 없어요.</p>')+
     '<a class="btn p" style="display:block;text-align:center;margin-top:10px" href="#/notice" data-close>공지 전체 보기'+(isAdmin()?' · 새 공지 쓰기':'')+'</a>'+rankBox():'<p class="wsub">서버를 연결하면 부방장님이 올린 공지가 여기 보여요.</p>'))}
+/* ---------- 얼룩 사진으로 찾기 ---------- */
+var PHASK=null;
+function phSmall(file){return new Promise(function(ok,no){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1024,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);var d=c.toDataURL('image/jpeg',.8);c.toBlob(function(b){ok({data:d.split(',')[1],url:d,blob:b})},'image/jpeg',.85)};img.onerror=function(){no(new Error('img'))};img.src=u})}
+function phMatch(words){var sc={},by={};words.forEach(function(w){if(!w)return;search(w).slice(0,10).forEach(function(x,i){sc[x.id]=(sc[x.id]||0)+(10-i);by[x.id]=x})});
+  return Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}).slice(0,4).map(function(k){return by[k]})}
+function phPick(){if(!C.ready){toast('입장한 회원만 쓸 수 있어요');return}var i=$('phIn');i.value='';i.click()}
+function phGo(file){phSmall(file).then(function(P){PHASK=P;
+  sheet('<h2 style="margin:0 0 6px">📷 얼룩 사진 판독</h2><img class="phprev" src="'+P.url+'" alt=""><div id="phOut"><p class="wsub">사진을 보고 오염과 재질을 읽는 중이에요…</p></div>');
+  C.sb.functions.invoke('photo',{body:{image:P.data,mime:'image/jpeg'}}).then(function(r){if(r.error)throw r.error;phShow(r.data||{})}).catch(function(e){var cx=e&&e.context,st=cx&&cx.status;(cx&&cx.json?cx.json().catch(function(){return {}}):Promise.resolve({})).then(function(j){var o=$('phOut');if(!o)return;var er=j&&j.error;
+    o.innerHTML='<p class="warn">'+(er==='mine'?'오늘 판독 3회를 다 썼어요. 노하우 검색은 그대로 돼요.':er==='min'?'지금 판독하는 분이 많아요. 1분 뒤에 다시 해 주세요.':st===429?'오늘 판독 한도가 끝났어요. 노하우 검색은 그대로 돼요.':st===503?'판독 기능이 아직 꺼져 있어요. 노하우 검색은 그대로 돼요.':'지금 판독하지 못했어요. 노하우 검색은 그대로 돼요.')+'</p>'+phAskBtn('')})})}).catch(function(){toast('사진을 읽지 못했어요')})}
+function phAskBtn(t){return '<button class="btn s" style="width:100%;margin-top:10px" id="phAsk" data-t="'+esc(t)+'">이 사진으로 대표님들께 질문하기</button>'}
+function phShow(d){var o=$('phOut');if(!o)return;if(!d.ok){o.innerHTML='<p class="wsub">'+esc(d.note||'청소 현장 사진으로 보이지 않아요.')+'</p>'+phAskBtn('');return}
+  var words=(d.keywords||[]).concat([d.stain,d.place]).filter(Boolean),R=phMatch(words),t=[d.place,d.stain].filter(Boolean).join(' ')+', 어떻게 지워요?';
+  o.innerHTML='<div class="phres"><b>🧐 '+esc([d.place,d.surface].filter(Boolean).join(' · '))+'</b><span>'+esc(d.stain||'')+'</span><p>'+esc(d.note||'')+'</p>'+(d.caution?'<p class="phc">⚠️ '+esc(d.caution)+'</p>':'')+'</div>'+
+    (R.length?'<b class="lbl2">대표님들 노하우 '+R.length+'개</b><div class="list">'+R.map(function(x){return card(x,words).replace('<a ','<a data-close ')}).join('')+'</div>':'<p class="wsub">맞는 노하우가 아직 없어요.</p>')+phAskBtn(t)+
+    '<p class="warn" style="margin:8px 2px 0">AI 판독은 틀릴 수 있어요. 재질은 현장에서 한 번 더 확인해 주세요.</p>'}
+document.addEventListener('change',function(e){if(e.target.id==='phIn'&&e.target.files&&e.target.files[0])phGo(e.target.files[0])});
 /* ---------- 타임캡슐 (종이 돛단배) ---------- */
 function kst(){return new Date(Date.now()+9*36e5)}
 function capYear(){var d=kst();return d.getUTCMonth()===11?d.getUTCFullYear()+1:d.getUTCFullYear()}
@@ -954,6 +973,9 @@ document.addEventListener('click',function(e){var b;
     return}
   if(e.target.id==='wSnd'){BGM.on=!BGM.on;localStorage.setItem('db-bgm',BGM.on?'1':'0');bgmBtn();if(BGM.on)bgmStart();else bgmStop();toast(BGM.on?'음악을 켰어요':'음악을 껐어요');return}
   if(e.target.id==='rankHide'){setHide(e.target.checked);return}
+  if(e.target.closest('#phBtn')){phPick();return}
+  if(e.target.id==='phDrop'){PHASK=null;renderAsk();return}
+  if(e.target.id==='phAsk'){var tt=e.target.getAttribute('data-t');closeSheet();if(tt)q.value=tt;location.hash='#/ask';return}
   if(e.target.id==='wView'){var nv=wViewOf()==='walk'?'top':'walk';localStorage.setItem('db-view',nv);if(W.R&&W.R.setView)W.R.setView(nv);viewBtn();toast(nv==='walk'?'내 시점이에요. 끌면 둘러보고, 바닥을 누르면 걸어가요':'전체 보기예요. 마을 전체가 보여요');return}
   if(e.target.id==='capW'){capWrite();return}
   if(e.target.id==='capB'){capBury();return}
@@ -993,7 +1015,7 @@ document.addEventListener('submit',function(e){
     askNick().then(function(ok){if(!ok)return;return C.sb.from('answers').insert({target:f.getAttribute('data-ans'),body:t}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('답을 남겼어요');route()})})
     .catch(function(){toast('남기지 못했어요. 다시 해 주세요.')}).finally(function(){busy(f,false)})}
   if(f.id==='askF'){e.preventDefault();var ti=f.elements.title.value.trim();if(ti.length<2){toast('상황을 한 줄로 적어 주세요');return}busy(f,true);
-    askNick().then(function(ok){if(!ok)return;return C.sb.from('posts').insert({topic:f.elements.topic.value,title:ti,body:f.elements.body.value.trim()||null}).select('id').single().then(function(r){if(r.error)throw r.error;var id=r.data.id;return cLoad().then(function(){q.value='';sbox.classList.remove('has');location.hash='#/q/p'+id;toast('질문을 올렸어요')})})})
+    askNick().then(function(ok){if(!ok)return;var up=PHASK&&PHASK.blob?(function(){var path=C.uid+'/'+Date.now()+'-q.jpg';return C.sb.storage.from('photos').upload(path,PHASK.blob,{contentType:'image/jpeg',upsert:false}).then(function(r){if(r.error)throw r.error;return [path]})})():Promise.resolve(null);return up.then(function(ph){var row={topic:f.elements.topic.value,title:ti,body:f.elements.body.value.trim()||null};if(ph)row.photos=ph;return C.sb.from('posts').insert(row).select('id').single()}).then(function(r){if(r.error)throw r.error;var id=r.data.id;PHASK=null;return cLoad().then(function(){q.value='';sbox.classList.remove('has');location.hash='#/q/p'+id;toast('질문을 올렸어요')})})})
     .catch(function(){toast('올리지 못했어요. 다시 해 주세요.')}).finally(function(){busy(f,false)})}
   if(f.id==='tipF'){e.preventDefault();var E2=f.elements,ti2=E2.title.value.trim(),bd=E2.body.value.trim();
     if(ti2.length<2||bd.length<5){toast('상황과 방법을 적어 주세요');return}busy(f,true);
