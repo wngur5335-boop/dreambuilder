@@ -179,7 +179,7 @@ window.DBWorld3D=function(THREE,o){
     if(ks.length===2){var a=ptrs[ks[0]],b=ptrs[ks[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:zoom};down=null}else{down={x:e.clientX,y:e.clientY,yaw:yaw,mv:0}}});
   canvas.addEventListener('pointermove',function(e){var pv=ptrs[e.pointerId];if(!pv)return;var dx=e.clientX-pv.x,dy=e.clientY-pv.y;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var ks=Object.keys(ptrs);
     if(ks.length===2&&pinch){var a=ptrs[ks[0]],b=ptrs[ks[1]];zoom=Math.max(.55,Math.min(2.2,pinch.z*pinch.d/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))));wake();return}
-    if(down){down.mv+=Math.abs(dx)+Math.abs(dy);if(down.mv>12){yaw-=dx*.008;wake()}}});
+    if(down){down.mv+=Math.abs(dx)+Math.abs(dy);if(down.mv>12){yaw+=dx*.008;wake()}}});
   function upP(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)pinch=null}
   canvas.addEventListener('pointercancel',function(e){upP(e);down=null});
   canvas.addEventListener('wheel',function(e){e.preventDefault();zoom=Math.max(.55,Math.min(2.2,zoom*(e.deltaY>0?1.08:.93)));wake()},{passive:false});
