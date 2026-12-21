@@ -253,6 +253,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .wtop .wview{border:0;border-radius:999px;background:var(--bl);color:var(--bd);font:inherit;font-size:12px;font-weight:700;padding:6px 10px;white-space:nowrap}
 .phbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;font:inherit;cursor:pointer}.phprev{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:4px 0 8px}.phres{background:var(--bl);border-radius:12px;padding:10px 12px;margin-bottom:8px}.phres b{display:block;font-size:15px}.phres span{display:inline-block;margin-top:4px;background:#fff;color:var(--bd);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}.phres p{margin:6px 0 0;font-size:13px;line-height:1.5}.phres .phc{color:#8A5A00}.phask{display:flex;align-items:center;gap:10px}.phask img{width:72px;height:72px;object-fit:cover;border-radius:10px}.phask button{border:0;background:var(--bl);color:var(--bd);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px}
 .wmid .ntban{position:absolute;left:10px;right:10px;top:8px;z-index:4;display:flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:7px 10px;background:rgba(255,255,255,.88);color:var(--t);font:inherit;font-size:12.5px;text-align:left;white-space:nowrap;overflow:hidden;box-shadow:0 2px 8px rgba(20,36,59,.12)}.wmid .ntban b{color:var(--b)}.wmid .ntban i{margin-left:auto;color:var(--b);font-style:normal;font-weight:800}.wmid .ntban:not([hidden])~.ptban{top:46px}
+.bzc,.jbc{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;cursor:pointer}.jbc{flex-direction:column;align-items:flex-start;gap:3px}.jbc.done{opacity:.55}.bzt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.bzt small,.jbc small{color:var(--t2);font-size:12.5px}.bzlogo{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none;background:var(--bl)}.bzlogo.tx{display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--b);font-size:20px}.bzlogo.big{width:64px;height:64px}.bzk em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--bd);background:var(--bl);border-radius:999px;padding:2px 8px;margin-right:4px}.bzk em.dn{background:#EEF1F5;color:#6B7A90}.bzhd{display:flex;gap:12px;align-items:center;margin-bottom:8px}.bztags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.bztags span{font-size:12.5px;background:#F3F6FA;border-radius:999px;padding:3px 10px}.bzchk{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 0 6px}.bzchk label{display:flex;gap:4px;align-items:center;font-size:13px;font-weight:400;margin:0}.bzq{width:100%;box-sizing:border-box;border:1.5px solid #DDE6F2;border-radius:12px;padding:10px;font:inherit;margin:8px 0}.bzf{margin-top:10px}.bzf button.on{background:var(--b);color:#fff}
 .lb3 .nm{background:rgba(255,255,255,.55)!important;box-shadow:none!important;text-shadow:0 0 3px #fff}.lb3.me .nm{background:rgba(255,255,255,.8)!important;box-shadow:0 0 0 1.5px var(--b)!important}
 .lb3 .tt{background:rgba(30,123,230,.55)!important}.lb3 .say{background:rgba(255,255,255,.72)!important;border-color:rgba(187,215,245,.6)!important;box-shadow:none!important}
 .wmid .wlog div{background:rgba(255,255,255,.45)!important;color:rgba(20,36,59,.85)}.wmid .wlog div:nth-last-child(n+4){display:none}.wmid .wlog div:nth-last-child(3){opacity:.55}.wmid .wlog div:nth-last-child(2){opacity:.8}
@@ -476,6 +477,7 @@ function renderHome(){
   var recent=QS.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).filter(function(x){return many.indexOf(x)<0}).slice(0,6);
   vMain.innerHTML=dash()+'<button class="qc phbtn" id="phBtn"><span style="font-size:28px">📷</span><span style="flex:1;text-align:left"><b style="margin:0">얼룩 사진으로 찾기</b><span style="font-size:13px;color:var(--t2)">사진을 찍으면 AI가 오염을 읽고 노하우를 찾아 줘요 · 하루 3회</span></span><span style="color:var(--b);font-weight:800">›</span></button><input type="file" id="phIn" accept="image/*" capture="environment" hidden>'+'<div class="kw">'+KW.map(function(k){return '<button data-kw="'+esc(k)+'">'+esc(k)+'</button>'}).join('')+'</div>'+
     '<a class="qc" href="#/price" style="margin-top:14px;display:flex;align-items:center;gap:12px"><span style="font-size:28px">💰</span><span style="flex:1"><b style="margin:0">정기청소 단가표</b><span style="font-size:13px;color:var(--t2)">단톡방에 나온 실제 금액 '+(D.prices||[]).length+'건 · 사무실·화장실·병원</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
+    '<a class="qc" href="#/biz" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🤝</span><span style="flex:1"><b style="margin:0">업체 찾기 · 일감</b><span style="font-size:13px;color:var(--t2)">일회성·정기 청소 업체, 청소용품, 넘길 일감</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<a class="qc" href="#/w" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🏘️</span><span style="flex:1"><b style="margin:0">드림빌더 광장</b><span style="font-size:13px;color:var(--t2)">'+(ptState().on?'🔔 지금 광장 타임 · ':'')+(C.ready&&ON.ids.length?'지금 '+ON.ids.length+'명 들어와 있어요 · ':'')+'내 캐릭터로 다른 대표님들을 만나요</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<h2>대표님들 답이 많은 질문</h2><div class="list">'+many.map(function(x){return card(x,[])}).join('')+'</div>'+
     '<h2>주제별로 보기</h2><div class="tiles">'+D.topics.map(function(t){var n=QS.filter(function(x){return x.topic===t.id}).length;
@@ -771,6 +773,75 @@ function ntDraw(){var b=$('ntBan');if(!b)return;var n=(C.notices||[])[0];b.hidde
 function noticeSheet(){var L=(C.notices||[]).slice(0,3);
   sheet('<h2 style="margin:0 0 6px">📢 공지사항</h2>'+(C.ready?(L.length?L.map(function(n){return '<div class="frow" style="display:block"><b>'+esc(n.title||'')+'</b><small>'+esc(String(n.body||'').slice(0,80))+'</small></div>'}).join(''):'<p class="wsub">아직 공지가 없어요.</p>')+
     '<a class="btn p" style="display:block;text-align:center;margin-top:10px" href="#/notice" data-close>공지 전체 보기'+(isAdmin()?' · 새 공지 쓰기':'')+'</a>'+rankBox():'<p class="wsub">서버를 연결하면 부방장님이 올린 공지가 여기 보여요.</p>'))}
+/* ---------- 업체 찾기 · 일감 ---------- */
+var BZ={co:[],jobs:[],logo:{},err:0,f:'',jf:'',q:'',loaded:0},BKIND={regular:'정기청소',once:'일회성 청소',shop:'청소용품'},BTAGS=['사무실','화장실','공장','병원','상가','입주청소','준공청소','계단','외벽·유리','카펫','왁스·바닥','에어컨','소독·방역','쓰레기·폐기물'];
+function bzLoad(){if(!C.ready)return Promise.resolve();return Promise.all([C.sb.from('companies').select('*').order('updated_at',{ascending:false}),C.sb.from('jobs').select('*').order('created_at',{ascending:false}).limit(200)]).then(function(rs){if(rs[0].error||rs[1].error)throw 1;BZ.err=0;BZ.co=rs[0].data||[];BZ.jobs=rs[1].data||[];BZ.loaded=1;
+  var paths=BZ.co.map(function(c){return c.logo}).filter(function(x){return x&&!BZ.logo[x]});if(!paths.length)return;return C.sb.storage.from('photos').createSignedUrls(paths,60*60*6).then(function(r){(r.data||[]).forEach(function(o){if(o.signedUrl)BZ.logo[o.path]=o.signedUrl})}).catch(function(){})}).catch(function(){BZ.err=1})}
+function bzMine(){return BZ.co.filter(function(c){return c.uid===C.uid})[0]}
+function bzLogo(c,big){var u=c.logo&&BZ.logo[c.logo];return u?'<img class="bzlogo'+(big?' big':'')+'" src="'+esc(u)+'" alt="">':'<span class="bzlogo'+(big?' big':'')+' tx">'+esc(String(c.name||'?').slice(0,1))+'</span>'}
+function bzLink(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
+function bzTabs(on){return '<div class="seg"><a href="#/biz" class="'+(on==='biz'?'on':'')+'">🏢 업체 찾기</a><a href="#/jobs" class="'+(on==='jobs'?'on':'')+'">📋 일감</a></div>'}
+function bzNote(){return '<p class="warn" style="margin:10px 2px 0">드림빌더는 서로 연결만 해요. 금액과 거래는 대표님들끼리 정해요.</p>'}
+function bzGate(tab){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs(tab)+'<div class="empty" style="margin-top:12px"><b>입장한 회원만 볼 수 있어요</b>회원이 업체를 등록하고 일감을 올리면 여기 모여요.</div>';return 1}
+  if(BZ.err){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs(tab)+'<div class="empty" style="margin-top:12px"><b>업체 찾기와 일감 게시판은 곧 열려요</b>서버 준비가 끝나면 바로 쓸 수 있어요.</div>';return 1}return 0}
+function renderBiz(){if(!BZ.loaded&&C.ready&&!BZ.err){vForm.innerHTML='<p class="cnt">불러오는 중…</p>';bzLoad().then(renderBiz);return}if(bzGate('biz'))return;
+  var q=BZ.q.trim(),L=BZ.co.filter(function(c){if(BZ.f&&(c.kinds||[]).indexOf(BZ.f)<0)return false;if(!q)return true;return (c.name+' '+(c.tags||[]).join(' ')+' '+(c.regions||[]).join(' ')+' '+(c.intro||'')).indexOf(q)>-1}),me=bzMine();
+  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('biz')+'<p class="cnt">정기청소·일회성 청소·청소용품 업체를 찾고, 우리 업체도 알려요.</p>'+
+    '<button class="btn p" style="width:100%" id="bzMe">'+(me?'🏢 우리 업체 정보 고치기':'🏢 우리 업체 등록하기')+'</button>'+
+    '<div class="kw bzf">'+[['','전체']].concat(Object.keys(BKIND).map(function(k){return [k,BKIND[k]]})).map(function(k){return '<button data-bzf="'+k[0]+'" class="'+(BZ.f===k[0]?'on':'')+'">'+k[1]+'</button>'}).join('')+'</div>'+
+    '<input id="bzQ" class="bzq" placeholder="작업·지역으로 찾기 (예: 공장, 김포)" value="'+esc(BZ.q)+'">'+
+    '<div class="list" id="bzList">'+(L.length?L.map(function(c){return '<button class="qc bzc" data-bzc="'+esc(c.uid)+'">'+bzLogo(c)+'<span class="bzt"><b>'+esc(c.name)+'</b><span class="bzk">'+(c.kinds||[]).map(function(k){return '<em>'+(BKIND[k]||'')+'</em>'}).join('')+'</span><small>'+esc([(c.regions||[]).join(', '),(c.tags||[]).slice(0,5).join(' · ')].filter(Boolean).join(' | '))+'</small></span></button>'}).join(''):'<div class="empty"><b>'+(BZ.co.length?'맞는 업체가 없어요':'아직 등록한 업체가 없어요')+'</b>첫 번째로 우리 업체를 등록해 보세요.</div>')+'</div>'+bzNote()}
+function bzCard(uid){var c=BZ.co.filter(function(x){return x.uid===uid})[0];if(!c)return;var ln=bzLink(c.link),mine=c.uid===C.uid;
+  sheet('<div class="bzhd">'+bzLogo(c,1)+'<div><h2 style="margin:0">'+esc(c.name)+'</h2><span class="bzk">'+(c.kinds||[]).map(function(k){return '<em>'+(BKIND[k]||'')+'</em>'}).join('')+'</span></div></div>'+
+    (c.intro?'<p class="capq">'+esc(c.intro)+'</p>':'')+((c.tags||[]).length?'<b class="lbl2">가능한 작업</b><div class="bztags">'+c.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':'')+
+    ((c.regions||[]).length?'<p class="wsub">📍 '+esc(c.regions.join(', '))+'</p>':'')+
+    (c.contact?'<p class="wsub">📞 '+esc(c.contact)+'</p>':'')+(ln?'<a class="btn s" style="display:block;text-align:center;margin-top:8px" href="'+esc(ln)+'" target="_blank" rel="noopener noreferrer">'+((c.kinds||[]).indexOf('shop')>-1?'🛒 상품 보러 가기':'🔗 홈페이지 열기')+'</a>':'')+
+    '<p class="wsub" style="margin-top:8px">등록한 대표님: '+esc(nick(c.uid))+'</p>'+(mine?'<button class="btn s" style="width:100%;margin-top:6px" id="bzMe">고치기</button>':'')+(!mine&&isAdmin()?'<button class="btn s" style="width:100%;margin-top:6px" data-bzdel="'+esc(c.uid)+'">관리자: 이 업체 지우기</button>':'')+bzNote())}
+function bzForm(){var c=bzMine()||{kinds:[],tags:[],regions:[]};
+  sheet('<h2 style="margin:0 0 6px">🏢 우리 업체</h2><form class="form" id="bzF"><label>업체 이름</label><input name="name" maxlength="40" required value="'+esc(c.name||'')+'">'+
+    '<label>하는 일 (여러 개 골라도 돼요)</label><div class="bzchk">'+Object.keys(BKIND).map(function(k){return '<label><input type="checkbox" name="kind" value="'+k+'"'+(c.kinds.indexOf(k)>-1?' checked':'')+'> '+BKIND[k]+'</label>'}).join('')+'</div>'+
+    '<label>가능한 작업</label><div class="bzchk">'+BTAGS.map(function(k){return '<label><input type="checkbox" name="tag" value="'+esc(k)+'"'+(c.tags.indexOf(k)>-1?' checked':'')+'> '+esc(k)+'</label>'}).join('')+'</div>'+
+    '<input name="tags2" maxlength="60" placeholder="그 밖의 작업 (쉼표로 구분)" value="'+esc(c.tags.filter(function(t){return BTAGS.indexOf(t)<0}).join(', '))+'">'+
+    '<label>다니는 지역</label><input name="regions" maxlength="60" placeholder="예: 김포, 인천, 부천" value="'+esc(c.regions.join(', '))+'">'+
+    '<label>한 줄 소개</label><textarea name="intro" maxlength="300" placeholder="예: 공장·창고 일회성 대청소 전문, 장비 보유">'+esc(c.intro||'')+'</textarea>'+
+    '<label>연락처</label><input name="contact" maxlength="80" placeholder="대표번호나 카톡 아이디" value="'+esc(c.contact||'')+'">'+
+    '<label>홈페이지·상품 링크 (https로 시작)</label><input name="link" maxlength="200" placeholder="https://" value="'+esc(c.link||'')+'">'+
+    '<label>로고</label><input type="file" name="logo" accept="image/*">'+(c.logo&&BZ.logo[c.logo]?'<div style="margin-top:6px">'+bzLogo(c,1)+'</div>':'')+
+    '<button class="btn p" type="submit" style="margin-top:12px">저장</button>'+(c.uid?'<button class="btn s" type="button" style="width:100%;margin-top:8px" data-bzdel="'+esc(c.uid)+'">우리 업체 지우기</button>':'')+'</form>')}
+function bzList(v){return String(v||'').split(/[,，]/).map(function(x){return x.trim()}).filter(Boolean)}
+function bzSave(f){var E=f.elements,name=E.name.value.trim(),link=E.link.value.trim();if(!name){toast('업체 이름을 적어 주세요');return}if(link&&!bzLink(link)){toast('링크는 https로 시작해야 해요');return}
+  var kinds=[].slice.call(f.querySelectorAll('input[name=kind]:checked')).map(function(x){return x.value});if(!kinds.length){toast('하는 일을 하나 이상 골라 주세요');return}
+  var tags=[].slice.call(f.querySelectorAll('input[name=tag]:checked')).map(function(x){return x.value}).concat(bzList(E.tags2.value)).slice(0,16),old=bzMine(),file=E.logo.files&&E.logo.files[0];busy(f,true);
+  var up=file?shrink(file).then(function(B){var path=C.uid+'/logo-'+Date.now()+'.jpg';return C.sb.storage.from('photos').upload(path,B,{contentType:'image/jpeg',upsert:false}).then(function(r){if(r.error)throw r.error;return path})}):Promise.resolve(old?old.logo:null);
+  up.then(function(logo){var row={uid:C.uid,name:name,kinds:kinds,tags:tags,regions:bzList(E.regions.value).slice(0,8),intro:E.intro.value.trim()||null,contact:E.contact.value.trim()||null,link:link||null,logo:logo,updated_at:new Date().toISOString()};
+    return C.sb.from('companies').upsert(row).then(function(r){if(r.error)throw r.error})}).then(bzLoad).then(function(){closeSheet();toast('저장했어요');renderBiz()}).catch(function(){toast('저장하지 못했어요')}).finally(function(){busy(f,false)})}
+function bzDel(uid){if(!confirm('이 업체 정보를 지울까요? 되돌릴 수 없어요.'))return;C.sb.from('companies').delete().eq('uid',uid).then(function(r){if(r.error)throw r.error;return bzLoad()}).then(function(){closeSheet();toast('지웠어요');renderBiz()}).catch(function(){toast('지우지 못했어요')})}
+function renderJobs(){if(!BZ.loaded&&C.ready&&!BZ.err){vForm.innerHTML='<p class="cnt">불러오는 중…</p>';bzLoad().then(renderJobs);return}if(bzGate('jobs'))return;
+  var L=BZ.jobs.filter(function(j){return !BZ.jf||j.kind===BZ.jf}).sort(function(a,b){return (a.status==='done')-(b.status==='done')});
+  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('jobs')+'<p class="cnt">일회성 일감은 할 수 있는 대표님께, 정기 일감은 소개비를 정해 넘겨요.</p>'+
+    '<button class="btn p" style="width:100%" id="jbNew">📋 일감 올리기</button>'+
+    '<div class="kw bzf">'+[['','전체'],['once','일회성'],['regular','정기']].map(function(k){return '<button data-jbf="'+k[0]+'" class="'+(BZ.jf===k[0]?'on':'')+'">'+k[1]+'</button>'}).join('')+'</div>'+
+    '<div class="list">'+(L.length?L.map(function(j){return '<button class="qc jbc'+(j.status==='done'?' done':'')+'" data-jb="'+j.id+'"><span class="bzk"><em>'+(j.kind==='regular'?'정기':'일회성')+'</em>'+(j.status==='done'?'<em class="dn">마감</em>':'')+'</span><b>'+esc(j.title)+'</b><small>'+esc([j.region,j.fee?'💰 '+j.fee:'',(j.tags||[]).join(' · ')].filter(Boolean).join(' | '))+'</small><small>'+esc(nick(j.uid))+' · '+ago(j.created_at)+'</small></button>'}).join(''):'<div class="empty"><b>아직 올라온 일감이 없어요</b>필요한 일이나 넘길 일감을 올려 보세요.</div>')+'</div>'+bzNote()}
+function jbCard(id){var j=BZ.jobs.filter(function(x){return x.id===id})[0];if(!j)return;var mine=j.uid===C.uid,co=BZ.co.filter(function(c){return c.uid===j.uid})[0];
+  sheet('<span class="bzk"><em>'+(j.kind==='regular'?'정기 일감':'일회성 일감')+'</em>'+(j.status==='done'?'<em class="dn">마감</em>':'')+'</span><h2 style="margin:6px 0 4px">'+esc(j.title)+'</h2>'+
+    '<p class="wsub">'+esc([j.region?'📍 '+j.region:'',j.fee?'💰 '+j.fee:''].filter(Boolean).join(' · '))+'</p>'+((j.tags||[]).length?'<div class="bztags">'+j.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':'')+
+    (j.detail?'<p class="capq">'+esc(j.detail)+'</p>':'')+(j.contact?'<p class="wsub">📞 '+esc(j.contact)+'</p>':'')+
+    '<p class="wsub">올린 대표님: '+esc(nick(j.uid))+(co?' · <a href="#" data-bzc="'+esc(co.uid)+'" onclick="return false">'+esc(co.name)+'</a>':'')+' · '+ago(j.created_at)+'</p>'+
+    (mine?'<button class="btn s" style="width:100%;margin-top:6px" data-jbdone="'+j.id+'">'+(j.status==='done'?'다시 열기':'마감하기')+'</button><button class="btn s" style="width:100%;margin-top:6px" data-jbdel="'+j.id+'">지우기</button>':(isAdmin()?'<button class="btn s" style="width:100%;margin-top:6px" data-jbdel="'+j.id+'">관리자: 지우기</button>':''))+bzNote())}
+function jbForm(){var me=bzMine();sheet('<h2 style="margin:0 0 6px">📋 일감 올리기</h2><form class="form" id="jbF"><label>종류</label><div class="bzchk"><label><input type="radio" name="kind" value="once" checked> 일회성 (해 줄 대표님 구해요)</label><label><input type="radio" name="kind" value="regular"> 정기 (넘길게요)</label></div>'+
+  '<label>어떤 일인가요?</label><input name="title" maxlength="60" required placeholder="예: 김포 공장 바닥 왁스 1회, 300평">'+
+  '<label>지역</label><input name="region" maxlength="30" placeholder="예: 김포 양촌">'+
+  '<label>작업 종류</label><div class="bzchk">'+BTAGS.map(function(k){return '<label><input type="checkbox" name="tag" value="'+esc(k)+'"> '+esc(k)+'</label>'}).join('')+'</div>'+
+  '<label>금액 또는 소개비</label><input name="fee" maxlength="40" placeholder="예: 1회 80만 원 / 소개비 월 금액의 1회분">'+
+  '<label>자세히</label><textarea name="detail" maxlength="600" placeholder="일정, 장비, 주의할 점"></textarea>'+
+  '<label>연락처</label><input name="contact" maxlength="80" value="'+esc(me&&me.contact||'')+'" placeholder="대표번호나 카톡 아이디">'+
+  '<button class="btn p" type="submit" style="margin-top:12px">올리기</button></form>')}
+function jbSave(f){var E=f.elements,ti=E.title.value.trim();if(ti.length<2){toast('어떤 일인지 적어 주세요');return}busy(f,true);
+  askNick().then(function(ok){if(!ok)return;return C.sb.from('jobs').insert({kind:f.querySelector('input[name=kind]:checked').value,title:ti,region:E.region.value.trim()||null,tags:[].slice.call(f.querySelectorAll('input[name=tag]:checked')).map(function(x){return x.value}),fee:E.fee.value.trim()||null,detail:E.detail.value.trim()||null,contact:E.contact.value.trim()||null}).then(function(r){if(r.error)throw r.error;return bzLoad()}).then(function(){closeSheet();toast('일감을 올렸어요');renderJobs()})})
+  .catch(function(){toast('올리지 못했어요')}).finally(function(){busy(f,false)})}
+function jbDone(id){var j=BZ.jobs.filter(function(x){return x.id===id})[0];if(!j)return;C.sb.from('jobs').update({status:j.status==='done'?'open':'done'}).eq('id',id).then(function(r){if(r.error)throw r.error;return bzLoad()}).then(function(){closeSheet();renderJobs()}).catch(function(){toast('바꾸지 못했어요')})}
+function jbDel(id){if(!confirm('이 일감을 지울까요? 되돌릴 수 없어요.'))return;C.sb.from('jobs').delete().eq('id',id).then(function(r){if(r.error)throw r.error;return bzLoad()}).then(function(){closeSheet();toast('지웠어요');renderJobs()}).catch(function(){toast('지우지 못했어요')})}
+document.addEventListener('input',function(e){if(e.target.id==='bzQ'){BZ.q=e.target.value;var pos=e.target.selectionStart;renderBiz();var i=$('bzQ');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(x){}}}});
 /* ---------- 얼룩 사진으로 찾기 ---------- */
 var PHASK=null;
 function phSmall(file){return new Promise(function(ok,no){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1024,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);var d=c.toDataURL('image/jpeg',.8);c.toBlob(function(b){ok({data:d.split(',')[1],url:d,blob:b})},'image/jpeg',.85)};img.onerror=function(){no(new Error('img'))};img.src=u})}
@@ -978,6 +1049,15 @@ document.addEventListener('click',function(e){var b;
   if(e.target.id==='rankHide'){setHide(e.target.checked);return}
   if(e.target.closest('#ntBan')){noticeSheet();return}
   if(e.target.closest('#phBtn')){phPick();return}
+  if(e.target.id==='bzMe'){bzForm();return}
+  if(e.target.id==='jbNew'){jbForm();return}
+  if((b=e.target.closest('[data-bzf]'))){BZ.f=b.getAttribute('data-bzf');renderBiz();return}
+  if((b=e.target.closest('[data-jbf]'))){BZ.jf=b.getAttribute('data-jbf');renderJobs();return}
+  if((b=e.target.closest('[data-bzc]'))){bzCard(b.getAttribute('data-bzc'));return}
+  if((b=e.target.closest('[data-bzdel]'))){bzDel(b.getAttribute('data-bzdel'));return}
+  if((b=e.target.closest('[data-jb]'))){jbCard(+b.getAttribute('data-jb'));return}
+  if((b=e.target.closest('[data-jbdone]'))){jbDone(+b.getAttribute('data-jbdone'));return}
+  if((b=e.target.closest('[data-jbdel]'))){jbDel(+b.getAttribute('data-jbdel'));return}
   if(e.target.id==='phDrop'){PHASK=null;renderAsk();return}
   if(e.target.id==='phAsk'){var tt=e.target.getAttribute('data-t');closeSheet();if(tt)q.value=tt;location.hash='#/ask';return}
   if(e.target.id==='wView'){var nv=wViewOf()==='near'?'top':'near';localStorage.setItem('db-view',nv);if(W.R&&W.R.setView)W.R.setView(nv);viewBtn();toast(nv==='near'?'내 주변을 크게 봐요. 두 손가락으로 확대·축소해요':'마을 전체를 봐요');return}
@@ -1018,6 +1098,8 @@ document.addEventListener('submit',function(e){
   if(f.matches('form.compose[data-ans]')){e.preventDefault();var t=f.elements.t.value.trim();if(!t)return;busy(f,true);
     askNick().then(function(ok){if(!ok)return;return C.sb.from('answers').insert({target:f.getAttribute('data-ans'),body:t}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('답을 남겼어요');route()})})
     .catch(function(){toast('남기지 못했어요. 다시 해 주세요.')}).finally(function(){busy(f,false)})}
+  if(f.id==='bzF'){e.preventDefault();bzSave(f);return}
+  if(f.id==='jbF'){e.preventDefault();jbSave(f);return}
   if(f.id==='askF'){e.preventDefault();var ti=f.elements.title.value.trim();if(ti.length<2){toast('상황을 한 줄로 적어 주세요');return}busy(f,true);
     askNick().then(function(ok){if(!ok)return;var up=PHASK&&PHASK.blob?(function(){var path=C.uid+'/'+Date.now()+'-q.jpg';return C.sb.storage.from('photos').upload(path,PHASK.blob,{contentType:'image/jpeg',upsert:false}).then(function(r){if(r.error)throw r.error;return [path]})})():Promise.resolve(null);return up.then(function(ph){var row={topic:f.elements.topic.value,title:ti,body:f.elements.body.value.trim()||null};if(ph)row.photos=ph;return C.sb.from('posts').insert(row).select('id').single()}).then(function(r){if(r.error)throw r.error;var id=r.data.id;PHASK=null;return cLoad().then(function(){q.value='';sbox.classList.remove('has');location.hash='#/q/p'+id;toast('질문을 올렸어요')})})})
     .catch(function(){toast('올리지 못했어요. 다시 해 주세요.')}).finally(function(){busy(f,false)})}
@@ -1246,6 +1328,7 @@ function route(){
   track();
   if((m=h.match(/^#\/(?:q|k)\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vDet.hidden=false;renderDet(decodeURIComponent(m[1]));window.scrollTo(0,0);return}
   if(h==='#/notice'||h==='#/town'||h==='#/shop'||h==='#/fish'||h==='#/game'||(m=h.match(/^#\/house\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/notice')renderNotice();else if(h==='#/town')renderTown();else if(h==='#/shop')renderShop();else if(h==='#/fish')renderFish();else if(h==='#/game')renderGame();else{if(!HED||HED.uid!==m[1])HED=null;renderHouse(m[1])}window.scrollTo(0,0);return}
+  if(h==='#/biz'||h==='#/jobs'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='업체·일감 · 청소업 드림빌더';if(h==='#/biz')renderBiz();else renderJobs();window.scrollTo(0,0);return}
   if(h==='#/ask'||h==='#/tip'||h==='#/me'||h==='#/price'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/ask')renderAsk();else if(h==='#/tip')renderTip();else if(h==='#/price')renderPrice();else{renderMe();if(isAdmin())loadVisits()}window.scrollTo(0,0);return}
   if((m=h.match(/^#\/t\/(.+)$/))){curTopic=T[m[1]]?m[1]:''}
   else if(h==='#/'||h==='#'||h===''){curTopic=''}
