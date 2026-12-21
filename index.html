@@ -671,7 +671,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=28')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=29')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -734,8 +734,7 @@ function tierOf(p){for(var i=OFFP.length-1;i>=0;i--)if(p>=OFFP[i])return i;retur
 function ptsOf(u){if(NPCBY[u])return NPCBY[u].p;var s=stat(u);return s.n+s.l*2+Math.floor(((C.mins||{})[u]||0)/30)}
 function officeList(){var S=W.S||45,me=meId(),by={},L=[];REG.forEach(function(r){by[r[0]]=[]});
   var ids=C.ready?Object.keys(C.members).map(function(u){var m=C.members[u];return {u:u,j:m.joined_at||m.created_at||'9999'}}).sort(function(a,b){return a.j<b.j?-1:a.j>b.j?1:(a.u<b.u?-1:1)}).map(function(o){return o.u}):[me].concat(NPC.map(function(n){return n.id}));
-  var hq=C.ready&&isAdmin();ids.forEach(function(u){if(hq&&u===me)return;var r=regionOf(u);if(!r&&u!==me&&!C.ready)return;if(!r)r='etc';by[r].push(u)});
-  if(hq){var S0=W.S||45;L.push({id:me,name:(C.me&&C.me.nick)||'내 사무실',p:ptsOf(me),mine:1,hq:1,x:+((7.4/S0+.5)*100).toFixed(2),y:+((-.2/S0+.5)*100).toFixed(2),reg:myRegion()||'etc',tier:tierOf(ptsOf(me)),col:WCOL[hash(me)%8],cap:capMark(me)})}
+  var hq=C.ready&&isAdmin();ids.forEach(function(u){if(hq&&u===me)return;var r=regionOf(u);if(!r&&u!==me&&!C.ready)return;if(!r)r='etc';by[r].push(u)});if(hq)by[myRegion()||'gimpo'].unshift(me);
   REG.forEach(function(r){var us=by[r[0]],n=Math.min(12,Math.max(r[0]==='etc'?2:3,us.length+(r[0]==='etc'?0:1))),pts=clusterPts(n);r.n=n;
     pts.forEach(function(q,k){var X=r[2]+q[0],Z=r[3]+q[1],o,u=us[k];var x=+((X/S+.5)*100).toFixed(2),y=+((Z/S+.5)*100).toFixed(2);
       if(u)o={id:u,name:u===me?((C.me&&C.me.nick)||'내 사무실'):wName(u),p:ptsOf(u),mine:u===me?1:0,x:x,y:y,reg:r[0]};else o={id:'empty-'+r[0]+k,empty:1,x:x,y:y,reg:r[0]};
