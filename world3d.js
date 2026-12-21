@@ -12,8 +12,8 @@ window.DBWorld3D=function(THREE,o){
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
   var scene=new THREE.Scene();(function(){var c=document.createElement('canvas');c.width=4;c.height=256;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#AFD3F4');g.addColorStop(.55,'#D9E9FA');g.addColorStop(1,'#FBE4EA');x.fillStyle=g;x.fillRect(0,0,4,256);var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;scene.background=t})();
   scene.fog=new THREE.Fog('#F4E7EE',120,240);
-  var UP=new THREE.Vector3(0,1,0);var cam=new THREE.PerspectiveCamera(36,cw/ch,1,320),look=new THREE.Vector3(0,0,0),dir=new THREE.Vector3(.2,1.12,1).normalize(),dist=60;
-  function fit(){var a=cw/ch,v=cam.fov*Math.PI/360,hh=Math.atan(Math.tan(v)*a);if(window.__b3)__b3.set(.18,a<.8?1.6:1.12,1).normalize();dist=Math.max((a<.8?16:17.5)/Math.tan(hh),(a<.8?17:14)/Math.tan(v));cam.aspect=a;cam.updateProjectionMatrix()}
+  var UP=new THREE.Vector3(0,1,0);var cam=new THREE.PerspectiveCamera(30,cw/ch,1,320),look=new THREE.Vector3(0,0,0),dir=new THREE.Vector3(.2,1.12,1).normalize(),dist=60;
+  function fit(){var a=cw/ch,v=cam.fov*Math.PI/360,hh=Math.atan(Math.tan(v)*a);if(window.__b3)__b3.set(.18,a<.8?1.6:1.12,1).normalize();dist=Math.max((a<.8?14:15.1)/Math.tan(hh),(a<.8?14.6:12.3)/Math.tan(v));cam.aspect=a;cam.updateProjectionMatrix()}
   fit();
   scene.add(new THREE.HemisphereLight('#FFF9F2','#D6BBB3',1.3));
   var sun=new THREE.DirectionalLight('#FFF0DC',1.55);sun.position.set(12,26,10);sun.target.position.set(0,0,0);sun.castShadow=true;
@@ -215,7 +215,7 @@ window.DBWorld3D=function(THREE,o){
   lab.addEventListener('click',function(e){var n=e.target.closest('.nm');if(n)o.onPerson(n.getAttribute('data-who'))});
   // 그리기
   var raf=0,last=0,vis=true,awake=3,fr=0,ft0=0,slowChecked=false,tmp=new THREE.Vector3(),clock=0;
-  function setView(v){view=v==='walk'?'walk':'top';cam.fov=view==='walk'?72:36;cam.far=view==='walk'?120:320;cam.updateProjectionMatrix();scene.fog.near=view==='walk'?26:120;scene.fog.far=view==='walk'?70:240;if(view==='walk'&&A){for(var k in A)if(A[k].me){wYaw=A[k].g.rotation.y+Math.PI;break}}wake()}
+  function setView(v){view=v==='walk'?'walk':'top';cam.fov=view==='walk'?65:30;cam.far=view==='walk'?120:320;cam.updateProjectionMatrix();scene.fog.near=view==='walk'?26:120;scene.fog.far=view==='walk'?70:240;if(view==='walk'&&A){for(var k in A)if(A[k].me){wYaw=A[k].g.rotation.y+Math.PI;break}}wake()}
   function wake(){awake=Math.max(awake,1.5);if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(loop)}
   function loop(now){raf=0;if(!vis||document.hidden)return;var dt=Math.min(.05,(now-(last||now))/1000);
     if(last&&now-last<30){raf=requestAnimationFrame(loop);return}last=now;clock+=dt;
@@ -230,7 +230,7 @@ window.DBWorld3D=function(THREE,o){
     if(markT>0){markT-=dt*1.6;mark.material.opacity=Math.max(0,markT)*.8;mark.scale.setScalar(1+(1-markT)*.8);any=true}
     var lim=H-6,tl=meA?tmp.set(Math.max(-lim,Math.min(lim,meA.g.position.x*.85)),0,Math.max(-lim,Math.min(lim,meA.g.position.z*.85))):tmp.set(0,0,0);look.lerp(tl,Math.min(1,dt*2));
     if(view==='walk'&&meA){var mp=meA.g.position;if(meMoving&&clock-lastDrag>1.6){var want=meA.g.rotation.y+Math.PI,df2=((want-wYaw+Math.PI*3)%(Math.PI*2))-Math.PI;wYaw+=df2*Math.min(1,dt*2.2);any=true}
-      var dd=6.4*wZoom,hh=2.5+1.3*wZoom;cam.position.set(mp.x+Math.sin(wYaw)*dd,hh,mp.z+Math.cos(wYaw)*dd);wLook.set(mp.x-Math.sin(wYaw)*2.4,.55,mp.z-Math.cos(wYaw)*2.4);cam.lookAt(wLook)}
+      var dd=4.9*wZoom,hh=1.9+1.1*wZoom;cam.position.set(mp.x+Math.sin(wYaw)*dd,hh,mp.z+Math.cos(wYaw)*dd);wLook.set(mp.x-Math.sin(wYaw)*2.4,.55,mp.z-Math.cos(wYaw)*2.4);cam.lookAt(wLook)}
     else{dir.copy(base).applyAxisAngle(UP,yaw);cam.position.copy(look).addScaledVector(dir,dist*zoom);cam.lookAt(look)}
     renderer.render(scene,cam);
     var rw=cw,rh=ch,LB=[];Object.keys(A).forEach(function(k){var a=A[k];tmp.copy(a.g.position);tmp.y+=1.45;tmp.project(cam);if(!a.lw){a.lw=Math.max(a.lb.querySelector('.nm').offsetWidth,a.lb.querySelector('.tt').offsetWidth)||60;a.lh=(a.lb.querySelector('.nm').offsetHeight+a.lb.querySelector('.tt').offsetHeight)||30}var far=view==='walk'&&meA&&!a.me&&a.g.position.distanceTo(meA.g.position)>13;a.lb.style.visibility=(far||tmp.z>1)?'hidden':'';if(far||tmp.z>1)return;LB.push({a:a,x:(tmp.x+1)/2*rw,y:(1-tmp.y)/2*rh,z:tmp.z})});
