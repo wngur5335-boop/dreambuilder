@@ -105,7 +105,7 @@ window.DBWorld3D=function(THREE,o){
   function regions(list){var k=JSON.stringify(list);if(k===regKey)return;regKey=k;regG.children.slice().forEach(function(c){regG.remove(c)});
     list.forEach(function(r){var p=P(r.x,r.y),g=new THREE.Group();g.position.copy(p);regG.add(g);
       var pa=mesh(new THREE.BoxGeometry(r.w,.05,r.h),M(r.id==='etc'?'#E6EEDF':'#CFE6BE'),0,.025,0,2);pa.userData.ground=1;hit.push(pa);g.add(pa);
-      var tx=signTex(r.name,null),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx.t,transparent:true,depthWrite:false,opacity:.95}));sp.scale.set(.7*tx.a,.7,1);sp.position.set(0,.5,-r.h/2-.2);g.add(sp)});wake()}
+      var tx=signTex(r.name,null),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx.t,transparent:true,depthWrite:false,opacity:.95}));sp.scale.set(1.05*tx.a,1.05,1);sp.position.set(0,.7,-r.h/2-.1);g.add(sp)});wake()}
   function offices(list){var k=JSON.stringify(list);if(k===offKey)return;offKey=k;hit=hit.filter(function(m){return m.userData.office==null});
     offG.children.slice().forEach(function(c){offG.remove(c);c.traverse(function(n){if(n.geometry&&!n.isSprite)n.geometry.dispose();if(n.material&&n.material.map){n.material.map.dispose();n.material.dispose()}})});
     list.forEach(function(o2){var g=new THREE.Group();g.position.copy(P(o2.x,o2.y));offG.add(g);buildOffice(g,o2)});wake()}
