@@ -28,7 +28,7 @@ window.DBWorld3D=function(THREE,o){
   ground.position.set(0,-.7,0);ground.receiveShadow=true;ground.userData.ground=1;scene.add(ground);hit.push(ground);
   var under=mesh(new THREE.BoxGeometry(S+.6,1.2,S+.6),M('#B48A61'),0,-1.9,0,0);scene.add(under);
   function slab(w,d,x,z,c){var s2=mesh(new THREE.BoxGeometry(w,.06,d),M(c),x,.03,z,2);s2.userData.ground=1;scene.add(s2);hit.push(s2)}
-  var PATH='#F3EAD8';[6.3,10.75].concat(S>40?[15.25]:[]).forEach(function(r){slab(2*r+.9,.9,0,-r,PATH);slab(2*r+.9,.9,0,r,PATH);slab(.9,2*r+.9,-r,0,PATH);slab(.9,2*r+.9,r,0,PATH)});
+  var PATH='#F3EAD8';(function(){var a=[];for(var h=8.5;h+4.9<=H;h+=4.5)a.push(h-2.2);return a})().forEach(function(r){slab(2*r+.9,.9,0,-r,PATH);slab(2*r+.9,.9,0,r,PATH);slab(.9,2*r+.9,-r,0,PATH);slab(.9,2*r+.9,r,0,PATH)});
   slab(.95,S+1.6,0,0,PATH);slab(S+1.6,.95,0,0,PATH);
   var pc=P(PC.x,PC.y);
   var plaza=mesh(new THREE.CylinderGeometry(4.6,4.6,.09,32),M('#FBF7EE'),pc.x,.05,pc.z,2);plaza.userData.ground=1;scene.add(plaza);hit.push(plaza);
