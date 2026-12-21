@@ -92,7 +92,8 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
 .pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--bl);display:block}
 .seg{display:flex;gap:6px;margin:8px 0 4px}
 .seg a{flex:1;text-align:center;padding:10px;border-radius:12px;background:var(--bl);color:var(--bd);font-weight:700}
-.seg a.on{background:var(--b);color:#fff}
+.seg a.on{background:var(--b);color:#fff}.seg a{padding:10px 4px;font-size:14px}
+.szl{display:flex;flex-direction:column;gap:8px}.szc{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}.szc.wait{border-style:dashed;background:#FFFBF0}.szh{display:flex;align-items:center;gap:6px;justify-content:space-between}.szh b{font-size:16px}.szc small{color:var(--t2)}.szc p{margin:6px 0 0;font-size:14px}.szp{color:#B35A00;font-weight:700}.szn{color:#C0392B}.szb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.szb .btn{flex:1;min-width:70px;text-align:center}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap}
 .thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px}
 .concl{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:linear-gradient(180deg,#EAF3FF,#F5F9FF);border:1px solid var(--bl2)}
@@ -333,7 +334,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261221072727';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261221131350';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -482,7 +483,7 @@ function renderHome(){
   var recent=QS.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).filter(function(x){return many.indexOf(x)<0}).slice(0,6);
   vMain.innerHTML=dash()+'<button class="qc phbtn" id="phBtn"><span style="font-size:28px">📷</span><span style="flex:1;text-align:left"><b style="margin:0">얼룩 사진으로 찾기</b><span style="font-size:13px;color:var(--t2)">사진을 찍으면 AI가 오염을 읽고 노하우를 찾아 줘요 · 하루 3회</span></span><span style="color:var(--b);font-weight:800">›</span></button><input type="file" id="phIn" accept="image/*" capture="environment" hidden>'+'<div class="kw">'+KW.map(function(k){return '<button data-kw="'+esc(k)+'">'+esc(k)+'</button>'}).join('')+'</div>'+
     '<a class="qc" href="#/price" style="margin-top:14px;display:flex;align-items:center;gap:12px"><span style="font-size:28px">💰</span><span style="flex:1"><b style="margin:0">정기청소 단가표</b><span style="font-size:13px;color:var(--t2)">단톡방에 나온 실제 금액 '+(D.prices||[]).length+'건 · 사무실·화장실·병원</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
-    '<a class="qc" href="#/biz" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🤝</span><span style="flex:1"><b style="margin:0">업체 찾기 · 일감</b><span style="font-size:13px;color:var(--t2)">일회성·정기 청소 업체, 청소용품, 넘길 일감</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
+    '<a class="qc" href="#/biz" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🤝</span><span style="flex:1"><b style="margin:0">업체 찾기 · 일감 · 회원 가게 <em class="tb" id="szBadge" style="background:#E0541E"'+(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'})?'':' hidden')+'>승인 대기 '+SZ.L.filter(function(x){return x.status==='wait'}).length+'</em></b><span style="font-size:13px;color:var(--t2)">청소 업체, 넘길 일감, 회원이 운영하는 펜션·용품점</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<a class="qc" href="#/w" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🏘️</span><span style="flex:1"><b style="margin:0">드림빌더 광장</b><span style="font-size:13px;color:var(--t2)">'+(ptState().on?'🔔 지금 광장 타임 · ':'')+(C.ready&&ON.ids.length?'지금 '+ON.ids.length+'명 들어와 있어요 · ':'')+'내 캐릭터로 다른 대표님들을 만나요</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<h2>대표님들 답이 많은 질문</h2><div class="list">'+many.map(function(x){return card(x,[])}).join('')+'</div>'+
     '<h2>주제별로 보기</h2><div class="tiles">'+D.topics.map(function(t){var n=QS.filter(function(x){return x.topic===t.id}).length;
@@ -686,7 +687,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=43')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=44')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -839,7 +840,47 @@ function bzLoad(){if(!C.ready)return Promise.resolve();return Promise.all([C.sb.
 function bzMine(){return BZ.co.filter(function(c){return c.uid===C.uid})[0]}
 function bzLogo(c,big){var u=c.logo&&BZ.logo[c.logo];return u?'<img class="bzlogo'+(big?' big':'')+'" src="'+esc(u)+'" alt="">':'<span class="bzlogo'+(big?' big':'')+' tx">'+esc(String(c.name||'?').slice(0,1))+'</span>'}
 function bzLink(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
-function bzTabs(on){return '<div class="seg"><a href="#/biz" class="'+(on==='biz'?'on':'')+'">🏢 업체 찾기</a><a href="#/jobs" class="'+(on==='jobs'?'on':'')+'">📋 일감</a></div>'}
+function bzTabs(on){return '<div class="seg"><a href="#/biz" class="'+(on==='biz'?'on':'')+'">🏢 업체 찾기</a><a href="#/jobs" class="'+(on==='jobs'?'on':'')+'">📋 일감</a><a href="#/sites" class="'+(on==='sites'?'on':'')+'">🏡 회원 가게</a></div>'}
+/* 회원 가게: 펜션·청소용품점 등, 관리자 승인 뒤 공개 */
+var SK={pension:'🏡 펜션·숙소',shop:'🧴 청소용품점',etc:'🏪 그 밖의 가게'},SZ={L:[],err:0,loaded:0,f:''};
+function szLoad(){if(!C.ready)return Promise.resolve();return C.sb.from('sites').select('*').order('created_at',{ascending:false}).limit(300).then(function(r){if(r.error)throw r.error;SZ.L=r.data||[];SZ.err=0;SZ.loaded=1}).catch(function(){SZ.err=1;SZ.loaded=1})}
+function szCard(x,adm){var ln=bzLink(x.url),mine=x.uid===C.uid,st=x.status;
+  return '<div class="szc'+(st!=='ok'?' wait':'')+'"><div class="szh"><b>'+esc(x.name)+'</b><em class="tb" style="background:'+(st==='ok'?'#14A37F':st==='no'?'#C0392B':'#E0A100')+'">'+(st==='ok'?(SK[x.kind]||'').replace(/^\S+ /,''):st==='no'?'보류':'확인 중')+'</em></div>'+
+    '<small>'+esc([SK[x.kind]||'',x.region||''].filter(Boolean).join(' · '))+'</small>'+(x.intro?'<p>'+esc(x.intro)+'</p>':'')+(x.perk?'<p class="szp">🎁 회원 혜택: '+esc(x.perk)+'</p>':'')+
+    (st==='no'&&x.note&&(mine||adm)?'<p class="szn">보류 이유: '+esc(x.note)+'</p>':'')+
+    '<p class="wsub" style="margin:4px 0 0">올린 대표님: '+esc(nick(x.uid))+'</p>'+
+    '<div class="szb">'+(ln?'<a class="btn s" href="'+esc(ln)+'" target="_blank" rel="noopener noreferrer nofollow">사이트 열기</a>':'')+
+    (adm&&st!=='ok'?'<button class="btn p" data-szok="'+x.id+'">승인</button>':'')+(adm&&st==='wait'?'<button class="btn s" data-szno="'+x.id+'">보류</button>':'')+
+    (mine?'<button class="btn s" data-szed="'+x.id+'">고치기</button>':'')+(mine||adm?'<button class="btn s" data-szdel="'+x.id+'">지우기</button>':'')+'</div></div>'}
+function renderSites(){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('sites')+'<div class="empty" style="margin-top:12px"><b>입장한 회원만 볼 수 있어요</b>회원 대표님이 운영하는 펜션·청소용품점을 모아요.</div>';return}
+  if(!SZ.loaded){vForm.innerHTML='<p class="cnt">불러오는 중…</p>';szLoad().then(renderSites);return}
+  if(SZ.err){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('sites')+'<div class="empty" style="margin-top:12px"><b>회원 가게는 곧 열려요</b>서버 준비가 끝나면 바로 쓸 수 있어요.</div>';return}
+  var adm=isAdmin(),wait=SZ.L.filter(function(x){return x.status==='wait'}),mine=SZ.L.filter(function(x){return x.uid===C.uid&&x.status!=='ok'}),ok=SZ.L.filter(function(x){return x.status==='ok'&&(!SZ.f||x.kind===SZ.f)});
+  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('sites')+'<p class="cnt">회원 대표님이 운영하는 펜션·청소용품점 사이트예요. 관리자가 확인한 곳만 보여요.</p>'+
+    '<button class="btn p" style="width:100%" id="szNew">🏡 우리 가게 사이트 올리기</button>'+
+    (adm&&wait.length?'<h2 style="margin:14px 0 6px">⏳ 승인 기다리는 곳 '+wait.length+'</h2><div class="szl">'+wait.map(function(x){return szCard(x,1)}).join('')+'</div>':'')+
+    (!adm&&mine.length?'<h2 style="margin:14px 0 6px">내가 올린 곳</h2><div class="szl">'+mine.map(function(x){return szCard(x,0)}).join('')+'</div>':'')+
+    '<div class="kw bzf" style="margin-top:12px">'+[['','전체']].concat(Object.keys(SK).map(function(k){return [k,SK[k]]})).map(function(k){return '<button data-szf="'+k[0]+'" class="'+(SZ.f===k[0]?'on':'')+'">'+k[1]+'</button>'}).join('')+'</div>'+
+    '<div class="szl">'+(ok.length?ok.map(function(x){return szCard(x,adm)}).join(''):'<div class="empty"><b>아직 공개된 가게가 없어요</b>펜션이나 청소용품점을 운영하시면 첫 번째로 올려 보세요.</div>')+'</div>'+
+    '<p class="warn" style="margin:10px 2px 0">드림빌더는 소개만 해요. 예약과 구매는 각 사이트에서 직접 해요.</p>'}
+function szForm(id){var x=SZ.L.filter(function(y){return y.id===id})[0]||{kind:'pension'};
+  sheet('<h2 style="margin:0 0 6px">🏡 우리 가게 사이트 '+(x.id?'고치기':'올리기')+'</h2><p class="wsub">올리면 관리자가 확인한 뒤에 다른 대표님께 보여요.'+(x.id?' 고치면 다시 확인을 받아요.':'')+'</p><form class="form" id="szF">'+(x.id?'<input type="hidden" name="id" value="'+x.id+'">':'')+
+    '<label>종류</label><div class="bzchk">'+Object.keys(SK).map(function(k){return '<label><input type="radio" name="kind" value="'+k+'"'+(x.kind===k?' checked':'')+'> '+SK[k]+'</label>'}).join('')+'</div>'+
+    '<label>가게 이름</label><input name="name" maxlength="40" required value="'+esc(x.name||'')+'">'+
+    '<label>사이트 주소 (https로 시작)</label><input name="url" maxlength="200" required placeholder="https://" value="'+esc(x.url||'')+'">'+
+    '<label>지역</label><input name="region" maxlength="30" placeholder="예: 가평, 온라인" value="'+esc(x.region||'')+'">'+
+    '<label>한 줄 소개</label><textarea name="intro" maxlength="200" placeholder="예: 계곡 옆 독채 펜션, 반려견 동반 가능">'+esc(x.intro||'')+'</textarea>'+
+    '<label>드림빌더 회원 혜택 (선택)</label><input name="perk" maxlength="60" placeholder="예: 회원 10% 할인" value="'+esc(x.perk||'')+'">'+
+    '<button class="btn p" type="submit" style="margin-top:12px">'+(x.id?'고쳐서 다시 확인받기':'올리기')+'</button></form>')}
+function szSave(f){var E=f.elements,id=E.id?+E.id.value:0,url=E.url.value.trim(),name=E.name.value.trim();if(!name){toast('가게 이름을 적어 주세요');return}if(!bzLink(url)){toast('주소는 https로 시작해야 해요');return}
+  var row={kind:(f.querySelector('input[name=kind]:checked')||{}).value||'etc',name:name,url:url,region:E.region.value.trim()||null,intro:E.intro.value.trim()||null,perk:E.perk.value.trim()||null};busy(f,true);
+  askNick().then(function(ok){if(!ok)return 0;row.status='wait';var q=id?C.sb.from('sites').update(row).eq('id',id):C.sb.from('sites').insert(Object.assign({uid:C.uid},row));return q.then(function(r){if(r.error)throw r.error;return 1})})
+    .then(function(done){if(!done)return;return szLoad().then(function(){closeSheet();toast(isAdmin()?'올렸어요. 위 목록에서 바로 승인할 수 있어요':'올렸어요. 관리자가 확인하면 공개돼요');renderSites()})})
+    .catch(function(e){toast(/5곳/.test((e&&e.message)||'')?'한 사람당 5곳까지 올릴 수 있어요':'올리지 못했어요')}).finally(function(){busy(f,false)})}
+function szReview(id,ok){var note=null;if(!ok){note=prompt('보류 이유 (올린 대표님께만 보여요)','');if(note===null)return}
+  C.sb.rpc('site_review',{p_id:id,p_ok:ok,p_note:note||null}).then(function(r){if(r.error)throw r.error;return szLoad()}).then(function(){toast(ok?'승인했어요. 이제 회원 모두에게 보여요':'보류했어요');renderSites()}).catch(function(){toast('처리하지 못했어요')})}
+function szAdminPing(){if(!C.ready||!isAdmin())return;szLoad().then(function(){var n=SZ.L.filter(function(x){return x.status==='wait'}).length;var b=$('szBadge');if(b){b.hidden=!n;b.textContent='승인 대기 '+n}if(n&&!sessionStorage.getItem('db-szping')){sessionStorage.setItem('db-szping','1');toast('🏡 회원 가게 '+n+'곳이 승인을 기다려요')}})}
+function szDel(id){if(!confirm('이 가게를 목록에서 지울까요? 되돌릴 수 없어요.'))return;C.sb.from('sites').delete().eq('id',id).then(function(r){if(r.error)throw r.error;return szLoad()}).then(function(){toast('지웠어요');renderSites()}).catch(function(){toast('지우지 못했어요')})}
 function bzNote(){return '<p class="warn" style="margin:10px 2px 0">드림빌더는 서로 연결만 해요. 금액과 거래는 대표님들끼리 정해요.</p>'}
 function bzGate(tab){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs(tab)+'<div class="empty" style="margin-top:12px"><b>입장한 회원만 볼 수 있어요</b>회원이 업체를 등록하고 일감을 올리면 여기 모여요.</div>';return 1}
   if(BZ.err){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs(tab)+'<div class="empty" style="margin-top:12px"><b>업체 찾기와 일감 게시판은 곧 열려요</b>서버 준비가 끝나면 바로 쓸 수 있어요.</div>';return 1}return 0}
@@ -1130,6 +1171,12 @@ document.addEventListener('click',function(e){var b;
   if(e.target.id==='bzMe'){bzForm();return}
   if(e.target.id==='jbNew'){jbForm();return}
   if((b=e.target.closest('[data-bzf]'))){BZ.f=b.getAttribute('data-bzf');renderBiz();return}
+  if(e.target.id==='szNew'){szForm(0);return}
+  if((b=e.target.closest('[data-szf]'))){SZ.f=b.getAttribute('data-szf');renderSites();return}
+  if((b=e.target.closest('[data-szed]'))){szForm(+b.getAttribute('data-szed'));return}
+  if((b=e.target.closest('[data-szok]'))){szReview(+b.getAttribute('data-szok'),true);return}
+  if((b=e.target.closest('[data-szno]'))){szReview(+b.getAttribute('data-szno'),false);return}
+  if((b=e.target.closest('[data-szdel]'))){szDel(+b.getAttribute('data-szdel'));return}
   if((b=e.target.closest('[data-jbf]'))){BZ.jf=b.getAttribute('data-jbf');renderJobs();return}
   if((b=e.target.closest('[data-bzc]'))){bzCard(b.getAttribute('data-bzc'));return}
   if((b=e.target.closest('[data-bzdel]'))){bzDel(b.getAttribute('data-bzdel'));return}
@@ -1182,6 +1229,7 @@ document.addEventListener('submit',function(e){
     askNick().then(function(ok){if(!ok)return;return C.sb.from('answers').insert({target:f.getAttribute('data-ans'),body:t}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('답을 남겼어요');route()})})
     .catch(function(){toast('남기지 못했어요. 다시 해 주세요.')}).finally(function(){busy(f,false)})}
   if(f.id==='bzF'){e.preventDefault();bzSave(f);return}
+  if(f.id==='szF'){e.preventDefault();szSave(f);return}
   if(f.id==='jbF'){e.preventDefault();jbSave(f);return}
   if(f.id==='askF'){e.preventDefault();var ti=f.elements.title.value.trim();if(ti.length<2){toast('상황을 한 줄로 적어 주세요');return}busy(f,true);
     askNick().then(function(ok){if(!ok)return;var up=PHASK&&PHASK.blob?(function(){var path=C.uid+'/'+Date.now()+'-q.jpg';return C.sb.storage.from('photos').upload(path,PHASK.blob,{contentType:'image/jpeg',upsert:false}).then(function(r){if(r.error)throw r.error;return [path]})})():Promise.resolve(null);return up.then(function(ph){var row={topic:f.elements.topic.value,title:ti,body:f.elements.body.value.trim()||null};if(ph)row.photos=ph;return C.sb.from('posts').insert(row).select('id').single()}).then(function(r){if(r.error)throw r.error;var id=r.data.id;PHASK=null;return cLoad().then(function(){q.value='';sbox.classList.remove('has');location.hash='#/q/p'+id;toast('질문을 올렸어요')})})})
@@ -1241,7 +1289,7 @@ function xLoad(){if(!C.sb)return Promise.resolve();var sb=C.sb;
     C.inv={};(rs[3].data||[]).forEach(function(x){if(x.uid===C.uid)C.inv[x.item]=1});
     C.scores=rs[4].data||[];C.houses={};(rs[5].data||[]).forEach(function(x){C.houses[x.uid]=x.cfg||{}});
     (rs[6].data||[]).forEach(function(x){if(C.members[x.uid])C.members[x.uid].joined_at=x.joined_at});
-    setTimeout(dailyCoin,1500);
+    setTimeout(dailyCoin,1500);setTimeout(szAdminPing,2500);
   }).catch(function(){})}
 setInterval(function(){if(C.ready&&!document.hidden)C.sb.rpc('ping').then(function(){},function(){})},60000);
 
@@ -1442,7 +1490,7 @@ function route(){
   if(h==='#/town'||h==='#/fish'||h==='#/game'||/^#\/house\//.test(h)){location.replace('#/');return}
   if(h==='#/shop'&&C.ready){W.openShop=1;location.replace('#/w');return}
   if(h==='#/notice'||h==='#/town'||h==='#/shop'||h==='#/fish'||h==='#/game'||(m=h.match(/^#\/house\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/notice')renderNotice();else if(h==='#/town')renderTown();else if(h==='#/shop')renderShop();else if(h==='#/fish')renderFish();else if(h==='#/game')renderGame();else{if(!HED||HED.uid!==m[1])HED=null;renderHouse(m[1])}window.scrollTo(0,0);return}
-  if(h==='#/biz'||h==='#/jobs'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='업체·일감 · 청소업 드림빌더';if(h==='#/biz')renderBiz();else renderJobs();window.scrollTo(0,0);return}
+  if(h==='#/biz'||h==='#/jobs'||h==='#/sites'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title=(h==='#/sites'?'회원 가게':'업체·일감')+' · 청소업 드림빌더';if(h==='#/biz')renderBiz();else if(h==='#/sites')renderSites();else renderJobs();window.scrollTo(0,0);return}
   if(h==='#/ask'||h==='#/tip'||h==='#/me'||h==='#/price'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/ask')renderAsk();else if(h==='#/tip')renderTip();else if(h==='#/price')renderPrice();else{renderMe();if(isAdmin())loadVisits()}window.scrollTo(0,0);return}
   if((m=h.match(/^#\/t\/(.+)$/))){curTopic=T[m[1]]?m[1]:''}
   else if(h==='#/'||h==='#'||h===''){curTopic=''}
