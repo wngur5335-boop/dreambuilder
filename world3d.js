@@ -158,7 +158,7 @@ window.DBWorld3D=function(THREE,o){
     dir.copy(base).applyAxisAngle(UP,yaw);cam.position.copy(look).addScaledVector(dir,dist*zoom);cam.lookAt(look);
     renderer.render(scene,cam);
     var rw=cw,rh=ch;Object.keys(A).forEach(function(k){var a=A[k];tmp.copy(a.g.position);tmp.y+=3.2;tmp.project(cam);a.lb.style.transform='translate('+((tmp.x+1)/2*rw).toFixed(1)+'px,'+((1-tmp.y)/2*rh).toFixed(1)+'px) translate(-50%,-100%)';a.lb.style.zIndex=Math.round((1-tmp.z)*1000)});
-    if(!slowChecked){fr++;if(fr===1)ft0=now;if(fr===45){slowChecked=true;var avg=(now-ft0)/44;if(avg>95&&o.onSlow){o.onSlow();return}}}
+    if(!slowChecked){fr++;if(fr===20)ft0=now;if(fr===80){slowChecked=true;var avg=(now-ft0)/60;if(avg>110&&o.onSlow){o.onSlow();return}}}
     awake-=dt;if(any)awake=Math.max(awake,.6);
     raf=requestAnimationFrame(loop);if(awake<=0&&!any){cancelAnimationFrame(raf);raf=0;slowIdle()}}
   var idleT=0;function slowIdle(){clearTimeout(idleT);idleT=setTimeout(function(){awake=.4;wake()},140)}
