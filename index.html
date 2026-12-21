@@ -196,7 +196,7 @@ function renderChips(){
 chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var t=b.getAttribute('data-t');
   location.hash=t?'#/t/'+t:(q.value.trim()?'#/s':'#/');if(!t&&!q.value.trim())curTopic='';route()});
 function renderHome(){
-  var recent=D.items.slice().sort(function(a,b){return (b.added||'').localeCompare(a.added||'')||b.id.localeCompare(a.id)}).slice(0,10);
+  var recent=D.items.slice().sort(function(a,b){return ((b.date||b.added)||'').localeCompare((a.date||a.added)||'')||b.id.localeCompare(a.id)}).slice(0,8);
   vMain.innerHTML='<h2>주제별로 보기</h2><div class="grid">'+D.topics.map(function(t){var n=count(t.id);
     return '<a class="topic" href="#/t/'+t.id+'"><b>'+esc(t.name)+'</b><span>'+esc(t.sub||'')+'</span><i class="'+(n?'':'zero')+'">'+(n?n+'개':'곧 채워져요')+'</i></a>'}).join('')+'</div>'+
     '<h2>최근에 모은 노하우</h2><div class="list">'+(recent.length?recent.map(function(i){return card(i,[])}).join(''):'<div class="empty"><b>아직 모은 글이 없어요</b>곧 채워집니다.</div>')+'</div>';
@@ -218,7 +218,7 @@ function renderDet(id){
   var t=T[it.topic]||{name:''};
   document.title=it.title+' · 청소업 드림빌더';
   vDet.innerHTML='<a class="back" href="#/t/'+esc(it.topic)+'">‹ '+esc(t.name)+'</a>'+
-    '<h1>'+esc(it.title)+'</h1><div class="meta">'+(it.who?'<span class="who" style="margin:0">알려 주신 분: '+esc(it.who)+'</span>':'<span class="who" style="margin:0">알려 주신 분: 정리 중</span>')+(it.status==='soon'?'<span class="soon" style="margin:0">내용 정리 중</span>':'')+'</div>'+
+    '<h1>'+esc(it.title)+'</h1><div class="meta">'+(it.who?'<span class="who" style="margin:0">알려 주신 분: '+esc(it.who)+'</span>':'<span class="who" style="margin:0">알려 주신 분: 정리 중</span>')+(it.status==='soon'?'<span class="soon" style="margin:0">내용 정리 중</span>':'')+(it.date?'<span>'+esc(it.date.replace(/-/g,'.'))+' 단톡방</span>':'')+'</div>'+
     ((it.products||[]).length?'<div class="prod">'+it.products.map(function(p){return '<span>'+esc(p)+'</span>'}).join('')+'</div>':'')+
     '<div class="body">'+esc(it.body)+'</div>'+(it.more?'<div class="more">'+esc(it.more)+'</div>':'')+
     '<div class="btns"><button class="btn p" data-share="'+esc(it.id)+'">이 글 공유</button><a class="btn s" href="#/t/'+esc(it.topic)+'">같은 주제 더 보기</a></div>';
