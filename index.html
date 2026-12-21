@@ -215,13 +215,13 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
 body.wfull{overflow:hidden}body.wfull header.top,body.wfull .fab{display:none!important}
 body.wfull #vWorld{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#DCEDFC;height:100vh;height:100dvh}
 .wtop{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
-.wtop b{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wtop .online{margin:0;font-size:12px;padding:4px 9px}
+.wtop b{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wtop .online{margin:0;font-size:12px;padding:4px 9px;white-space:nowrap}@media (max-width:440px){.wtop b{display:none}.wtop .online{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.wtop{gap:6px}}
 .wback{font-size:26px;font-weight:800;color:var(--b);padding:0 8px 2px 2px;line-height:1}
 .wtop #wMode{font-size:12px;font-weight:700;color:var(--bd);background:var(--bl);border-radius:9px;padding:6px 9px;white-space:nowrap}
 .wmid{position:relative;flex:1;min-height:0}
 body.wfull .wstage{position:absolute;inset:0;width:auto;aspect-ratio:auto;max-height:none;margin:0;border:0;border-radius:0}
 body.wfull .wstage.d2{display:flex;align-items:center;justify-content:center;background:#EAF3FC}body.wfull .wstage.d2 .world{height:100%;width:auto;max-width:100%;aspect-ratio:5/7}
-.wmid .ptban{position:absolute;left:10px;right:10px;top:8px;margin:0;font-size:12px;padding:7px 10px;background:rgba(232,242,253,.93);z-index:3;pointer-events:none}.wmid .ptban.on{background:rgba(255,244,214,.96)}
+.wmid .ptban{position:absolute;left:10px;right:10px;top:8px;margin:0;font-size:12px;padding:7px 10px;background:rgba(232,242,253,.93);z-index:3;pointer-events:none}.wmid .ptban.on{background:rgba(255,244,214,.96)}.wmid .ptban:not(.on){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wmid .wlog{position:absolute;left:10px;bottom:8px;max-width:72%;margin:0;z-index:3;pointer-events:none}.wmid .wlog div{display:table;margin-top:3px;padding:3px 8px;border-radius:9px;background:rgba(255,255,255,.88);font-size:12px}
 .wbot{background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
 .wbot{position:relative}.wbot .emos{margin:0;flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none;align-items:center}.wbot .emos button{flex:0 0 auto;width:38px;height:38px;font-size:19px}.wbot .emos .look,.wbot .emos .toolb{width:auto;padding:0 12px;font-size:14px;font-weight:700;color:var(--bd);border-radius:12px;background:var(--bl)}.wbot .emos .look{margin-left:auto}.wbot .emos .shopb{width:auto;padding:0 16px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#F08C2B,#E0541E);border-radius:12px;box-shadow:0 2px 8px rgba(224,84,30,.35)}.emopop{position:absolute;left:8px;bottom:100%;margin-bottom:6px;display:flex;gap:4px;padding:6px;background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:5}.emopop button{font-size:22px;width:40px;height:40px;border-radius:10px;background:var(--bl)}
@@ -333,7 +333,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261221071911';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261221072727';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -686,7 +686,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=42')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=43')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -745,7 +745,7 @@ function renderWorld(){
   setTimeout(giftCheck,1400);ntDraw();capLoad().then(function(){if(W.on)wDraw()});if(capDay())setTimeout(function(){if(W.on)toast('🎁 오늘은 타임캡슐 여는 날이에요. 연못가 종이배를 눌러 보세요')},2600);
   if(C.ready)cgSend({op:'hello'});else{npcStart();if(!sessionStorage.getItem('db-wtip')){sessionStorage.setItem('db-wtip','1');setTimeout(function(){if(W.on)toast('바닥을 누르면 걸어가요 · 건물을 누르면 그 주제로')},900)}}}
 /* 내 사무실 */
-var OFFN=['무너져 가는 창고','작은 사무실','2층 상가','빌딩','고층 빌딩'],OFFP=[0,20,60,150,400];
+var OFFN=['무너진 창고','작은 사무실','2층 상가','빌딩','고층 빌딩'],OFFP=[0,20,60,150,400];
 /* 지역: 대략 한국 지도 배치 (x 동쪽, z 남쪽, 광장 가운데) */
 var REG=[['gimpo','김포',-15,-18],['goyang','고양·파주',-8,-19],['uijeongbu','의정부·남양주',0,-18],['gangwon','강원',13,-15],
   ['incheon','인천',-18,-11],['seoul','서울',-9,-12],['seongnam','성남·용인·하남',-2,-10],['chungbuk','충북',10,-6],
@@ -1138,7 +1138,7 @@ document.addEventListener('click',function(e){var b;
   if((b=e.target.closest('[data-jbdel]'))){jbDel(+b.getAttribute('data-jbdel'));return}
   if(e.target.id==='phDrop'){PHASK=null;renderAsk();return}
   if(e.target.id==='phAsk'){var tt=e.target.getAttribute('data-t');closeSheet();if(tt)q.value=tt;location.hash='#/ask';return}
-  if(e.target.id==='wView'){var nv={near:'fp',fp:'top',top:'near'}[wViewOf()];localStorage.setItem('db-view',nv);if(W.R&&W.R.setView)W.R.setView(nv);viewBtn();toast({near:'내 주변을 크게 봐요. 두 손가락으로 확대·축소해요',fp:'내 캐릭터 눈으로 봐요. 좌우로 끌면 고개를 돌리고, 바닥을 누르면 걸어가요',top:'마을 전체를 봐요'}[nv]);return}
+  if(e.target.id==='wView'){var nv={near:'fp',fp:'top',top:'near'}[wViewOf()];localStorage.setItem('db-view',nv);if(W.R&&W.R.setView)W.R.setView(nv);viewBtn();toast({near:'내 주변을 크게 봐요. 두 손가락으로 확대·축소해요',fp:'내 캐릭터 바로 뒤에서 봐요. 좌우로 끌면 방향을 돌리고, 바닥을 누르면 걸어가요',top:'마을 전체를 봐요'}[nv]);return}
   if(e.target.id==='capW'){capWrite();return}
   if(e.target.id==='capB'){capBury();return}
   if(e.target.id==='capDone'){capSetDone(+e.target.getAttribute('data-y'),e.target.checked);return}
@@ -1330,7 +1330,7 @@ function renderShop(){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">�
   var card=function(x){var have=owns(x.id),k=x.id.charAt(0),n=+x.id.slice(1),pic,gr=gradeOf(x.p),gc=PETRC[gr];
     var L2={c:L.c,h:L.h,i:L.i,o:L.o,v:0,p:0};if(k==='o')L2.o=n;else if(k==='h')L2.h=n;else if(k==='i')L2.i=n;
     var fb=k==='v'?'<div style="font-size:44px;line-height:64px">'+VEHE[n]+'</div>':avatarSVG(lookStr(L2));
-    pic='<img class="thimg" alt="" data-th="'+(k==='v'?'veh|'+n+'|'+myLook():'av|0|'+lookStr(L2))+'"><span class="fb">'+fb+'</span>';
+    pic='<img class="thimg" alt="" data-th="'+(k==='v'?'veh|'+n+'|'+myLook():k==='i'?'item|'+n+'|'+lookStr(L2):'av|0|'+lookStr(L2))+'"><span class="fb">'+fb+'</span>';
     return '<div class="xitem g'+GRK[gr]+'" style="border-color:'+gc+'"><div class="pic">'+pic+'<em class="tb gtag" style="background:'+gc+'">'+gr+'</em></div><b>'+esc(x.n)+'</b><span>'+x.p+' 코인</span>'+(have?(worn(x)?'<em class="tb" style="background:#14A37F">쓰는 중</em>':'<button class="btn s" data-eq="'+x.id+'">'+(k==='v'?'타기':'쓰기')+'</button>'):'<button class="btn s" data-buy="'+x.id+'"'+(c<x.p?' disabled':'')+'>사기</button>')+'</div>'};
   var petGrid=function(t,sub,ids){return '<h2>'+t+'</h2><p class="wsub" style="margin:-4px 0 6px">'+sub+'</p><div class="xshop pets">'+ids.map(function(i){var h=PETN[i],have=owns('p'+i),rv=PRIDE[i];
       return '<div class="xitem'+(have?'':' locked')+'"><div class="pic">'+(have?'<img class="thimg" alt="" data-th="pet|'+i+'|"><span class="fb" style="font-size:52px">'+PETE[i]+'</span>':'<span style="font-size:44px;opacity:.35">❔</span>')+'</div><b>'+(have?h:'???')+'</b><em class="tb" style="background:'+PETRC[PETR[i]]+'">'+PETR[i]+(rv?' · 탈 수 있음':i>=8?' · 날아요':'')+'</em>'+
@@ -1423,7 +1423,7 @@ document.addEventListener('click',function(e){var b;
   if(e.target.id==='useTool'){useTool();return}
   if(e.target.id==='bdSave'){boardSave();return}
   if(e.target.id==='petDraw'){var pb=e.target;pb.disabled=true;C.sb.rpc('pet_draw').then(function(r){if(r.error)throw r.error;var d=r.data||{},n=+String(d.id||'').slice(1);return xLoad().then(function(){renderShop();
-      sheet('<div style="text-align:center"><div style="font-size:72px;line-height:1.2" class="petpop">'+PETE[n]+'</div><em class="tb" style="background:'+PETRC[PETR[n]]+'">'+PETR[n]+'</em><h2 style="margin:6px 0">'+PETN[n]+(d.dup?' (이미 있어요)':'')+'</h2><p class="wsub">'+(d.dup?'30코인을 돌려받았어요.':PRIDE[n]?'타고 다닐 수 있는 펫이에요! 꾸미기의 탈것에서 골라 보세요.':n>=8?'하늘을 날아다니는 펫이에요!':'광장에서 졸졸 따라다녀요.')+'</p>'+(d.dup?'':PRIDE[n]?'<button class="btn p" style="width:100%" data-ride="'+n+'" data-close>바로 타기</button>':'<button class="btn p" style="width:100%" data-eq="p'+n+'" data-close>데리고 다니기</button>')+'</div>');
+      sheet('<div style="text-align:center"><div style="font-size:72px;line-height:1.2" class="petpop">'+PETE[n]+'</div><em class="tb" style="background:'+PETRC[PETR[n]]+'">'+PETR[n]+'</em><h2 style="margin:6px 0">'+PETN[n]+(d.dup?' (이미 있어요)':'')+'</h2><p class="wsub">'+(d.dup?'30코인을 돌려받았어요.':PRIDE[n]?'타고 다닐 수 있는 펫이에요! 아래 버튼을 누르면 바로 올라타요.':n>=8?'하늘을 날아다니는 펫이에요!':'광장에서 졸졸 따라다녀요.')+'</p>'+(d.dup?'':PRIDE[n]?'<button class="btn p" style="width:100%" data-ride="'+n+'" data-close>바로 타기</button>':'<button class="btn p" style="width:100%" data-eq="p'+n+'" data-close>데리고 다니기</button>')+'</div>');
       if(n===10&&!d.dup)wSend('🐉 전설 펫 용을 뽑았어요!',true);if(n===11&&!d.dup)wSend('🐴 말을 뽑았어요!',true)})}).catch(function(err){toast((err&&err.message)||'뽑지 못했어요');pb.disabled=false});return}
   if((b=e.target.closest('[data-ride]'))){var pi=+b.getAttribute('data-ride'),L4=parseLook(myLook());L4.p=pi;L4.v=PRIDE[pi];b.disabled=true;saveLook(lookStr(L4),myTitleRaw());toast(pi===10?'🐉 용에 올라탔어요':'🐴 말에 올라탔어요');setTimeout(function(){if($('shopS'))renderShop()},900);return}
   if((b=e.target.closest('[data-eq]'))){var eq=b.getAttribute('data-eq'),L3=parseLook(myLook());L3[eq.charAt(0)]=+eq.slice(1);b.disabled=true;saveLook(lookStr(L3),myTitleRaw());setTimeout(function(){if($('shopS')||location.hash==='#/shop')renderShop()},900);return}
