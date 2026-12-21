@@ -270,7 +270,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .xdec{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}.xdec label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:14px;font-weight:600}.xdec label.lock{opacity:.5}
 .xdec label input{width:18px!important;height:18px;margin:0!important;flex:none;padding:0!important}.xdec label{justify-content:flex-start!important;text-align:left;line-height:1.3}
 .xitem .pic svg[viewBox="0 0 40 47"]{width:68px;height:80px}.xnew a svg{width:44px;height:52px}.xhud .btn{min-width:110px}
-.xshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.xitem{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:4px}.xitem .pic{height:120px;display:grid;place-items:center}.xitem .pic svg{max-height:110px}.xitem b{font-size:14px}.xitem span{font-size:13px;color:var(--t2)}
+.xshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.xitem{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:4px}.xitem .pic{height:120px;display:grid;place-items:center;width:100%;border-radius:12px;background:radial-gradient(circle at 50% 40%,#FFFFFF,#EEF4FB 70%)}.xitem .pic img.thimg{display:none;width:120px;height:120px;object-fit:contain}.xitem .pic img.thimg.ok{display:block}.xitem .pic img.thimg.ok+.fb{display:none}.xitem.locked{opacity:.75}.xshop.pets{margin-top:8px}.xitem .pic svg{max-height:110px}.xitem b{font-size:14px}.xitem span{font-size:13px;color:var(--t2)}
 .xhud{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0;font-weight:700}.xhud b{font-size:20px;color:var(--bd)}.xcv{width:100%;height:340px;display:block;border-radius:16px;border:1px solid var(--line);background:#F4F9FF;touch-action:none}
 @media(max-width:420px){.xst,.xgo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -332,7 +332,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261221064314';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261221065348';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,300000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -682,7 +682,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=33')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=34')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -701,7 +701,7 @@ function wList(){var me=meId(),L=[{id:me,x:W.me.x,y:W.me.y,look:myLook(),name:wN
   Object.keys(ON.meta||{}).forEach(function(u){if(u===me)return;var m=ON.meta[u]||{},p=m.w?{x:clamp(+m.x||50,4,96),y:clamp(+m.y||50,4,96)}:spot(m.z,u);
     var lk2=m.lk||(C.members[u]||{}).look||defLook(u);L.push({id:u,x:p.x,y:p.y,look:lk2,name:wName(u),title:titleFor(u,m.tt),away:!m.w,veh:m.w?parseLook(lk2).v:0})});
   if(!C.ready)NPC.forEach(function(n){L.push({id:n.id,x:n.x,y:n.y,look:n.look,name:n.name,title:'',veh:parseLook(n.look).v})});return L}
-function wDraw(){if(!W.on)return;if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null,W.capZ)}catch(e){}if(W.R.regions)W.R.regions(regionList())}
+function wDraw(){if(!W.on)return;if(W.openShop&&W.R){W.openShop=0;setTimeout(renderShop,500)}if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null,W.capZ)}catch(e){}if(W.R.regions)W.R.regions(regionList())}
   if(G&&C.ready&&G.host!==meId()&&!ON.meta[G.host]){G=null;cgDraw()}
   var c=$('wCnt');if(!c)return;if(!C.ready){c.textContent='미리보기';return}
   var n=Math.max(1,ON.ids.length),here=Object.keys(ON.meta||{}).filter(function(u){return u!==meId()&&ON.meta[u].w}).length+1;c.textContent='지금 '+n+'명 · 광장에 '+here+'명'}
@@ -1065,7 +1065,7 @@ function wProfile(u){var me=u===meId();if(NPCBY[u]){sheet('<h2 style="margin:0 0
       '<b class="lbl2">옷</b><div class="sw t">'+OUTF.map(function(h,i){var lk=i>=1&&!owns('o'+i);return '<button data-lk="o" data-v="'+i+'" class="'+(i===L.o?'on':'')+'"'+(lk?' disabled':'')+'>'+(lk?'🔒 ':'')+h+'</button>'}).join('')+'</div>'+
       '<b class="lbl2">탈것 (멀리 갈 때 타요)</b><div class="sw t">'+VEHN.map(function(h,i){var lk=i>=1&&!owns('v'+i);return '<button data-lk="v" data-v="'+i+'" class="'+(i===L.v?'on':'')+'"'+(lk?' disabled':'')+'>'+(lk?'🔒 ':'')+VEHE[i]+' '+h+'</button>'}).join('')+'</div>'+
       '<b class="lbl2">펫 (뽑은 펫을 데리고 다녀요)</b><div class="sw t">'+PETN.map(function(h,i){if(i&&!owns('p'+i))return '';return '<button data-lk="p" data-v="'+i+'" class="'+(i===L.p?'on':'')+'">'+(PETE[i]?PETE[i]+' ':'')+h+'</button>'}).join('')+'</div>'+
-      '<a href="#/shop" data-close style="font-size:13px;color:var(--b);display:block;margin-top:6px">🛍️ 코인 '+myCoins()+' · 상점에서 옷·탈것·모자 사고 펫 뽑기 ›</a>'+
+      '<button class="lnk" id="openShop" style="font-size:13px;color:var(--b);display:block;margin-top:6px;background:none;border:0;padding:0">🛍️ 코인 '+myCoins()+' · 상점에서 옷·탈것·모자 사고 펫 뽑기 ›</button>'+
       '<b class="lbl2">칭호</b><div class="sw t" id="ttOpts"><button data-tt="" class="'+(raw===''?'on':'')+'">자동 ('+esc(opts[0])+')</button>'+opts.slice(1).map(function(o){return '<button data-tt="'+esc(o)+'" class="'+(raw===o?'on':'')+'">'+esc(o)+'</button>'}).join('')+'<button data-tt="-" class="'+(raw==='-'?'on':'')+'">숨기기</button></div>'+
       '<input id="ttIn" maxlength="12" placeholder="직접 쓰기 (12자까지)" value="'+(raw&&raw!=='-'&&opts.indexOf(raw)<0?esc(raw):'')+'" style="width:100%;margin-top:6px">'+
       '<p class="wsub" style="margin-top:6px">칭호는 내가 남긴 글·답의 주제로 자동 추천돼요. 이름·지역·연락처는 넣지 않는 걸 권해요.</p><button class="btn p" id="lkSave" style="width:100%;margin-top:8px">저장</button>');
@@ -1294,17 +1294,22 @@ function renderShop(){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">�
   var c=myCoins(),L=parseLook(myLook());
   var worn=function(x){var k=x.id.charAt(0),n=+x.id.slice(1);return k==='o'?L.o===n:k==='v'?L.v===n:k==='h'?L.h===n:L.i===n};
   var card=function(x){var have=owns(x.id),k=x.id.charAt(0),n=+x.id.slice(1),pic;
-    if(k==='v')pic='<div style="font-size:44px;line-height:64px">'+VEHE[n]+'</div>';
-    else if(k==='o')pic=avatarSVG(L.c+','+L.h+','+L.i+',,,'+n+',0');
-    else pic=avatarSVG(k==='h'?L.c+','+n+',0':L.c+',3,'+n);
+    var L2={c:L.c,h:L.h,i:L.i,o:L.o,v:0,p:0};if(k==='o')L2.o=n;else if(k==='h')L2.h=n;else if(k==='i')L2.i=n;
+    var fb=k==='v'?'<div style="font-size:44px;line-height:64px">'+VEHE[n]+'</div>':avatarSVG(lookStr(L2));
+    pic='<img class="thimg" alt="" data-th="'+(k==='v'?'veh|'+n+'|'+myLook():'av|0|'+lookStr(L2))+'"><span class="fb">'+fb+'</span>';
     return '<div class="xitem"><div class="pic">'+pic+'</div><b>'+esc(x.n)+'</b><span>'+x.p+' 코인</span>'+(have?(worn(x)?'<em class="tb" style="background:#14A37F">쓰는 중</em>':'<button class="btn s" data-eq="'+x.id+'">'+(k==='v'?'타기':'쓰기')+'</button>'):'<button class="btn s" data-buy="'+x.id+'"'+(c<x.p?' disabled':'')+'>사기</button>')+'</div>'};
   var sec=function(t,k){return '<h2>'+t+'</h2><div class="xshop">'+SHOP.filter(function(x){return x.k===k}).map(card).join('')+'</div>'};
-  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><h2 style="margin-top:8px">꾸미기 상점</h2><div class="me-box"><p>내 코인 <b style="font-size:22px;color:var(--b)">'+c+'</b></p>'+
+  var html='<h2 style="margin:0 0 6px">🛍️ 꾸미기 상점</h2><div class="me-box"><p>내 코인 <b style="font-size:22px;color:var(--b)">'+c+'</b></p>'+
     '<p class="wsub">코인 모으는 법: 하루 첫 접속 10 · 글이나 답 1개 10 · 내 답에 도움돼요 5 (하루 최대 100). 광장 낚시터에서 코인을 걸고 불릴 수도 있어요. 코인은 돈으로 살 수 없고, 사무실 크기와는 상관없어요.</p></div>'+
     '<h2>🥚 펫 뽑기</h2><div class="me-box"><p class="wsub">100코인으로 하나 뽑아요. 일반 60% · 희귀 28% · 영웅 10% · 전설 2%. 부엉이·파랑새·용은 하늘을 날아다녀요. 이미 있는 펫이 나오면 30코인을 돌려받아요.</p>'+
     '<button class="btn p" id="petDraw" style="width:100%"'+(c<100?' disabled':'')+'>🥚 100코인으로 뽑기</button>'+
-    '<div class="sw t" style="margin-top:8px">'+PETN.map(function(h,i){if(!i)return '';var have=owns('p'+i);return '<button '+(have?'data-eq="p'+i+'"':'disabled')+' class="'+(L.p===i?'on':'')+'">'+(have?PETE[i]:'❔')+' '+(have?h:PETR[i])+'</button>'}).join('')+'</div></div>'+
-    sec('🚗 탈것','veh')+sec('👕 옷','cloth')+sec('🧢 모자·손에 드는 것','wear')+'<p class="wsub">산 물건은 여기서 바로 쓰거나, 광장의 \'꾸미기\'에서 바꿀 수 있어요.</p>'}
+    '</div><div class="xshop pets">'+PETN.map(function(h,i){if(!i)return '';var have=owns('p'+i);
+      return '<div class="xitem'+(have?'':' locked')+'"><div class="pic">'+(have?'<img class="thimg" alt="" data-th="pet|'+i+'|"><span class="fb" style="font-size:52px">'+PETE[i]+'</span>':'<span style="font-size:44px;opacity:.35">❔</span>')+'</div><b>'+(have?h:'???')+'</b><em class="tb" style="background:'+PETRC[PETR[i]]+'">'+PETR[i]+(i>=8?' · 날아요':'')+'</em>'+
+        (have?(L.p===i?'<em class="tb" style="background:#14A37F">데리고 다니는 중</em>':'<button class="btn s" data-eq="p'+i+'">데리고 다니기</button>'):'')+'</div>'}).join('')+'</div>'+
+    sec('🚗 탈것','veh')+sec('👕 옷','cloth')+sec('🧢 모자·손에 드는 것','wear')+'<p class="wsub">산 물건은 여기서 바로 쓰거나, 광장의 \'꾸미기\'에서 바꿀 수 있어요.</p>';
+  if(W.on){var sy=$('shopS')?$('sheet').scrollTop:0;sheet('<div id="shopS">'+html+'</div>');$('sheet').scrollTop=sy}else vForm.innerHTML='<a class="back" href="#/w">‹ 광장으로</a>'+html;thFill()}
+function thFill(){if(!W.R||!W.R.thumb)return;var L=[].slice.call(document.querySelectorAll('img[data-th]:not(.ok)'));
+  (function nx(){var im=L.shift();if(!im)return;if(document.body.contains(im)){var a=im.getAttribute('data-th').split('|'),u=W.R.thumb(a[0],+a[1],a[2]);if(u){im.src=u;im.classList.add('ok')}}setTimeout(nx,16)})()}
 
 /* 낚시터 — 누구나 */
 var FISH=[{id:'crucian',n:'붕어',a:15,b:32,w:40,c:'#9A8A5A',z:.26,r:1},{id:'trout',n:'송어',a:25,b:55,w:22,c:'#D98A8A',z:.2,r:1.5},{id:'carp',n:'잉어',a:20,b:60,w:18,c:'#E0A100',z:.18,r:1.6},{id:'catfish',n:'메기',a:30,b:80,w:10,c:'#5B6B82',z:.14,r:2},{id:'gold',n:'황금잉어',a:50,b:100,w:3,c:'#FFCC00',z:.09,r:5},{id:'mop',n:'잃어버린 대걸레',a:0,b:0,w:7,c:'#B08A5A',z:.3,r:0}];
@@ -1378,10 +1383,11 @@ document.addEventListener('submit',function(e){var f=e.target;
 },true);
 document.addEventListener('click',function(e){var b;
   if((b=e.target.closest('[data-deln]'))){C.sb.rpc('del_notice',{id_:+b.getAttribute('data-deln')}).then(function(r){if(r.error)throw r.error;return xLoad()}).then(renderNotice).catch(function(){toast('지우지 못했어요')});return}
+  if(e.target.id==='openShop'){renderShop();return}
   if(e.target.id==='petDraw'){var pb=e.target;pb.disabled=true;C.sb.rpc('pet_draw').then(function(r){if(r.error)throw r.error;var d=r.data||{},n=+String(d.id||'').slice(1);return xLoad().then(function(){renderShop();
       sheet('<div style="text-align:center"><div style="font-size:72px;line-height:1.2" class="petpop">'+PETE[n]+'</div><em class="tb" style="background:'+PETRC[PETR[n]]+'">'+PETR[n]+'</em><h2 style="margin:6px 0">'+PETN[n]+(d.dup?' (이미 있어요)':'')+'</h2><p class="wsub">'+(d.dup?'30코인을 돌려받았어요.':n>=8?'하늘을 날아다니는 펫이에요!':'광장에서 졸졸 따라다녀요.')+'</p>'+(d.dup?'':'<button class="btn p" style="width:100%" data-eq="p'+n+'" data-close>데리고 다니기</button>')+'</div>');
       if(n===10&&!d.dup)wSend('🐉 전설 펫 용을 뽑았어요!',true)})}).catch(function(err){toast((err&&err.message)||'뽑지 못했어요');pb.disabled=false});return}
-  if((b=e.target.closest('[data-eq]'))){var eq=b.getAttribute('data-eq'),L3=parseLook(myLook());L3[eq.charAt(0)]=+eq.slice(1);b.disabled=true;saveLook(lookStr(L3),myTitleRaw());setTimeout(function(){if(location.hash==='#/shop')renderShop()},900);return}
+  if((b=e.target.closest('[data-eq]'))){var eq=b.getAttribute('data-eq'),L3=parseLook(myLook());L3[eq.charAt(0)]=+eq.slice(1);b.disabled=true;saveLook(lookStr(L3),myTitleRaw());setTimeout(function(){if($('shopS')||location.hash==='#/shop')renderShop()},900);return}
   if((b=e.target.closest('[data-buy]'))){var id=b.getAttribute('data-buy');b.disabled=true;C.sb.rpc('buy_item',{item_:id}).then(function(r){if(r.error)throw r.error;return xLoad()}).then(function(){toast('샀어요! 바로 \''+(id.charAt(0)==='v'?'타기':'쓰기')+'\'를 눌러 보세요');renderShop()}).catch(function(err){toast((err&&err.message)||'사지 못했어요');b.disabled=false});return}
   if((b=e.target.closest('[data-hc]'))&&HED){var hf=$('hF');if(hf){HED.cfg.sign=hf.elements.sign.value;HED.cfg.intro=hf.elements.intro.value}HED.cfg[b.getAttribute('data-hc')]=b.getAttribute('data-v');renderHouse(HED.uid);return}
 });
@@ -1395,6 +1401,7 @@ function route(){
   track();
   if((m=h.match(/^#\/(?:q|k)\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vDet.hidden=false;renderDet(decodeURIComponent(m[1]));window.scrollTo(0,0);return}
   if(h==='#/town'||h==='#/fish'||h==='#/game'||/^#\/house\//.test(h)){location.replace('#/');return}
+  if(h==='#/shop'&&C.ready){W.openShop=1;location.replace('#/w');return}
   if(h==='#/notice'||h==='#/town'||h==='#/shop'||h==='#/fish'||h==='#/game'||(m=h.match(/^#\/house\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/notice')renderNotice();else if(h==='#/town')renderTown();else if(h==='#/shop')renderShop();else if(h==='#/fish')renderFish();else if(h==='#/game')renderGame();else{if(!HED||HED.uid!==m[1])HED=null;renderHouse(m[1])}window.scrollTo(0,0);return}
   if(h==='#/biz'||h==='#/jobs'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='업체·일감 · 청소업 드림빌더';if(h==='#/biz')renderBiz();else renderJobs();window.scrollTo(0,0);return}
   if(h==='#/ask'||h==='#/tip'||h==='#/me'||h==='#/price'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/ask')renderAsk();else if(h==='#/tip')renderTip();else if(h==='#/price')renderPrice();else{renderMe();if(isAdmin())loadVisits()}window.scrollTo(0,0);return}
