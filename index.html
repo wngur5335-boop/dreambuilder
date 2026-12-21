@@ -1172,7 +1172,7 @@ function dash(){if(!C.ready)return '';
   var n=(C.notices||[]).slice(0,2);
   return (n.length?'<a class="xnb" href="#/notice"><em>공지</em><span>'+n.map(function(x){return '<b>'+esc(x.title)+'</b>'}).join('')+'</span><i>›</i></a>':'')+
     '<div class="xst"><div><span>이번 주 새 글</span><b>'+wk+'</b></div><div><span>답 기다리는 질문</span><b'+(wait?' class="o"':'')+'>'+wait+'</b></div><div><span>이번 주 답</span><b>'+wa+'</b></div><div><span>회원</span><b>'+mem.length+'</b><small>이번 주 +'+newM.length+'</small></div></div>'+
-    '<div class="xgo"><a href="#/shop">🛍️<b>상점</b><small>'+myCoins()+'코인</small></a></div>'+
+    
     (newM.length?'<h2>새로 들어온 대표님</h2><div class="xnew">'+newM.slice(0,8).map(function(m){return '<a href="#/w">'+avatarSVG(m.look||defLook(m.uid))+'<b>'+esc(m.nick||'이름 없는 대표님')+'</b>'+tierB(m.uid)+'<small>'+ago(m.joined_at)+'</small></a>'}).join('')+'</div>':'');
 }
 
