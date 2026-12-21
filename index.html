@@ -234,7 +234,7 @@ body.wfull .sheet{z-index:41}body.wfull .shade{z-index:40}body.wfull .toast{z-in
 .bld.pond{background:#DFF0FD;border-color:#8CC4F0}
 .tbar{height:10px;border-radius:6px;background:var(--bl);overflow:hidden;margin:6px 0 2px}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#7FB6F2,var(--b));border-radius:6px}
 .tsteps{display:flex;gap:4px;margin-top:6px}.tsteps span{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--t3);background:#F3F6FA;border-radius:8px;padding:5px 2px;line-height:1.25}.tsteps span.on{background:var(--bl);color:var(--bd)}.tsteps small{display:block;font-weight:500;font-size:10px}
-.petpop{animation:petpop .7s ease-out}@keyframes petpop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.2)}100%{transform:scale(1)}}.stk{display:flex;gap:6px;margin-top:8px}.stk button{flex:1;border-radius:10px;padding:8px 0;font-weight:700;background:var(--bl);color:var(--bd)}.stk button.on{background:var(--b);color:#fff}.fishbox{text-align:center;margin-top:8px}.fwater{height:110px;border-radius:14px;background:linear-gradient(#8CCBF5,#3F98E0);position:relative;overflow:hidden}
+.petpop{animation:petpop .7s ease-out}@keyframes petpop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.2)}100%{transform:scale(1)}}.stk{display:flex;gap:6px;margin-top:8px}.stk button{flex:1;border-radius:10px;padding:8px 0;font-weight:700;background:var(--bl);color:var(--bd)}.stk button.on{background:var(--b);color:#fff}.offpic{display:none;margin:8px 0;border-radius:14px;background:radial-gradient(circle at 50% 45%,#FFFFFF,#EAF2E2 75%);text-align:center}.offpic.ok{display:block}.offpic img{width:200px;height:200px}.bdview{margin:10px 0 4px;padding:10px 12px;border-radius:10px;background:#E9CFA6;border:2px solid #9C6A47;color:#3A2416;font-weight:800}.fishbox{text-align:center;margin-top:8px}.fwater{height:110px;border-radius:14px;background:linear-gradient(#8CCBF5,#3F98E0);position:relative;overflow:hidden}
 .ffloat{position:absolute;left:50%;top:45%;font-size:22px;transform:translate(-50%,-50%);transition:top .2s}.ffloat.bob{animation:fbob 1.2s ease-in-out infinite}.ffloat.dip{top:62%;animation:fdip .25s ease-in-out infinite}
 @keyframes fbob{50%{transform:translate(-50%,-36%)}}@keyframes fdip{50%{transform:translate(-50%,-20%)}}
 #fMsg{font-weight:800;margin:8px 0 0;min-height:22px}#fMsg.hit{color:#D23B3B;font-size:18px}
@@ -332,7 +332,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261221070155';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261221070520';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,300000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -682,7 +682,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
 var T3=null;
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=36')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=37')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -763,7 +763,7 @@ function officeList(){var S=W.S||45,me=meId(),by={},L=[];REG.forEach(function(r)
   var hq=C.ready&&isAdmin();ids.forEach(function(u){if(hq&&u===me)return;var r=regionOf(u);if(!r&&u!==me&&!C.ready)return;if(!r)r='etc';by[r].push(u)});if(hq)by[myRegion()||'gimpo'].unshift(me);
   REG.forEach(function(r){var us=by[r[0]],n=Math.min(12,Math.max(r[0]==='etc'?2:3,us.length+(r[0]==='etc'?0:1))),pts=clusterPts(n);r.n=n;
     pts.forEach(function(q,k){var X=r[2]+q[0],Z=r[3]+q[1],o,u=us[k];var x=+((X/S+.5)*100).toFixed(2),y=+((Z/S+.5)*100).toFixed(2);
-      if(u)o={id:u,name:u===me?((C.me&&C.me.nick)||'내 사무실'):wName(u),p:ptsOf(u),mine:u===me?1:0,x:x,y:y,reg:r[0]};else o={id:'empty-'+r[0]+k,empty:1,x:x,y:y,reg:r[0]};
+      if(u)o={id:u,name:u===me?((C.me&&C.me.nick)||'내 사무실'):wName(u),p:ptsOf(u),mine:u===me?1:0,board:boardOf(u),x:x,y:y,reg:r[0]};else o={id:'empty-'+r[0]+k,empty:1,x:x,y:y,reg:r[0]};
       if(!o.empty){o.tier=tierOf(o.p);o.col=WCOL[hash(o.id)%8];o.cap=capMark(u)}L.push(o)})});
   W.offL=L;return L}
 function regionList(){var S=W.S||45;return REG.map(function(r){var n=r.n||3,w=n>4?10.5:7,h=n>8?10.5:7;return {id:r[0],name:r[1],x:+((r[2]/S+.5)*100).toFixed(2),y:+((r[3]/S+.5)*100).toFixed(2),w:w,h:h}})}
@@ -777,6 +777,12 @@ function setRegion(r){if(!REGBY[r])return;localStorage.setItem('db-region',r==='
   localStorage.setItem('db-look',lk);if(C.me)C.me.look=lk;if(C.ready)C.sb.rpc('set_look',{look_:lk,title_:myTitleRaw()}).then(function(){},function(){});
   closeSheet();wDraw();track();var f=W.regAfter;W.regAfter=null;if(f)setTimeout(f,250);else if(r!=='etc')setTimeout(function(){wTapOffice(meId())},250)}
 function wTapOffice(id){var o=(W.offL||[]).filter(function(x){return x.id===id})[0];if(!o)return;var f=offFront(o);W.me.x=f.x;W.me.y=f.y;var ms=W.R?W.R.go(meId(),f.x,f.y):0;track();clearTimeout(W.zt);W.zt=setTimeout(function(){if(W.on)officeSheet(o)},Math.min(3000,ms)+120)}
+var NPCB={npc1:'오늘도 반짝반짝!',npc2:'부산 정기청소 문의 환영',npc3:''};
+function boardOf(u){if(NPCBY[u])return NPCB[u]||'';if(u===meId()&&!C.ready)return localStorage.getItem('db-board')||'';return String(((C.houses||{})[u]||{}).board||'').slice(0,20)}
+function boardSave(){var i=$('bdIn');if(!i)return;var t=i.value.replace(/\s+/g,' ').trim().slice(0,20),b=$('bdSave');
+  if(!C.ready){localStorage.setItem('db-board',t);toast(t?'입간판에 적었어요':'입간판을 비웠어요');wDraw();return}
+  var cfg=Object.assign({},(C.houses||{})[C.uid]||{});cfg.board=t;b.disabled=true;
+  C.sb.rpc('save_house',{cfg_:cfg}).then(function(r){if(r.error)throw r.error;C.houses=C.houses||{};C.houses[C.uid]=cfg;toast(t?'입간판에 적었어요':'입간판을 비웠어요');wDraw();b.disabled=false;setTimeout(function(){var o=(W.offL||[]).filter(function(x){return x.mine})[0];if(o)officeSheet(o)},150)}).catch(function(){toast('저장하지 못했어요');b.disabled=false})}
 function officeSheet(o){if(o.empty){sheet('<h2 style="margin:0 0 6px">🏗️ '+(REGBY[o.reg]?esc(REGBY[o.reg][1])+' ':'')+'빈 부지</h2><p class="wsub">'+(C.ready?'새로 들어온 대표님께 이 빈 부지가 사무실(창고부터)로 바로 배정돼요.':'단톡방 대표님이 처음 들어오면 빈 부지 하나가 그분 사무실(창고부터)로 바로 배정돼요.')+'</p>');return}
   var t=o.tier,nx=t<4?OFFP[t+1]:0,pct=t<4?Math.round((o.p-OFFP[t])/(nx-OFFP[t])*100):100,mine=o.mine;
   var ps=C.ready&&!NPCBY[o.id]?C.posts.filter(function(p){return p.uid===o.id}).slice(-4).reverse():[];
@@ -785,8 +791,12 @@ function officeSheet(o){if(o.empty){sheet('<h2 style="margin:0 0 6px">🏗️ '+
     '<div class="tsteps">'+OFFN.map(function(n,i){return '<span class="'+(i<=t?'on':'')+'">'+n+'<small>'+OFFP[i]+'점</small></span>'}).join('')+'</div>'+
     '<p class="wsub" style="margin-top:8px">글·답 1개는 1점, 도움돼요 1개는 2점, 접속 1시간마다 1점이에요. 꾸준히 활동해야 커져요. 고층 빌딩은 단톡방 고수급 활동이 쌓여야 올라가요.</p>'+
     (ps.length?'<b class="lbl2">올린 글</b>'+ps.map(function(p){return '<a class="frow" href="#/q/p'+p.id+'" data-close><span><b>'+(p.kind==='tip'?'✍️ ':'❓ ')+esc(p.title)+'</b></span><em>›</em></a>'}).join(''):'')+
-    capBox(o)+
+     '<div class="offpic"><img id="offPic" alt=""></div>'+
+     (mine?'<b class="lbl2">🪧 입간판 한마디 (20자까지, 광장의 모든 대표님이 봐요)</b><div style="display:flex;gap:6px"><input id="bdIn" class="bzq" style="margin:0;flex:1" maxlength="20" placeholder="예: 김포 정기청소 문의 환영" value="'+esc(o.board||'')+'"><button class="btn p" id="bdSave">세우기</button></div>':
+       (o.board?'<div class="bdview">🪧 '+esc(o.board)+'</div>':''))+
+     capBox(o)+
     (mine?(C.ready?'<a class="btn p" style="display:block;text-align:center;margin-top:10px" href="#/tip" data-close>노하우 올리고 사무실 키우기</a>':'<p class="wsub" style="margin-top:6px">서버를 연결하면 대표님 활동대로 사무실이 커져요.</p>'):'<button class="btn s" style="width:100%;margin-top:10px" data-wave="'+esc(o.id)+'">👋 손 흔들기</button>'))}
+var _offS=officeSheet;officeSheet=function(o){_offS(o);if(o.empty||!W.R||!W.R.thumb)return;var im=$('offPic');if(!im)return;var u=W.R.thumb('off',o.tier,JSON.stringify({c:o.col,b:o.board||''}));if(u){im.src=u;im.parentNode.classList.add('ok')}};
 function monthKey(t){var d=new Date(new Date(t).getTime()+9*36e5);return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)}
 function monthTop(){var mk=monthKey(Date.now()),sc={},aid={};
   C.posts.forEach(function(p){if(monthKey(p.created_at)===mk)sc[p.uid]=(sc[p.uid]||0)+1});
@@ -1385,6 +1395,7 @@ document.addEventListener('submit',function(e){var f=e.target;
 document.addEventListener('click',function(e){var b;
   if((b=e.target.closest('[data-deln]'))){C.sb.rpc('del_notice',{id_:+b.getAttribute('data-deln')}).then(function(r){if(r.error)throw r.error;return xLoad()}).then(renderNotice).catch(function(){toast('지우지 못했어요')});return}
   if(e.target.id==='openShop'){renderShop();return}
+  if(e.target.id==='bdSave'){boardSave();return}
   if(e.target.id==='petDraw'){var pb=e.target;pb.disabled=true;C.sb.rpc('pet_draw').then(function(r){if(r.error)throw r.error;var d=r.data||{},n=+String(d.id||'').slice(1);return xLoad().then(function(){renderShop();
       sheet('<div style="text-align:center"><div style="font-size:72px;line-height:1.2" class="petpop">'+PETE[n]+'</div><em class="tb" style="background:'+PETRC[PETR[n]]+'">'+PETR[n]+'</em><h2 style="margin:6px 0">'+PETN[n]+(d.dup?' (이미 있어요)':'')+'</h2><p class="wsub">'+(d.dup?'30코인을 돌려받았어요.':PRIDE[n]?'타고 다닐 수 있는 펫이에요! 꾸미기의 탈것에서 골라 보세요.':n>=8?'하늘을 날아다니는 펫이에요!':'광장에서 졸졸 따라다녀요.')+'</p>'+(d.dup?'':'<button class="btn p" style="width:100%" data-eq="p'+n+'" data-close>데리고 다니기</button>')+'</div>');
       if(n===10&&!d.dup)wSend('🐉 전설 펫 용을 뽑았어요!',true);if(n===11&&!d.dup)wSend('🐴 말을 뽑았어요!',true)})}).catch(function(err){toast((err&&err.message)||'뽑지 못했어요');pb.disabled=false});return}
