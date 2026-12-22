@@ -364,7 +364,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
   </details>
 </main>
 <a class="fab" id="fab" href="#/tip" hidden>+ 올리기</a>
-<nav class="tabbar" id="tabbar" hidden><a href="#/" data-tb="home"><i>🏠</i>홈</a><a href="#/w" data-tb="w"><i>🏘️</i>광장</a><a href="#/biz" data-tb="biz"><i>🤝</i>업체·가게</a><a href="#/price" data-tb="price"><i>💰</i>단가표</a><button type="button" id="menuBtn" data-tb="menu"><i>☰</i>메뉴<em id="menuDot" hidden></em></button></nav>
+<nav class="tabbar" id="tabbar" hidden><a href="#/" data-tb="home"><i>🏠</i>홈</a><a href="#/w" data-tb="w"><i>🏘️</i>광장</a><a href="#/biz" data-tb="biz"><i>🤝</i>업체·가게</a><button type="button" id="menuBtn" data-tb="menu"><i>☰</i>메뉴<em id="menuDot" hidden></em></button></nav>
 <div class="toast" id="toast"></div>
 <div class="shade" id="shade" hidden></div><div class="sheet" id="sheet" role="dialog" hidden></div>
 
@@ -729,9 +729,8 @@ chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b
 function renderHome(){
   var many=QS.slice().sort(function(a,b){return b._a.length-a._a.length||(b.date||'').localeCompare(a.date||'')}).slice(0,6);
   var recent=QS.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).filter(function(x){return many.indexOf(x)<0}).slice(0,6);
-  vMain.innerHTML=dash()+'<button class="qc phbtn" id="phBtn"><span style="font-size:28px">📷</span><span style="flex:1;text-align:left"><b style="margin:0">얼룩 사진으로 찾기</b><span style="font-size:13px;color:var(--t2)">사진을 찍으면 AI가 오염을 읽고 노하우를 찾아 줘요 · 하루 3회</span></span><span style="color:var(--b);font-weight:800">›</span></button><input type="file" id="phIn" accept="image/*" capture="environment" hidden>'+'<div class="kw">'+KW.map(function(k){return '<button data-kw="'+esc(k)+'">'+esc(k)+'</button>'}).join('')+'</div>'+
-    '<a class="qc" href="#/price" style="margin-top:14px;display:flex;align-items:center;gap:12px"><span style="font-size:28px">💰</span><span style="flex:1"><b style="margin:0">정기청소 단가표</b><span style="font-size:13px;color:var(--t2)">단톡방에 나온 실제 금액 '+(D.prices||[]).length+'건 · 사무실·화장실·병원</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
-    '<a class="qc" href="#/defects" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">⚠️</span><span style="flex:1"><b style="margin:0">하자 사례</b><span style="font-size:13px;color:var(--t2)">약품·장비 쓰다 생긴 하자를 사진으로 모아요'+(dfList().length?' · '+dfList().length+'건':'')+'</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
+  vMain.innerHTML=dash()+'<div class="kw">'+KW.map(function(k){return '<button data-kw="'+esc(k)+'">'+esc(k)+'</button>'}).join('')+'</div>'+
+    '<a class="qc" href="#/defects" style="margin-top:14px;display:flex;align-items:center;gap:12px"><span style="font-size:28px">⚠️</span><span style="flex:1"><b style="margin:0">하자 사례</b><span style="font-size:13px;color:var(--t2)">약품·장비 쓰다 생긴 하자를 사진으로 모아요'+(dfList().length?' · '+dfList().length+'건':'')+'</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<a class="qc" href="#/recs" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">👍</span><span style="flex:1"><b style="margin:0">이 업체 추천해요</b><span style="font-size:13px;color:var(--t2)">폐기물·사다리차·철거처럼 써 본 협력 업체를 서로 알려요'+(rcList().length?' · '+rcList().length+'곳':'')+'</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<a class="qc" href="#/biz" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🤝</span><span style="flex:1"><b style="margin:0">업체 찾기 · 일감 · 회원 가게 <em class="tb" id="szBadge" style="background:#E0541E"'+(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'})?'':' hidden')+'>승인 대기 '+SZ.L.filter(function(x){return x.status==='wait'}).length+'</em></b><span style="font-size:13px;color:var(--t2)">청소 업체, 넘길 일감, 회원이 운영하는 펜션·용품점</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<a class="qc" href="#/w" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🏘️</span><span style="flex:1"><b style="margin:0">드림빌더 광장</b><span style="font-size:13px;color:var(--t2)">'+(ptState().on?'🔔 지금 광장 타임 · ':'')+(C.ready&&ON.ids.length?'지금 '+ON.ids.length+'명 들어와 있어요 · ':'')+'내 캐릭터로 다른 대표님들을 만나요</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
@@ -1805,9 +1804,9 @@ function tabSet(h){var tb=$('tabbar');if(!tb)return;tb.hidden=false;document.bod
   [].forEach.call(tb.querySelectorAll('[data-tb]'),function(a){a.classList.toggle('on',a.getAttribute('data-tb')===k)});var d=$('menuDot');if(d)d.hidden=!(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'}))}
 function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.status==='wait'}).length,it=function(href,em,t,sub,id){return (id?'<button type="button" id="'+id+'">':'<a href="'+href+'" data-close>')+'<span>'+em+'</span><b>'+t+(sub?'<small>'+sub+'</small>':'')+'</b>'+(id?'</button>':'</a>')};
   sheet('<div class="mnu"><h2 style="margin:0 0 4px">전체 메뉴</h2>'+
-    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제별')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('','📷','얼룩 사진으로 찾기','AI가 오염을 읽어요','mPhoto')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+'</div>'+
+    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제별')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+'</div>'+
     '<div class="tps" style="margin-top:8px">'+D.topics.map(function(t){return '<a href="#/t/'+t.id+'" data-close>'+(EM[t.id]||'')+' '+esc(SHORT[t.id]||t.name)+'</a>'}).join('')+'</div>'+
-    '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/recs','👍','이 업체 추천해요','폐기물·사다리차 등')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/price','💰','정기청소 단가표')+it('#/ymap','🗺️','영맵 체험','제안서 넣은 곳 기록')+'</div>'+
+    '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/recs','👍','이 업체 추천해요','폐기물·사다리차 등')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/ymap','🗺️','영맵 체험','제안서 넣은 곳 기록')+'</div>'+
     '<h3>광장</h3><div class="mg">'+it('#/w','🏘️','드림빌더 광장','같이 있는 대표님')+it('#/shop','🛍️','꾸미기 상점','옷·탈것·펫')+it('#/notice','📢','공지사항')+'</div>'+
     '<h3>나</h3><div class="mg">'+(C.ready?it('#/me','👤','내 정보'):'')+it('','🔗','링크 공유','단톡방에 보내기','mShare')+'</div></div>')}
 var YM=null;function ymStop(){if(YM){try{YM.destroy()}catch(e){}YM=null}}
@@ -1821,7 +1820,7 @@ function route(){ymStop();if(location.hash!=='#/tip')RVNEW=0;
   if(h==='#/w'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vWorld.hidden=false;document.title='드림빌더 광장';renderWorld();window.scrollTo(0,0);return}
   track();
   if((m=h.match(/^#\/(?:q|k)\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vDet.hidden=false;renderDet(decodeURIComponent(m[1]));window.scrollTo(0,0);return}
-  if(h==='#/town'||h==='#/fish'||h==='#/game'||/^#\/house\//.test(h)){location.replace('#/');return}
+  if(h==='#/town'||h==='#/fish'||h==='#/game'||h==='#/price'||/^#\/house\//.test(h)){location.replace('#/');return}
   if(h==='#/shop'&&C.ready){W.openShop=1;location.replace('#/w');return}
   if(h==='#/notice'||h==='#/town'||h==='#/shop'||h==='#/fish'||h==='#/game'||(m=h.match(/^#\/house\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/notice')renderNotice();else if(h==='#/town')renderTown();else if(h==='#/shop')renderShop();else if(h==='#/fish')renderFish();else if(h==='#/game')renderGame();else{if(!HED||HED.uid!==m[1])HED=null;renderHouse(m[1])}window.scrollTo(0,0);return}
   if(h==='#/defects'||h==='#/defect/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='하자 사례 · 청소업 드림빌더';if(h==='#/defects'){lastList='#/defects';renderDefects()}else renderDefForm();window.scrollTo(0,0);return}
