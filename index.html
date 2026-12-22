@@ -316,7 +316,10 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .xitem .pic svg[viewBox="0 0 40 47"]{width:68px;height:80px}.xnew a svg{width:44px;height:52px}img.av3{display:block;object-fit:contain}.xnew a{background:linear-gradient(180deg,#EAF3FF,#fff 70%)}.xnew a{width:108px}.xnew a img.av3{width:92px;height:92px;margin:-6px 0 -4px}.lookprev img.av3{width:120px;height:120px}.lookprev.sm img.av3{width:72px;height:72px}.xhouse .ch img.av3{width:90px;height:90px}.hs .ch img.av3{width:56px;height:56px}.xhud .btn{min-width:110px}
 .xshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.xitem{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:4px}.xitem .pic{height:120px;display:grid;place-items:center;width:100%;border-radius:12px;background:radial-gradient(circle at 50% 40%,#FFFFFF,#EEF4FB 70%)}.xitem .pic img.thimg{display:none;width:120px;height:120px;object-fit:contain}.xitem .pic img.thimg.ok{display:block}.xitem .pic img.thimg.ok+.fb{display:none}.xitem.locked{opacity:.75}.xshop.pets{margin-top:8px}.xitem .pic svg{max-height:110px}.xitem b{font-size:14px}.xitem span{font-size:13px;color:var(--t2)}
 .xhud{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0;font-weight:700}.xhud b{font-size:20px;color:var(--bd)}.xcv{width:100%;height:340px;display:block;border-radius:16px;border:1px solid var(--line);background:#F4F9FF;touch-action:none}
-@media(max-width:420px){.xst,.xgo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.xgo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.xst div{padding:8px 6px;text-align:center}.xst span{font-size:12px!important;white-space:nowrap}.xst b{font-size:20px!important}.xst small{display:block;font-size:11px;color:var(--t3)}
+.hgo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 6px}.hgo a{border:1px solid var(--line);border-radius:16px;padding:12px 2px 10px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--t);box-shadow:0 1px 4px rgba(20,36,59,.04)}.hgo a:active{background:var(--bl)}.hgo span{font-size:27px;line-height:1.15}.hgo b{font-size:14px;letter-spacing:-.3px;white-space:nowrap}.hgo i{font-style:normal;font-size:12px;color:var(--t3);min-height:15px}
+.hpt{display:flex;align-items:center;gap:8px;background:#FFF4E5;color:#B45309;border-radius:14px;padding:11px 14px;margin:6px 0;font-weight:700;font-size:14.5px}.hpt b{margin-left:auto;color:var(--b)}
 </style>
 </head>
 <body>
@@ -729,14 +732,11 @@ chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b
 function renderHome(){
   var many=QS.slice().sort(function(a,b){return b._a.length-a._a.length||(b.date||'').localeCompare(a.date||'')}).slice(0,6);
   var recent=QS.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).filter(function(x){return many.indexOf(x)<0}).slice(0,6);
-  vMain.innerHTML=dash()+'<div class="kw">'+KW.map(function(k){return '<button data-kw="'+esc(k)+'">'+esc(k)+'</button>'}).join('')+'</div>'+
-    '<a class="qc" href="#/defects" style="margin-top:14px;display:flex;align-items:center;gap:12px"><span style="font-size:28px">⚠️</span><span style="flex:1"><b style="margin:0">하자 사례</b><span style="font-size:13px;color:var(--t2)">약품·장비 쓰다 생긴 하자를 사진으로 모아요'+(dfList().length?' · '+dfList().length+'건':'')+'</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
-    '<a class="qc" href="#/recs" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">👍</span><span style="flex:1"><b style="margin:0">이 업체 추천해요</b><span style="font-size:13px;color:var(--t2)">폐기물·사다리차·철거처럼 써 본 협력 업체를 서로 알려요'+(rcList().length?' · '+rcList().length+'곳':'')+'</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
-    '<a class="qc" href="#/biz" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🤝</span><span style="flex:1"><b style="margin:0">업체 찾기 · 일감 · 회원 가게 <em class="tb" id="szBadge" style="background:#E0541E"'+(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'})?'':' hidden')+'>승인 대기 '+SZ.L.filter(function(x){return x.status==='wait'}).length+'</em></b><span style="font-size:13px;color:var(--t2)">청소 업체, 넘길 일감, 회원이 운영하는 펜션·용품점</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
-    '<a class="qc" href="#/w" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🏘️</span><span style="flex:1"><b style="margin:0">드림빌더 광장</b><span style="font-size:13px;color:var(--t2)">'+(ptState().on?'🔔 지금 광장 타임 · ':'')+(C.ready&&ON.ids.length?'지금 '+ON.ids.length+'명 들어와 있어요 · ':'')+'내 캐릭터로 다른 대표님들을 만나요</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
+  var nRv=QS.filter(function(x){return x.topic!=='defect'&&x.topic!=='rec'&&(x.products||[]).length&&(x.kind==='tip'||x.src==='chat')}).length,go=function(h,em,t,n){return '<a href="'+h+'"><span>'+em+'</span><b>'+t+'</b><i>'+(n||'')+'</i></a>'};
+  var hgo='<div class="hgo">'+go('#/defects','⚠️','하자 사례',dfList().length?dfList().length+'건':'')+go('#/recs','👍','추천 업체',rcList().length?rcList().length+'곳':'')+go('#/reviews','⭐','제품 후기',nRv?nRv+'개':'')+go('#/ask','❓','질문하기','')+'</div>'+
+    (ptState().on?'<a class="hpt" href="#/w">🔔 지금 광장 타임이에요<b>광장 가기 ›</b></a>':'');
+  vMain.innerHTML=dash(hgo)+
     '<h2>대표님들 답이 많은 질문</h2><div class="list">'+many.map(function(x){return card(x,[])}).join('')+'</div>'+
-    '<h2>주제별로 보기</h2><div class="tiles">'+D.topics.map(function(t){var n=QS.filter(function(x){return x.topic===t.id}).length;
-      return '<a class="tile" href="#/t/'+t.id+'"><span class="em">'+(EM[t.id]||'')+'</span><b>'+esc(SHORT[t.id]||t.name)+'</b><i>'+n+'개</i></a>'}).join('')+'</div>'+
     '<h2>최근 질문</h2><div class="list">'+recent.map(function(x){return card(x,[])}).join('')+'</div>'+NOTE;
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-kw2]');if(!b)return;q.value=b.getAttribute('data-kw2');sbox.classList.add('has');curTopic='';location.hash='#/s'});
@@ -1614,14 +1614,14 @@ function xLoad(){if(!C.sb)return Promise.resolve();var sb=C.sb;
 setInterval(function(){if(C.ready&&!document.hidden)C.sb.rpc('ping').then(function(){},function(){})},60000);
 
 /* 처음 화면 위쪽: 공지 띠 + 숫자 + 신입회원 + 바로가기 */
-function dash(){if(!C.ready)return '';
+function dash(go){go=go||'';if(!C.ready)return go;
   var mem=Object.keys(C.members).map(function(k){return C.members[k]});
   var newM=mem.filter(function(m){return m.joined_at&&weekAgo(m.joined_at)}).sort(function(a,b){return (b.joined_at||'').localeCompare(a.joined_at||'')});
   var wk=C.posts.filter(function(p){return weekAgo(p.created_at)}).length,wa=C.answers.filter(function(a){return weekAgo(a.created_at)}).length;
   var wait=QS.filter(function(x){return x.src==='app'&&x.kind==='ask'&&!x._a.length}).length;
   var n=(C.notices||[]).slice(0,2);
-  return (n.length?'<a class="xnb" href="#/notice"><em>공지</em><span>'+n.map(function(x){return '<b>'+esc(x.title)+'</b>'}).join('')+'</span><i>›</i></a>':'')+
-    '<div class="xst"><div><span>이번 주 새 글</span><b>'+wk+'</b></div><div><span>답 기다리는 질문</span><b'+(wait?' class="o"':'')+'>'+wait+'</b></div><div><span>이번 주 답</span><b>'+wa+'</b></div><div><span>회원</span><b>'+mem.length+'</b><small>이번 주 +'+newM.length+'</small></div></div>'+
+  return (n.length?'<a class="xnb" href="#/notice"><em>공지</em><span>'+n.map(function(x){return '<b>'+esc(x.title)+'</b>'}).join('')+'</span><i>›</i></a>':'')+go+
+    '<div class="xst"><div><span>이번 주 글</span><b>'+wk+'</b></div><div><span>답 기다림</span><b'+(wait?' class="o"':'')+'>'+wait+'</b></div><div><span>이번 주 답</span><b>'+wa+'</b></div><div><span>회원</span><b>'+mem.length+'</b>'+(newM.length?'<small>+'+newM.length+'</small>':'')+'</div></div>'+
     
     (newM.length?'<h2>새로 들어온 대표님</h2><div class="xnew">'+newM.slice(0,8).map(function(m){return '<a href="#/w">'+avatarHTML(m.look||defLook(m.uid))+'<b>'+esc(m.nick||'이름 없는 대표님')+'</b>'+tierB(m.uid)+'<small>'+ago(m.joined_at)+'</small></a>'}).join('')+'</div>':'');
 }
@@ -1805,8 +1805,7 @@ function tabSet(h){var tb=$('tabbar');if(!tb)return;tb.hidden=false;document.bod
   [].forEach.call(tb.querySelectorAll('[data-tb]'),function(a){a.classList.toggle('on',a.getAttribute('data-tb')===k)});var d=$('menuDot');if(d)d.hidden=!(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'}))}
 function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.status==='wait'}).length,it=function(href,em,t,sub,id){return (id?'<button type="button" id="'+id+'">':'<a href="'+href+'" data-close>')+'<span>'+em+'</span><b>'+t+(sub?'<small>'+sub+'</small>':'')+'</b>'+(id?'</button>':'</a>')};
   sheet('<div class="mnu"><h2 style="margin:0 0 4px">전체 메뉴</h2>'+
-    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제별')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+'</div>'+
-    '<div class="tps" style="margin-top:8px">'+D.topics.map(function(t){return '<a href="#/t/'+t.id+'" data-close>'+(EM[t.id]||'')+' '+esc(SHORT[t.id]||t.name)+'</a>'}).join('')+'</div>'+
+    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제 칩')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+'</div>'+
     '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/recs','👍','이 업체 추천해요','폐기물·사다리차 등')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/ymap','🗺️','영맵 체험','제안서 넣은 곳 기록')+'</div>'+
     '<h3>광장</h3><div class="mg">'+it('#/w','🏘️','드림빌더 광장','같이 있는 대표님')+it('#/shop','🛍️','상점','코인으로 옷·탈것 사기·펫 뽑기')+it('#/notice','📢','공지사항')+'</div>'+
     '<h3>나</h3><div class="mg">'+(C.ready?it('#/me','👤','내 정보'):'')+it('','🔗','링크 공유','단톡방에 보내기','mShare')+'</div></div>')}
