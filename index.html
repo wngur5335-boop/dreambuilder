@@ -400,6 +400,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .obd{display:flex;justify-content:center;gap:6px;margin:12px 0 10px}.obd i{width:7px;height:7px;border-radius:50%;background:var(--bl2);transition:width .2s}.obd i.on{width:18px;border-radius:4px;background:var(--b)}
 .obb{display:flex;gap:8px;padding:0 18px}.obb button{flex:1;padding:13px;border-radius:12px;font-weight:700;font-size:15px}.obb .k{flex:0 0 34%;background:var(--bl);color:var(--bd)}.obb .n{background:var(--b);color:#fff}
 .ob .obf{margin:10px 18px 0;font-size:12px;color:var(--t3);text-align:center}
+.a2hs{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 10px 10px 12px;background:#EEF6FF;border:1px solid #CFE3FB;border-radius:14px;font-size:13px;line-height:1.35}.a2hs[hidden]{display:none}.a2hs>i{font-style:normal;font-size:22px}.a2hs span{flex:1;min-width:0;color:#3A4A5E}.a2hs span b{display:block;color:#14243B;font-size:14px}.a2hs button{flex:0 0 auto;border:0;border-radius:10px;padding:8px 11px;background:#1E7BE6;color:#fff;font-weight:700;font-size:13px}.a2hs button.x{background:none;color:#8A97A8;padding:6px;font-size:15px}.a2st{margin:10px 0 0;padding-left:20px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -423,6 +424,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
     </div>
   </section>
 
+  <div class="a2hs" id="a2hs" hidden><i>📲</i><span id="a2hsT"><b>홈 화면에 드림빌더를 추가해 두세요</b>아이콘으로 열면 매번 같은 계정으로 바로 들어와요.</span><button type="button" id="a2hsGo">추가하기</button><button type="button" class="x" id="a2hsX" aria-label="닫기">✕</button></div>
   <div id="onWrap" style="margin-top:14px" hidden><button class="online" id="onBtn"><i></i><span id="onTxt"></span></button><div class="onlist" id="onList" hidden></div></div>
   <p class="hq" id="hq" hidden>현장에서 막혔나요?<br><span>다른 대표님들은</span> 이렇게 해요</p>
   <div class="search" id="searchWrap" hidden>
@@ -466,9 +468,9 @@ function keyMail(k){return 'k'+k.slice(0,8).toLowerCase()+'@dreambuilder.example
 (function(){var m=location.hash.match(/^#\/key\/([0-9A-Za-z-]+)/);if(!m)return;var k=keyNorm(m[1]);try{if(k)sessionStorage.setItem('db-pendkey',k);history.replaceState(null,'',location.pathname+location.search+'#/')}catch(e){}})();
 function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').toLowerCase()}
 (function(){
-var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
+var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222224900';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222225500';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -522,18 +524,25 @@ function cInit(){
     return (pk?keyIn(pk):Promise.resolve()).then(function(){return C.sb.auth.getSession()});
   }).then(function(r){
     if(r.data&&r.data.session)return r.data.session;
+    var mk=keyMine();if(mk)return keyIn(mk,true).then(function(){return C.sb.auth.getSession()}).then(function(r2){if(r2.data&&r2.data.session)return r2.data.session;return C.sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session})});
     return C.sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session});
   }).then(function(s){C.uid=s.user.id;C.token=s.access_token;return C.sb.rpc('join_app',{code:CODE})})
   .then(function(r){if(r.error){if(/banned/.test(r.error.message||'')){try{localStorage.removeItem(KEY)}catch(_){}setTimeout(function(){toast('운영진이 내보낸 계정이라 들어갈 수 없어요')},800)}throw r.error}C.sb.rpc('log_visit').then(function(){},function(){});return cLoad()})
-  .then(function(){startPresence();setTimeout(nameAsk,900)})
+  .then(function(){startPresence();setTimeout(nameAsk,900);setTimeout(keyAuto,4000);setTimeout(a2hsShow,2500)})
   .catch(function(e){console.warn('community',e);C.err=true});
 }
-function keyIn(k){return C.sb.auth.signInWithPassword({email:keyMail(k),password:k}).then(function(r){
-    setTimeout(function(){toast(r.error?'열쇠가 맞지 않아요. 원래 폰에서 가장 최근에 만든 열쇠인지 봐 주세요':'🔑 원래 쓰던 내 계정으로 들어왔어요')},1600)},function(){})}
+function keySave(k){try{if(k)localStorage.setItem('db-mykey',k);else localStorage.removeItem('db-mykey')}catch(_){}}
+function keyMine(){try{return keyNorm(localStorage.getItem('db-mykey'))}catch(_){return ''}}
+function keyIn(k,quiet){return C.sb.auth.signInWithPassword({email:keyMail(k),password:k}).then(function(r){if(!r.error)keySave(k);else if(quiet)keySave('');
+    if(!quiet||!r.error)setTimeout(function(){toast(r.error?'열쇠가 맞지 않아요. 원래 폰에서 가장 최근에 만든 열쇠인지 봐 주세요':quiet?'🔑 내 계정으로 다시 들어왔어요':'🔑 원래 쓰던 내 계정으로 들어왔어요')},1600)},function(){})}
+/* 열쇠가 없는 회원은 처음 한 번 조용히 만들어 이 브라우저에 둬요. 로그인이 풀려도 같은 계정으로 다시 들어오게 */
+function keyAuto(){if(!C.me||keyMine())return;C.sb.auth.getSession().then(function(r){var u=r.data&&r.data.session&&r.data.session.user;if(!u||/@dreambuilder\.example\.com$/.test(u.email||''))return;
+    return C.sb.rpc('make_login_key').then(function(x){var k=!x.error&&keyNorm(x.data);if(k)keySave(k)})}).catch(function(){})}
+function keyShow(k){var o=$('keyOut'),b=$('keyMk');if(!o)return;if(b){b.setAttribute('data-made','1');b.textContent='열쇠 새로 만들기'}
+  var url=location.href.split('#')[0].split('?')[0]+'#/key/'+k;o.innerHTML='<p class="keyc">'+keyFmt(k)+'</p><p class="cnt" style="margin:6px 0">다른 폰·브라우저에서 아래 링크를 열거나, 입장 화면의 열쇠 칸에 위 16자리를 넣으세요. <b>다른 사람에게 보내지 마세요.</b> 이 열쇠면 누구나 내 계정으로 들어와요.</p><button class="btn s" type="button" id="keyCopy" data-url="'+esc(url)+'">링크 복사하기</button>'}
 function keyMake(){var b=$('keyMk'),o=$('keyOut');if(!b||!C.ready)return;
   if(b.getAttribute('data-made')&&!confirm('새 열쇠를 만들면 전에 만든 열쇠는 못 써요. 만들까요?'))return;b.disabled=true;
-  C.sb.rpc('make_login_key').then(function(r){if(r.error)throw r.error;var k=keyNorm(r.data);if(!k)throw new Error('bad key');b.setAttribute('data-made','1');b.textContent='열쇠 새로 만들기';
-    var url=location.href.split('#')[0].split('?')[0]+'#/key/'+k;o.innerHTML='<p class="keyc">'+keyFmt(k)+'</p><p class="cnt" style="margin:6px 0">다른 폰·브라우저에서 아래 링크를 열거나, 입장 화면의 열쇠 칸에 위 16자리를 넣으세요. <b>다른 사람에게 보내지 마세요.</b> 이 열쇠면 누구나 내 계정으로 들어와요.</p><button class="btn s" type="button" id="keyCopy" data-url="'+esc(url)+'">링크 복사하기</button>'})
+  C.sb.rpc('make_login_key').then(function(r){if(r.error)throw r.error;var k=keyNorm(r.data);if(!k)throw new Error('bad key');keySave(k);keyShow(k)})
   .catch(function(e){var m=String(e&&(e.message||e.code)||'');o.innerHTML='<p class="cnt" style="color:#D33">'+(/make_login_key|function|PGRST202|42883/.test(m)?'열쇠 기능이 아직 서버에 안 열렸어요. 운영진이 열면 바로 쓸 수 있어요.':'열쇠를 만들지 못했어요. 잠시 뒤 다시 해 주세요.')+'</p>'}).finally(function(){b.disabled=false})}
 document.addEventListener('click',function(e){if(e.target.id==='keyMk'){keyMake();return}
   if(e.target.id==='keyCopy'){var u=e.target.getAttribute('data-url'),ok=function(){toast('열쇠 링크를 복사했어요. 내 다른 브라우저에서 열어 주세요')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){prompt('링크를 복사하세요',u)});else prompt('링크를 복사하세요',u)}});
@@ -548,6 +557,21 @@ function kickDo(uid,ban){var m=C.members[uid];if(!m)return;var nm=(m.nick||'이�
   C.sb.rpc('kick_member',{target:uid,ban_:!!ban}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast(ban?'방출했어요':'지웠어요');route()})
   .catch(function(e){var t=String(e&&(e.message||e.code)||'');toast(/kick_member|PGRST202|42883/.test(t)?'지우기 기능이 아직 서버에 안 열렸어요':/admin/.test(t)?'관리자는 지울 수 없어요':'지우지 못했어요. 잠시 뒤 다시 해 주세요')})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kick]');if(b&&C.ready&&isAdmin())kickDo(b.getAttribute('data-kick'),b.getAttribute('data-ban')==='1')});
+function a2hsStand(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+function a2hsShow(){var a=$('a2hs');if(!a)return;var x=0;try{x=+localStorage.getItem('db-a2hs-x')||0}catch(_){}
+  a.hidden=a2hsStand()||Date.now()-x<3*864e5||!/^#?\/?$/.test(location.hash.replace(/^#/,''))&&location.hash!=='#/';
+  if(/KAKAOTALK/i.test(navigator.userAgent||''))$('a2hsT').innerHTML='<b>카톡 안에서 열렸어요</b>크롬으로 열어 홈 화면에 추가하면 매번 같은 계정으로 들어와요.',$('a2hsGo').textContent='크롬으로 열기'}
+function a2hsHelp(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/i.test(ua),sam=/SamsungBrowser/i.test(ua),st=function(L){return '<ol class="a2st">'+L.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'};
+  sheet('<h2 style="margin:0 0 4px">📲 홈 화면에 추가하기</h2><p class="wsub">한 번만 해 두면 앱처럼 아이콘으로 열려요. 링크를 매번 새로 열지 않아도 되고, 같은 계정이 그대로 이어져요.</p>'+
+    (ios?st(['사파리로 열어 주세요 (카톡 안이면 오른쪽 아래 ⋯ › 다른 브라우저로 열기)','아래 가운데 <b>공유 버튼 ⬆️</b>을 눌러요','<b>홈 화면에 추가</b>를 누르고 오른쪽 위 <b>추가</b>'])
+    :sam?st(['아래 <b>☰ 메뉴</b>를 눌러요','<b>현재 페이지 추가</b> › <b>홈 화면</b>을 골라요','홈 화면에 생긴 드림빌더 아이콘으로 들어오세요'])
+    :st(['크롬으로 열어 주세요 (카톡 안이면 오른쪽 위 ⋮ › 다른 브라우저로 열기)','오른쪽 위 <b>⋮ 메뉴</b>를 눌러요','<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르고 <b>설치</b>','홈 화면에 생긴 드림빌더 아이콘으로 들어오세요']))+
+    '<p class="cnt" style="margin-top:10px">다른 브라우저에서 쓰던 계정이 있으면 그 브라우저의 <b>내 정보 › 🔑 내 계정 열쇠</b>로 옮겨 오세요.</p>')}
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.id)return;
+  if(t.id==='a2hsX'){try{localStorage.setItem('db-a2hs-x',String(Date.now()))}catch(_){}$('a2hs').hidden=true;return}
+  if(t.id==='a2hsGo'){if(/KAKAOTALK/i.test(navigator.userAgent||'')){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href.split('#')[0]);return}
+    if(window.DBDP){var d=window.DBDP;d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==='accepted'){$('a2hs').hidden=true;toast('홈 화면에 추가했어요')}}).finally(function(){window.DBDP=null});return}a2hsHelp()}});
+window.addEventListener('hashchange',function(){if($('a2hs')&&C.ready)a2hsShow()});
 function cLoad(){
   var sb=C.sb;
   return Promise.all([sb.from('members').select('uid,nick,is_admin,vip,look,title'),sb.from('posts').select('*').order('id'),sb.from('answers').select('*').order('id'),sb.from('likes').select('answer_id,uid'),sb.from('prices').select('*').order('id',{ascending:false})]).then(function(rs){
@@ -1221,7 +1245,7 @@ function renderMe(){
     '<p>남긴 질문·답 '+s.n+'개 · 받은 도움돼요 '+s.l+'개</p>'+
     '<form class="form" id="nickF"><label>이름 바꾸기 (처음엔 단톡방 카톡 이름 그대로)</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="단톡방 카톡 이름"><button class="btn s" type="submit">저장</button></form>'+
     '<ul class="lvls"><li>새싹 → 일꾼 → 고수 → 달인 순서로 올라가요.</li><li>질문·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점, 접속 30분마다 1점(하루 최대 2점)이에요. 8점 일꾼, 25점 고수, 60점 달인.</li><li>등급이 오르면 내 사무실이 커지고, 꾸미기 소품·상점 물건이 풀리고, 코인을 더 받아요(일꾼 +10% · 고수 +20% · 달인 +30% · VIP +50%).</li><li>내 코인 <b>'+myCoins()+'</b> · <a href="#/house/'+C.uid+'" style="color:var(--b)">내 사무실 가기 ›</a></li><li>VIP는 운영진이 정해요.</li></ul></div>'+
-    '<h2>🔑 내 계정 열쇠</h2><div class="me-box"><p>카톡에서 누른 링크나 다른 브라우저·새 폰으로 열면 새 회원으로 잡혀요. 여기서 열쇠를 만들어 그쪽에 넣으면 이 계정(이름·글·코인·사무실) 그대로 이어져요.</p><button class="btn s" type="button" id="keyMk">내 계정 열쇠 만들기</button><div id="keyOut"></div></div>'+
+    '<h2>🔑 내 계정 열쇠</h2><div class="me-box"><p>카톡에서 누른 링크나 다른 브라우저·새 폰으로 열면 새 회원으로 잡혀요. 여기서 열쇠를 만들어 그쪽에 넣으면 이 계정(이름·글·코인·사무실) 그대로 이어져요.</p><button class="btn s" type="button" id="keyMk">내 계정 열쇠 만들기</button><div id="keyOut"></div></div>'+(setTimeout(function(){var k=keyMine();if(k)keyShow(k)},0),'')+
     (isAdmin()?'<h2>관리자: 방문자</h2><div class="me-box" id="visitBox"><p>불러오는 중이에요…</p></div><h2>관리자: 광장 타임</h2><form class="form me-box" id="ptF"><label>매일 시작 시각</label><input type="time" name="t" value="'+ptCfg().t+'"><label>몇 분 동안</label><input type="number" name="m" min="10" max="240" value="'+ptCfg().m+'"><button class="btn s" type="submit">저장</button></form><h2>관리자: 회원 지우기·방출</h2><div class="me-box"><p class="cnt" style="margin:0 0 8px">새로 들어온 순이에요. <b>지우기</b>는 기록만 없애고(내 중복 캐릭터 정리용), <b>방출</b>은 지우고 그 계정이 다시 못 들어오게 막아요.</p><div class="list" id="kickL">'+kickRows()+'</div></div><h2>관리자: VIP 정하기</h2><div class="list">'+list.map(function(m){return '<div class="qc" style="display:flex;align-items:center;gap:10px">'+av(m.nick)+'<b style="flex:1;margin:0">'+esc(m.nick)+'</b><button class="btn s" style="flex:0 0 auto;padding:8px 12px" data-vip="'+m.uid+'" data-on="'+(m.vip?0:1)+'">'+(m.vip?'VIP 빼기':'VIP 주기')+'</button></div>'}).join('')+'</div>':'');
 }
 
