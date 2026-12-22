@@ -538,7 +538,7 @@ window.DBWorld3D=function(THREE,o){
     if(markT>0){markT-=dt*1.6;mark.material.opacity=Math.max(0,markT)*.8;mark.scale.setScalar(1+(1-markT)*.8);any=true}
     var tl=(view==='near'&&meA)?tmp.set(meA.g.position.x,0,meA.g.position.z):tmp.set(0,0,meA&&meA.g.position.z>H?6:0);look.lerp(tl,Math.min(1,dt*(view==='near'?3:2)));
     if(view==='fp'&&meA){var mp=meA.g.position;meA.g.visible=true;if(meMoving&&clock-fLast>1.2){var dfy=((meA.g.rotation.y-fYaw+Math.PI*3)%(Math.PI*2))-Math.PI;fYaw+=dfy*Math.min(1,dt*3);any=true}
-      var bk=meA.riding&&PV(meA.vk)?4.6:meA.riding&&meA.vk>=2?3.6:2.7;cam.position.set(mp.x-Math.sin(fYaw)*bk,1.35+mp.y+(bk-2.7)*.45,mp.z-Math.cos(fYaw)*bk);fLook.set(mp.x+Math.sin(fYaw)*7,.9+mp.y*.7,mp.z+Math.cos(fYaw)*7);cam.lookAt(fLook)}
+      var bk=meA.riding&&PV(meA.vk)?4.6:meA.riding&&meA.vk>=2?3.6:2.7;var bf=bk/.9;cam.position.set(mp.x-Math.sin(fYaw)*bf,1.35+mp.y+(bk-2.7)*.45,mp.z-Math.cos(fYaw)*bf);fLook.set(mp.x+Math.sin(fYaw)*7,.9+mp.y*.7,mp.z+Math.cos(fYaw)*7);cam.lookAt(fLook)}
     else{dir.copy(base).applyAxisAngle(UP,yaw);cam.position.copy(look).addScaledVector(dir,dist*(view==='near'?nZoom/SF:zoom));cam.lookAt(look)}
     renderer.render(scene,cam);
     var rw=cw,rh=ch,LB=[];Object.keys(A).forEach(function(k){var a=A[k];tmp.copy(a.g.position);tmp.y+=1.45;tmp.project(cam);if(!a.lw){a.lw=Math.max(a.lb.querySelector('.nm').offsetWidth,a.lb.querySelector('.tt').offsetWidth)||60;a.lh=(a.lb.querySelector('.nm').offsetHeight+a.lb.querySelector('.tt').offsetHeight)||30}var hid=tmp.z>1||(view==='fp'&&a.me);a.lb.style.visibility=hid?'hidden':'';if(hid)return;LB.push({a:a,x:(tmp.x+1)/2*rw,y:(1-tmp.y)/2*rh,z:tmp.z})});

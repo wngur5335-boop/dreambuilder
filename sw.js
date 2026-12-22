@@ -1,5 +1,5 @@
 /* 화면 파일은 저장해 두고, 노하우(data.js)와 첫 화면은 항상 새로 받아요(인터넷 없을 때만 저장본) */
-var C='dreambuilder-v93';
+var C='dreambuilder-v94';
 var SHELL=['./','index.html','data.enc.js','hero.jpg','icon-192.png','manifest.webmanifest'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
