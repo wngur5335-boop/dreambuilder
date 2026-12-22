@@ -152,7 +152,7 @@ window.DBWorld3D=function(THREE,o){
     EVT=new THREE.CanvasTexture(cv);EVT.colorSpace=THREE.SRGBColorSpace;return fresh?evTex(1):EVT}
   // 전기차 충전기: 전기 밴 가진 대표 사무실 앞
   var EVS={},evKeep={};
-  function charger(g,o2){var c=new THREE.Group(),t=o2.tier,sx=t===0?1.25:-1.22,sz=1.25;c.position.set(sx,0,sz);c.rotation.y=sx>0?-.5:.5;g.add(c);
+  function charger(g,o2){var c=new THREE.Group(),t=o2.tier,sx=t===0?1.25:-1.22,sz=1.25;c.position.set(sx,0,sz);c.rotation.y=sx>0?-.5:.5;c.scale.setScalar(1.35);g.add(c);
     var wh=M('#F4F7FB'),bl=M('#1E7BE6'),dk=M('#25303D');
     c.add(mesh(new THREE.BoxGeometry(.7,.04,.55),M('#2BB673'),0,.1,.1,2));
     var pd=mesh(new THREE.BoxGeometry(.34,.05,.24),M('#FFFFFF'),0,.13,.16,0);c.add(pd);
@@ -162,7 +162,7 @@ window.DBWorld3D=function(THREE,o){
     var bolt=mesh(new THREE.PlaneGeometry(.2,.2),new THREE.MeshBasicMaterial({map:evTex(1),transparent:true}),0,.66,.132,0);c.add(bolt);
     var hol=mesh(new THREE.BoxGeometry(.1,.12,.08),dk,.2,.62,.02,0);c.add(hol);var coil=mesh(new THREE.TorusGeometry(.13,.025,6,14),dk,.22,.42,.05,0);coil.rotation.y=Math.PI/2;c.add(coil);
     EVS[o2.id]={g:g,c:c,scr:scr,coil:coil,cab:null,lab:null,pct:-1,on:false,t:0};}
-  var evAcc=0;function evTick(dt){evAcc+=dt;var any=false;for(var id in EVS){var e=EVS[id];e.scr.material.emissiveIntensity=e.on?.55+Math.sin(clock*5)*.35:.3;}
+  var evAcc=0,evLast=0;function evTick(dt){var nw=performance.now()/1000;evAcc+=Math.min(5,nw-(evLast||nw));evLast=nw;var any=false;for(var id in EVS){var e=EVS[id];e.scr.material.emissiveIntensity=e.on?.55+Math.sin(clock*5)*.35:.3;}
     if(evAcc<.5)return any;var step=evAcc;evAcc=0;
     for(var id2 in EVS){var e2=EVS[id2],a=A[id2],cp=new THREE.Vector3();e2.c.getWorldPosition(cp);
       var near=a&&a.vk===6&&a.riding&&a.veh&&a.t.distanceTo(a.g.position)<.05&&Math.hypot(a.g.position.x-cp.x,a.g.position.z-cp.z)<5.2;
