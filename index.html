@@ -172,7 +172,8 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
 .info p{margin:0 0 10px}
 .info b{color:var(--t)}
 .install{display:none;margin-top:14px;width:100%;padding:13px;border-radius:12px;background:var(--b);color:#fff;font-weight:700}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14243B;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14243B;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:45}
+.szerr{display:block;color:#C0392B;font-size:13px;font-weight:600;margin:6px 2px 0;line-height:1.4}.form input.bad{border-color:#C0392B;background:#FFF5F4}
 .toast.on{opacity:1}
 .gate{margin:18px 0 8px;border:1px solid var(--line);border-radius:18px;padding:18px 16px;background:#fff}
 .gate b{display:block;font-size:17px;margin-bottom:4px}
@@ -376,7 +377,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222092000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222175000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -1159,16 +1160,23 @@ function szForm(id){var x=SZ.L.filter(function(y){return y.id===id})[0]||{kind:'
   sheet('<h2 style="margin:0 0 6px">🏡 우리 가게 사이트 '+(x.id?'고치기':'올리기')+'</h2><p class="wsub">올리면 관리자가 확인한 뒤에 다른 대표님께 보여요.'+(x.id?' 고치면 다시 확인을 받아요.':'')+'</p><form class="form" id="szF">'+(x.id?'<input type="hidden" name="id" value="'+x.id+'">':'')+
     '<label>종류</label><div class="bzchk">'+Object.keys(SK).map(function(k){return '<label><input type="radio" name="kind" value="'+k+'"'+(x.kind===k?' checked':'')+'> '+SK[k]+'</label>'}).join('')+'</div>'+
     '<label>가게 이름</label><input name="name" maxlength="40" required value="'+esc(x.name||'')+'">'+
-    '<label>사이트 주소 (https로 시작)</label><input name="url" maxlength="200" required placeholder="https://" value="'+esc(x.url||'')+'">'+
+    '<label>사이트 주소</label><input name="url" maxlength="200" required inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="예: mypension.com, smartstore.naver.com/가게" value="'+esc(x.url||'')+'"><small class="szerr" id="szUrlErr" hidden></small>'+
     '<label>지역</label><input name="region" maxlength="30" placeholder="예: 가평, 온라인" value="'+esc(x.region||'')+'">'+
     '<label>한 줄 소개</label><textarea name="intro" maxlength="200" placeholder="예: 계곡 옆 독채 펜션, 반려견 동반 가능">'+esc(x.intro||'')+'</textarea>'+
     '<label>드림빌더 회원 혜택 (선택)</label><input name="perk" maxlength="60" placeholder="예: 회원 10% 할인" value="'+esc(x.perk||'')+'">'+
     '<button class="btn p" type="submit" style="margin-top:12px">'+(x.id?'고쳐서 다시 확인받기':'올리기')+'</button></form>')}
-function szSave(f){var E=f.elements,id=E.id?+E.id.value:0,url=E.url.value.trim(),name=E.name.value.trim();if(!name){toast('가게 이름을 적어 주세요');return}if(!bzLink(url)){toast('주소는 https로 시작해야 해요');return}
+/* 사이트 주소: https:// 없이 적거나 대문자·http로 적어도 https://로 고쳐 받음. 틀리면 '' */
+function szUrl(u){u=(u||'').replace(/\s+/g,'');var m=u.match(/^https?(?::\/*|\/\/+)(.*)$/i);if(m)u=m[1];u=u.replace(/^\/+/,'');
+  if(!/^[a-z0-9가-힣-]+(\.[a-z0-9가-힣-]+)*\.[a-z가-힣]{2,}(:\d{1,5})?([\/?#][^\s"'<>]*)?$/i.test(u))return '';u='https://'+u.replace(/^[^\/?#]+/,function(h){return h.toLowerCase()});return u.length<=200&&bzLink(u)?u:''}
+function szUrlErr(f,msg){var e=$('szUrlErr'),i=f.elements.url;if(!e)return;e.textContent=msg||'';e.hidden=!msg;i.classList.toggle('bad',!!msg);if(msg){i.focus();i.scrollIntoView({block:'center',behavior:'smooth'})}}
+document.addEventListener('input',function(e){if(e.target.name==='url'&&e.target.form&&e.target.form.id==='szF')szUrlErr(e.target.form,'')});
+function szSave(f){var E=f.elements,id=E.id?+E.id.value:0,raw=E.url.value.trim(),url=szUrl(raw),name=E.name.value.trim();if(!name){toast('가게 이름을 적어 주세요');return}
+  if(!url){szUrlErr(f,raw?'"'+raw.slice(0,40)+'"는 사이트 주소가 아니에요. 가게 사이트 주소를 그대로 붙여 넣어 주세요. 예: mypension.com, smartstore.naver.com/가게이름':'사이트 주소를 적어 주세요');return}
+  szUrlErr(f,'');E.url.value=url;
   var row={kind:(f.querySelector('input[name=kind]:checked')||{}).value||'etc',name:name,url:url,region:E.region.value.trim()||null,intro:E.intro.value.trim()||null,perk:E.perk.value.trim()||null};busy(f,true);
   askNick().then(function(ok){if(!ok)return 0;row.status='wait';var q=id?C.sb.from('sites').update(row).eq('id',id):C.sb.from('sites').insert(Object.assign({uid:C.uid},row));return q.then(function(r){if(r.error)throw r.error;return 1})})
     .then(function(done){if(!done)return;return szLoad().then(function(){closeSheet();toast(isAdmin()?'올렸어요. 위 목록에서 바로 승인할 수 있어요':'올렸어요. 관리자가 확인하면 공개돼요');renderSites()})})
-    .catch(function(e){toast(/5곳/.test((e&&e.message)||'')?'한 사람당 5곳까지 올릴 수 있어요':'올리지 못했어요')}).finally(function(){busy(f,false)})}
+    .catch(function(e){var m=(e&&e.message)||'';console.warn('sites',e);toast(/5곳/.test(m)?'한 사람당 5곳까지 올릴 수 있어요':/url|check/i.test(m)?'주소 모양이 맞지 않아요. 다시 봐 주세요':'올리지 못했어요. 인터넷 연결을 보고 다시 눌러 주세요')}).finally(function(){busy(f,false)})}
 function szReview(id,ok){var note=null;if(!ok){note=prompt('보류 이유 (올린 대표님께만 보여요)','');if(note===null)return}
   C.sb.rpc('site_review',{p_id:id,p_ok:ok,p_note:note||null}).then(function(r){if(r.error)throw r.error;return szLoad()}).then(function(){toast(ok?'승인했어요. 이제 회원 모두에게 보여요':'보류했어요');renderSites()}).catch(function(){toast('처리하지 못했어요')})}
 function szAdminPing(){if(!C.ready||!isAdmin())return;szLoad().then(function(){var n=SZ.L.filter(function(x){return x.status==='wait'}).length;var b=$('szBadge');if(b){b.hidden=!n;b.textContent='승인 대기 '+n}var md=$('menuDot');if(md)md.hidden=!n;if(n&&!sessionStorage.getItem('db-szping')){sessionStorage.setItem('db-szping','1');toast('🏡 회원 가게 '+n+'곳이 승인을 기다려요')}})}
