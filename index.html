@@ -326,7 +326,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .rpc{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:9px 11px;background:#fff;color:var(--t);text-align:left}
 .rpc.me{border-color:#9CC3F2;background:#F6FAFF}
 .rpc .rav{flex:0 0 60px;height:66px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,#EAF3FF,#fff 85%);border-radius:14px;overflow:hidden}
-.rpc .rav img.av3{width:68px;height:68px;margin-bottom:-3px}.rpc .rav svg{width:44px;height:52px;margin-bottom:4px}
+.rpc .rav img.av3{width:68px;height:68px;margin-bottom:-3px}.rpc .rav .av3w{display:block;line-height:0;margin-bottom:5px}.rpc .rav svg{width:46px!important;height:54px!important}
 .rpc .rin{flex:1;min-width:0}
 .rpc .rin,.rpc .rnm,.rpc .rsb,.rpc .rbd,.rpc .tbar{display:block}
 .rpc .rnm{font-weight:800;font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -348,7 +348,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .rphero>div{border-radius:16px;background:radial-gradient(circle at 50% 42%,#fff,#E6F0DC 78%);text-align:center;padding:6px 4px 8px;min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .rphero>div.ch{background:radial-gradient(circle at 50% 42%,#fff,#E1ECFF 78%)}
 .rphero img.av3,.rphero .of img{width:150px;height:150px;max-width:100%;object-fit:contain;display:block}
-.rphero .ch svg{width:96px;height:113px;margin-bottom:12px}
+.rphero .ch .av3w{display:block;line-height:0;margin-bottom:12px}.rphero .ch svg{width:100px!important;height:118px!important}
 .rphero .of i{font-style:normal;font-size:84px;line-height:150px}
 .rphero small{display:block;font-size:12px;font-weight:800;color:var(--t2);margin-top:2px}
 .rpgear{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
@@ -1803,10 +1803,11 @@ function rpAct(u){var ps=C.posts.filter(function(p){return p.uid===u}),as=C.answ
   var mins=(C.mins||{})[u]||0,hrs=Math.floor(mins/60);
   return {ps:ps,as:as,l:lk.length,hrs:hrs,p:ps.length+as.length+lk.length*2+hrs,mon:mon,last:last}}
 function rpRow(u){var m=C.members[u]||{},A=rpAct(u),t=tierOf(A.p);return {u:u,m:m,A:A,t:t,nm:nick(u),reg:regionOf(u),bd:boardOf(u),j:m.joined_at||m.created_at||''}}
+function rpBdg(u){var m=C.members[u]||{};return tierB(u)+(m.is_admin?' <em class="tb" style="background:#14243B">관리자</em>':'')}
 function rpOn(u){return ON.ids.indexOf(u)>-1}
 function rpCard(r){var t=r.t,A=r.A,nx=t<4?OFFP[t+1]:0,pct=t<4?Math.round((A.p-OFFP[t])/(nx-OFFP[t])*100):100,me=r.u===meId();
   return '<a class="rpc'+(me?' me':'')+'" href="#/rep/'+encodeURIComponent(r.u)+'"><span class="rav">'+avatarHTML(rpLook(r.u))+'</span>'+
-    '<span class="rin"><span class="rnm">'+(rpOn(r.u)?'<i class="rpo" title="광장에 있어요"></i>':'')+esc(me?r.nm+' (나)':r.nm)+' '+badges(r.u)+'</span>'+
+    '<span class="rin"><span class="rnm">'+(rpOn(r.u)?'<i class="rpo" title="광장에 있어요"></i>':'')+esc(me?r.nm+' (나)':r.nm)+' '+rpBdg(r.u)+'</span>'+
     '<span class="rsb">'+(REGBY[r.reg]&&r.reg!=='etc'?'📍 '+esc(REGBY[r.reg][1])+' · ':'')+'글 '+A.ps.length+' · 답 '+A.as.length+' · 도움돼요 '+A.l+' · 접속 '+A.hrs+'시간</span>'+
     (r.bd?'<span class="rbd">🪧 '+esc(r.bd)+'</span>':'')+'<span class="tbar"><i style="width:'+Math.max(4,pct)+'%"></i></span></span>'+
     '<span class="rof"><i>'+['🏚️','🏠','🏪','🏢','🏙️'][t]+'</i>'+OFFN[t]+'<b>'+A.p+'점</b></span></a>'}
@@ -1836,7 +1837,7 @@ function renderRep(u){var back='<a class="back" href="#/reps">‹ 대표님들</
   var acts=A.ps.map(function(p){return {t:p.created_at||'',h:'<a class="frow" href="#/q/p'+p.id+'"><span><b>'+(p.kind==='tip'?'✍️ ':'❓ ')+esc(p.title)+'</b><small>'+(p.kind==='tip'?'글':'질문')+' · '+(p.created_at?ago(p.created_at):'')+'</small></span><em>›</em></a>'}}).concat(A.as.map(function(a){var x=find(a.target);return x?{t:a.created_at||'',h:'<a class="frow" href="#/q/'+esc(x.id)+'"><span><b>💬 '+esc(x.q)+'</b><small>답 · '+(a.created_at?ago(a.created_at)+' · ':'')+esc(String(a.body||'').slice(0,40))+'</small></span><em>›</em></a>'}:null}).filter(Boolean)).sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0}).slice(0,8);
   vForm.innerHTML=back+
     '<div class="rphero"><div class="ch">'+avatarHTML(lk)+'<small>캐릭터</small></div><div class="of"><span data-offk="'+esc(okey)+'"><i>'+['🏚️','🏠','🏪','🏢','🏙️'][t]+'</i></span><small>'+OFFN[t]+'</small></div></div>'+
-    '<h2 style="margin:6px 0 2px">'+(rpOn(u)?'<i class="rpo"></i>':'')+esc(r.nm)+(me?' (나)':'')+'</h2><div class="bdg">'+badges(u)+(tt?' <span class="tt2">'+esc(tt)+'</span>':'')+'</div>'+
+    '<h2 style="margin:6px 0 2px">'+(rpOn(u)?'<i class="rpo"></i>':'')+esc(r.nm)+(me?' (나)':'')+'</h2><div>'+rpBdg(u)+(tt?' <span class="tt2">'+esc(tt)+'</span>':'')+'</div>'+
     '<p class="wsub">'+(REGBY[r.reg]&&r.reg!=='etc'?'📍 '+esc(REGBY[r.reg][1])+' · ':'')+(days?'가입 '+days+'일째':'')+(rpOn(u)?' · 지금 광장에 있어요':A.last?' · 마지막 글·답 '+ago(A.last):'')+'</p>'+
     (r.bd?'<div class="bdview">🪧 '+esc(r.bd)+'</div>':(me?'<p class="wsub">입간판이 비어 있어요. 광장에서 내 사무실을 누르면 한마디를 세울 수 있어요.</p>':''))+
     rpGear(lk)+
