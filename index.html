@@ -374,7 +374,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222082000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222083500';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -560,7 +560,11 @@ function renderDefForm(){TIPF=[];
     '<label>이렇게 피하세요 (선택)</label><textarea name="avoid" maxlength="400" placeholder="다음엔 어떻게 하면 안 생길지"></textarea>'+
     '<label>사진 (3장까지)</label><input type="file" name="ph" accept="image/*" multiple><div class="thumbs" id="tipThumbs"></div>'+
     '<p class="cnt" style="margin:0">직접 찍은 사진만 올려 주세요. 고객사 이름, 간판, 사람 얼굴은 피해 주세요.</p>'+
-    '<button class="btn p" type="submit">사례 올리기</button></form>'}
+    '<button class="btn p" type="submit">사례 올리기</button></form>';dfPrefill()}
+function dfPrefill(){var u;try{u=new URLSearchParams(location.search)}catch(e){return}if(!u.has('dft'))return;var f=$('dfF');if(!f)return;var E=f.elements,set=function(n,k){if(u.get(k))E[n].value=u.get(k).slice(0,700)};
+  set('title','dft');set('prod','dfp');set('what','dfw');set('how','dfh');set('avoid','dfa');set('recm','dfm');
+  [['site','dfs'],['rec','dfr']].forEach(function(o){var v=u.get(o[1]);if(!v)return;var x=[].filter.call(f.querySelectorAll('input[name='+o[0]+']'),function(i){return i.value===v})[0];if(x)x.checked=true});
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}toast('초안을 채워 뒀어요. 사진만 고르고 올리면 돼요')}
 function dfSave(f){var E=f.elements,v=function(n){return (E[n]&&E[n].value||'').trim()},rv=function(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:''};
   var ti=v('title'),what=v('what');if(ti.length<2){toast('제목을 적어 주세요');return}if(what.length<5){toast('무슨 일이 있었는지 조금 더 적어 주세요');return}
   var rec=rv('rec')||'아직 모름',recm=v('recm'),parts=['■ 무슨 일이 있었나',what];if(v('how'))parts.push('■ 어떻게 썼나',v('how'));parts.push('■ 복구',rec+(recm?'\n'+recm:''));if(v('avoid'))parts.push('■ 이렇게 피하세요',v('avoid'));
