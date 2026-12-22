@@ -51,6 +51,7 @@ header.top{position:sticky;top:0;z-index:6;background:rgba(255,255,255,.96);back
 .kw{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
 .kw button{padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--t2);background:#fff}
 .kw button:active{background:var(--bl)}
+.kw button.on{background:var(--b);color:#fff;border-color:var(--b)}
 h2{font-size:18px;margin:24px 2px 10px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
 h2 small{font-size:13px;color:var(--t3);font-weight:600}
 /* 주제 타일 */
@@ -90,7 +91,7 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
 .onlist span{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:8px;background:var(--bl);color:var(--bd);font-weight:600}
 .stars{color:#F5A623;letter-spacing:1px;font-size:15px}.stars i{color:#D5DCE5;font-style:normal}.rvsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.rvs{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}.rvs.on{border-color:var(--b);box-shadow:0 0 0 2px rgba(30,123,230,.15)}.rvs b{display:block;font-size:14.5px}.rvs span{display:block;font-size:12px;color:var(--t2)}
 .rvline{display:block;margin-top:2px}.rvline em,.rvinfo em{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--bl);color:var(--bd);margin-left:4px}.rvline em.ok,.rvinfo em.ok{background:#E8F8EE;color:#0B7A3E}
-.dfst{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#EEF1F5;color:#5B6B82;margin-left:4px}.dfst.bad{background:#FDECEC;color:#C0392B}.dfst.mid{background:#FFF3E3;color:#B5620B}.dfst.ok{background:#E8F8EE;color:#0B7A3E}.dfst.sf{background:var(--bl);color:var(--bd)}.dfsec{margin-top:12px}.dfsec h3{font-size:13.5px;color:var(--t2);margin:0 0 4px;font-weight:800}.dfsec p{margin:0;white-space:pre-wrap;line-height:1.6;font-size:15.5px}.dfsec.av p{background:var(--bl);border-radius:12px;padding:10px 12px}.dfcause{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;color:var(--t2)}.dfcause b{color:var(--t)}.dfc img.dfim{width:84px;height:84px;flex:none;border-radius:10px;object-fit:cover;background:var(--bl)}.dfc .rvn{font-size:26px}
+.dfst{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#EEF1F5;color:#5B6B82;margin-left:4px}.dfst.bad{background:#FDECEC;color:#C0392B}.dfst.mid{background:#FFF3E3;color:#B5620B}.dfst.ok{background:#E8F8EE;color:#0B7A3E}.dfst.sf{background:var(--bl);color:var(--bd)}.dfsec{margin-top:12px}.dfsec h3{font-size:13.5px;color:var(--t2);margin:0 0 4px;font-weight:800}.dfsec p{margin:0;white-space:pre-wrap;line-height:1.6;font-size:15.5px}.dfsec.dfbx p{background:var(--bl);border-radius:12px;padding:10px 12px}.dfcause{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;color:var(--t2)}.dfcause b{color:var(--t)}.dfc img.dfim{width:84px;height:84px;flex:none;border-radius:10px;object-fit:cover;background:var(--bl)}.dfc .rvn{font-size:26px}
 .rvinfo{display:flex;align-items:center;gap:4px;margin-top:8px}.rvinfo .stars{font-size:20px}.rvinfo b{font-size:16px;margin-right:4px}.plk{margin-top:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--t2)}.plk.on{background:#EAF3FF;border-color:var(--b);color:var(--b)}
 .rvstar{display:flex;gap:4px}.rvstar input{display:none}.rvstar span{font-size:30px;color:#D5DCE5;cursor:pointer}.rvstar label:has(input:checked) span,.rvstar label:has(~ label input:checked) span{color:#F5A623}
 .bpics{display:flex;flex-direction:column;gap:8px;margin-top:10px}.bpics img{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:#F3F5F8;display:block}
@@ -374,7 +375,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222083500';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222084500';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -584,9 +585,9 @@ function renderDefDet(x){var a=x._a,o=dfParse(dfBodyOf(x)),r=dfRec(o),rm=String(
     '<div class="rvline" style="margin-top:8px">'+(x.site?'<em class="dfst sf" style="margin-left:0">'+esc(x.site)+'</em>':'')+dfRecTag(r)+'</div>'+
     ((x.products||[]).length?'<div class="dfcause">원인으로 본 것 <b>'+esc(x.products.join(' · '))+'</b></div>':'')+
     bigPics(x.photos)+
-    sec('무슨 일이 있었나','무슨 일이 있었나','av')+sec('어떻게 썼나','어떻게 썼나')+
-    (r||rm?'<div class="dfsec"><h3>복구</h3><p>'+esc([r,rm].filter(Boolean).join('\n'))+'</p></div>':'')+sec('이렇게 피하세요','이렇게 피하세요','av')+
-    (!Object.keys(o).length&&dfBodyOf(x)?'<div class="dfsec av"><p>'+esc(dfBodyOf(x))+'</p></div>':'')+
+    sec('무슨 일이 있었나','무슨 일이 있었나','dfbx')+sec('어떻게 썼나','어떻게 썼나')+
+    (r||rm?'<div class="dfsec"><h3>복구</h3><p>'+esc([r,rm].filter(Boolean).join('\n'))+'</p></div>':'')+sec('이렇게 피하세요','이렇게 피하세요','dfbx')+
+    (!Object.keys(o).length&&dfBodyOf(x)?'<div class="dfsec dfbx"><p>'+esc(dfBodyOf(x))+'</p></div>':'')+
     '<button class="plk'+(C.plikes&&(C.plikes[x.pid]||[]).indexOf(C.uid)>-1?' on':'')+'" data-plike="'+x.pid+'">👍 도움돼요 '+plCount(x)+'</button>'+
     '<div class="chat"><p class="lbl">💬 댓글 '+Math.max(0,a.length-1)+'개</p>'+(a.length>1?a.slice(1).map(function(y){return bubble(y)}).join(''):'<p class="lbl">아직 댓글이 없어요. 비슷한 일을 겪으셨다면 남겨 주세요.</p>')+'</div>'+composer(x)+
     '<div class="btns"><button class="btn p" data-share="'+esc(x.id)+'">이 사례 공유</button><a class="btn s" href="#/defects">하자 사례 더 보기</a></div>'+
@@ -726,7 +727,7 @@ function composer(x){
   if(!C.on)return '<div class="compose"><p class="hint" style="margin:0;text-align:center">내 방법을 답으로 남기는 기능은 곧 열려요. 지금은 단톡방에 남겨 주세요.</p></div>';
   if(!C.ready)return '<div class="compose"><p class="hint" style="margin:0;text-align:center">'+(C.err?'답 남기기를 지금 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.':'불러오는 중이에요…')+'</p></div>';
   var cm=x.kind==='tip',df=x.topic==='defect';
-  return '<form class="compose" data-ans="'+esc(x.id)+'"><div class="row"><textarea name="t" rows="1" maxlength="2000" placeholder="'+(cm?(df?'비슷한 일을 겪으셨거나 복구 방법을 아시면 남겨 주세요':C.me&&C.me.nick?'써 보신 후기나 의견을 댓글로 남겨요':'댓글 남기기 (처음엔 이름을 정해요)'):(C.me&&C.me.nick?'저는 이렇게 해요…':'내 방법 남기기 (처음엔 이름을 정해요)'))+'"></textarea><button type="submit">'+(cm?'댓글 달기':'남기기')+'</button></div><p class="hint">'+(C.me&&C.me.nick?esc(C.me.nick)+' 이름으로 남겨요 · 내 '+(cm?'댓글':'답')+'은 내가 지울 수 있어요':'남길 때 상호나 이름을 한 번만 정해요')+'</p></form>';
+  return '<form class="compose" data-ans="'+esc(x.id)+'"><div class="row"><textarea name="t" rows="1" maxlength="2000" placeholder="'+(cm?(df?'비슷한 일이나 복구 방법을 남겨요':C.me&&C.me.nick?'써 보신 후기나 의견을 댓글로 남겨요':'댓글 남기기 (처음엔 이름을 정해요)'):(C.me&&C.me.nick?'저는 이렇게 해요…':'내 방법 남기기 (처음엔 이름을 정해요)'))+'"></textarea><button type="submit">'+(cm?'댓글 달기':'남기기')+'</button></div><p class="hint">'+(C.me&&C.me.nick?esc(C.me.nick)+' 이름으로 남겨요 · 내 '+(cm?'댓글':'답')+'은 내가 지울 수 있어요':'남길 때 상호나 이름을 한 번만 정해요')+'</p></form>';
 }
 var PK={office:'🏢 사무실',toilet:'🚽 화장실·상가',medical:'🏥 병원',shop:'🍽️ 식당·학원·카페',first:'🧽 초도·입주'};var curPK='';
 function renderPrice(){
