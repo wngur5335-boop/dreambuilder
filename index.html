@@ -279,6 +279,7 @@ body.wfull .sheet{z-index:41}body.wfull .shade{z-index:40}body.wfull .toast{z-in
 .offs .off i{font-style:normal;font-size:20px;display:block}.offs .off small{display:block;font-size:9px;color:var(--t2)}.offs .off.mine{border-color:#F2C94C;box-shadow:0 0 0 2px #F7E3A1}.offs .off.te{opacity:.55;border-style:dashed}
 .bld.pond{background:#DFF0FD;border-color:#8CC4F0}
 .tbar{height:10px;border-radius:6px;background:var(--bl);overflow:hidden;margin:6px 0 2px}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#7FB6F2,var(--b));border-radius:6px}
+.olad{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.ols{flex:0 0 31%;min-width:92px;scroll-snap-align:start;background:#F3F6FA;border:2px solid transparent;border-radius:12px;padding:6px 4px 7px;text-align:center;position:relative}.ols b{display:block;font-size:12px;line-height:1.25}.ols small{display:block;font-size:10.5px;color:var(--t3);line-height:1.3}.ols.now{background:var(--bl);border-color:var(--b)}.ols.now small{color:var(--bd);font-weight:700}.ols.done small{color:#2E8B57}.olp{display:flex;align-items:center;justify-content:center;height:64px;position:relative}.olp img{max-width:100%;max-height:64px}.olp i{font-style:normal;font-size:34px}.ols.lock .olp img,.ols.lock .olp i{filter:grayscale(1) brightness(1.05);opacity:.45}.olp em{position:absolute;font-style:normal;font-size:22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}.ols.lock b{color:var(--t3)}.ols .oln{color:#C2410C;font-weight:700}.olb{display:block;height:5px;border-radius:4px;background:#E2E8F0;overflow:hidden;margin:4px 6px 0}.olb i{display:block;height:100%;background:#94A3B8}
 .tsteps{display:flex;gap:4px;margin-top:6px}.tsteps span{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--t3);background:#F3F6FA;border-radius:8px;padding:5px 2px;line-height:1.25}.tsteps span.on{background:var(--bl);color:var(--bd)}.tsteps small{display:block;font-weight:500;font-size:10px}
 .petpop{animation:petpop .7s ease-out}@keyframes petpop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.2)}100%{transform:scale(1)}}.stk{display:flex;gap:6px;margin-top:8px}.stk button{flex:1;border-radius:10px;padding:8px 0;font-weight:700;background:var(--bl);color:var(--bd)}.stk button.on{background:var(--b);color:#fff}.offpic{display:none;margin:8px 0;border-radius:14px;background:radial-gradient(circle at 50% 45%,#FFFFFF,#EAF2E2 75%);text-align:center}.offpic.ok{display:block}.offpic img{width:200px;height:200px}.wxchip{position:absolute;right:8px;bottom:8px;z-index:3;background:rgba(255,255,255,.86);border-radius:12px;padding:3px 9px;font-size:12px;font-weight:800;color:#14243B;pointer-events:none}.bdview{margin:10px 0 4px;padding:10px 12px;border-radius:10px;background:#E9CFA6;border:2px solid #9C6A47;color:#3A2416;font-weight:800}.fishbox{text-align:center;margin-top:8px}.fwater{height:110px;border-radius:14px;background:linear-gradient(#8CCBF5,#3F98E0);position:relative;overflow:hidden}
 .ffloat{position:absolute;left:50%;top:45%;font-size:22px;transform:translate(-50%,-50%);transition:top .2s}.ffloat.bob{animation:fbob 1.2s ease-in-out infinite}.ffloat.dip{top:62%;animation:fdip .25s ease-in-out infinite}
@@ -474,7 +475,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222224800';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222225600';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -1495,6 +1496,17 @@ function regionOf(u){if(u===meId())return myRegion();if(NPCBY[u])return NPCBY[u]
 function lotCount(){return 52}
 function clusterPts(n){var pts=[[-1.75,-1.75],[1.75,-1.75],[-1.75,1.75],[1.75,1.75],[-5.25,-1.75],[-5.25,1.75],[5.25,-1.75],[5.25,1.75],[-1.75,5.25],[1.75,5.25],[-1.75,-5.25],[1.75,-5.25]];return pts.slice(0,Math.min(n,pts.length))}
 function offFront(o){var S=W.S||36,X=(o.x/100-.5)*S,Z=(o.y/100-.5)*S,l=Math.hypot(X,Z)||1,k=2.6;return {x:((X-X/l*k)/S+.5)*100,y:((Z-Z/l*k)/S+.5)*100}}
+function offLadder(p,t,lk,mine){var IC=['🏚️','🏠','🏪','🏢','🏙️'];
+  return '<b class="lbl2">🏗️ 사무실 단계 '+(t+1)+'/5'+(t<4?' · 윗단계는 잠겨 있어요':'')+'</b><div class="olad">'+OFFN.map(function(n,i){var st=i<t?'done':i===t?'now':'lock',need=OFFP[i]-p;
+    return '<div class="ols '+st+'"><span class="olp" data-ofsk="'+esc(i+'|'+lk)+'"><i>'+IC[i]+'</i>'+(st==='lock'?'<em>🔒</em>':'')+'</span><b>'+n+'</b><small>'+(st==='now'?(mine?'지금 내 단계':'지금 단계'):st==='done'?'✓ 지나옴':OFFP[i]+'점부터')+'</small>'+
+      (st==='lock'?'<small class="oln">'+need+'점 더 필요</small><span class="olb"><i style="width:'+Math.max(3,Math.min(100,Math.round(p/OFFP[i]*100)))+'%"></i></span>':'')+'</div>'}).join('')+'</div>'+
+    (t<4?'<p class="wsub">🔒 윗단계는 점수가 모이면 저절로 풀려요. 점수 없이 미리 올릴 수는 없어요.</p>':'')}
+function olFill(){[].forEach.call(document.querySelectorAll('.olad'),function(d){var n=d.querySelector('.ols.now');if(n&&n.previousElementSibling)d.scrollLeft=Math.max(0,n.offsetLeft-d.offsetLeft-n.offsetWidth*.6)});var els=[].slice.call(document.querySelectorAll('[data-ofsk]'));if(!els.length)return;
+  var put=function(e,u){var im=document.createElement('img');im.alt='';im.src=u;var ic=e.querySelector('i');if(ic)ic.remove();e.insertBefore(im,e.firstChild);e.removeAttribute('data-ofsk')};
+  var need=els.filter(function(e){var k=e.getAttribute('data-ofsk');if(OTH[k]){put(e,OTH[k]);return false}return true});if(!need.length)return;
+  if(W.on&&W.R&&W.R.mode==='2d')return;
+  need.sort(function(a,b){return (b.parentNode.classList.contains('now')?1:0)-(a.parentNode.classList.contains('now')?1:0)});
+  r3Get().then(function(R){var i=0;(function step(){var e=need[i++];if(!e)return;if(e.isConnected&&e.getAttribute('data-ofsk')&&R.thumb){var k=e.getAttribute('data-ofsk'),j=k.indexOf('|'),u='';try{u=R.thumb('off',+k.slice(0,j),k.slice(j+1))}catch(x){}if(u){OTH[k]=u;put(e,u)}}if(i<need.length)setTimeout(step,70)})()}).catch(function(){})}
 function tierOf(p){for(var i=OFFP.length-1;i>=0;i--)if(p>=OFFP[i])return i;return 0}
 function ptsOf(u){if(NPCBY[u])return NPCBY[u].p;var s=stat(u);return s.n+s.l*2+Math.floor(((C.mins||{})[u]||0)/60)}
 function officeList(){var S=W.S||45,me=meId(),by={},L=[];REG.forEach(function(r){by[r[0]]=[]});
@@ -1527,7 +1539,7 @@ function officeSheet(o){if(o.empty){sheet('<h2 style="margin:0 0 6px">🏗️ '+
   var ps=C.ready&&!NPCBY[o.id]?C.posts.filter(function(p){return p.uid===o.id}).slice(-4).reverse():[];
   sheet('<h2 style="margin:0 0 2px">'+['🏚️','🏠','🏪','🏢','🏙️'][t]+' '+esc(mine?'내 사무실':o.name+'님 사무실')+'</h2><p class="wsub">'+(REGBY[o.reg]?'📍 '+esc(REGBY[o.reg][1])+' · ':'')+'지금 <b>'+OFFN[t]+'</b> · 활동 '+o.p+'점'+(mine?' · <a href="#" id="regGo" onclick="return false">지역 바꾸기</a>':'')+'</p>'+
     '<div class="tbar"><i style="width:'+Math.max(4,pct)+'%"></i></div><p class="wsub">'+(t<4?'다음 단계 <b>'+OFFN[t+1]+'</b>까지 '+(nx-o.p)+'점 남았어요.':'가장 높은 단계예요.')+'</p>'+
-    '<div class="tsteps">'+OFFN.map(function(n,i){return '<span class="'+(i<=t?'on':'')+'">'+n+'<small>'+OFFP[i]+'점</small></span>'}).join('')+'</div>'+
+    offLadder(o.p,t,JSON.stringify({c:o.col,b:o.board||'',n:o.name}),mine)+
     '<p class="wsub" style="margin-top:8px">글·답 1개는 1점, 도움돼요 1개는 2점, 접속 1시간마다 1점이에요. 꾸준히 활동해야 커져요. 고층 빌딩은 단톡방 고수급 활동이 쌓여야 올라가요.</p>'+
     (ps.length?'<b class="lbl2">올린 글</b>'+ps.map(function(p){return '<a class="frow" href="#/q/p'+p.id+'" data-close><span><b>'+(p.kind==='tip'?'✍️ ':'❓ ')+esc(p.title)+'</b></span><em>›</em></a>'}).join(''):'')+
      '<div class="offpic"><img id="offPic" alt=""></div>'+
@@ -1537,7 +1549,7 @@ function officeSheet(o){if(o.empty){sheet('<h2 style="margin:0 0 6px">🏗️ '+
      capBox(o)+
      (C.ready&&!NPCBY[o.id]&&C.members[o.id]?'<a class="btn s" style="display:block;text-align:center;margin-top:10px" href="#/rep/'+encodeURIComponent(o.id)+'" data-close>👥 '+(mine?'내 활동도 자세히':'이 대표님 활동도 자세히')+'</a>':'')+
     (mine?(C.ready?'<a class="btn p" style="display:block;text-align:center;margin-top:10px" href="#/tip" data-close>노하우 올리고 사무실 키우기</a>':'<p class="wsub" style="margin-top:6px">서버를 연결하면 대표님 활동대로 사무실이 커져요.</p>'):'<button class="btn s" style="width:100%;margin-top:10px" data-wave="'+esc(o.id)+'">👋 손 흔들기</button>'))}
-var _offS=officeSheet;officeSheet=function(o){_offS(o);if(o.empty||!W.R||!W.R.thumb)return;var im=$('offPic');if(!im)return;var u=W.R.thumb('off',o.tier,JSON.stringify({c:o.col,b:o.board||'',n:o.name}));if(u){im.src=u;im.parentNode.classList.add('ok')}};
+var _offS=officeSheet;officeSheet=function(o){_offS(o);if(!o.empty)setTimeout(olFill,90);if(o.empty||!W.R||!W.R.thumb)return;var im=$('offPic');if(!im)return;var u=W.R.thumb('off',o.tier,JSON.stringify({c:o.col,b:o.board||'',n:o.name}));if(u){im.src=u;im.parentNode.classList.add('ok')}};
 function monthKey(t){var d=new Date(new Date(t).getTime()+9*36e5);return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)}
 function monthTop(){var mk=monthKey(Date.now()),sc={},aid={};
   C.posts.forEach(function(p){if(monthKey(p.created_at)===mk)sc[p.uid]=(sc[p.uid]||0)+1});
@@ -2015,7 +2027,7 @@ var OBC=[
 /* 광장 안내: 광장 첫 입장 때 한 번, 메뉴 '광장 사용법'으로 다시 보기 */
 function wgCards(){var has=!!lookReg(C.me&&C.me.look);return [
  ['🚶','걸어 다니기','<p>가고 싶은 <em>바닥을 누르면</em> 내 캐릭터가 걸어가요.</p><p>건물·사람·연못·벤치를 누르면 그쪽으로 가서 열려요. 아래 <em>😊</em>로 감정 표현, 입력칸에 한마디(40자)를 남길 수 있어요.</p>',[]],
- ['🏢',has?'내 사무실이 있어요':'내 사무실을 받으세요',has?'<p>내 지역에 <em>내 사무실</em>이 있어요. 누르면 <em>입간판 한마디</em>를 적고 꾸밀 수 있어요.</p><p>글·답·도움돼요·접속 시간이 쌓이면 창고 → 작은 사무실 → 2층 상가 → 빌딩 → 고층 빌딩으로 커져요.</p>':'<p>아직 사무실이 없어요. <em>주 활동 지역</em>을 고르면 그 지역에 내 창고가 바로 생겨요.</p><p>활동할수록 작은 사무실 → 2층 상가 → 빌딩 → 고층 빌딩으로 커져요.</p>',[['',has?'🏢 내 사무실 가 보기':'📍 지역 고르고 사무실 받기','',0,has?'myoff':'reg']]],
+ ['🏢',has?'내 사무실이 있어요':'내 사무실을 받으세요',has?'<p>내 지역에 <em>내 사무실</em>이 있어요. 누르면 <em>입간판 한마디</em>를 적고 꾸밀 수 있어요.</p><p>글·답·도움돼요·접속 시간이 쌓이면 창고 → 작은 사무실 → 2층 상가 → 빌딩 → 고층 빌딩으로 커져요. 내 사무실을 누르면 <em>모든 단계</em>가 보이고, 윗단계는 <em>🔒 잠금</em>과 필요한 점수가 나와요.</p>':'<p>아직 사무실이 없어요. <em>주 활동 지역</em>을 고르면 그 지역에 내 창고가 바로 생겨요.</p><p>활동할수록 작은 사무실 → 2층 상가 → 빌딩 → 고층 빌딩으로 커져요.</p>',[['',has?'🏢 내 사무실 가 보기':'📍 지역 고르고 사무실 받기','',0,has?'myoff':'reg']]],
  ['🎥','시점 바꾸기','<p>위쪽 <em>시점 버튼</em>을 누를 때마다 <em>내 주변 크게 → 내 시점(캐릭터 바로 뒤) → 마을 전체</em> 순서로 바뀌어요. 버튼 글자는 다음에 바뀔 시점이에요.</p><p>한 손가락으로 <em>좌우로 끌면</em> 화면이 돌아가고, <em>두 손가락</em>으로 벌리거나 오므리면 확대·축소돼요. 폰이 버벅이면 오른쪽 위 <em>가볍게 2D로</em>를 눌러요.</p>',[]],
  ['🛍️','상점과 꾸미기','<p>코인은 하루 첫 접속, 글·답, 도움돼요를 받을 때 쌓여요(현금 가치는 없어요).</p><p><em>🛍️ 상점</em>에서 옷·모자·도구·탈것을 사고 펫을 뽑아요. 산 물건은 <em>꾸미기</em>에서 입히고 칭호도 골라요.</p>',[['','🛍️ 상점 열기','#wShop'],['','👕 꾸미기','.wbot .look',1]]],
  ['🐉','펫·탈것·도구','<p>탈것이나 <em>용·말·유니콘</em> 같은 펫을 꾸미기에서 고르면 바로 타고 다녀요.</p><p>불·물·얼음을 뿜는 펫이면 아래 <em>뿜기 버튼</em>이, 빗자루 같은 도구를 들면 <em>쓰기 버튼</em>이 생겨요.</p>',[]],
@@ -2285,13 +2297,13 @@ function renderRep(u){var back='<a class="back" href="#/reps">‹ 대표님들</
     rpGear(lk)+
     '<h2>활동도</h2><div class="rpbig"><b>'+A.p+'점</b><span>'+['🏚️','🏠','🏪','🏢','🏙️'][t]+' '+OFFN[t]+'</span></div>'+
     '<div class="tbar"><i style="width:'+Math.max(4,pct)+'%"></i></div><p class="wsub">'+(t<4?'다음 단계 <b>'+OFFN[t+1]+'</b>까지 '+(nx-A.p)+'점 남았어요.':'가장 높은 단계예요.')+'</p>'+
-    '<div class="tsteps">'+OFFN.map(function(n,i){return '<span class="'+(i<=t?'on':'')+'">'+n+'<small>'+OFFP[i]+'점</small></span>'}).join('')+'</div>'+
+    offLadder(A.p,t,JSON.stringify({c:col,b:r.bd||'',n:r.nm}),me)+
     '<div class="xst" style="margin-top:12px"><div><span>올린 글</span><b>'+A.ps.length+'</b><small class="pt">+'+A.ps.length+'점</small></div><div><span>남긴 답</span><b>'+A.as.length+'</b><small class="pt">+'+A.as.length+'점</small></div><div><span>받은 도움돼요</span><b>'+A.l+'</b><small class="pt">+'+(A.l*2)+'점</small></div><div><span>접속 시간</span><b>'+A.hrs+'<small>시간</small></b><small class="pt">+'+A.hrs+'점</small></div></div>'+
     (hide?(me?'<p class="wsub">이번 달 참여왕 순위에서 숨겨 두셨어요. 이번 달 참여 점수 '+A.mon+'점은 나만 보여요.</p>':''):'<p class="wsub">이번 달 참여 점수 <b>'+A.mon+'점</b> (이번 달 글·답 1점, 그 답에 받은 도움돼요 2점)</p>')+
     (acts.length?'<b class="lbl2">최근 글·답</b>'+acts.map(function(x){return x.h}).join(''):'<p class="wsub">아직 올린 글·답이 없어요.</p>')+
     '<button type="button" class="btn p" style="width:100%;margin-top:14px" data-rpgo="'+esc(u)+'">🏘️ 광장에서 '+(me?'내 사무실':'이 사무실')+' 보기</button>'+
     (me?'<a class="btn s" style="display:block;text-align:center;margin-top:8px" href="#/tip">✍️ 노하우 올리고 사무실 키우기</a>':'');
-  offThFill()}
+  offThFill();olFill()}
 function r3Get(){if(W.R&&W.R.thumb)return Promise.resolve(W.R);if(AV3.R)return Promise.resolve(AV3.R);if(AV3.p)return AV3.p;if(AV3.busy||!hasGL()||(navigator.connection&&navigator.connection.saveData))return Promise.reject(new Error('no3d'));
   AV3.busy=1;AV3.p=load3D().then(function(mod){var d=document.createElement('div');d.style.cssText='position:fixed;left:-60px;top:0;width:40px;height:40px;overflow:hidden;opacity:0;pointer-events:none';document.body.appendChild(d);
     try{AV3.R=window.DBWorld3D(mod,{el:d,S:67.5,cols:WCOL,parse:parseLook,lite:true,zones:[]});AV3.d=d}catch(e){d.remove()}AV3.busy=0;AV3.p=null;if(!AV3.R)throw new Error('no3d');av3Fill();return AV3.R},function(e){AV3.busy=0;AV3.p=null;throw e});return AV3.p}
