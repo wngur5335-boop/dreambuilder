@@ -412,7 +412,8 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .gbf{display:flex;gap:6px;margin:2px 0 6px}.gbf input{flex:1;min-width:0;border:1.5px solid #DDE6F2;border-radius:12px;padding:9px 10px;font:inherit;font-size:14px}
 .gbr{padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}.gbr .gh{display:flex;align-items:center;gap:6px}.gbr .gh b{font-size:13px}.gbr .gh small{color:var(--t2);font-size:12px}.gbr .gh button{margin-left:auto;border:0;background:none;color:var(--t2);font:inherit;font-size:12px;padding:2px 4px}.gbr p{margin:2px 0 0;word-break:break-all}.gbr .nw{background:#E8453C;color:#fff;border-radius:6px;font-size:10px;font-weight:800;padding:1px 5px}
 .gbnew{position:absolute;right:8px;bottom:36px;z-index:4;border:0;border-radius:12px;padding:6px 10px;background:#163C78;color:#fff;font:inherit;font-size:12.5px;font-weight:800;box-shadow:0 2px 8px rgba(20,36,59,.2)}
-.pcby{display:block;font-size:11.5px;color:var(--t3);margin-top:2px}.pcsel button[data-pcmore]{flex:none;font-size:12.5px;font-weight:700;color:var(--bd);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}</style>
+.pcby{display:block;font-size:11.5px;color:var(--t3);margin-top:2px}.pcsel button[data-pcmore]{flex:none;font-size:12.5px;font-weight:700;color:var(--bd);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}.authch{position:fixed;inset:0;z-index:60;background:rgba(20,36,59,.55);display:flex;align-items:center;justify-content:center;padding:18px}.acb{background:#fff;border-radius:18px;padding:20px 18px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25)}.acb h2{margin:0 0 4px;font-size:19px}.acb .btn{width:100%;margin-top:10px}.acerr{color:#D33;font-size:13px;margin:6px 0 0;min-height:1em}.wnet{position:absolute;left:8px;bottom:8px;z-index:5;font-size:11px;background:rgba(255,255,255,.85);border-radius:8px;padding:2px 7px;color:#14243B;pointer-events:none}.wnet.off{color:#B5600B}
+</style>
 </head>
 <body>
 <header class="top"><div class="bar">
@@ -431,7 +432,6 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
       <p>단톡방 공지에 있는 코드예요. 한 번 넣으면 이 폰에서는 다음부터 바로 열려요.</p>
       <form class="row" id="gateForm" autocomplete="off"><input id="gateIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="입장 코드" aria-label="입장 코드"><button id="gateBtn" type="submit">들어가기</button></form>
       <div class="err" id="gateErr"></div>
-      <details class="gkey" id="gateKey"><summary>원래 쓰던 계정이 있는데 새 회원으로 들어가졌나요?</summary><p>원래 쓰던 폰·브라우저에서 <b>내 정보 › 🔑 내 계정 열쇠</b>를 만들어 여기 넣고 들어가기를 누르면, 그 계정(이름·글·코인·사무실) 그대로 들어가요.</p><input id="gateKeyIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="열쇠 (예: AB3D-7KQX-…)" aria-label="내 계정 열쇠"></details>
     </div>
   </section>
 
@@ -472,16 +472,14 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 var KEY='dreambuilder-code';
 /* 카톡 안 브라우저는 크롬과 저장 공간이 따로라 새 회원으로 잡혀요. 처음 여는 거면 폰 기본 브라우저로 넘겨요 */
 (function(){try{if(/KAKAOTALK/i.test(navigator.userAgent||'')&&!localStorage.getItem(KEY)&&!localStorage.getItem('dreambuilder-auth')&&!sessionStorage.getItem('db-kext')){sessionStorage.setItem('db-kext','1');location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}}catch(e){}})();
-/* 내 계정 열쇠: 16자리(숫자·대문자). 링크 #/key/열쇠 로 열면 그 계정으로 들어가요 */
-function keyNorm(k){k=String(k||'').toUpperCase().replace(/[^0-9A-Z]/g,'');return k.length===16?k:''}
-function keyFmt(k){return k.replace(/(.{4})(?=.)/g,'$1-')}
-function keyMail(k){return 'k'+k.slice(0,8).toLowerCase()+'@dreambuilder.example.com'}
-(function(){var m=location.hash.match(/^#\/key\/([0-9A-Za-z-]+)/);if(!m)return;var k=keyNorm(m[1]);try{if(k)sessionStorage.setItem('db-pendkey',k);history.replaceState(null,'',location.pathname+location.search+'#/')}catch(e){}})();
+/* 로그인: 로그인 이름(단톡방 카톡 이름) + 비밀번호. 어느 폰·PC에서든 같은 계정으로 들어와요 */
+function lgNorm(n){return String(n||'').normalize('NFC').replace(/\s+/g,'').toLowerCase()}
+function lgMail(n){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(lgNorm(n))).then(function(h){return 'n'+Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2)}).join('').slice(0,24)+'@dreambuilder.example.com'})}
 function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').toLowerCase()}
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223040535';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261223043000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -495,13 +493,10 @@ function unlock(code){
 }
 var g=document.getElementById('gate'),gi=document.getElementById('gateIn'),ge=document.getElementById('gateErr'),gb=document.getElementById('gateBtn');
 function showGate(msg){g.hidden=false;ge.textContent=msg||''}
-var gk=document.getElementById('gateKeyIn');try{var pk0=sessionStorage.getItem('db-pendkey');if(pk0&&gk){gk.value=keyFmt(pk0);document.getElementById('gateKey').open=true}}catch(_){}
 document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();var c=gi.value;if(!normCode(c)){ge.textContent='코드를 넣어 주세요';return}
-  if(gk&&gk.value.trim()){var kk=keyNorm(gk.value);if(!kk){ge.textContent='열쇠는 16자리예요. 원래 폰에서 만든 열쇠를 그대로 넣어 주세요';return}try{sessionStorage.setItem('db-pendkey',kk)}catch(_){}}
   gb.disabled=true;ge.textContent='';
   unlock(c).then(function(D){try{localStorage.setItem(KEY,normCode(c))}catch(_){}g.hidden=true;gi.blur();app(D,normCode(c))})
   .catch(function(err){ge.textContent=err&&err.message==='nosupport'?'이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요.':'코드가 맞지 않아요. 단톡방 공지를 다시 확인해 주세요.'}).finally(function(){gb.disabled=false})});
-if(gk)gk.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('gateForm').requestSubmit?document.getElementById('gateForm').requestSubmit():gb.click()}});
 var saved='';try{saved=localStorage.getItem(KEY)||''}catch(_){}
 if(saved){unlock(saved).then(function(D){app(D,saved)}).catch(function(){try{localStorage.removeItem(KEY)}catch(_){}showGate('입장 코드가 바뀌었어요. 단톡방 공지의 새 코드를 넣어 주세요.')})}else{showGate()}
 })();
@@ -531,43 +526,57 @@ function cInit(){
   C.on=true;
   return loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js').then(function(){
     C.sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'dreambuilder-auth'}});
-    var pk='';try{pk=sessionStorage.getItem('db-pendkey')||'';sessionStorage.removeItem('db-pendkey')}catch(_){}
-    return (pk?keyIn(pk):Promise.resolve()).then(function(){return C.sb.auth.getSession()});
+    C.sb.auth.onAuthStateChange(function(ev,ss){if(ss&&ss.access_token&&C.sb.realtime&&C.sb.realtime.setAuth)try{C.sb.realtime.setAuth(ss.access_token)}catch(_){}});
+    return C.sb.auth.getSession();
   }).then(function(r){
     if(r.data&&r.data.session)return r.data.session;
-    var mk=keyMine();if(mk)return keyIn(mk,true).then(function(){return C.sb.auth.getSession()}).then(function(r2){if(r2.data&&r2.data.session)return r2.data.session;return C.sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session})});
-    return C.sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session});
+    return authChoose().then(function(ss){if(ss)return ss;return C.sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session})});
   }).then(function(s){C.uid=s.user.id;C.token=s.access_token;return C.sb.rpc('join_app',{code:CODE})})
   .then(function(r){if(r.error){if(/banned/.test(r.error.message||'')){try{localStorage.removeItem(KEY)}catch(_){}setTimeout(function(){toast('운영진이 내보낸 계정이라 들어갈 수 없어요')},800)}throw r.error}C.sb.rpc('log_visit').then(function(){},function(){});return cLoad()})
-  .then(function(){startPresence();setTimeout(nameAsk,900);setTimeout(keyAuto,4000);setTimeout(a2hsShow,2500)})
+  .then(function(){startPresence();setTimeout(nameAsk,900);setTimeout(lgNudge,3500);setTimeout(a2hsShow,2500)})
   .catch(function(e){console.warn('community',e);C.err=true});
 }
-function keySave(k){try{if(k)localStorage.setItem('db-mykey',k);else localStorage.removeItem('db-mykey')}catch(_){}}
-function keyMine(){try{return keyNorm(localStorage.getItem('db-mykey'))}catch(_){return ''}}
-function keyIn(k,quiet){return C.sb.auth.signInWithPassword({email:keyMail(k),password:k}).then(function(r){if(!r.error)keySave(k);else if(quiet)keySave('');
-    if(!quiet||!r.error)setTimeout(function(){toast(r.error?'열쇠가 맞지 않아요. 원래 폰에서 가장 최근에 만든 열쇠인지 봐 주세요':quiet?'🔑 내 계정으로 다시 들어왔어요':'🔑 원래 쓰던 내 계정으로 들어왔어요')},1600)},function(){})}
-/* 열쇠가 없는 회원은 처음 한 번 조용히 만들어 이 브라우저에 둬요. 로그인이 풀려도 같은 계정으로 다시 들어오게 */
-function keyAuto(){if(!C.me||keyMine())return;C.sb.auth.getSession().then(function(r){var u=r.data&&r.data.session&&r.data.session.user;if(!u||/@dreambuilder\.example\.com$/.test(u.email||''))return;
-    return C.sb.rpc('make_login_key').then(function(x){var k=!x.error&&keyNorm(x.data);if(k)keySave(k)})}).catch(function(){})}
-function keyShow(k){var o=$('keyOut'),b=$('keyMk');if(!o)return;if(b){b.setAttribute('data-made','1');b.textContent='열쇠 새로 만들기'}
-  var url=location.href.split('#')[0].split('?')[0]+'#/key/'+k;o.innerHTML='<p class="keyc">'+keyFmt(k)+'</p><p class="cnt" style="margin:6px 0">다른 폰·브라우저에서 아래 링크를 열거나, 입장 화면의 열쇠 칸에 위 16자리를 넣으세요. <b>다른 사람에게 보내지 마세요.</b> 이 열쇠면 누구나 내 계정으로 들어와요.</p><button class="btn s" type="button" id="keyCopy" data-url="'+esc(url)+'">링크 복사하기</button>'}
-function keyMake(){var b=$('keyMk'),o=$('keyOut');if(!b||!C.ready)return;
-  if(b.getAttribute('data-made')&&!confirm('새 열쇠를 만들면 전에 만든 열쇠는 못 써요. 만들까요?'))return;b.disabled=true;
-  C.sb.rpc('make_login_key').then(function(r){if(r.error)throw r.error;var k=keyNorm(r.data);if(!k)throw new Error('bad key');keySave(k);keyShow(k)})
-  .catch(function(e){var m=String(e&&(e.message||e.code)||'');o.innerHTML='<p class="cnt" style="color:#D33">'+(/make_login_key|function|PGRST202|42883/.test(m)?'열쇠 기능이 아직 서버에 안 열렸어요. 운영진이 열면 바로 쓸 수 있어요.':'열쇠를 만들지 못했어요. 잠시 뒤 다시 해 주세요.')+'</p>'}).finally(function(){b.disabled=false})}
-document.addEventListener('click',function(e){if(e.target.id==='keyMk'){keyMake();return}
-  if(e.target.id==='keyCopy'){var u=e.target.getAttribute('data-url'),ok=function(){toast('열쇠 링크를 복사했어요. 내 다른 브라우저에서 열어 주세요')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){prompt('링크를 복사하세요',u)});else prompt('링크를 복사하세요',u)}});
+function lgIn(name,pw){return lgMail(name).then(function(em){return C.sb.auth.signInWithPassword({email:em,password:'dbpw:'+pw})}).then(function(r){if(r.error)throw r.error;try{localStorage.setItem('db-login',lgNorm(name))}catch(_){}return r.data.session})}
+function lgHas(){return C.sb.auth.getUser().then(function(r){var u=r.data&&r.data.user;return !!(u&&/^n[0-9a-f]{24}@dreambuilder\.example\.com$/.test(u.email||''))}).catch(function(){return null})}
+function lgSet(name,pw){return C.sb.rpc('set_login',{login_:lgNorm(name),pw:pw}).then(function(r){if(r.error)throw r.error;try{localStorage.setItem('db-login',lgNorm(name))}catch(_){}return r.data})}
+function lgErr(e){var m=String(e&&(e.message||e.code)||'');return /taken/.test(m)?'이미 다른 대표님이 쓰는 로그인 이름이에요. 이름 뒤에 지역 같은 걸 붙여 주세요':/bad name/.test(m)?'로그인 이름은 2~20자로 적어 주세요':/bad pw/.test(m)?'비밀번호는 4자 이상으로 적어 주세요':/set_login|PGRST202|42883/.test(m)?'로그인 기능이 아직 서버에 안 열렸어요. 운영진이 열면 바로 돼요':/invalid|credentials/i.test(m)?'로그인 이름이나 비밀번호가 맞지 않아요':'잠시 뒤 다시 해 주세요'}
+function lgForm(id,nm,btn){return '<form class="form" id="'+id+'"><label>로그인 이름 (단톡방 카톡 이름)</label><input name="id" maxlength="20" autocomplete="username" required value="'+esc(nm||'')+'"><label>비밀번호 (4자 이상)</label><input name="pw" type="password" maxlength="40" minlength="4" autocomplete="'+(id==='lgF'?'new-password':'current-password')+'" required><button class="btn p" type="submit">'+btn+'</button><p class="acerr"></p></form>'}
+/* 이 폰·PC에 저장된 계정이 없을 때: 새 회원을 만들기 전에 먼저 물어요 */
+function authChoose(){return new Promise(function(ok){var d=document.createElement('div');d.className='authch';
+  d.innerHTML='<div class="acb"><h2>👋 이 폰·PC에서는 처음 여셨어요</h2><p class="wsub">드림빌더에 이미 가입하셨나요?</p><div id="acBtns"><button class="btn p" id="acOld" type="button">이미 가입했어요 · 내 계정으로 들어가기</button><button class="btn s" id="acNew" type="button">처음이에요 · 새로 가입하기</button></div>'+
+    '<div id="acIn" hidden>'+lgForm('acF','','내 계정으로 들어가기')+'<p class="cnt">비밀번호를 아직 안 정했다면, 원래 쓰던 폰에서 <b>내 정보 › 🔐 로그인</b>을 먼저 정해 주세요. 비밀번호를 잊었으면 부방장에게 말해 주세요.</p><button class="btn s" type="button" id="acBack">‹ 뒤로</button></div></div>';
+  document.body.appendChild(d);var f=d.querySelector('#acF'),e=f.querySelector('.acerr'),done=function(v){d.remove();ok(v)};
+  d.querySelector('#acNew').onclick=function(){done(null)};
+  d.querySelector('#acOld').onclick=function(){d.querySelector('#acBtns').hidden=true;d.querySelector('#acIn').hidden=false;f.elements.id.focus()};
+  d.querySelector('#acBack').onclick=function(){d.querySelector('#acBtns').hidden=false;d.querySelector('#acIn').hidden=true;e.textContent=''};
+  f.onsubmit=function(ev){ev.preventDefault();ev.stopImmediatePropagation();var b=f.querySelector('button');b.disabled=true;e.textContent='';lgIn(f.elements.id.value,f.elements.pw.value).then(done).catch(function(x){e.textContent=lgErr(x)}).finally(function(){b.disabled=false})}})}
+/* 로그인을 안 정한 회원에게 하루 한 번: 비밀번호 정하기 */
+function lgNudge(){if(!C.me||!C.me.nick)return;var k='db-lgn-'+C.uid,d=new Date(Date.now()+9*36e5).toISOString().slice(0,10);try{if(localStorage.getItem(k)===d)return}catch(_){}
+  lgHas().then(function(has){if(has!==false)return;return C.sb.rpc('set_login',{login_:'',pw:''}).then(function(r){var m=String(r.error&&r.error.message||'');if(!/bad name/.test(m))return;
+    if(!$('sheet').hidden)return;try{localStorage.setItem(k,d)}catch(_){}
+    sheet('<h2 style="margin:0 0 4px">🔐 다른 폰·PC에서도 내 계정으로</h2><p class="wsub">로그인 이름과 비밀번호를 정해 두면, 새 폰이나 PC에서 <b>이미 가입했어요</b>를 눌러 지금 이 계정(이름·글·코인·사무실) 그대로 들어와요.</p>'+lgForm('lgF',C.me.nick,'이걸로 정하기'))})}).catch(function(){})}
+function lgBox(){return '<h2>🔐 로그인 (어느 폰·PC에서든 내 계정)</h2><div class="me-box" id="lgBox"><p class="cnt">확인하는 중…</p></div>'}
+function lgBoxFill(){var b=$('lgBox');if(!b)return;lgHas().then(function(has){if(!$('lgBox'))return;var nm='';try{nm=localStorage.getItem('db-login')||''}catch(_){}
+  $('lgBox').innerHTML=(has?'<p>✅ 로그인이 정해져 있어요'+(nm?' (로그인 이름: <b>'+esc(nm)+'</b>)':'')+'. 새 폰·PC에서 <b>이미 가입했어요</b>를 누르고 넣으면 이 계정으로 들어와요.</p><details><summary>로그인 이름·비밀번호 바꾸기</summary>'+lgForm('lgF',nm||(C.me&&C.me.nick)||'','바꾸기')+'</details>'
+    :'<p>아직 안 정했어요. 정해 두면 새 폰·PC에서도 지금 이 계정 그대로 들어와요.</p>'+lgForm('lgF',(C.me&&C.me.nick)||'','정하기'))+
+    '<details style="margin-top:10px"><summary>이 폰에서 다른 계정으로 바꾸기</summary><p class="cnt">이 폰·PC에 새 캐릭터가 따로 생겼다면, 원래 계정의 로그인 이름·비밀번호로 바꿔 들어가세요.</p>'+lgForm('lgSw','','그 계정으로 바꾸기')+'</details>'})}
+document.addEventListener('submit',function(e){var f=e.target;if(f.id!=='lgF'&&f.id!=='lgSw')return;e.preventDefault();e.stopImmediatePropagation();var er=f.querySelector('.acerr'),b=f.querySelector('button');er.textContent='';b.disabled=true;
+  var nm=f.elements.id.value,pw=f.elements.pw.value;
+  (f.id==='lgF'?lgSet(nm,pw).then(function(n){toast('🔐 로그인을 정했어요. 다른 기기에서 '+n+' 으로 들어오세요');if(!$('lgBox'))closeSheet();else lgBoxFill();C.sb.auth.refreshSession().catch(function(){})})
+    :lgIn(nm,pw).then(function(){toast('그 계정으로 바꿨어요');setTimeout(function(){location.reload()},600)})).catch(function(x){er.textContent=lgErr(x)}).finally(function(){b.disabled=false})},true);
 function kTime(t){if(!t)return '가입 시각 모름';var d=new Date(new Date(t).getTime()+9*36e5),z=function(n){return (n<10?'0':'')+n};return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+z(d.getUTCHours())+':'+z(d.getUTCMinutes())+' 가입'}
 function kickRows(){var today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
   return Object.keys(C.members).map(function(k){return C.members[k]}).filter(function(m){return m.uid!==C.uid}).sort(function(a,b){return String(b.joined_at||b.created_at||'').localeCompare(String(a.joined_at||a.created_at||''))}).map(function(m){
     var j=m.joined_at||m.created_at||'',td=j&&new Date(new Date(j).getTime()+9*36e5).toISOString().slice(0,10)===today,np=(C.posts||[]).filter(function(p){return p.uid===m.uid}).length,na=(C.answers||[]).filter(function(a){return a.uid===m.uid}).length;
     return '<div class="qc" style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b style="margin:0">'+esc(m.nick||'이름 없음')+(td?' <em class="tb" style="background:#E0527A">오늘</em>':'')+(m.is_admin?' <em class="tb" style="background:#14243B">관리자</em>':'')+'</b><small style="display:block;color:var(--t2)">'+kTime(j)+' · 글 '+np+' · 답 '+na+'</small></div>'+
-      (m.is_admin?'':'<button class="btn s" style="flex:0 0 auto;padding:7px 10px" data-kick="'+m.uid+'" data-ban="0">지우기</button><button class="btn s" style="flex:0 0 auto;padding:7px 10px;color:#D33" data-kick="'+m.uid+'" data-ban="1">방출</button>')+'</div>'}).join('')||'<p class="cnt">다른 회원이 없어요.</p>'}
+      (m.is_admin?'':'<button class="btn s" style="flex:0 0 auto;padding:7px 10px" data-kick="'+m.uid+'" data-ban="0">지우기</button><button class="btn s" style="flex:0 0 auto;padding:7px 10px;color:#D33" data-kick="'+m.uid+'" data-ban="1">방출</button><button class="btn s" style="flex:0 0 auto;padding:7px 8px" data-lgpw="'+m.uid+'" title="비밀번호 바꿔 주기">🔐</button>')+'</div>'}).join('')||'<p class="cnt">다른 회원이 없어요.</p>'}
 function kickDo(uid,ban){var m=C.members[uid];if(!m)return;var nm=(m.nick||'이름 없음')+' ('+kTime(m.joined_at||m.created_at)+')';
   if(!confirm(nm+'\n\n'+(ban?'방출할까요? 글·답·코인·사무실이 모두 지워지고, 이 계정은 다시 못 들어와요.':'지울까요? 글·답·코인·사무실이 모두 지워져요.')+' 되돌릴 수 없어요.'))return;
   C.sb.rpc('kick_member',{target:uid,ban_:!!ban}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast(ban?'방출했어요':'지웠어요');route()})
   .catch(function(e){var t=String(e&&(e.message||e.code)||'');toast(/kick_member|PGRST202|42883/.test(t)?'지우기 기능이 아직 서버에 안 열렸어요':/admin/.test(t)?'관리자는 지울 수 없어요':'지우지 못했어요. 잠시 뒤 다시 해 주세요')})}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kick]');if(b&&C.ready&&isAdmin())kickDo(b.getAttribute('data-kick'),b.getAttribute('data-ban')==='1')});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-lgpw]');if(c&&C.ready&&isAdmin()){var u=c.getAttribute('data-lgpw'),m=C.members[u]||{},np=prompt((m.nick||'이름 없음')+' 님의 새 비밀번호 (4자 이상). 정해서 본인에게 알려 주세요.');if(!np)return;
+  C.sb.rpc('admin_set_pw',{target:u,pw:np}).then(function(r){if(r.error)throw r.error;toast('비밀번호를 바꿨어요. 본인에게 알려 주세요')}).catch(function(x){var t=String(x&&x.message||'');toast(/no login/.test(t)?'이 회원은 아직 로그인을 안 정했어요':/admin_set_pw|PGRST202/.test(t)?'아직 서버에 안 열렸어요':lgErr(x))});return}
+  var b=e.target.closest&&e.target.closest('[data-kick]');if(b&&C.ready&&isAdmin())kickDo(b.getAttribute('data-kick'),b.getAttribute('data-ban')==='1')});
 function a2hsStand(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
 function a2hsShow(){var a=$('a2hs');if(!a)return;var x=0;try{x=+localStorage.getItem('db-a2hs-x')||0}catch(_){}
   a.hidden=a2hsStand()||Date.now()-x<3*864e5||!/^#?\/?$/.test(location.hash.replace(/^#/,''))&&location.hash!=='#/';
@@ -612,10 +621,15 @@ function startPresence(){
       .on('broadcast',{event:'br'},function(m){var p=m&&m.payload;if(p&&p.u&&W.on&&W.R&&W.R.breath)W.R.breath(p.u)})
       .on('broadcast',{event:'lamp'},function(m){var p=m&&m.payload;if(p&&W.on&&W.R&&W.R.lamp&&p.i>=0&&p.i<(W.R.lampN?W.R.lampN():4))W.R.lamp(p.i,!!p.on)});
     ch.subscribe(function(st){if(ON.ch!==ch)return;if(st==='SUBSCRIBED'){ON.sub=true;track()}
-      else if(priv&&(st==='CHANNEL_ERROR'||st==='TIMED_OUT')){ON.sub=false;try{C.sb.removeChannel(ch)}catch(e){}mk(false)}})}
+      else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){ON.sub=false;ON.err=(ON.err||0)+1;onStat();try{C.sb.removeChannel(ch)}catch(e){}if(ON.ch===ch)ON.ch=null;
+        clearTimeout(ON.rt);ON.rt=setTimeout(function(){if(ON.ch)return;C.sb.auth.getSession().then(function(r){var t=r.data&&r.data.session&&r.data.session.access_token;if(t&&C.sb.realtime.setAuth)return C.sb.realtime.setAuth(t)}).catch(function(){}).then(function(){if(!ON.ch)mk(true)})},Math.min(30000,2000*ON.err))}
+      if(st==='SUBSCRIBED'){ON.err=0;onStat()}})}
   Promise.resolve(C.token&&C.sb.realtime&&C.sb.realtime.setAuth?C.sb.realtime.setAuth(C.token):0).catch(function(){}).then(function(){mk(true)});
-  document.addEventListener('visibilitychange',function(){if(!ON.ch||!ON.sub)return;if(document.hidden)ON.ch.untrack();else track()});
+  document.addEventListener('visibilitychange',function(){if(!ON.ch||!ON.sub){if(!document.hidden&&!ON.ch&&C.sb){clearTimeout(ON.rt);mk(true)}return}if(document.hidden)ON.ch.untrack();else track()});
+  setInterval(function(){if(ON.ch&&ON.sub&&!document.hidden)track()},25000);
 }
+/* 광장 위 실시간 연결 표시 */
+function onStat(){if(W.on)wDraw()}
 function drawOnline(){var n=ON.ids.length;$('onWrap').hidden=!n||$('hq').hidden;$('onTxt').textContent='지금 '+n+'명 들어와 있어요 · 광장 가기 ›';
   var named=ON.ids.map(function(u){return C.members[u]&&C.members[u].nick}).filter(Boolean),anon=n-named.length;
   $('onList').innerHTML=named.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+(anon?'<div style="margin-top:4px">이름을 안 정한 대표님 '+anon+'명</div>':'')}
@@ -1316,7 +1330,7 @@ function renderMe(){
     '<p>남긴 질문·답 '+s.n+'개 · 받은 도움돼요 '+s.l+'개</p>'+
     '<form class="form" id="nickF"><label>이름 바꾸기 (처음엔 단톡방 카톡 이름 그대로)</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="단톡방 카톡 이름"><button class="btn s" type="submit">저장</button></form>'+
     '<ul class="lvls"><li>새싹 → 일꾼 → 고수 → 달인 순서로 올라가요.</li><li>질문·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점, 접속 30분마다 1점(하루 최대 2점)이에요. 8점 일꾼, 25점 고수, 60점 달인.</li><li>등급이 오르면 내 사무실이 커지고, 꾸미기 소품·상점 물건이 풀리고, 코인을 더 받아요(일꾼 +10% · 고수 +20% · 달인 +30% · VIP +50%).</li><li>내 코인 <b>'+myCoins()+'</b> · <a href="#/house/'+C.uid+'" style="color:var(--b)">내 사무실 가기 ›</a></li><li>VIP는 운영진이 정해요.</li></ul></div>'+
-    '<h2>🔑 내 계정 열쇠</h2><div class="me-box"><p>카톡에서 누른 링크나 다른 브라우저·새 폰으로 열면 새 회원으로 잡혀요. 여기서 열쇠를 만들어 그쪽에 넣으면 이 계정(이름·글·코인·사무실) 그대로 이어져요.</p><button class="btn s" type="button" id="keyMk">내 계정 열쇠 만들기</button><div id="keyOut"></div></div>'+(setTimeout(function(){var k=keyMine();if(k)keyShow(k)},0),'')+
+    lgBox()+(setTimeout(lgBoxFill,0),'')+
     (isAdmin()?'<h2>관리자: 방문자</h2><div class="me-box" id="visitBox"><p>불러오는 중이에요…</p></div><h2>관리자: 광장 타임</h2><form class="form me-box" id="ptF"><label>매일 시작 시각</label><input type="time" name="t" value="'+ptCfg().t+'"><label>몇 분 동안</label><input type="number" name="m" min="10" max="240" value="'+ptCfg().m+'"><button class="btn s" type="submit">저장</button></form><h2>관리자: 회원 지우기·방출</h2><div class="me-box"><p class="cnt" style="margin:0 0 8px">새로 들어온 순이에요. <b>지우기</b>는 기록만 없애고(내 중복 캐릭터 정리용), <b>방출</b>은 지우고 그 계정이 다시 못 들어오게 막아요.</p><div class="list" id="kickL">'+kickRows()+'</div></div><h2>관리자: VIP 정하기</h2><div class="list">'+list.map(function(m){return '<div class="qc" style="display:flex;align-items:center;gap:10px">'+av(m.nick)+'<b style="flex:1;margin:0">'+esc(m.nick)+'</b><button class="btn s" style="flex:0 0 auto;padding:8px 12px" data-vip="'+m.uid+'" data-on="'+(m.vip?0:1)+'">'+(m.vip?'VIP 빼기':'VIP 주기')+'</button></div>'}).join('')+'</div>':'');
 }
 
@@ -1455,7 +1469,7 @@ function idleStart(){clearInterval(W.idT);W.idT=setInterval(function(){if(!W.on|
 function wDraw(){if(!W.on)return;toolBtn();if(W.R&&W.R.setEnv&&W.envR!==W.R){W.envR=W.R;wxApply()}if(W.openShop&&W.R){W.openShop=0;setTimeout(renderShop,500)}if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null,W.capZ)}catch(e){}if(W.R.regions)W.R.regions(regionList());if(W.goOff&&W.offL){var g0=W.goOff;W.goOff=0;setTimeout(function(){if(W.on)wTapOffice(g0)},700)}}
   if(G&&C.ready&&G.host!==meId()&&!ON.meta[G.host]){G=null;cgDraw()}
   var c=$('wCnt');if(!c)return;if(!C.ready){c.textContent='미리보기';return}
-  var n=Math.max(1,ON.ids.length),here=Object.keys(ON.meta||{}).filter(function(u){return u!==meId()&&ON.meta[u].w}).length+1;c.textContent='지금 '+n+'명 · 광장에 '+here+'명'}
+  var n=Math.max(1,ON.ids.length),here=Object.keys(ON.meta||{}).filter(function(u){return u!==meId()&&ON.meta[u].w}).length+1;c.textContent=ON.sub?'지금 '+n+'명 · 광장에 '+here+'명':'실시간 연결 중…'}
 function wSay(u,t){W.log.push({n:wName(u),t:t});if(W.log.length>6)W.log.shift();wLog();if(W.R)W.R.say(u,t)}
 function wEmo(u,e){if(W.R)W.R.emo(u,e)}
 function wLog(){var l=$('wLog');if(l)l.innerHTML=W.log.map(function(m){return '<div><b>'+esc(m.n)+'</b> '+esc(m.t)+'</div>'}).join('')}
@@ -2136,7 +2150,7 @@ document.addEventListener('submit',function(e){if(e.target.id==='ptF'){e.prevent
 
 /* ---------- 동작 ---------- */
 function nameAsk(){if(C.ready&&C.me&&C.me.nick){obMaybe();return}if(!C.ready||!C.me||C.me.nick||location.hash==='#/w')return;
-  sheet('<h2 style="margin:0 0 4px">👋 드림빌더에 오신 걸 환영해요</h2><p class="wsub">단톡방에서 쓰는 카톡 이름을 그대로 적어 주세요. 다른 대표님들이 알아볼 수 있게요. 나중에 "내 정보"에서 언제든 바꿀 수 있어요.</p><form class="form" id="nameF"><input name="nick" maxlength="20" placeholder="단톡방 카톡 이름" required><button class="btn p" type="submit">이 이름으로 시작하기</button></form>')}
+  sheet('<h2 style="margin:0 0 4px">👋 드림빌더에 오신 걸 환영해요</h2><p class="wsub">단톡방에서 쓰는 카톡 이름을 그대로 적어 주세요. 다른 대표님들이 알아볼 수 있게요. 나중에 "내 정보"에서 언제든 바꿀 수 있어요.</p><form class="form" id="nameF"><input name="nick" maxlength="20" placeholder="단톡방 카톡 이름" required autocomplete="username"><label>비밀번호 (4자 이상)</label><input name="pw" type="password" maxlength="40" minlength="4" autocomplete="new-password" placeholder="다른 폰·PC에서 들어올 때 써요"><button class="btn p" type="submit">이 이름으로 시작하기</button><p class="cnt" style="margin:6px 0 0">새 폰이나 PC에서는 이름과 이 비밀번호로 지금 계정 그대로 들어와요.</p></form>')}
 /* 처음 안내: 새 회원 첫 입장 때 한 번, 메뉴 '처음 안내'로 다시 보기 */
 /* 카드 = [이모지, 제목, 글, 버튼들]  버튼 = [주소, 글자, 누를 곳(선택자), 흰 버튼이면 1, 특별 동작] */
 var OBC=[
@@ -2244,7 +2258,7 @@ document.addEventListener('submit',function(e){
   if(f.id==='priceF'){e.preventDefault();var E=f.elements,row={kind:E.kind.value,scale:E.scale.value.trim(),freq:E.freq.value.trim(),price:E.price.value.trim(),region:E.region.value.trim()||null,note:E.note.value.trim()||null};
     if(!row.scale||!row.price){toast('규모와 금액을 적어 주세요');return}busy(f,true);
     C.sb.from('prices').insert(row).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('익명으로 올렸어요');renderPrice()}).catch(function(){toast('올리지 못했어요')}).finally(function(){busy(f,false)})}
-  if(f.id==='nameF'){e.preventDefault();var n0=f.elements.nick.value.trim().slice(0,20);if(!n0)return;busy(f,true);C.sb.rpc('set_nick',{nick:n0}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){closeSheet();toast(n0+' 대표님, 반가워요');route();if(!obSeen())setTimeout(obShow,700)}).catch(function(){toast('저장하지 못했어요')}).finally(function(){busy(f,false)});return}
+  if(f.id==='nameF'){e.preventDefault();var n0=f.elements.nick.value.trim().slice(0,20);if(!n0)return;busy(f,true);var pw0=f.elements.pw?f.elements.pw.value:'';C.sb.rpc('set_nick',{nick:n0}).then(function(r){if(r.error)throw r.error;return pw0?lgSet(n0,pw0).catch(function(x){setTimeout(function(){toast('로그인: '+lgErr(x)+' (내 정보에서 다시 정할 수 있어요)')},1800)}):0}).then(function(){return cLoad()}).then(function(){closeSheet();toast(n0+' 대표님, 반가워요');route();if(!obSeen())setTimeout(obShow,700)}).catch(function(){toast('저장하지 못했어요')}).finally(function(){busy(f,false)});return}
   if(f.id==='nickF'){e.preventDefault();var n=f.elements.nick.value.trim().slice(0,20);if(!n)return;busy(f,true);
     C.sb.rpc('set_nick',{nick:n}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('이름을 바꿨어요');route()}).catch(function(){toast('저장하지 못했어요')}).finally(function(){busy(f,false)})}
 });
