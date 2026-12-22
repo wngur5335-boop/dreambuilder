@@ -52,7 +52,7 @@ header.top{position:sticky;top:0;z-index:6;background:rgba(255,255,255,.96);back
 .kw button{padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--t2);background:#fff}
 .kw button:active{background:var(--bl)}
 .kw button.on{background:var(--b);color:#fff;border-color:var(--b)}
-.seg.s4 a{font-size:12.5px;padding:10px 2px;white-space:nowrap;letter-spacing:-.3px}.rcem{width:52px;height:52px;flex:none;border-radius:14px;background:var(--bl);display:flex;align-items:center;justify-content:center;font-size:26px}.rcc img.dfim{width:64px;height:64px}.rcact{display:flex;gap:8px;margin-top:10px}.rcact a{flex:1;text-align:center}.rcsel{width:100%;margin-bottom:6px}
+.seg.s4 a{font-size:12.5px;padding:10px 2px;white-space:nowrap;letter-spacing:-.3px}.rcem{width:52px;height:52px;flex:none;border-radius:14px;background:var(--bl);display:flex;align-items:center;justify-content:center;font-size:26px}.rcc img.dfim{width:64px;height:64px}.rcact{display:flex;gap:8px;margin-top:10px}.rcact a{flex:1;text-align:center}.rcsel{width:100%;margin-bottom:6px}.kw.rcf{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.kw.rcf::-webkit-scrollbar{display:none}.kw.rcf button{flex:none;white-space:nowrap}
 h2{font-size:18px;margin:24px 2px 10px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
 h2 small{font-size:13px;color:var(--t3);font-weight:600}
 /* 주제 타일 */
@@ -376,7 +376,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222091500';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222092000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -614,10 +614,11 @@ function renderRecs(){
   var regs=bzRegs().concat(Object.keys(rg).filter(function(r){return bzRegs().indexOf(r)<0}));
   vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('recs')+'<p class="cnt">폐기물 처리, 사다리차, 철거처럼 청소하다 같이 부르는 업체를 대표님들이 직접 써 보고 추천해요.</p>'+
     '<a class="btn p" style="display:block;text-align:center" href="#/rec/new">👍 업체 추천하기</a>'+
-    '<div class="kw bzf"><button data-rcc="" class="'+(RC.c?'':'on')+'">전체 '+L.length+'</button>'+cats.map(function(c){return '<button data-rcc="'+esc(c)+'" class="'+(RC.c===c?'on':'')+'">'+rcIcon(c)+' '+esc(c)+(cn[c]?' '+cn[c]:'')+'</button>'}).join('')+'</div>'+
+    '<div class="kw bzf rcf" id="rcCats"><button data-rcc="" class="'+(RC.c?'':'on')+'">전체 '+L.length+'</button>'+cats.map(function(c){return '<button data-rcc="'+esc(c)+'" class="'+(RC.c===c?'on':'')+'">'+rcIcon(c)+' '+esc(c)+(cn[c]?' '+cn[c]:'')+'</button>'}).join('')+'</div>'+
     '<select id="rcR" class="bzq rcsel"><option value="">📍 모든 지역</option>'+regs.map(function(n){return '<option'+(RC.r===n?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select>'+
     '<input id="rcQ" class="bzq" style="margin-top:0" placeholder="업체 이름·지역으로 찾기 (예: 1톤, 김포)" value="'+esc(RC.q)+'">'+
-    '<div class="rvl" id="rcList">'+rcCards(rcFiltered(),L.length)+'</div>'+RC_NOTE}
+    '<div class="rvl" id="rcList">'+rcCards(rcFiltered(),L.length)+'</div>'+RC_NOTE;
+  var on=document.querySelector('#rcCats button.on');if(on&&RC.c){var bx=$('rcCats');bx.scrollLeft=Math.max(0,on.offsetLeft-bx.offsetWidth/2+on.offsetWidth/2)}}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-rcc]');if(!b)return;RC.c=b.getAttribute('data-rcc');renderRecs()});
 document.addEventListener('change',function(e){if(e.target.id==='rcR'){RC.r=e.target.value;var l=$('rcList');if(l)l.innerHTML=rcCards(rcFiltered(),rcList().length)}
   if(e.target.name==='cat'&&e.target.closest('#rcF')){var o=$('rcCat2');if(o)o.hidden=e.target.value!=='기타'}});
