@@ -90,6 +90,7 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
 .onlist span{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:8px;background:var(--bl);color:var(--bd);font-weight:600}
 .stars{color:#F5A623;letter-spacing:1px;font-size:15px}.stars i{color:#D5DCE5;font-style:normal}.rvsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.rvs{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}.rvs.on{border-color:var(--b);box-shadow:0 0 0 2px rgba(30,123,230,.15)}.rvs b{display:block;font-size:14.5px}.rvs span{display:block;font-size:12px;color:var(--t2)}
 .rvline{display:block;margin-top:2px}.rvline em,.rvinfo em{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--bl);color:var(--bd);margin-left:4px}.rvline em.ok,.rvinfo em.ok{background:#E8F8EE;color:#0B7A3E}
+.dfst{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#EEF1F5;color:#5B6B82;margin-left:4px}.dfst.bad{background:#FDECEC;color:#C0392B}.dfst.mid{background:#FFF3E3;color:#B5620B}.dfst.ok{background:#E8F8EE;color:#0B7A3E}.dfst.sf{background:var(--bl);color:var(--bd)}.dfsec{margin-top:12px}.dfsec h3{font-size:13.5px;color:var(--t2);margin:0 0 4px;font-weight:800}.dfsec p{margin:0;white-space:pre-wrap;line-height:1.6;font-size:15.5px}.dfsec.av p{background:var(--bl);border-radius:12px;padding:10px 12px}.dfcause{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;color:var(--t2)}.dfcause b{color:var(--t)}.dfc img.dfim{width:84px;height:84px;flex:none;border-radius:10px;object-fit:cover;background:var(--bl)}.dfc .rvn{font-size:26px}
 .rvinfo{display:flex;align-items:center;gap:4px;margin-top:8px}.rvinfo .stars{font-size:20px}.rvinfo b{font-size:16px;margin-right:4px}.plk{margin-top:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--t2)}.plk.on{background:#EAF3FF;border-color:var(--b);color:var(--b)}
 .rvstar{display:flex;gap:4px}.rvstar input{display:none}.rvstar span{font-size:30px;color:#D5DCE5;cursor:pointer}.rvstar label:has(input:checked) span,.rvstar label:has(~ label input:checked) span{color:#F5A623}
 .bpics{display:flex;flex-direction:column;gap:8px;margin-top:10px}.bpics img{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:#F3F5F8;display:block}
@@ -373,7 +374,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222042337';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222082000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -403,7 +404,7 @@ var EM={sten:'🛗',toilet:'🚽',floor:'🧹',glass:'🪟',fabric:'🛋️',che
 var SHORT={sten:'스텐',toilet:'화장실',floor:'바닥',glass:'유리',fabric:'소파',chem:'약품',tool:'장비',biz:'운영',etc:'기타'};
 var KW=['요석','소변기','물때','줄눈','냄새','왁스','코팅','스퀴지','견적','초도청소'];
 D=D||{topics:[],qs:[]};
-var T={};D.topics.forEach(function(t){T[t.id]=t});
+var T={};D.topics.forEach(function(t){T[t.id]=t});T.defect={id:'defect',name:'하자 사례',sub:'약품·장비로 생긴 하자'};EM.defect='⚠️';SHORT.defect='하자';
 var QS=D.qs.slice();QS.forEach(function(x){x.src='chat'});
 $('vGate').hidden=true;$('hq').hidden=false;$('searchWrap').hidden=false;$('info').hidden=false;$('vMain').hidden=false;
 $('upd').textContent=(D.updated||'').replace(/-/g,'.');
@@ -510,7 +511,7 @@ function pcSave(name){name=(name||'').trim();if(!name||PC.err||!C.ready)return P
     var q=x?C.sb.from('prod_cat').update(row).eq('name',name):C.sb.from('prod_cat').insert(Object.assign({name:name},row));return q.then(function(r){if(r.error)throw r.error;return pcLoad().then(function(){return 1})})}).catch(function(){return 0})}
 function pcEdit(p){pcReset(p);PC.edit=1;sheet('<h2 style="margin:0 0 4px">📷 '+esc(p)+' 제품 사진</h2><p class="cnt">네이버 쇼핑에서 고르거나, 제품이 보이게 찍은 사진을 올려 주세요.</p><div id="pcPick"></div><div id="pcPhW"><label style="font-weight:800;font-size:14px;display:block;margin-top:10px">제품 사진 1장</label><input type="file" name="pph" accept="image/*"><div class="thumbs" id="pphThumb"></div></div><button class="btn p" style="width:100%;margin-top:12px" data-pcsave="'+esc(p)+'">저장</button>');pcDraw()}
 function plCount(x){return x.pid&&C.plikes?(C.plikes[x.pid]||[]).length:0}
-function renderReviews(){var L=QS.filter(function(x){return (x.products||[]).length&&(x.kind==='tip'||x.src==='chat')}).sort(function(a,b){return (b.at||b.date||'').localeCompare(a.at||a.date||'')});
+function renderReviews(){var L=QS.filter(function(x){return x.topic!=='defect'&&(x.products||[]).length&&(x.kind==='tip'||x.src==='chat')}).sort(function(a,b){return (b.at||b.date||'').localeCompare(a.at||a.date||'')});
   var pf=RV.p,prods={};L.forEach(function(x){x.products.forEach(function(p){prods[p]=(prods[p]||0)+1})});var top=Object.keys(prods).sort(function(a,b){return prods[b]-prods[a]}).slice(0,8);
   var V=pf?L.filter(function(x){return x.products.indexOf(pf)>-1}):L;
   var hasPh=function(x){return (x.photos||[]).some(function(k){return PH[k]})};
@@ -524,6 +525,68 @@ function renderReviews(){var L=QS.filter(function(x){return (x.products||[]).len
     (pf?'<div class="kw" style="margin-top:10px"><button data-rvp="">‹ 전체 제품 보기</button></div>':'')+
     '<div class="rvl">'+(V.length?V.map(function(x){var ph=(x.photos||[]).filter(function(k){return PH[k]})[0],n=Math.max(0,x._a.length-(x.src==='app'?1:0));
       var pim=pcImg(x.products[0]),nph=(x.photos||[]).filter(function(k){return PH[k]}).length;return '<a class="rvc" href="#/q/'+esc(x.id)+'">'+(pim?'<img class="pimg" src="'+esc(pim)+'" alt="'+esc(x.products[0])+'" loading="lazy" referrerpolicy="no-referrer">':ph?'<img src="'+esc(PH[ph])+'" alt="" loading="lazy">':'<span class="rvn">'+esc(x.products[0].slice(0,6))+'</span>')+'<span class="rvt"><b>'+esc(x.q)+(nph?'<em class="rvph">📷 '+nph+'</em>':'')+'</b>'+(x.rating?'<span class="rvline">'+stars(x.rating)+(x.site?' <em>'+esc(x.site)+'</em>':'')+(x.rebuy===true?' <em class="ok">재구매 의향</em>':x.rebuy===false?' <em>재구매 안 함</em>':'')+'</span>':'<small>'+esc(x.products.slice(0,3).join(' · '))+'</small>')+'<small>'+(x.src==='chat'?'단톡방 · ':'')+esc(x.asker||'')+' · 👍 '+plCount(x)+' · 💬 '+n+'</small></span></a>'}).join(''):'<div class="empty"><b>아직 후기가 없어요</b>써 본 제품 후기를 첫 번째로 올려 보세요.</div>')+'</div>'}
+
+/* ---------- 하자 사례 ---------- */
+var DFS=['타일 바닥','줄눈','대리석·인조석','스텐','유리·거울','코팅 바닥','목재·마루','벽·도장면','기타'],DFR=['아직 모름','복구함','일부만 복구','복구 못 함'],DF={p:'',s:''};
+function dfList(){return QS.filter(function(x){return x.topic==='defect'&&x.src==='app'})}
+function dfParse(b){var o={},k='';String(b||'').split('\n').forEach(function(l){var m=l.match(/^■ (.+)$/);if(m){k=m[1].trim();o[k]='';return}if(k)o[k]+=(o[k]?'\n':'')+l});Object.keys(o).forEach(function(k){o[k]=o[k].trim()});return o}
+function dfPlain(b){var o=dfParse(b);return o['무슨 일이 있었나']||String(b||'').replace(/■ [^\n]*\n?/g,' ')}
+function dfBodyOf(x){return x._a&&x._a[0]&&x._a[0].post?x._a[0].text:''}
+function dfRec(o){var r=String(o['복구']||'').split('\n')[0];for(var i=0;i<DFR.length;i++)if(r.indexOf(DFR[i])===0)return DFR[i];return ''}
+function dfRecTag(r){return r?'<em class="dfst '+(r==='복구 못 함'?'bad':r==='일부만 복구'?'mid':r==='복구함'?'ok':'')+'">'+(r==='복구 못 함'?'⛔ ':r==='복구함'?'✅ ':'')+esc(r)+'</em>':''}
+function renderDefects(){var L=dfList().sort(function(a,b){return (b.at||b.date||'').localeCompare(a.at||a.date||'')}),pr={},sf={};
+  L.forEach(function(x){(x.products||[]).forEach(function(p){pr[p]=(pr[p]||0)+1});if(x.site)sf[x.site]=(sf[x.site]||0)+1});
+  var V=L.filter(function(x){return (!DF.p||(x.products||[]).indexOf(DF.p)>-1)&&(!DF.s||x.site===DF.s)});
+  var chip=function(k,v,on,lb){return '<button data-df'+k+'="'+esc(v)+'" class="'+(on?'on':'')+'">'+lb+'</button>'};
+  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><h2 style="margin:6px 0 2px">⚠️ 하자 사례</h2><p class="cnt">약품이나 장비를 쓰다 생긴 하자를 사진과 함께 모아요. 먼저 겪은 대표님 사례를 보고 같은 실수를 피해요.</p>'+
+    (C.ready?'<a class="btn p" style="display:block;text-align:center" href="#/defect/new">⚠️ 하자 사례 올리기</a>':'<div class="empty"><b>입장한 회원만 볼 수 있어요</b>입장 코드를 넣으면 사례를 보고 올릴 수 있어요.</div>')+
+    (Object.keys(pr).length?'<p class="cnt" style="margin:12px 2px 4px">원인 제품·장비</p><div class="kw">'+chip('p','',!DF.p,'전체')+Object.keys(pr).sort(function(a,b){return pr[b]-pr[a]}).slice(0,12).map(function(p){return chip('p',p,DF.p===p,esc(p)+' '+pr[p])}).join('')+'</div>':'')+
+    (Object.keys(sf).length>1||DF.s?'<p class="cnt" style="margin:10px 2px 4px">생긴 곳</p><div class="kw">'+chip('s','',!DF.s,'전체')+Object.keys(sf).map(function(k){return chip('s',k,DF.s===k,esc(k)+' '+sf[k])}).join('')+'</div>':'')+
+    '<div class="rvl">'+(V.length?V.map(function(x){var ph=(x.photos||[]).filter(function(k){return PH[k]})[0],o=dfParse(dfBodyOf(x)),n=Math.max(0,x._a.length-1),r=dfRec(o);
+      return '<a class="rvc dfc" href="#/q/'+esc(x.id)+'">'+(ph?'<img class="dfim" src="'+esc(PH[ph])+'" alt="" loading="lazy">':'<span class="rvn">⚠️</span>')+'<span class="rvt"><b>'+esc(x.q)+'</b><span class="rvline">'+(x.site?'<em class="dfst sf">'+esc(x.site)+'</em>':'')+dfRecTag(r)+'</span>'+((x.products||[]).length?'<small>원인: '+esc(x.products.join(' · '))+'</small>':'')+'<small>'+esc(x.asker||'')+' · 👍 '+plCount(x)+' · 💬 '+n+'</small></span></a>'}).join(''):(C.ready?'<div class="empty"><b>'+(L.length?'맞는 사례가 없어요':'아직 올라온 사례가 없어요')+'</b>'+(L.length?'다른 걸 골라 보세요.':'겪은 하자를 첫 번째로 올려 주세요.')+'</div>':''))+'</div>'+
+    '<p class="warn">올린 대표님 현장에서 있었던 일이에요. 같은 제품이라도 표면·희석·시간에 따라 다를 수 있어요.</p>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-dfp],[data-dfs]');if(!b)return;if(b.hasAttribute('data-dfp'))DF.p=b.getAttribute('data-dfp');else DF.s=b.getAttribute('data-dfs');renderDefects()});
+function renderDefForm(){TIPF=[];
+  if(!C.ready){vForm.innerHTML='<a class="back" href="#/defects">‹ 하자 사례</a><div class="empty" style="margin-top:12px"><b>입장한 회원만 올릴 수 있어요</b>입장 코드를 넣은 뒤 다시 열어 주세요.</div>';return}
+  var rad=function(n,L,d){return '<div class="bzchk">'+L.map(function(x){return '<label><input type="radio" name="'+n+'" value="'+esc(x)+'"'+(x===d?' checked':'')+'> '+esc(x)+'</label>'}).join('')+'</div>'};
+  vForm.innerHTML='<a class="back" href="#/defects">‹ 하자 사례</a><h2 style="margin:6px 0 2px">⚠️ 하자 사례 올리기</h2><p class="cnt">겪은 일을 사진과 함께 남기면 다른 대표님들이 같은 실수를 피해요.</p>'+
+    '<form class="form" id="dfF"><label>한 줄 제목</label><input name="title" maxlength="80" required placeholder="예: OO 쓰고 타일 바닥에 하얀 얼룩">'+
+    '<label>원인으로 보는 제품·장비 (선택)</label><input name="prod" maxlength="40" placeholder="예: 제품 이름, 패드 종류" autocomplete="off">'+
+    '<label>어디에 생겼나요</label>'+rad('site',DFS,'타일 바닥')+
+    '<label>무슨 일이 있었나요</label><textarea name="what" maxlength="700" required placeholder="어떤 하자가 어떻게 생겼는지"></textarea>'+
+    '<label>어떻게 썼나요 (선택)</label><textarea name="how" maxlength="400" placeholder="희석 비율, 바르고 둔 시간, 같이 쓴 도구"></textarea>'+
+    '<label>복구는 됐나요</label>'+rad('rec',DFR,'아직 모름')+
+    '<textarea name="recm" maxlength="300" placeholder="복구한 방법이나 메모 (선택)"></textarea>'+
+    '<label>이렇게 피하세요 (선택)</label><textarea name="avoid" maxlength="400" placeholder="다음엔 어떻게 하면 안 생길지"></textarea>'+
+    '<label>사진 (3장까지)</label><input type="file" name="ph" accept="image/*" multiple><div class="thumbs" id="tipThumbs"></div>'+
+    '<p class="cnt" style="margin:0">직접 찍은 사진만 올려 주세요. 고객사 이름, 간판, 사람 얼굴은 피해 주세요.</p>'+
+    '<button class="btn p" type="submit">사례 올리기</button></form>'}
+function dfSave(f){var E=f.elements,v=function(n){return (E[n]&&E[n].value||'').trim()},rv=function(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:''};
+  var ti=v('title'),what=v('what');if(ti.length<2){toast('제목을 적어 주세요');return}if(what.length<5){toast('무슨 일이 있었는지 조금 더 적어 주세요');return}
+  var rec=rv('rec')||'아직 모름',recm=v('recm'),parts=['■ 무슨 일이 있었나',what];if(v('how'))parts.push('■ 어떻게 썼나',v('how'));parts.push('■ 복구',rec+(recm?'\n'+recm:''));if(v('avoid'))parts.push('■ 이렇게 피하세요',v('avoid'));
+  var row={kind:'tip',topic:'defect',title:ti.slice(0,120),body:parts.join('\n').slice(0,2000),products:v('prod')?[v('prod')]:[],site:rv('site')||null};busy(f,true);
+  askNick().then(function(ok){if(!ok)return;
+    return Promise.all(TIPF.map(function(file,i){return shrink(file).then(function(b){var path=C.uid+'/'+Date.now()+'-d'+i+'.jpg';return C.sb.storage.from('photos').upload(path,b,{contentType:'image/jpeg',upsert:false}).then(function(r){if(r.error)throw r.error;return path})})}))
+    .then(function(paths){row.photos=paths;return C.sb.from('posts').insert(row).select('id').single().then(function(r){if(!r.error)return r;var r2=Object.assign({},row);delete r2.site;return C.sb.from('posts').insert(r2).select('id').single()})})
+    .then(function(r){if(r.error)throw r.error;var id=r.data.id;return cLoad().then(function(){location.hash='#/q/p'+id;toast('하자 사례를 올렸어요')})})})
+  .catch(function(){toast('올리지 못했어요. 다시 해 주세요.')}).finally(function(){busy(f,false)})}
+function renderDefDet(x){var a=x._a,o=dfParse(dfBodyOf(x)),r=dfRec(o),rm=String(o['복구']||'').split('\n').slice(r?1:0).join('\n').trim();
+  document.title=x.q+' · 하자 사례';
+  var canDel=C.ready&&(x.uid===C.uid||isAdmin()),fromS=lastList==='#/s'&&q.value.trim();
+  var sec=function(k,lb,cls){return o[k]?'<div class="dfsec'+(cls?' '+cls:'')+'"><h3>'+lb+'</h3><p>'+esc(o[k])+'</p></div>':''};
+  vDet.innerHTML='<a class="back" href="'+(fromS?'#/s':'#/defects')+'">‹ '+(fromS?'"'+esc(q.value.trim())+'" 검색 결과':'⚠️ 하자 사례')+'</a><h1>'+esc(x.q)+'</h1><div class="meta">'+
+    (x.asker?'<span>'+av(x.asker,'sm')+'</span><span>'+esc(x.asker)+' 하자 사례</span>':'')+(x.date?'<span>· '+esc(x.date.replace(/-/g,'.'))+'</span>':'')+
+    (canDel?'<button class="dq" data-delq="'+x.pid+'" style="color:#D23B3B;font-size:13px;margin-left:auto">글 지우기</button>':'')+'</div>'+
+    '<div class="rvline" style="margin-top:8px">'+(x.site?'<em class="dfst sf" style="margin-left:0">'+esc(x.site)+'</em>':'')+dfRecTag(r)+'</div>'+
+    ((x.products||[]).length?'<div class="dfcause">원인으로 본 것 <b>'+esc(x.products.join(' · '))+'</b></div>':'')+
+    bigPics(x.photos)+
+    sec('무슨 일이 있었나','무슨 일이 있었나','av')+sec('어떻게 썼나','어떻게 썼나')+
+    (r||rm?'<div class="dfsec"><h3>복구</h3><p>'+esc([r,rm].filter(Boolean).join('\n'))+'</p></div>':'')+sec('이렇게 피하세요','이렇게 피하세요','av')+
+    (!Object.keys(o).length&&dfBodyOf(x)?'<div class="dfsec av"><p>'+esc(dfBodyOf(x))+'</p></div>':'')+
+    '<button class="plk'+(C.plikes&&(C.plikes[x.pid]||[]).indexOf(C.uid)>-1?' on':'')+'" data-plike="'+x.pid+'">👍 도움돼요 '+plCount(x)+'</button>'+
+    '<div class="chat"><p class="lbl">💬 댓글 '+Math.max(0,a.length-1)+'개</p>'+(a.length>1?a.slice(1).map(function(y){return bubble(y)}).join(''):'<p class="lbl">아직 댓글이 없어요. 비슷한 일을 겪으셨다면 남겨 주세요.</p>')+'</div>'+composer(x)+
+    '<div class="btns"><button class="btn p" data-share="'+esc(x.id)+'">이 사례 공유</button><a class="btn s" href="#/defects">하자 사례 더 보기</a></div>'+
+    '<p class="warn" style="margin-top:14px">올린 대표님 현장에서 있었던 일이에요. 같은 제품이라도 표면·희석·시간에 따라 다를 수 있어요.</p>'}
 var RV={p:'',s:''};
 function pics(list){list=(list||[]).filter(function(x){return PH[x]});if(!list.length)return '';return '<div class="pics">'+list.map(function(x){return '<a href="'+esc(PH[x])+'" target="_blank" rel="noopener"><img src="'+esc(PH[x])+'" alt="현장 사진" loading="lazy"></a>'}).join('')+'</div>'}
 function nick(uid){var m=C.members[uid];return m&&m.nick?m.nick:'이름 없는 대표님'}
@@ -564,7 +627,7 @@ function card(x,words){
   var t=T[x.topic]||{name:''},a=x._a,first=a[0];
   var names=[];a.forEach(function(y){if(names.indexOf(y.who)<0)names.push(y.who)});
   return '<a class="qc" href="#/q/'+esc(x.id)+'"><span class="tp">'+(EM[x.topic]||'')+' '+esc(t.name)+'</span><b>'+hl(x.q,words)+'</b>'+
-    (first?'<div class="pv">'+av(first.who,'sm')+'<span><strong>'+esc(first.who)+'</strong> '+hl(first.text,words)+'</span></div>':'<div class="pv"><span>아직 답이 없어요. 첫 답을 남겨 주세요.</span></div>')+
+    (first?'<div class="pv">'+av(first.who,'sm')+'<span><strong>'+esc(first.who)+'</strong> '+hl(x.topic==='defect'?dfPlain(first.text):first.text,words)+'</span></div>':'<div class="pv"><span>아직 답이 없어요. 첫 답을 남겨 주세요.</span></div>')+
     '<div class="ft">'+(((x.photos||[]).length||(x._a[0]&&(x._a[0].photos||[]).length))?'<span>📷</span>':'')+'<span class="stack">'+names.slice(0,4).map(function(n){return av(n)}).join('')+'</span><b>답 '+a.length+'개</b>'+(names.length>1?'<span>· 대표님 '+names.length+'명</span>':'')+'</div></a>';
 }
 function renderChips(){
@@ -580,6 +643,7 @@ function renderHome(){
   var recent=QS.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).filter(function(x){return many.indexOf(x)<0}).slice(0,6);
   vMain.innerHTML=dash()+'<button class="qc phbtn" id="phBtn"><span style="font-size:28px">📷</span><span style="flex:1;text-align:left"><b style="margin:0">얼룩 사진으로 찾기</b><span style="font-size:13px;color:var(--t2)">사진을 찍으면 AI가 오염을 읽고 노하우를 찾아 줘요 · 하루 3회</span></span><span style="color:var(--b);font-weight:800">›</span></button><input type="file" id="phIn" accept="image/*" capture="environment" hidden>'+'<div class="kw">'+KW.map(function(k){return '<button data-kw="'+esc(k)+'">'+esc(k)+'</button>'}).join('')+'</div>'+
     '<a class="qc" href="#/price" style="margin-top:14px;display:flex;align-items:center;gap:12px"><span style="font-size:28px">💰</span><span style="flex:1"><b style="margin:0">정기청소 단가표</b><span style="font-size:13px;color:var(--t2)">단톡방에 나온 실제 금액 '+(D.prices||[]).length+'건 · 사무실·화장실·병원</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
+    '<a class="qc" href="#/defects" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">⚠️</span><span style="flex:1"><b style="margin:0">하자 사례</b><span style="font-size:13px;color:var(--t2)">약품·장비 쓰다 생긴 하자를 사진으로 모아요'+(dfList().length?' · '+dfList().length+'건':'')+'</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<a class="qc" href="#/biz" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🤝</span><span style="flex:1"><b style="margin:0">업체 찾기 · 일감 · 회원 가게 <em class="tb" id="szBadge" style="background:#E0541E"'+(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'})?'':' hidden')+'>승인 대기 '+SZ.L.filter(function(x){return x.status==='wait'}).length+'</em></b><span style="font-size:13px;color:var(--t2)">청소 업체, 넘길 일감, 회원이 운영하는 펜션·용품점</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<a class="qc" href="#/w" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">🏘️</span><span style="flex:1"><b style="margin:0">드림빌더 광장</b><span style="font-size:13px;color:var(--t2)">'+(ptState().on?'🔔 지금 광장 타임 · ':'')+(C.ready&&ON.ids.length?'지금 '+ON.ids.length+'명 들어와 있어요 · ':'')+'내 캐릭터로 다른 대표님들을 만나요</span></span><span style="color:var(--b);font-weight:800">›</span></a>'+
     '<h2>대표님들 답이 많은 질문</h2><div class="list">'+many.map(function(x){return card(x,[])}).join('')+'</div>'+
@@ -608,6 +672,7 @@ function find(id){return QS.filter(function(x){return x.id===id})[0]}
 function renderDet(id){
   var x=find(id);
   if(!x){vDet.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty" style="margin-top:12px"><b>질문을 찾을 수 없어요</b>지워졌거나 주소가 바뀌었어요.</div>';return}
+  if(x.topic==='defect'&&x.src==='app'){renderDefDet(x);return}
   var t=T[x.topic]||{name:''},a=x._a;
   document.title=x.q+' · 청소업 드림빌더';
   var canDelQ=x.src==='app'&&C.ready&&(x.uid===C.uid||isAdmin());
@@ -632,7 +697,7 @@ function glance(x){var a=x._a;if(a.length<2||!(x.products||[]).length)return '';
   var c=x.products.map(function(p){var al=(ALIAS[p]||[p]).map(norm);var n=a.filter(function(y){var t=norm(y.text);return al.some(function(k){return t.indexOf(k)>-1})}).length;return {p:p,n:n}}).filter(function(o){return o.n>0}).sort(function(m,n){return n.n-m.n});
   if(!c.length)return '';return '<div class="glance"><b>답에 나온 제품</b>'+c.map(function(o){return esc(o.p)+' '+o.n+'번'}).join(' · ')+'</div>'}
 function concl(x,str){var a=x._a;
-  var h='<div class="concl"><b>대표님들 결론 · '+esc(x.q)+'</b><p>'+esc(x.sum||(a[0]?a[0].who+': '+a[0].text:''))+'</p><a class="more" href="#/q/'+esc(x.id)+'">대표님 답 '+a.length+'개 보기 ›</a></div>';
+  var h='<div class="concl"><b>대표님들 결론 · '+esc(x.q)+'</b><p>'+esc(x.sum||(a[0]?a[0].who+': '+(x.topic==='defect'?dfPlain(a[0].text):a[0].text):''))+'</p><a class="more" href="#/q/'+esc(x.id)+'">'+(x.topic==='defect'?'하자 사례':'대표님 답 '+a.length+'개')+' 보기 ›</a></div>';
   if(aiOn())h+='<button class="ai-btn" data-ai="'+esc(str)+'">AI에게 내 상황 물어보기</button><div id="aiOut"></div>';
   return h}
 function aiOn(){return !!(C.ready&&CFG.ai)}
@@ -656,8 +721,8 @@ function bubble(y){
 function composer(x){
   if(!C.on)return '<div class="compose"><p class="hint" style="margin:0;text-align:center">내 방법을 답으로 남기는 기능은 곧 열려요. 지금은 단톡방에 남겨 주세요.</p></div>';
   if(!C.ready)return '<div class="compose"><p class="hint" style="margin:0;text-align:center">'+(C.err?'답 남기기를 지금 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.':'불러오는 중이에요…')+'</p></div>';
-  var cm=x.kind==='tip';
-  return '<form class="compose" data-ans="'+esc(x.id)+'"><div class="row"><textarea name="t" rows="1" maxlength="2000" placeholder="'+(cm?(C.me&&C.me.nick?'써 보신 후기나 의견을 댓글로 남겨요':'댓글 남기기 (처음엔 이름을 정해요)'):(C.me&&C.me.nick?'저는 이렇게 해요…':'내 방법 남기기 (처음엔 이름을 정해요)'))+'"></textarea><button type="submit">'+(cm?'댓글 달기':'남기기')+'</button></div><p class="hint">'+(C.me&&C.me.nick?esc(C.me.nick)+' 이름으로 남겨요 · 내 '+(cm?'댓글':'답')+'은 내가 지울 수 있어요':'남길 때 상호나 이름을 한 번만 정해요')+'</p></form>';
+  var cm=x.kind==='tip',df=x.topic==='defect';
+  return '<form class="compose" data-ans="'+esc(x.id)+'"><div class="row"><textarea name="t" rows="1" maxlength="2000" placeholder="'+(cm?(df?'비슷한 일을 겪으셨거나 복구 방법을 아시면 남겨 주세요':C.me&&C.me.nick?'써 보신 후기나 의견을 댓글로 남겨요':'댓글 남기기 (처음엔 이름을 정해요)'):(C.me&&C.me.nick?'저는 이렇게 해요…':'내 방법 남기기 (처음엔 이름을 정해요)'))+'"></textarea><button type="submit">'+(cm?'댓글 달기':'남기기')+'</button></div><p class="hint">'+(C.me&&C.me.nick?esc(C.me.nick)+' 이름으로 남겨요 · 내 '+(cm?'댓글':'답')+'은 내가 지울 수 있어요':'남길 때 상호나 이름을 한 번만 정해요')+'</p></form>';
 }
 var PK={office:'🏢 사무실',toilet:'🚽 화장실·상가',medical:'🏥 병원',shop:'🍽️ 식당·학원·카페',first:'🧽 초도·입주'};var curPK='';
 function renderPrice(){
@@ -712,7 +777,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-pcq]
   if(t.hasAttribute('data-pcedit')){e.preventDefault();if(!C.ready){toast('입장한 회원만 넣을 수 있어요');return}if(PC.err){toast('곧 열려요');return}pcEdit(t.getAttribute('data-pcedit'));return}
   if(t.hasAttribute('data-pcsave')){e.preventDefault();var nm=t.getAttribute('data-pcsave');if(!PC.pick&&!PC.file){toast('제품을 고르거나 사진을 올려 주세요');return}t.disabled=true;pcSave(nm).then(function(ok){t.disabled=false;if(!ok){toast('저장하지 못했어요');return}closeSheet();toast('제품 사진을 넣었어요');route()});return}
 });
-document.addEventListener('change',function(e){if(e.target.name==='pph'){var f0=(e.target.files||[])[0]||null;PC.file=f0;var t0=$('pphThumb');if(t0)t0.innerHTML=f0?'<img src="'+URL.createObjectURL(f0)+'" alt="">':'';return}if(e.target.name!=='ph'||!e.target.closest('#tipF,#rvF'))return;var fs=[].slice.call(e.target.files||[]).slice(0,3);
+document.addEventListener('change',function(e){if(e.target.name==='pph'){var f0=(e.target.files||[])[0]||null;PC.file=f0;var t0=$('pphThumb');if(t0)t0.innerHTML=f0?'<img src="'+URL.createObjectURL(f0)+'" alt="">':'';return}if(e.target.name!=='ph'||!e.target.closest('#tipF,#rvF,#dfF'))return;var fs=[].slice.call(e.target.files||[]).slice(0,3);
   if((e.target.files||[]).length>3)toast('사진은 3장까지예요');TIPF=fs;$('tipThumbs').innerHTML=fs.map(function(f){return '<img src="'+URL.createObjectURL(f)+'" alt="">'}).join('')});
 function renderAsk(){
   if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+seg('ask')+'<div class="empty" style="margin-top:12px"><b>질문 올리기는 곧 열려요</b>지금은 단톡방에 물어봐 주세요.</div>';return}
@@ -1383,6 +1448,7 @@ document.addEventListener('submit',function(e){
   if(f.id==='askF'){e.preventDefault();var ti=f.elements.title.value.trim();if(ti.length<2){toast('상황을 한 줄로 적어 주세요');return}busy(f,true);
     askNick().then(function(ok){if(!ok)return;var up=PHASK&&PHASK.blob?(function(){var path=C.uid+'/'+Date.now()+'-q.jpg';return C.sb.storage.from('photos').upload(path,PHASK.blob,{contentType:'image/jpeg',upsert:false}).then(function(r){if(r.error)throw r.error;return [path]})})():Promise.resolve(null);return up.then(function(ph){var row={topic:f.elements.topic.value,title:ti,body:f.elements.body.value.trim()||null};if(ph)row.photos=ph;return C.sb.from('posts').insert(row).select('id').single()}).then(function(r){if(r.error)throw r.error;var id=r.data.id;PHASK=null;return cLoad().then(function(){q.value='';sbox.classList.remove('has');location.hash='#/q/p'+id;toast('질문을 올렸어요')})})})
     .catch(function(){toast('올리지 못했어요. 다시 해 주세요.')}).finally(function(){busy(f,false)})}
+  if(f.id==='dfF'){e.preventDefault();dfSave(f);return}
   if(f.id==='rvF'){e.preventDefault();var E3=f.elements,pr=E3.prod.value.trim(),bd3=E3.body.value.trim(),val=function(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:''};
     if(!pr){toast('제품 이름을 적어 주세요');return}if(bd3.length<5){toast('후기를 조금 더 적어 주세요');return}busy(f,true);
     var row={kind:'tip',topic:val('topic')||'chem',title:(pr+' 후기').slice(0,120),body:bd3,products:[pr],rating:+val('rating')||5,site:val('site')||null,rebuy:val('rebuy')==='1'},cut=0;
@@ -1641,7 +1707,7 @@ function tabSet(h){var tb=$('tabbar');if(!tb)return;tb.hidden=false;document.bod
   [].forEach.call(tb.querySelectorAll('[data-tb]'),function(a){a.classList.toggle('on',a.getAttribute('data-tb')===k)});var d=$('menuDot');if(d)d.hidden=!(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'}))}
 function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.status==='wait'}).length,it=function(href,em,t,sub,id){return (id?'<button type="button" id="'+id+'">':'<a href="'+href+'" data-close>')+'<span>'+em+'</span><b>'+t+(sub?'<small>'+sub+'</small>':'')+'</b>'+(id?'</button>':'</a>')};
   sheet('<div class="mnu"><h2 style="margin:0 0 4px">전체 메뉴</h2>'+
-    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제별')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('','📷','얼룩 사진으로 찾기','AI가 오염을 읽어요','mPhoto')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+'</div>'+
+    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제별')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('','📷','얼룩 사진으로 찾기','AI가 오염을 읽어요','mPhoto')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+'</div>'+
     '<div class="tps" style="margin-top:8px">'+D.topics.map(function(t){return '<a href="#/t/'+t.id+'" data-close>'+(EM[t.id]||'')+' '+esc(SHORT[t.id]||t.name)+'</a>'}).join('')+'</div>'+
     '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/price','💰','정기청소 단가표')+it('#/ymap','🗺️','영맵 체험','제안서 넣은 곳 기록')+'</div>'+
     '<h3>광장</h3><div class="mg">'+it('#/w','🏘️','드림빌더 광장','같이 있는 대표님')+it('#/shop','🛍️','꾸미기 상점','옷·탈것·펫')+it('#/notice','📢','공지사항')+'</div>'+
@@ -1660,6 +1726,7 @@ function route(){ymStop();if(location.hash!=='#/tip')RVNEW=0;
   if(h==='#/town'||h==='#/fish'||h==='#/game'||/^#\/house\//.test(h)){location.replace('#/');return}
   if(h==='#/shop'&&C.ready){W.openShop=1;location.replace('#/w');return}
   if(h==='#/notice'||h==='#/town'||h==='#/shop'||h==='#/fish'||h==='#/game'||(m=h.match(/^#\/house\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/notice')renderNotice();else if(h==='#/town')renderTown();else if(h==='#/shop')renderShop();else if(h==='#/fish')renderFish();else if(h==='#/game')renderGame();else{if(!HED||HED.uid!==m[1])HED=null;renderHouse(m[1])}window.scrollTo(0,0);return}
+  if(h==='#/defects'||h==='#/defect/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='하자 사례 · 청소업 드림빌더';if(h==='#/defects'){lastList='#/defects';renderDefects()}else renderDefForm();window.scrollTo(0,0);return}
   if(h==='#/reviews'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='제품 후기 · 청소업 드림빌더';renderReviews();window.scrollTo(0,0);return}
   if(h==='#/ymap'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='영맵 체험 · 청소업 드림빌더';renderYmap();window.scrollTo(0,0);return}
   if(h==='#/biz'||h==='#/jobs'||h==='#/sites'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title=(h==='#/sites'?'회원 가게':'업체·일감')+' · 청소업 드림빌더';if(h==='#/biz')renderBiz();else if(h==='#/sites')renderSites();else renderJobs();window.scrollTo(0,0);return}
