@@ -375,7 +375,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222084500';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222085000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -855,7 +855,7 @@ function walk(el,x,y){y=y/(W.ys||1);var ox=parseFloat(el.style.left),oy=parseFlo
   el.style.transition='left '+ms+'ms linear,top '+ms+'ms linear';el.style.left=x+'%';el.style.top=y+'%';el.style.zIndex=10+Math.round(y);el.classList.toggle('flip',x<ox);return ms}
 function standAt(z){if(z.id==='notice'){var S2=W.S||45;return {x:z.x,y:z.y+2.3/S2*100}}if(z.id==='pond'){var S=W.S||36;return {x:z.x-6.6/S*100,y:z.y+1.2}}var dx=50-z.x,dy=44-z.y,l=Math.sqrt(dx*dx+dy*dy)||1;return {x:clamp(z.x+dx/l*12,5,95),y:clamp(z.y+dy/l*12,8,95)}}
 var NPC=[{id:'npc1',name:'체험 대표님 A',look:'1,1,2,,,1,2',x:44,y:58,p:70,reg:'gimpo'},{id:'npc2',name:'체험 대표님 B',look:'4,2,3,,,2,3',x:58,y:44,p:180,reg:'busan'},{id:'npc3',name:'체험 대표님 C',look:'6,0,4,,,3,1',x:42,y:45,p:25,reg:'daegu'}],NPCBY={};NPC.forEach(function(n){NPCBY[n.id]=n});
-var NSAY=['안녕하세요!','오늘 현장 어떠셨어요?','요석 제거 팁 있으세요?','커피 한 판 하실래요?','줄눈은 뭐 쓰세요?','오늘도 고생 많으셨어요'];
+var NSAY=['안녕하세요!','오늘 현장 어떠셨어요?','요석 제거 팁 있으세요?','커피내기 게임 한판 하실래요?','줄눈은 뭐 쓰세요?','오늘도 고생 많으셨어요'];
 function wName(u){if(u===meId())return C.ready?((C.me&&C.me.nick)||'나'):'나';if(NPCBY[u])return NPCBY[u].name;return (C.members[u]&&C.members[u].nick)||'이름 없는 대표님'}
 /* 2D 화면(가벼운 모드) */
 function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toFixed(2)};
@@ -948,7 +948,7 @@ function renderWorld(){
   vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wSnd" class="wsnd"></button><button id="wView" class="wview" hidden></button><button id="wMode"></button></div>'+
     '<div class="wmid"><div class="wstage" id="wStage"></div><div class="wxchip" id="wxChip" hidden></div><button class="ntban" id="ntBan" hidden></button><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
     '<div class="wbot"><div class="emopop" id="emoPop" hidden>'+WEMO.map(function(e){return '<button data-emo="'+e+'">'+e+'</button>'}).join('')+'</div><div class="emos"><button class="emot" id="emoT" aria-label="감정 표현">😊</button><button class="shopb" id="wShop">🛍️ 상점</button><button class="toolb" id="useTool" hidden></button><button class="look">꾸미기</button></div>'+
-    '<div class="wrow"><form class="wbar" id="wSayF" autocomplete="off"><input name="t" maxlength="40" enterkeyhint="send" placeholder="'+(C.ready?'광장에 한마디 (40자)':'한마디 (미리보기라 나만 보여요)')+'"><button class="btn p" type="submit">말하기</button></form><button class="cgbtn" id="cgBtn">☕ 커피</button></div></div>';
+    '<div class="wrow"><form class="wbar" id="wSayF" autocomplete="off"><input name="t" maxlength="40" enterkeyhint="send" placeholder="'+(C.ready?'광장에 한마디 (40자)':'한마디 (미리보기라 나만 보여요)')+'"><button class="btn p" type="submit">말하기</button></form><button class="cgbtn" id="cgBtn">🎮 게임</button></div></div>';
   W.S=67.5;setZones();officeList();
   W.on=true;W.cgOpen=false;modeBtn();bgmBtn();if(BGM.ctx&&BGM.on)bgmStart();ptDraw();clearInterval(W.pt);W.pt=setInterval(function(){ptDraw();wxLoad()},30000);setTimeout(wxLoad,900);cgDraw();wLog();wStart($('wStage'));track();
   setTimeout(giftCheck,1400);ntDraw();capLoad().then(function(){if(W.on)wDraw()});if(capDay())setTimeout(function(){if(W.on)toast('🎁 오늘은 타임캡슐 여는 날이에요. 연못가 종이배를 눌러 보세요')},2600);
@@ -1277,8 +1277,8 @@ function ptState(){var c=ptCfg(),n=new Date(Date.now()+9*36e5),now=n.getUTCHours
 function hm12(t){var p=t.split(':'),h=+p[0],m=+p[1];return (h<12?'오전':h<18?'오후':'밤')+' '+(h%12||12)+'시'+(m?' '+m+'분':'')}
 function dur(min){var h=Math.floor(min/60),m=min%60;return h?(h+'시간'+(m?' '+m+'분':'')):m+'분'}
 function ptDraw(){var b=$('ptBan');if(!b)return;var s=ptState(),c=ptCfg();b.className='ptban'+(s.on?' on':'');
-  b.innerHTML=s.on?'🔔 <b>지금 광장 타임이에요</b> · '+s.left+'분 남았어요. 모여서 커피 몰아주기 한 판 어때요?':'☕ 광장 타임은 매일 <b>'+hm12(c.t)+'</b>부터 '+c.m+'분 · '+dur(s.until)+' 뒤에 시작해요'}
-/* 커피 몰아주기 */
+  b.innerHTML=s.on?'🔔 <b>지금 광장 타임이에요</b> · '+s.left+'분 남았어요. 모여서 커피내기 게임 한판 어때요?':'☕ 광장 타임은 매일 <b>'+hm12(c.t)+'</b>부터 '+c.m+'분 · '+dur(s.until)+' 뒤에 시작해요'}
+/* 커피내기 게임 한판 */
 var G=null,GSEEN={};
 function rint(n){var a=new Uint32Array(1);(window.crypto||{getRandomValues:function(x){x[0]=Math.random()*4e9;return x}}).getRandomValues(a);return a[0]%n}
 function rid(){return Date.now().toString(36)+rint(1e9).toString(36)}
@@ -1289,7 +1289,7 @@ function cgMsg(p){if(!W.on||!p||!p.u||p.u===meId())return;
   if(p.op==='hello'&&G&&G.host===meId()){cgPush();return}
   if(p.op==='close'&&G&&G.host===p.u&&G.id===p.id){G=null;cgDraw()}}
 function cgPush(){if(G)cgSend({op:'state',g:G})}
-function cgOpen(mode,players){G={id:rid(),host:meId(),mode:mode,players:players||[meId()],st:'open'};cgPush();cgDraw();wSend(mode==='ladder'?'☕ 사다리 판 열었어요! 참가하세요':'☕ 돌림판 판 열었어요! 참가하세요',true);
+function cgOpen(mode,players){G={id:rid(),host:meId(),mode:mode,players:players||[meId()],st:'open'};cgPush();cgDraw();wSend(mode==='ladder'?'🎮 커피내기 사다리 판 열었어요! 참가하세요':'🎮 커피내기 돌림판 판 열었어요! 참가하세요',true);
   if(!C.ready&&!players)NPC.forEach(function(n,i){setTimeout(function(){if(G&&G.st==='open'&&G.host===meId()&&G.players.indexOf(n.id)<0){cgMember(n.id,true);wSay(n.id,['저도 낄게요!','좋아요 ㅎㅎ','오늘은 안 걸리겠죠?'][i])}},800+i*900)})}
 function cgMember(u,on){if(!G)return;var i=G.players.indexOf(u);if(on&&i<0&&G.players.length<8)G.players.push(u);if(!on&&i>-1)G.players.splice(i,1);cgPush();cgDraw()}
 function ladEnd(L,s){var set={};L.rungs.forEach(function(r){set[r[0]+','+r[1]]=1});var c=s;for(var r=0;r<L.rows;r++){if(set[r+','+c])c++;else if(set[r+','+(c-1)])c--}return c}
@@ -1298,7 +1298,7 @@ function cgSpin(){var n=G.players.length;if(n<2){toast('두 명 이상 모여야
     L.k=rint(n);for(var i=0;i<n;i++)if(ladEnd(L,i)===L.k)G.loser=i;G.lad=L}else{G.loser=rint(n);G.j=(20+rint(60))/100}
   G.st='spin';G.at=Date.now();cgPush();cgDraw();cgPlay(G)}
 function cgPlay(g,again){var key=g.id+':'+g.at;if(GSEEN[key]&&!again)return;GSEEN[key]=1;var names=g.players.map(wName),lo=g.loser;
-  sheet('<h2 style="margin:0 0 4px">☕ 커피 몰아주기</h2><p class="wsub">'+(g.mode==='ladder'?'사다리를 타는 중이에요':'돌림판을 돌리는 중이에요')+' · '+names.length+'명</p><div id="cgStage" style="margin:8px 0"></div><div id="cgOut"></div>');
+  sheet('<h2 style="margin:0 0 4px">🎮 커피내기 게임 한판</h2><p class="wsub">'+(g.mode==='ladder'?'사다리를 타는 중이에요':'돌림판을 돌리는 중이에요')+' · '+names.length+'명</p><div id="cgStage" style="margin:8px 0"></div><div id="cgOut"></div>');
   var box=$('cgStage'),done=function(){var o=$('cgOut');if(o)o.innerHTML='<div class="cgres">☕ <b>'+esc(names[lo])+'</b>님이 쏩니다!</div><p class="wsub" style="text-align:center">커피는 각자 약속대로 해요. 앱에서는 돈이 오가지 않아요.</p><button class="btn s" style="width:100%" data-close>닫기</button>';
     if(again)return;W.log.push({n:'☕',t:names[lo]+'님이 쏩니다!'});if(W.log.length>6)W.log.shift();wLog();wEmo(g.players[lo],'☕');setTimeout(function(){wEmo(g.players[lo],'🎉')},500);
     if(G&&G.id===g.id){G.st='done';if(G.host===meId())cgPush();cgDraw()}};
@@ -1323,10 +1323,10 @@ function playLadder(box,names,L,lo,done){var n=names.length,Wd=300,Hh=270,x0=28,
   box.innerHTML=h+'</svg>';var ps=box.querySelectorAll('.lp');
   setTimeout(function(){[].forEach.call(ps,function(p){p.style.transition='stroke-dashoffset 2.8s linear';p.style.strokeDashoffset='0'})},60);
   setTimeout(done,3000)}
-function cgDraw(){var cb=$('cgBtn');if(cb){cb.textContent=!G?'☕ 커피':G.st==='open'?'☕ 판 열림 '+G.players.length+'명':'☕ 결과';cb.classList.toggle('on',!!G)}var b=$('cgBox');if(!b)return;var me=meId();
-  if(!G){b.innerHTML='<div class="cgh">☕ 커피 몰아주기</div><p class="wsub">광장에 모인 사람 중 참가한 사람끼리 한 명을 뽑아요. 뽑힌 분이 커피를 쏴요.</p><div class="cgb"><button class="btn s" data-cg="open-ladder">🪜 사다리로 열기</button><button class="btn s" data-cg="open-wheel">🎡 돌림판으로 열기</button></div>';return}
+function cgDraw(){var cb=$('cgBtn');if(cb){cb.textContent=!G?'🎮 게임':G.st==='open'?'🎮 게임 열림 '+G.players.length+'명':'🎮 게임 결과';cb.classList.toggle('on',!!G)}var b=$('cgBox');if(!b)return;var me=meId();
+  if(!G){b.innerHTML='<div class="cgh">🎮 커피내기 게임 한판</div><p class="wsub">광장에 모인 사람 중 참가한 사람끼리 한 명을 뽑아요. 뽑힌 분이 커피를 쏴요.</p><div class="cgb"><button class="btn s" data-cg="open-ladder">🪜 사다리로 열기</button><button class="btn s" data-cg="open-wheel">🎡 돌림판으로 열기</button></div>';return}
   var host=G.host===me,inn=G.players.indexOf(me)>-1,chips='<div class="cgps">'+G.players.map(function(u,i){return '<span style="background:'+WCOL[i%8]+'">'+esc(wName(u))+'</span>'}).join('')+'</div>',
-    head='<div class="cgh">☕ '+esc(wName(G.host))+'님의 '+(G.mode==='ladder'?'사다리':'돌림판')+' 판</div>';
+    head='<div class="cgh">🎮 '+esc(wName(G.host))+'님의 '+(G.mode==='ladder'?'사다리':'돌림판')+' 판</div>';
   if(G.st==='open'){b.innerHTML=head+'<p class="wsub">참가 '+G.players.length+'명 · 8명까지</p>'+chips+'<div class="cgb">'+(host?'<button class="btn p" data-cg="spin">돌리기</button><button class="btn s" data-cg="close">판 닫기</button>':'<button class="btn '+(inn?'s':'p')+'" data-cg="'+(inn?'leave':'join')+'">'+(inn?'빠지기':'참가하기')+'</button>')+'</div>';return}
   b.innerHTML=head+(G.st==='spin'?'<p class="wsub">돌리는 중이에요…</p>':'<p class="cgres2">☕ <b>'+esc(wName(G.players[G.loser]))+'</b>님이 쏩니다!</p><p class="wsub">커피는 각자 약속대로 해요.</p>')+chips+
     '<div class="cgb">'+(host?'<button class="btn p" data-cg="again">한 판 더</button><button class="btn s" data-cg="close">판 닫기</button>':'')+(G.st==='done'?'<button class="btn s" data-cg="replay">다시 보기</button>':'')+'</div>'}
