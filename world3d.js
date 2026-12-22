@@ -141,7 +141,7 @@ window.DBWorld3D=function(THREE,o){
     L.forEach(function(s2,i){x.fillText(s2,256,160+(i-(L.length-1)/2)*fs*1.12)});
     var tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;return tx}
   var EVT=null,EVC=null;function evTex(fresh){if(EVT&&!fresh)return EVT;if(EVC&&fresh){var t2=new THREE.CanvasTexture(EVC);t2.colorSpace=THREE.SRGBColorSpace;return t2}var cv=document.createElement('canvas');EVC=cv;cv.width=cv.height=128;var x=cv.getContext('2d');
-    x.fillStyle='#1E7BE6';x.beginPath();x.arc(64,64,58,0,Math.PI*2);x.fill();x.fillStyle='#FFFFFF';x.beginPath();x.moveTo(72,14);x.lineTo(34,72);x.lineTo(60,72);x.lineTo(52,114);x.lineTo(94,52);x.lineTo(66,52);x.closePath();x.fill();
+    x.fillStyle='#FFFFFF';x.beginPath();x.arc(64,64,62,0,Math.PI*2);x.fill();x.fillStyle='#22C36E';x.beginPath();x.arc(64,64,54,0,Math.PI*2);x.fill();x.fillStyle='#FFFFFF';x.beginPath();x.moveTo(72,14);x.lineTo(34,72);x.lineTo(60,72);x.lineTo(52,114);x.lineTo(94,52);x.lineTo(66,52);x.closePath();x.fill();
     EVT=new THREE.CanvasTexture(cv);EVT.colorSpace=THREE.SRGBColorSpace;return fresh?evTex(1):EVT}
   // 전기차 충전기: 전기 밴 가진 대표 사무실 앞
   var EVS={},evKeep={};
@@ -340,19 +340,19 @@ window.DBWorld3D=function(THREE,o){
       [.74,-.74].forEach(function(z){arch(0,z,.36,1.54);wheel(-.66,z);wheel(.66,z)})}
     else if(k===6){var bodyW=new THREE.MeshPhongMaterial({color:'#F7F9FC',shininess:90,specular:'#9AA4B2'}),acc=new THREE.MeshPhongMaterial({color:c,shininess:80,specular:'#777777'}),evb=M('#1EA7FF',{emissive:'#1EA7FF',emissiveIntensity:.55}),gl2=new THREE.MeshPhongMaterial({color:'#1B2A3A',shininess:120,specular:'#BFDFFF'});v.position.z=-.7;
       // 차체: 앞이 짧고 둥근 상자형 전기 승합차
-      v.add(ext([[-1.72,.34],[1.52,.34],[1.74,.46],[1.82,.7],[1.8,1.02],[1.62,1.2],[-1.72,1.2],[-1.78,1.0],[-1.78,.48]],1.78,bodyW,.08));
-      v.add(ext([[-1.66,1.2],[1.5,1.2],[1.02,2.0],[-1.66,2.0]],1.64,tint,.02,0));
-      v.add(ext([[-1.74,1.98],[1.06,1.98],[.94,2.12],[-1.68,2.16]],1.74,bodyW,.06));
+      v.add(ext([[-1.72,.34],[1.5,.34],[1.76,.44],[1.86,.66],[1.86,.98],[1.7,1.2],[-1.72,1.2],[-1.78,1.0],[-1.78,.48]],1.78,acc,.08));v.add(mesh(new THREE.BoxGeometry(1.8,.1,3.5),bodyW,0,1.2,-.06,0));
+      v.add(ext([[-1.66,1.24],[1.6,1.24],[1.12,2.0],[-1.66,2.0]],1.64,tint,.02,0));
+      v.add(ext([[-1.74,1.98],[1.16,1.98],[1.02,2.12],[-1.68,2.16]],1.74,bodyW,.06));v.add(mesh(new THREE.BoxGeometry(1.3,.03,2.2),gl2,0,2.15,-.35,0));
       // 앞 유리 위 검은 띠와 창틀
-      [[1.18,1.62,-.6],[.1,1.6,0],[-.75,1.6,0],[-1.64,1.6,.02]].forEach(function(q){[-.8,.8].forEach(function(x){var pl=mesh(new THREE.BoxGeometry(.06,.8,.12),dark,x,q[1],q[0],0);pl.rotation.x=q[2];v.add(pl)})});
+      [[1.3,1.62,-.58],[.1,1.6,0],[-.75,1.6,0],[-1.64,1.6,.02]].forEach(function(q){[-.8,.8].forEach(function(x){var pl=mesh(new THREE.BoxGeometry(.06,.8,.12),bodyW,x,q[1],q[0],0);pl.rotation.x=q[2];v.add(pl)})});
       // 옆 색띠(옷 색)와 파란 전기 선
-      [-.9,.9].forEach(function(x){v.add(mesh(new THREE.BoxGeometry(.03,.2,3.3),acc,x*1.005,.86,-.02,0));v.add(mesh(new THREE.BoxGeometry(.03,.035,3.3),evb,x*1.006,.72,-.02,0));
+      [-.9,.9].forEach(function(x){v.add(mesh(new THREE.BoxGeometry(.03,.06,3.3),bodyW,x*1.005,.9,-.02,0));v.add(mesh(new THREE.BoxGeometry(.03,.035,3.3),evb,x*1.006,.72,-.02,0));
         v.add(mesh(new THREE.BoxGeometry(.03,.02,1.5),dark,x*1.006,1.08,-.5,0));v.add(mesh(new THREE.BoxGeometry(.04,.05,.2),chrome,x*1.01,.98,-.2,0));
-        var lt=mesh(new THREE.BoxGeometry(.04,.36,.36),new THREE.MeshLambertMaterial({map:evTex(1),transparent:true}),x*1.012,.7,.55,0);v.add(lt);
+        var lt=mesh(new THREE.BoxGeometry(.04,.5,.5),new THREE.MeshLambertMaterial({map:evTex(1),transparent:true}),x*1.012,.64,.5,0);v.add(lt);
         var mr=mesh(new THREE.BoxGeometry(.16,.1,.07),bodyW,x*1.12,1.28,1.18);v.add(mr);v.add(mesh(new THREE.BoxGeometry(.06,.5,.06),tail,x*1.0,1.3,-1.8,0))});
       // 앞: 그릴 없이 매끈한 판 + 가로 한 줄 빛
-      v.add(mesh(new THREE.BoxGeometry(1.62,.05,.05),head,0,1.06,1.84,0));[-.62,.62].forEach(function(x){v.add(mesh(new THREE.BoxGeometry(.32,.09,.05),head,x,.98,1.84,0))});
-      v.add(mesh(new THREE.BoxGeometry(1.1,.22,.04),gl2,0,.64,1.85,0));v.add(mesh(new THREE.BoxGeometry(.5,.04,.05),evb,0,.5,1.86,0));
+      var bar=M('#E8FDFF',{emissive:'#9EF0FF',emissiveIntensity:.9});v.add(mesh(new THREE.BoxGeometry(1.66,.06,.05),bar,0,1.08,1.88,0));[-.64,.64].forEach(function(x){v.add(mesh(new THREE.BoxGeometry(.34,.1,.05),bar,x,.99,1.88,0))});
+      v.add(mesh(new THREE.BoxGeometry(1.2,.24,.04),gl2,0,.68,1.89,0));v.add(mesh(new THREE.PlaneGeometry(.22,.22),new THREE.MeshBasicMaterial({map:evTex(1),transparent:true}),0,.68,1.915,0));v.add(mesh(new THREE.BoxGeometry(1.5,.035,.05),evb,0,.5,1.9,0));
       v.add(mesh(new THREE.BoxGeometry(1.76,.16,.14),M('#2E3542'),0,.42,1.82));v.add(mesh(new THREE.BoxGeometry(1.76,.16,.14),M('#2E3542'),0,.42,-1.8));
       v.add(mesh(new THREE.BoxGeometry(1.5,.045,.03),tail,0,1.14,-1.82,0));v.add(mesh(new THREE.BoxGeometry(.36,.12,.02),M('#FFFFFF'),0,.66,-1.83,0));
       // 지붕 짐받이(사다리 올리는 업무용)
