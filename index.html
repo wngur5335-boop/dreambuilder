@@ -386,6 +386,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .spbig{display:flex;flex-direction:column;gap:8px;margin-top:10px}.spbig button{padding:0;border:0;background:none;display:block;width:100%}.spbig img{width:100%;max-height:62vh;object-fit:contain;border-radius:16px;background:#F3F5F8;display:block}
 .spact{display:flex;flex-direction:column;gap:8px;margin-top:14px}.spact .btn{display:block;text-align:center;width:100%}.spact2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spact2 .btn{font-size:14px;padding-left:4px;padding-right:4px;white-space:nowrap}
 .spzoom{position:fixed;inset:0;z-index:60;background:rgba(10,16,26,.94);display:flex;align-items:center;justify-content:center;padding:12px}.spzoom img{max-width:100%;max-height:100%;object-fit:contain;touch-action:pinch-zoom}.spzoom button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:18px;border:0}
+.gkey{margin-top:10px;text-align:left;font-size:13px}.gkey summary{cursor:pointer;color:var(--b,#1E7BE6);font-weight:600}.gkey p{margin:6px 0}.gkey input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cfd8e3;border-radius:10px;font-size:15px;letter-spacing:1px}.keyc{font:700 20px/1.3 ui-monospace,monospace;letter-spacing:2px;text-align:center;background:#EEF6FF;border-radius:10px;padding:10px;margin:10px 0 0;user-select:all}
 </style>
 </head>
 <body>
@@ -405,6 +406,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
       <p>단톡방 공지에 있는 코드예요. 한 번 넣으면 이 폰에서는 다음부터 바로 열려요.</p>
       <form class="row" id="gateForm" autocomplete="off"><input id="gateIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="입장 코드" aria-label="입장 코드"><button id="gateBtn" type="submit">들어가기</button></form>
       <div class="err" id="gateErr"></div>
+      <details class="gkey" id="gateKey"><summary>원래 쓰던 계정이 있는데 새 회원으로 들어가졌나요?</summary><p>원래 쓰던 폰·브라우저에서 <b>내 정보 › 🔑 내 계정 열쇠</b>를 만들어 여기 넣고 들어가기를 누르면, 그 계정(이름·글·코인·사무실) 그대로 들어가요.</p><input id="gateKeyIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="열쇠 (예: AB3D-7KQX-…)" aria-label="내 계정 열쇠"></details>
     </div>
   </section>
 
@@ -442,11 +444,18 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 <script src="data.enc.js"></script>
 <script>
 var KEY='dreambuilder-code';
+/* 카톡 안 브라우저는 크롬과 저장 공간이 따로라 새 회원으로 잡혀요. 처음 여는 거면 폰 기본 브라우저로 넘겨요 */
+(function(){try{if(/KAKAOTALK/i.test(navigator.userAgent||'')&&!localStorage.getItem(KEY)&&!localStorage.getItem('dreambuilder-auth')&&!sessionStorage.getItem('db-kext')){sessionStorage.setItem('db-kext','1');location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}}catch(e){}})();
+/* 내 계정 열쇠: 16자리(숫자·대문자). 링크 #/key/열쇠 로 열면 그 계정으로 들어가요 */
+function keyNorm(k){k=String(k||'').toUpperCase().replace(/[^0-9A-Z]/g,'');return k.length===16?k:''}
+function keyFmt(k){return k.replace(/(.{4})(?=.)/g,'$1-')}
+function keyMail(k){return 'k'+k.slice(0,8).toLowerCase()+'@dreambuilder.example.com'}
+(function(){var m=location.hash.match(/^#\/key\/([0-9A-Za-z-]+)/);if(!m)return;var k=keyNorm(m[1]);try{if(k)sessionStorage.setItem('db-pendkey',k);history.replaceState(null,'',location.pathname+location.search+'#/')}catch(e){}})();
 function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').toLowerCase()}
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222221525';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222223000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -460,10 +469,13 @@ function unlock(code){
 }
 var g=document.getElementById('gate'),gi=document.getElementById('gateIn'),ge=document.getElementById('gateErr'),gb=document.getElementById('gateBtn');
 function showGate(msg){g.hidden=false;ge.textContent=msg||''}
+var gk=document.getElementById('gateKeyIn');try{var pk0=sessionStorage.getItem('db-pendkey');if(pk0&&gk){gk.value=keyFmt(pk0);document.getElementById('gateKey').open=true}}catch(_){}
 document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();var c=gi.value;if(!normCode(c)){ge.textContent='코드를 넣어 주세요';return}
+  if(gk&&gk.value.trim()){var kk=keyNorm(gk.value);if(!kk){ge.textContent='열쇠는 16자리예요. 원래 폰에서 만든 열쇠를 그대로 넣어 주세요';return}try{sessionStorage.setItem('db-pendkey',kk)}catch(_){}}
   gb.disabled=true;ge.textContent='';
   unlock(c).then(function(D){try{localStorage.setItem(KEY,normCode(c))}catch(_){}g.hidden=true;gi.blur();app(D,normCode(c))})
   .catch(function(err){ge.textContent=err&&err.message==='nosupport'?'이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요.':'코드가 맞지 않아요. 단톡방 공지를 다시 확인해 주세요.'}).finally(function(){gb.disabled=false})});
+if(gk)gk.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('gateForm').requestSubmit?document.getElementById('gateForm').requestSubmit():gb.click()}});
 var saved='';try{saved=localStorage.getItem(KEY)||''}catch(_){}
 if(saved){unlock(saved).then(function(D){app(D,saved)}).catch(function(){try{localStorage.removeItem(KEY)}catch(_){}showGate('입장 코드가 바뀌었어요. 단톡방 공지의 새 코드를 넣어 주세요.')})}else{showGate()}
 })();
@@ -493,7 +505,8 @@ function cInit(){
   C.on=true;
   return loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js').then(function(){
     C.sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'dreambuilder-auth'}});
-    return C.sb.auth.getSession();
+    var pk='';try{pk=sessionStorage.getItem('db-pendkey')||'';sessionStorage.removeItem('db-pendkey')}catch(_){}
+    return (pk?keyIn(pk):Promise.resolve()).then(function(){return C.sb.auth.getSession()});
   }).then(function(r){
     if(r.data&&r.data.session)return r.data.session;
     return C.sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session});
@@ -502,6 +515,15 @@ function cInit(){
   .then(function(){startPresence();setTimeout(nameAsk,900)})
   .catch(function(e){console.warn('community',e);C.err=true});
 }
+function keyIn(k){return C.sb.auth.signInWithPassword({email:keyMail(k),password:k}).then(function(r){
+    setTimeout(function(){toast(r.error?'열쇠가 맞지 않아요. 원래 폰에서 가장 최근에 만든 열쇠인지 봐 주세요':'🔑 원래 쓰던 내 계정으로 들어왔어요')},1600)},function(){})}
+function keyMake(){var b=$('keyMk'),o=$('keyOut');if(!b||!C.ready)return;
+  if(b.getAttribute('data-made')&&!confirm('새 열쇠를 만들면 전에 만든 열쇠는 못 써요. 만들까요?'))return;b.disabled=true;
+  C.sb.rpc('make_login_key').then(function(r){if(r.error)throw r.error;var k=keyNorm(r.data);if(!k)throw new Error('bad key');b.setAttribute('data-made','1');b.textContent='열쇠 새로 만들기';
+    var url=location.href.split('#')[0].split('?')[0]+'#/key/'+k;o.innerHTML='<p class="keyc">'+keyFmt(k)+'</p><p class="cnt" style="margin:6px 0">다른 폰·브라우저에서 아래 링크를 열거나, 입장 화면의 열쇠 칸에 위 16자리를 넣으세요. <b>다른 사람에게 보내지 마세요.</b> 이 열쇠면 누구나 내 계정으로 들어와요.</p><button class="btn s" type="button" id="keyCopy" data-url="'+esc(url)+'">링크 복사하기</button>'})
+  .catch(function(e){var m=String(e&&(e.message||e.code)||'');o.innerHTML='<p class="cnt" style="color:#D33">'+(/make_login_key|function|PGRST202|42883/.test(m)?'열쇠 기능이 아직 서버에 안 열렸어요. 운영진이 열면 바로 쓸 수 있어요.':'열쇠를 만들지 못했어요. 잠시 뒤 다시 해 주세요.')+'</p>'}).finally(function(){b.disabled=false})}
+document.addEventListener('click',function(e){if(e.target.id==='keyMk'){keyMake();return}
+  if(e.target.id==='keyCopy'){var u=e.target.getAttribute('data-url'),ok=function(){toast('열쇠 링크를 복사했어요. 내 다른 브라우저에서 열어 주세요')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,function(){prompt('링크를 복사하세요',u)});else prompt('링크를 복사하세요',u)}});
 function cLoad(){
   var sb=C.sb;
   return Promise.all([sb.from('members').select('uid,nick,is_admin,vip,look,title'),sb.from('posts').select('*').order('id'),sb.from('answers').select('*').order('id'),sb.from('likes').select('answer_id,uid'),sb.from('prices').select('*').order('id',{ascending:false})]).then(function(rs){
@@ -1175,6 +1197,7 @@ function renderMe(){
     '<p>남긴 질문·답 '+s.n+'개 · 받은 도움돼요 '+s.l+'개</p>'+
     '<form class="form" id="nickF"><label>이름 바꾸기 (처음엔 단톡방 카톡 이름 그대로)</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="단톡방 카톡 이름"><button class="btn s" type="submit">저장</button></form>'+
     '<ul class="lvls"><li>새싹 → 일꾼 → 고수 → 달인 순서로 올라가요.</li><li>질문·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점, 접속 30분마다 1점(하루 최대 2점)이에요. 8점 일꾼, 25점 고수, 60점 달인.</li><li>등급이 오르면 내 사무실이 커지고, 꾸미기 소품·상점 물건이 풀리고, 코인을 더 받아요(일꾼 +10% · 고수 +20% · 달인 +30% · VIP +50%).</li><li>내 코인 <b>'+myCoins()+'</b> · <a href="#/house/'+C.uid+'" style="color:var(--b)">내 사무실 가기 ›</a></li><li>VIP는 운영진이 정해요.</li></ul></div>'+
+    '<h2>🔑 내 계정 열쇠</h2><div class="me-box"><p>카톡에서 누른 링크나 다른 브라우저·새 폰으로 열면 새 회원으로 잡혀요. 여기서 열쇠를 만들어 그쪽에 넣으면 이 계정(이름·글·코인·사무실) 그대로 이어져요.</p><button class="btn s" type="button" id="keyMk">내 계정 열쇠 만들기</button><div id="keyOut"></div></div>'+
     (isAdmin()?'<h2>관리자: 방문자</h2><div class="me-box" id="visitBox"><p>불러오는 중이에요…</p></div><h2>관리자: 광장 타임</h2><form class="form me-box" id="ptF"><label>매일 시작 시각</label><input type="time" name="t" value="'+ptCfg().t+'"><label>몇 분 동안</label><input type="number" name="m" min="10" max="240" value="'+ptCfg().m+'"><button class="btn s" type="submit">저장</button></form><h2>관리자: VIP 정하기</h2><div class="list">'+list.map(function(m){return '<div class="qc" style="display:flex;align-items:center;gap:10px">'+av(m.nick)+'<b style="flex:1;margin:0">'+esc(m.nick)+'</b><button class="btn s" style="flex:0 0 auto;padding:8px 12px" data-vip="'+m.uid+'" data-on="'+(m.vip?0:1)+'">'+(m.vip?'VIP 빼기':'VIP 주기')+'</button></div>'}).join('')+'</div>':'');
 }
 
@@ -1242,7 +1265,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
     if(el._lk!==o.look){el.querySelector('.fig').innerHTML=avatarSVG(o.look);el._lk=o.look}
     el.querySelector('.nm').textContent=o.name;var t=el.querySelector('.tt');t.textContent=o.title||'';t.hidden=!o.title;el.classList.toggle('away',!!o.away);el.classList.toggle('me',!!o.me);walk(el,o.x,o.y)}
   var regs=document.createElement('div');regs.className='regs2';map.insertBefore(regs,offs);
-  return {mode:'2d',regions:function(list){regs.innerHTML=list.map(function(r){return '<span style="left:'+r.x+'%;top:'+(r.y-r.h/2/(W.S||45)*100)+'%">'+esc(r.name)+'</span>'}).join('')},boats:function(list){var bt=st.querySelector('.boats2'),pz=ZBY.pond;if(!pz)return;if(!bt){bt=document.createElement('div');bt.className='boats2';st.querySelector('.world').appendChild(bt)}bt.style.left=pz.x+'%';bt.style.top=Y(pz.y)+'%';bt.innerHTML=list.slice(0,24).map(function(b){return '<button data-boat="'+esc(b.id)+'" class="'+(b.mine?'mine':'')+'" title="'+esc(b.name)+'">⛵</button>'}).join('')},offices:function(list){var k=JSON.stringify(list);if(k===offK)return;offK=k;offs.innerHTML=list.map(function(o){return '<button class="off t'+(o.empty?'e':o.tier)+(o.mine?' mine':'')+'" data-o="'+esc(o.id)+'" style="left:'+o.x+'%;top:'+Y(o.y)+'%"><i>'+(o.empty?'🏗️':['🏚️','🏠','🏪','🏢','🏙️'][o.tier])+'</i>'+esc(o.empty?'':String(o.name).slice(0,6)+(o.cap?' '+o.cap:''))+(o.empty?'':'<small>'+OFFN[o.tier]+'</small>')+'</button>'}).join('')},sync:function(list){var seen={};list.forEach(function(o){person(o);seen[o.id]=1});Object.keys(P).forEach(function(u){if(!seen[u]){P[u].remove();delete P[u]}})},
+  return {mode:'2d',regions:function(list){regs.innerHTML=list.map(function(r){return '<span style="left:'+r.x+'%;top:'+(r.y-r.h/2/(W.S||45)*100)+'%">'+esc(r.name)+(r.id==='jeju'?' 🍊':'')+'</span>'}).join('')},boats:function(list){var bt=st.querySelector('.boats2'),pz=ZBY.pond;if(!pz)return;if(!bt){bt=document.createElement('div');bt.className='boats2';st.querySelector('.world').appendChild(bt)}bt.style.left=pz.x+'%';bt.style.top=Y(pz.y)+'%';bt.innerHTML=list.slice(0,24).map(function(b){return '<button data-boat="'+esc(b.id)+'" class="'+(b.mine?'mine':'')+'" title="'+esc(b.name)+'">⛵</button>'}).join('')},offices:function(list){var k=JSON.stringify(list);if(k===offK)return;offK=k;offs.innerHTML=list.map(function(o){return '<button class="off t'+(o.empty?'e':o.tier)+(o.mine?' mine':'')+'" data-o="'+esc(o.id)+'" style="left:'+o.x+'%;top:'+Y(o.y)+'%"><i>'+(o.empty?'🏗️':['🏚️','🏠','🏪','🏢','🏙️'][o.tier])+'</i>'+esc(o.empty?'':String(o.name).slice(0,6)+(o.cap?' '+o.cap:''))+(o.empty?'':'<small>'+OFFN[o.tier]+'</small>')+'</button>'}).join('')},sync:function(list){var seen={};list.forEach(function(o){person(o);seen[o.id]=1});Object.keys(P).forEach(function(u){if(!seen[u]){P[u].remove();delete P[u]}})},
     go:function(id,x,y){return P[id]?walk(P[id],x,y):0},
     say:function(id,t){var el=P[id];if(!el)return;var old=el.querySelector('.say');if(old)old.remove();var d=document.createElement('div');d.className='say';d.textContent=t;el.appendChild(d);setTimeout(function(){d.remove()},6500)},
     emo:function(id,e){var el=P[id];if(!el)return;var d=document.createElement('div');d.className='emo';d.textContent=e;el.appendChild(d);setTimeout(function(){d.remove()},1700)},
@@ -1261,7 +1284,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=54')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=55')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1454,13 +1477,14 @@ function szForm(id){var x=SZ.L.filter(function(y){return y.id===id})[0]||{kind:'
     '<label>한 줄 소개</label><textarea name="intro" maxlength="200" placeholder="예: 계곡 옆 독채 펜션, 반려견 동반 가능">'+esc(x.intro||'')+'</textarea>'+
     '<label>드림빌더 회원 혜택 (선택)</label><input name="perk" maxlength="60" placeholder="예: 회원 10% 할인" value="'+esc(x.perk||'')+'">'+
     '<button class="btn p" type="submit" style="margin-top:12px">'+(x.id?'고쳐서 다시 확인받기':'올리기')+'</button></form>')}
-/* 사이트 주소: https:// 없이 적거나 대문자·http로 적어도 https://로 고쳐 받음. 틀리면 '' */
-function szUrl(u){u=(u||'').replace(/\s+/g,'');var m=u.match(/^https?(?::\/*|\/\/+)(.*)$/i);if(m)u=m[1];u=u.replace(/^\/+/,'');
-  if(!/^[a-z0-9가-힣-]+(\.[a-z0-9가-힣-]+)*\.[a-z가-힣]{2,}(:\d{1,5})?([\/?#][^\s"'<>]*)?$/i.test(u))return '';u='https://'+u.replace(/^[^\/?#]+/,function(h){return h.toLowerCase()});return u.length<=200&&bzLink(u)?u:''}
+/* 사이트 주소: 무엇을 적든 앞의 http(s) 부분은 떼고 https://를 강제로 붙여 받음. 비어 있을 때만 '' */
+function szUrl(u){u=String(u||'').trim().replace(/^h\s*t\s*t\s*p\s*s?(\s*[:;]\s*[\/\\]*|\s*[\/\\]+|\s+)/i,'').replace(/\s+/g,'').replace(/^[\/\\:]+/,'').replace(/["'<>]/g,'');if(!u)return '';
+  u='https://'+u.replace(/^[^\/?#]+/,function(h){return h.toLowerCase()});return u.slice(0,200)}
+document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.name==='url'&&t.form&&t.form.id==='szF'&&t.value.trim())t.value=szUrl(t.value)});
 function szUrlErr(f,msg){var e=$('szUrlErr'),i=f.elements.url;if(!e)return;e.textContent=msg||'';e.hidden=!msg;i.classList.toggle('bad',!!msg);if(msg){i.focus();i.scrollIntoView({block:'center',behavior:'smooth'})}}
 document.addEventListener('input',function(e){if(e.target.name==='url'&&e.target.form&&e.target.form.id==='szF')szUrlErr(e.target.form,'')});
 function szSave(f){var E=f.elements,id=E.id?+E.id.value:0,raw=E.url.value.trim(),url=szUrl(raw),name=E.name.value.trim();if(!name){toast('가게 이름을 적어 주세요');return}
-  if(!url){szUrlErr(f,raw?'"'+raw.slice(0,40)+'"는 사이트 주소가 아니에요. 가게 사이트 주소를 그대로 붙여 넣어 주세요. 예: mypension.com, smartstore.naver.com/가게이름':'사이트 주소를 적어 주세요');return}
+  if(!url){szUrlErr(f,'사이트 주소를 적어 주세요');return}
   szUrlErr(f,'');E.url.value=url;
   var row={kind:(f.querySelector('input[name=kind]:checked')||{}).value||'etc',name:name,url:url,region:E.region.value.trim()||null,intro:E.intro.value.trim()||null,perk:E.perk.value.trim()||null};busy(f,true);
   askNick().then(function(ok){if(!ok)return 0;row.status='wait';var q=id?C.sb.from('sites').update(row).eq('id',id):C.sb.from('sites').insert(Object.assign({uid:C.uid},row));return q.then(function(r){if(r.error)throw r.error;return 1})})

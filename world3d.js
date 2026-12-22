@@ -116,6 +116,15 @@ window.DBWorld3D=function(THREE,o){
     [-.72,.72].forEach(function(dx){scene.add(mesh(new THREE.BoxGeometry(.07,.07,L),M('#B07B4F'),bx+dx,.52,(z0+z1)/2,0))});
     [[4.5,.6],[-4.5,-.4],[1.2,4.4],[-2.6,3.8],[3.3,-3.3],[-3.6,-2.9]].forEach(function(q,i){var g=new THREE.Group();g.position.set(JX+q[0],0,JZ+q[1]);scene.add(g);g.add(mesh(new THREE.CylinderGeometry(.08,.14,1.4,6),M('#8A6A48'),0,.7,0));var lf=mesh(new THREE.ConeGeometry(.9,.35,6),M(i%2?'#5FB565':'#74C26A',{flatShading:true}),.1,1.45,0);lf.rotation.z=.2;g.add(lf)});
     var hr=mesh(new THREE.ConeGeometry(.9,1.2,7),M('#7FA36B',{flatShading:true}),JX+3.3,.35,JZ+3.4);scene.add(hr)})();
+  // 제주 귤나무 (나무 5그루 + 귤, 인스턴스 3개라 가벼움)
+  (function(){var TQ=[[4.4,-1.7,1],[-4.4,1.5,.92],[-.5,4.6,1.05],[2.1,-4.3,.9],[-2.1,-4.4,.95]],n=TQ.length,dm=new THREE.Object3D(),
+      tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.08,.12,.7,6),M('#7A5434'),n),cr=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.62,1),M('#3E8E46',{flatShading:true}),n),
+      per=8,fr=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.1,1),M('#FF9418',{emissive:'#FF7A00',emissiveIntensity:.18}),n*per);
+    TQ.forEach(function(q,k){var x=JX+q[0],z=JZ+q[1],s=q[2];dm.rotation.set(0,k*1.3,0);dm.scale.setScalar(s);dm.position.set(x,.35*s,z);dm.updateMatrix();tr.setMatrixAt(k,dm.matrix);
+      dm.position.set(x,1.05*s,z);dm.scale.set(s,.86*s,s);dm.updateMatrix();cr.setMatrixAt(k,dm.matrix);dm.scale.setScalar(1);
+      for(var f=0;f<per;f++){var a=f*2.399+k,yy=.15+((f*37+k*11)%9)/9*.75,rr=Math.sqrt(Math.max(.05,1-(yy*yy)))*.6*s;
+        dm.position.set(x+Math.cos(a)*rr,1.05*s+(yy-.35)*.53*s,z+Math.sin(a)*rr);dm.updateMatrix();fr.setMatrixAt(k*per+f,dm.matrix)}});
+    tr.castShadow=cr.castShadow=true;scene.add(tr);scene.add(cr);scene.add(fr)})();
   // 개울 물고기와 동네 동물
   var rFish=[0,1,2].map(function(i){var f=new THREE.Group(),b=mesh(new THREE.BoxGeometry(.34,.15,.12),M(['#FF9A3C','#FFD24A','#9BD3FF'][i]),0,0,0,0),tl=mesh(new THREE.ConeGeometry(.09,.16,3),M(['#FF9A3C','#FFD24A','#9BD3FF'][i]),-.22,0,0,0);tl.rotation.z=Math.PI/2;f.add(b);f.add(tl);f.position.y=-2;scene.add(f);return {g:f,per:4.5+i*1.7,off:i*2.3}});
   function fishTick(){rFish.forEach(function(F,i){var c=Math.floor((clock+F.off)/F.per),p=((clock+F.off)%F.per)/.9;if(p>1){F.g.position.y=-2;return}var s=Math.sin(c*91.7+i*13)*.5+.5,z=-H+3+s*(2*H-10),x=H-2.2+Math.sin(z*.32)*.55+(p-.5)*.9;F.g.position.set(x,.12+Math.sin(p*Math.PI)*.85,z);F.g.rotation.set(0,Math.PI/2*(s>.5?1:-1),(p-.5)*2.2)})}
