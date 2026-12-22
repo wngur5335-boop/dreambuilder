@@ -1392,22 +1392,23 @@ function fwRecv(p){if(!p||!p.u||!W.on||p.u===meId())return;var k=p.u+fwDay();FW.
 function wNoteFw(u){W.log.push({n:'🎆',t:u===meId()?'폭죽을 터뜨렸어요!':wName(u)+'님이 폭죽을 터뜨렸어요!'});if(W.log.length>6)W.log.shift();wLog();try{wEmo(u,'🎉')}catch(e){}}
 function fwSnd(){try{if(!BGM.on||!BGM.ctx||!BGM.noise||BGM.ctx.state!=='running')return;var c=BGM.ctx;[0,.35,.7].forEach(function(dt,i){var s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter(),t=c.currentTime+dt+.55;s.buffer=BGM.noise;f.type='lowpass';f.frequency.value=900+i*300;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.1);s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);s.stop(t+.12)})}catch(e){}}
 function fwRnd(s){return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-var FWC=[['#FF5A5F','#FFD0D2'],['#FFC93C','#FFF3C4'],['#5AC8FA','#D6F3FF'],['#7BE495','#E2FFE9'],['#C77DFF','#F1DDFF'],['#FF9F43','#FFE3C8']];
+var FWC=[['#FF2D55','#FFFFFF'],['#FFB400','#FFFBE0'],['#0A84FF','#FFFFFF'],['#22C55E','#F0FFF4'],['#AF52DE','#FFFFFF'],['#FF6A00','#FFF3E0']];
 function fwPlay(seed){var st=$('wStage');if(!st)return;var rnd=fwRnd(seed||((Math.random()*1e9)|0));
   if(!FW.cv||!FW.cv.isConnected){FW.cv=document.createElement('canvas');FW.cv.className='fwcv';st.appendChild(FW.cv)}
   var cv=FW.cv,dpr=Math.min(window.devicePixelRatio||1,1.5),w=st.clientWidth,h=st.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
-  var now=performance.now();for(var i=0;i<3;i++){var col=FWC[(rnd()*FWC.length)|0];FW.list.push({t0:now+i*350,x:(.2+rnd()*.6),y:(.14+rnd()*.22),c:col,k:i%3,p:null,n:i===1?44:36,r:rnd})}
+  var now=performance.now();for(var i=0;i<3;i++){var col=FWC[(rnd()*FWC.length)|0];FW.list.push({t0:now+i*350,x:(.22+rnd()*.56),y:(.22+rnd()*.18),c:col,k:i%3,p:null,n:i===1?44:36,r:rnd})}
   if(!FW.raf)FW.raf=requestAnimationFrame(fwTick)}
 function fwTick(t){var cv=FW.cv;if(!cv||!cv.isConnected||!W.on){FW.list=[];FW.raf=0;if(cv&&cv.parentNode)cv.parentNode.removeChild(cv);FW.cv=null;return}
-  var x=cv.getContext('2d'),W2=cv.width,H2=cv.height,s=W2/400;x.globalCompositeOperation='source-over';x.clearRect(0,0,W2,H2);x.globalCompositeOperation='lighter';
+  var x=cv.getContext('2d'),W2=cv.width,H2=cv.height,s=W2/400;x.globalCompositeOperation='source-over';x.clearRect(0,0,W2,H2);
   FW.list=FW.list.filter(function(f){var a=(t-f.t0)/1000;if(a<0)return true;var ex=f.x*W2,ey=f.y*H2,up=.55;
     if(a<up){var q=a/up,yy=H2-(H2-ey)*(1-(1-q)*(1-q));x.fillStyle=f.c[1];x.beginPath();x.arc(ex,yy,2.2*s,0,6.29);x.fill();x.fillStyle='rgba(255,220,160,.35)';x.fillRect(ex-.8*s,yy,1.6*s,14*s);return true}
     var b=a-up;if(b>1.9)return false;
     if(!f.p){f.p=[];for(var i=0;i<f.n;i++){var an=i/f.n*6.283+f.r()*.2,sp=(f.k===1?62:48+f.r()*30)*s;f.p.push([Math.cos(an)*sp,Math.sin(an)*sp])}}
     var fade=Math.max(0,1-b/1.9),drop=18*s*b*b,spread=1-Math.exp(-b*2.6);
     if(b<.12){x.fillStyle='rgba(255,255,240,'+(1-b/.12)*.8+')';x.beginPath();x.arc(ex,ey,26*s*(b/.12+.3),0,6.29);x.fill()}
-    x.globalAlpha=fade;for(var j=0;j<f.p.length;j++){var v=f.p[j],px=ex+v[0]*spread*1.6,py=ey+v[1]*spread*1.6+drop;x.fillStyle=j%3?f.c[0]:f.c[1];x.fillRect(px-1.6*s,py-1.6*s,3.2*s,3.2*s);
-      if(b<1.1){x.fillStyle=f.c[0];x.fillRect(px-v[0]*.08-.7*s,py-v[1]*.08-.7*s,1.4*s,1.4*s)}}
+    x.globalAlpha=fade;var rr=(b<.9?3:2.4)*s;for(var j=0;j<f.p.length;j++){var v=f.p[j],px=ex+v[0]*spread*1.6,py=ey+v[1]*spread*1.6+drop;
+      if(b<1.2){x.fillStyle=f.c[0];for(var k=1;k<4;k++){var q=1-k*.11,tr=(1.4-k*.3)*s;x.fillRect(ex+v[0]*spread*1.6*q-tr,ey+v[1]*spread*1.6*q+drop*q-tr,tr*2,tr*2)}}
+      x.fillStyle=f.c[0];x.beginPath();x.arc(px,py,rr,0,6.29);x.fill();x.fillStyle=f.c[1];x.fillRect(px-.9*s,py-.9*s,1.8*s,1.8*s)}
     x.globalAlpha=1;return true});
   if(FW.list.length)FW.raf=requestAnimationFrame(fwTick);else{FW.raf=0;if(cv.parentNode)cv.parentNode.removeChild(cv);FW.cv=null}}
 function useTool(){if(!W.R||!W.R.fx)return;if(Date.now()-(W.fxT||0)<1300)return;W.fxT=Date.now();W.R.fx(meId());if(C.ready&&ON.ch)ON.ch.send({type:'broadcast',event:'fx',payload:{u:C.uid}})}
