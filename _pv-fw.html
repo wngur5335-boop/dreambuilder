@@ -43,5 +43,5 @@ function fwTick(t){var cv=FW.cv;if(!cv||!cv.isConnected||!W.on){FW.list=[];FW.ra
     x.globalAlpha=1;return true});
   if(FW.list.length)FW.raf=requestAnimationFrame(fwTick);else{FW.raf=0;if(cv.parentNode)cv.parentNode.removeChild(cv);FW.cv=null}}
 
-localStorage.removeItem('db-fw');fwSync();
+localStorage.removeItem('db-fw');fwSync();var sm=location.search.match(/snap=(\d+)/);if(sm){window.requestAnimationFrame=function(){return 0};var t0=performance.now();fwPlay(12345);FW.raf=1;fwTick(t0+(+sm[1]))}
 </script></body></html>
