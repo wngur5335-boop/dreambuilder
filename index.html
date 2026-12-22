@@ -1380,7 +1380,19 @@ function modeBtn(){var b=$('wMode');if(b)b.textContent=(localStorage.getItem('db
 function wList(){var me=meId(),L=[{id:me,x:W.me.x,y:W.me.y,look:myLook(),name:wName(me),title:titleFor(me,myTitleRaw()),me:true,veh:vehOf(myLook())}];
   Object.keys(ON.meta||{}).forEach(function(u){if(u===me)return;var m=ON.meta[u]||{},p=m.w?{x:clamp(+m.x||50,4,96),y:clamp(+m.y||50,4,96)}:spot(m.z,u);
     var lk2=m.lk||(C.members[u]||{}).look||defLook(u);L.push({id:u,x:p.x,y:p.y,look:lk2,name:wName(u),title:titleFor(u,m.tt),away:!m.w,veh:m.w?vehOf(lk2):0})});
-  if(!C.ready)NPC.forEach(function(n){L.push({id:n.id,x:n.x,y:n.y,look:n.look,name:n.name,title:'',veh:vehOf(n.look)})});return L}
+  if(!C.ready)NPC.forEach(function(n){L.push({id:n.id,x:n.x,y:n.y,look:n.look,name:n.name,title:'',veh:vehOf(n.look)})});
+  if(C.ready)idleList().forEach(function(q){L.push(q)});return L}
+/* 접속 안 한 회원: 자기 사무실 앞에 서 있다가 가끔 몇 걸음 (가볍게: 많아야 8명, 펫·탈것 없이) */
+function idleList(){var me=meId(),on=ON.meta||{},cap=(navigator.hardwareConcurrency||4)<=4?5:8,S=W.S||45;W.idle=W.idle||{};
+  var offs=(W.offL||[]).filter(function(o){return !o.empty&&o.id!==me&&!on[o.id]&&C.members[o.id]&&!lookHide(C.members[o.id].look)});
+  offs.sort(function(a,b){return (b.p||0)-(a.p||0)||(a.id<b.id?-1:1)});var keep={};
+  var out=offs.slice(0,cap).map(function(o){var q=W.idle[o.id];if(!q){var f=offFront(o),r=(hash(o.id)%7-3)*.35;q=W.idle[o.id]={bx:f.x+r,by:f.y+1,x:f.x+r,y:f.y+1}}keep[o.id]=1;
+    var lk=String((C.members[o.id]||{}).look||defLook(o.id)).split(',');while(lk.length<8)lk.push('');lk[7]='0';
+    return {id:o.id,x:q.x,y:q.y,look:lk.join(','),name:wName(o.id),title:'💤 접속 안 함',veh:0}});
+  Object.keys(W.idle).forEach(function(k){if(!keep[k])delete W.idle[k]});return out}
+function idleStart(){clearInterval(W.idT);W.idT=setInterval(function(){if(!W.on||!C.ready||!W.R||document.hidden)return;var ks=Object.keys(W.idle||{});if(!ks.length)return;
+  var k=ks[rint(ks.length)],q=W.idle[k];if(!q||(ON.meta||{})[k])return;q.x=clamp(q.bx+(rint(5)-2)*.9,4,96);q.y=clamp(q.by+(rint(3)-1)*.7,4,96);W.R.go(k,q.x,q.y)},5000)}
+
 function wDraw(){if(!W.on)return;toolBtn();if(W.R&&W.R.setEnv&&W.envR!==W.R){W.envR=W.R;wxApply()}if(W.openShop&&W.R){W.openShop=0;setTimeout(renderShop,500)}if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null,W.capZ)}catch(e){}if(W.R.regions)W.R.regions(regionList());if(W.goOff&&W.offL){var g0=W.goOff;W.goOff=0;setTimeout(function(){if(W.on)wTapOffice(g0)},700)}}
   if(G&&C.ready&&G.host!==meId()&&!ON.meta[G.host]){G=null;cgDraw()}
   var c=$('wCnt');if(!c)return;if(!C.ready){c.textContent='미리보기';return}
@@ -1460,7 +1472,7 @@ function waterAsk(){sheet('<div style="text-align:center"><div style="font-size:
 function wishOpen(){closeSheet();if(WP)return;(window.WishPond?Promise.resolve():loadScript('wish.js?v=20261222042337')).then(function(){if(!W.on||WP)return;
   WP=window.WishPond({sb:C.ready?C.sb:null,admin:isAdmin(),esc:esc,toast:toast,sheet:sheet,closeSheet:closeSheet,myName:(C.me&&C.me.nick)||'',onClose:function(){WP=null}})}).catch(function(){toast('소원의 물가를 불러오지 못했어요')})}
 function wishClose(){if(WP){try{WP.close()}catch(e){}WP=null}}
-function wLeave(){wishClose();bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
+function wLeave(){wishClose();bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearInterval(W.idT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
 function renderWorld(){
   vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wSnd" class="wsnd"></button><button id="wView" class="wview" hidden></button><button id="wMode"></button></div>'+
     '<div class="wmid"><div class="wstage" id="wStage"></div><div class="wxchip" id="wxChip" hidden></div><button class="gbnew" id="gbNew" hidden></button><button class="ntban" id="ntBan" hidden></button><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
@@ -1469,7 +1481,7 @@ function renderWorld(){
   W.S=67.5;setZones();officeList();
   W.on=true;W.cgOpen=false;modeBtn();bgmBtn();if(BGM.ctx&&BGM.on)bgmStart();ptDraw();clearInterval(W.pt);W.pt=setInterval(function(){ptDraw();wxLoad()},30000);setTimeout(wxLoad,900);cgDraw();wLog();wStart($('wStage'));fwSync();gbCheck();track();
   setTimeout(giftCheck,1400);wgEnter();ntDraw();capLoad().then(function(){if(W.on)wDraw()});if(capDay())setTimeout(function(){if(W.on)toast('🎁 오늘은 타임캡슐 여는 날이에요. 연못가 종이배를 눌러 보세요')},2600);
-  if(C.ready)cgSend({op:'hello'});else{npcStart();if(!sessionStorage.getItem('db-wtip')){sessionStorage.setItem('db-wtip','1');setTimeout(function(){if(W.on)toast('바닥을 누르면 걸어가요 · 건물을 누르면 그 주제로')},900)}}}
+  if(C.ready){cgSend({op:'hello'});idleStart()}else{npcStart();if(!sessionStorage.getItem('db-wtip')){sessionStorage.setItem('db-wtip','1');setTimeout(function(){if(W.on)toast('바닥을 누르면 걸어가요 · 건물을 누르면 그 주제로')},900)}}}
 /* 내 사무실 */
 var OFFN=['무너진 창고','작은 사무실','2층 상가','빌딩','고층 빌딩'],OFFP=[0,20,60,150,400];
 /* 지역: 대략 한국 지도 배치 (x 동쪽, z 남쪽, 광장 가운데) */
