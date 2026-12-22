@@ -108,6 +108,7 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--bl);display:block}
 .seg{display:flex;gap:6px;margin:8px 0 4px}
+.hgo.h5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.hgo.h5 span{font-size:24px}.hgo.h5 b{font-size:12.5px}.seg.s3 a{font-size:13px;padding:10px 2px;white-space:nowrap;letter-spacing:-.3px}.plin{display:flex;flex-direction:column;gap:6px}.plo{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;margin-top:8px;background:#fff;font-weight:600;font-size:15px;cursor:pointer}.plo input{width:20px;height:20px;flex:none;accent-color:var(--b);margin:0}.plo:has(input:checked){border-color:var(--b);background:#EAF3FF}.plvote{margin-top:6px}.plres{margin-top:12px;display:flex;flex-direction:column;gap:8px}.plr{position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.plb{position:absolute;left:0;top:0;bottom:0;background:#EEF3FA;transition:width .5s}.plr.top .plb{background:#D7E8FF}.plr.me{border-color:var(--b)}.plt{position:relative;flex:1;min-width:0;font-weight:600;word-break:keep-all}.plr b{position:relative;font-size:16px;white-space:nowrap;text-align:right}.plr b small{display:block;font-size:11px;color:var(--t3);font-weight:600}.pllink{display:block;margin:12px auto 0;color:var(--t2);font-size:13px;text-decoration:underline;background:none;border:0;padding:6px}.plst{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.plc .rvt small{display:block}
 .seg a{flex:1;text-align:center;padding:10px;border-radius:12px;background:var(--bl);color:var(--bd);font-weight:700}
 .seg a.on{background:var(--b);color:#fff}.seg a{padding:10px 4px;font-size:14px}
 .szl{display:flex;flex-direction:column;gap:8px}.szc{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}.szc.wait{border-style:dashed;background:#FFFBF0}.szh{display:flex;align-items:center;gap:6px;justify-content:space-between}.szh b{font-size:16px}.szc small{color:var(--t2)}.szc p{margin:6px 0 0;font-size:14px}.szp{color:#B35A00;font-weight:700}.szn{color:#C0392B}.szb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.szb .btn{flex:1;min-width:70px;text-align:center}
@@ -417,7 +418,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222183000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222185000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -447,7 +448,7 @@ var EM={sten:'🛗',toilet:'🚽',floor:'🧹',glass:'🪟',fabric:'🛋️',che
 var SHORT={sten:'스텐',toilet:'화장실',floor:'바닥',glass:'유리',fabric:'소파',chem:'약품',tool:'장비',biz:'운영',etc:'기타'};
 var KW=['요석','소변기','물때','줄눈','냄새','왁스','코팅','스퀴지','견적','초도청소'];
 D=D||{topics:[],qs:[]};
-var T={};D.topics.forEach(function(t){T[t.id]=t});T.defect={id:'defect',name:'하자 사례',sub:'약품·장비로 생긴 하자'};EM.defect='⚠️';SHORT.defect='하자';T.rec={id:'rec',name:'이 업체 추천해요',sub:'폐기물·사다리차 등 협력 업체 추천'};EM.rec='👍';SHORT.rec='추천 업체';
+var T={};D.topics.forEach(function(t){T[t.id]=t});T.defect={id:'defect',name:'하자 사례',sub:'약품·장비로 생긴 하자'};EM.defect='⚠️';SHORT.defect='하자';T.rec={id:'rec',name:'이 업체 추천해요',sub:'폐기물·사다리차 등 협력 업체 추천'};EM.rec='👍';SHORT.rec='추천 업체';T.poll={id:'poll',name:'투표',sub:'선택지로 대표님들 생각 모으기'};EM.poll='🗳️';SHORT.poll='투표';
 var QS=D.qs.slice();QS.forEach(function(x){x.src='chat'});
 $('vGate').hidden=true;$('hq').hidden=false;$('searchWrap').hidden=false;$('info').hidden=false;$('vMain').hidden=false;
 $('upd').textContent=(D.updated||'').replace(/-/g,'.');
@@ -478,7 +479,7 @@ function cLoad(){
   return Promise.all([sb.from('members').select('uid,nick,is_admin,vip,look,title'),sb.from('posts').select('*').order('id'),sb.from('answers').select('*').order('id'),sb.from('likes').select('answer_id,uid'),sb.from('prices').select('*').order('id',{ascending:false})]).then(function(rs){
     rs.forEach(function(r){if(r.error)throw r.error});
     C.members={};rs[0].data.forEach(function(m){C.members[m.uid]=m});
-    C.me=C.members[C.uid]||null;C.posts=rs[1].data;C.answers=rs[2].data;C.likes=rs[3].data;C.prices=rs[4].data||[];C.ready=true;
+    C.me=C.members[C.uid]||null;C.posts=rs[1].data;C.votes=rs[2].data.filter(isVote);C.answers=rs[2].data.filter(function(r){return !isVote(r)});C.likes=rs[3].data;C.prices=rs[4].data||[];C.ready=true;
     $('meBtn').hidden=false;$('fab').hidden=false;
     QS=D.qs.slice();QS.forEach(function(x){x.src='chat'});
     C.posts.forEach(function(p){var tip=p.kind==='tip',d=(p.created_at||'').slice(0,10);
@@ -554,7 +555,7 @@ function pcSave(name){name=(name||'').trim();if(!name||PC.err||!C.ready)return P
     var q=x?C.sb.from('prod_cat').update(row).eq('name',name):C.sb.from('prod_cat').insert(Object.assign({name:name},row));return q.then(function(r){if(r.error)throw r.error;return pcLoad().then(function(){return 1})})}).catch(function(){return 0})}
 function pcEdit(p){pcReset(p);PC.edit=1;sheet('<h2 style="margin:0 0 4px">📷 '+esc(p)+' 제품 사진</h2><p class="cnt">네이버 쇼핑에서 고르거나, 제품이 보이게 찍은 사진을 올려 주세요.</p><div id="pcPick"></div><div id="pcPhW"><label style="font-weight:800;font-size:14px;display:block;margin-top:10px">제품 사진 1장</label><input type="file" name="pph" accept="image/*"><div class="thumbs" id="pphThumb"></div></div><button class="btn p" style="width:100%;margin-top:12px" data-pcsave="'+esc(p)+'">저장</button>');pcDraw()}
 function plCount(x){return x.pid&&C.plikes?(C.plikes[x.pid]||[]).length:0}
-function renderReviews(){var L=QS.filter(function(x){return x.topic!=='defect'&&x.topic!=='rec'&&(x.products||[]).length&&(x.kind==='tip'||x.src==='chat')}).sort(function(a,b){return (b.at||b.date||'').localeCompare(a.at||a.date||'')});
+function renderReviews(){var L=QS.filter(function(x){return x.topic!=='defect'&&x.topic!=='rec'&&x.topic!=='poll'&&(x.products||[]).length&&(x.kind==='tip'||x.src==='chat')}).sort(function(a,b){return (b.at||b.date||'').localeCompare(a.at||a.date||'')});
   var pf=RV.p,prods={};L.forEach(function(x){x.products.forEach(function(p){prods[p]=(prods[p]||0)+1})});var top=Object.keys(prods).sort(function(a,b){return prods[b]-prods[a]}).slice(0,8);
   var V=pf?L.filter(function(x){return x.products.indexOf(pf)>-1}):L;
   var hasPh=function(x){return (x.photos||[]).some(function(k){return PH[k]})};
@@ -715,6 +716,93 @@ function renderRecDet(x){var a=x._a,o=dfParse(dfBodyOf(x)),c=(x.products||[])[0]
     '<div class="chat"><p class="lbl">💬 댓글 '+Math.max(0,a.length-1)+'개</p>'+(a.length>1?a.slice(1).map(function(y){return bubble(y)}).join(''):'<p class="lbl">아직 댓글이 없어요. 맡겨 보셨다면 경험을 남겨 주세요.</p>')+'</div>'+composer(x)+
     '<div class="btns"><button class="btn p" data-share="'+esc(x.id)+'">이 업체 공유</button><a class="btn s" href="#/recs">추천 업체 더 보기</a></div>'+
     '<div style="margin-top:14px">'+RC_NOTE+'</div>'}
+/* ---------- 투표 (posts 표 topic='poll', 표 하나하나는 answers 표에 target 'v글번호', body '[vote]0,2'로 저장) ---------- */
+/* 한 계정에 한 표: 같은 사람이 여러 번 넣어도 그 사람의 마지막 표 하나만 세요. 마감 뒤에 들어온 표는 세지 않아요(서버 시각 기준). */
+var PL={f:'open',see:{},edit:{}};
+function isVote(r){return /^\[vote\]/.test(r&&r.body||'')}
+function kstDay(n){return new Date(Date.now()+9*36e5+(n||0)*864e5).toISOString().slice(0,10)}
+function plList(){return QS.filter(function(x){return x.topic==='poll'&&x.src==='app'})}
+function plInfo(x){var o=dfParse(dfBodyOf(x)),opts=(x.products||[]).length>=2?x.products.slice():String(o['선택지']||'').split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  var dl=/^\d{4}-\d{2}-\d{2}$/.test(o['마감']||'')?o['마감']:'',end=dl?Date.parse(dl+'T23:59:59+09:00'):0,multi=/여러/.test(o['방식']||''),V={};
+  (C.votes||[]).forEach(function(r){if(r.target!=='v'+x.pid&&r.target!=='p'+x.pid)return;if(end&&r.created_at&&Date.parse(r.created_at)>end)return;var p=V[r.uid];if(!p||r.id>p.id)V[r.uid]=r});
+  var cnt=opts.map(function(){return 0}),n=0,mine=null;
+  Object.keys(V).forEach(function(u){var ix=String(V[u].body).slice(6).split(',').map(Number).filter(function(i,k,a){return Math.floor(i)===i&&i>=0&&i<opts.length&&a.indexOf(i)===k});if(!multi)ix=ix.slice(0,1);if(!ix.length)return;n++;ix.forEach(function(i){cnt[i]++});if(u===C.uid)mine=ix});
+  return {o:o,opts:opts,dl:dl,end:end,closed:!!(end&&Date.now()>end),multi:multi,cnt:cnt,n:n,mine:mine,desc:o['설명']||''}}
+function plDue(I){if(!I.dl)return '마감 없음';if(I.closed)return '마감됨';var d=Math.round((Date.parse(I.dl)-Date.parse(kstDay(0)))/864e5);return d<=0?'오늘 마감':'D-'+d}
+function plDate(dl){var p=dl.split('-');return (+p[1])+'월 '+(+p[2])+'일'}
+function plPlain(x){var I=plInfo(x);return '🗳️ '+I.opts.join(' / ')+' · '+I.n+'명 참여'}
+function plCards(V,tot){return V.length?V.map(function(x){var I=plInfo(x),c=Math.max(0,x._a.length-1);
+    return '<a class="rvc plc" href="#/q/'+esc(x.id)+'"><span class="rcem">🗳️</span><span class="rvt"><b>'+esc(x.q)+'</b><span class="rvline"><em class="dfst'+(I.closed?'':' ok')+'" style="margin-left:0">'+plDue(I)+'</em>'+(I.mine?'<em class="dfst sf">✓ 투표함</em>':'')+(I.multi?'<em class="dfst">여러 개</em>':'')+'</span><small>'+esc(I.opts.slice(0,3).join(' / '))+(I.opts.length>3?' …':'')+'</small><small>'+esc(x.asker||'')+' · 🗳️ '+I.n+'명 참여 · 💬 '+c+'</small></span></a>'}).join('')
+  :'<div class="empty"><b>'+(tot?'여기에 맞는 투표가 없어요':'아직 올라온 투표가 없어요')+'</b>'+(tot?'다른 칸을 골라 보세요.':'궁금한 걸 선택지로 만들어 첫 투표를 올려 보세요.')+'</div>'}
+function renderPolls(){var bk='<a class="back" href="#/">‹ 처음으로</a>';
+  if(!C.ready){vForm.innerHTML=bk+'<div class="empty" style="margin-top:12px"><b>입장한 회원만 볼 수 있어요</b>입장 코드를 넣으면 대표님들 투표에 참여하고 직접 올릴 수 있어요.</div>';return}
+  var L=plList().sort(function(a,b){return (b.at||b.date||'').localeCompare(a.at||a.date||'')}),I={};L.forEach(function(x){I[x.id]=plInfo(x)});
+  var op=L.filter(function(x){return !I[x.id].closed}),dn=L.filter(function(x){return I[x.id].closed}),me=L.filter(function(x){return I[x.id].mine});
+  var V=PL.f==='open'?op:PL.f==='done'?dn:PL.f==='mine'?me:L;
+  vForm.innerHTML=bk+'<h2 style="margin:6px 0 2px">🗳️ 투표</h2><p class="cnt">질문 대신 선택지를 올려 대표님들 생각을 모아요. 한 사람이 한 번 투표하고, 결과는 몇 명이 골랐는지 비율로 보여요.</p>'+
+    '<a class="btn p" style="display:block;text-align:center" href="#/poll/new">🗳️ 투표 올리기</a>'+
+    '<div class="kw bzf" style="margin-top:12px">'+[['open','진행 중 '+op.length],['done','마감 '+dn.length],['mine','내가 투표함 '+me.length],['all','전체 '+L.length]].map(function(b){return '<button data-plf="'+b[0]+'" class="'+(PL.f===b[0]?'on':'')+'">'+b[1]+'</button>'}).join('')+'</div>'+
+    '<div class="rvl">'+plCards(V,L.length)+'</div>'}
+function plOptIn(i){return '<input name="opt" maxlength="40" placeholder="선택지 '+(i+1)+(i>1?' (선택)':'')+'" autocomplete="off">'}
+function renderPollForm(){
+  if(!C.ready){vForm.innerHTML='<a class="back" href="#/polls">‹ 투표</a>'+seg('poll')+'<div class="empty" style="margin-top:12px"><b>입장한 회원만 투표를 올릴 수 있어요</b>입장 코드를 넣은 뒤 다시 열어 주세요.</div>';return}
+  vForm.innerHTML='<a class="back" href="#/polls">‹ 투표</a>'+seg('poll')+'<p class="cnt">물어보고 싶은 걸 선택지로 만들면 대표님들이 골라 줘요. 누가 뭘 골랐는지는 안 보이고 비율만 보여요.</p>'+
+    '<form class="form" id="plFm"><label>무엇을 물어볼까요?</label><input name="title" maxlength="80" placeholder="예: 화장실 정기청소, 주 몇 회 계약이 제일 많나요?" autocomplete="off">'+
+    '<label>설명 (선택)</label><textarea name="desc" maxlength="600" placeholder="상황이나 기준을 적어 주세요"></textarea>'+
+    '<label>선택지 (2~8개)</label><div class="plin" id="plOpts">'+[0,1,2].map(plOptIn).join('')+'</div><button type="button" class="btn s" id="plAdd">+ 선택지 더하기</button>'+
+    '<div class="bzchk"><label><input type="checkbox" name="multi"> 여러 개 고를 수 있게</label></div>'+
+    '<label>마감</label><select name="due"><option value="1">내일까지</option><option value="3">3일 뒤까지</option><option value="7" selected>일주일 뒤까지</option><option value="14">2주 뒤까지</option><option value="0">마감 없음</option></select>'+
+    '<button class="btn p" type="submit">투표 올리기</button></form>'}
+function plSave(f){var E=f.elements,ti=(E.title.value||'').trim(),de=(E.desc.value||'').trim();
+  var opts=[].map.call(f.querySelectorAll('input[name=opt]'),function(i){return i.value.trim().replace(/\s+/g,' ').slice(0,40)}).filter(Boolean).filter(function(v,k,a){return a.indexOf(v)===k});
+  if(ti.length<4){toast('무엇을 물어볼지 적어 주세요');return}
+  if(opts.length<2){toast('선택지를 2개 이상 적어 주세요');return}
+  var due=+E.due.value,dl=due?kstDay(due):'',parts=[];if(de)parts.push('■ 설명',de);parts.push('■ 방식',E.multi.checked?'여러 개 고르기':'하나만 고르기');if(dl)parts.push('■ 마감',dl);
+  var row={kind:'tip',topic:'poll',title:ti.slice(0,120),body:parts.join('\n').slice(0,2000),products:opts};busy(f,true);
+  askNick().then(function(ok){if(!ok)return;
+    return C.sb.from('posts').insert(row).select('id').single().then(function(r){if(!r.error)return r;var r2=Object.assign({},row,{products:[],body:(row.body+'\n■ 선택지\n'+opts.join('\n')).slice(0,2000)});return C.sb.from('posts').insert(r2).select('id').single()})
+    .then(function(r){if(r.error)throw r.error;var id=r.data.id;PL.f='open';return cLoad().then(function(){location.hash='#/q/p'+id;toast('투표를 올렸어요')})})})
+  .catch(function(){toast('올리지 못했어요. 다시 해 주세요.')}).finally(function(){busy(f,false)})}
+function plMyRows(pid){return (C.votes||[]).filter(function(r){return r.uid===C.uid&&(r.target==='v'+pid||r.target==='p'+pid)}).map(function(r){return r.id})}
+function plVote(f){var pid=+f.getAttribute('data-plv'),x=find('p'+pid);if(!x)return;var I=plInfo(x);if(I.closed){toast('마감된 투표예요');return}
+  var ix=[].map.call(f.querySelectorAll('input[name=pv]:checked'),function(i){return +i.value});if(!ix.length){toast(I.multi?'하나 이상 골라 주세요':'하나를 골라 주세요');return}
+  var old=plMyRows(pid),body='[vote]'+ix.join(',');busy(f,true);
+  C.sb.from('answers').insert({target:'v'+pid,body:body}).then(function(r){if(!r.error)return r;return C.sb.from('answers').insert({target:'p'+pid,body:body})})
+  .then(function(r){if(r.error)throw r.error;return old.length?C.sb.from('answers').delete().in('id',old).then(function(){},function(){}):null})
+  .then(function(){return cLoad()}).then(function(){PL.edit[pid]=0;PL.see[pid]=0;toast(old.length?'다시 골랐어요':'투표했어요');route()})
+  .catch(function(){toast('투표하지 못했어요. 다시 해 주세요.')}).finally(function(){busy(f,false)})}
+function plCancel(pid){var old=plMyRows(pid);if(!old.length)return;if(!confirm('내 표를 뺄까요? 마감 전이면 다시 투표할 수 있어요.'))return;
+  C.sb.from('answers').delete().in('id',old).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){PL.edit[pid]=0;toast('표를 뺐어요');route()}).catch(function(){toast('빼지 못했어요')})}
+function renderPollDet(x){var I=plInfo(x),a=x._a,pid=x.pid,mx=Math.max.apply(null,I.cnt.concat([0]));
+  document.title=x.q+' · 투표';
+  var canDel=C.ready&&(x.uid===C.uid||isAdmin()),fromS=lastList==='#/s'&&q.value.trim();
+  var showRes=I.closed||(I.mine&&!PL.edit[pid])||PL.see[pid];
+  var res='<div class="plres">'+I.opts.map(function(o,i){var c=I.cnt[i],p=I.n?Math.round(c*100/I.n):0,me=I.mine&&I.mine.indexOf(i)>-1;
+    return '<div class="plr'+(c&&c===mx?' top':'')+(me?' me':'')+'"><span class="plb" style="width:'+p+'%"></span><span class="plt">'+(me?'✓ ':'')+esc(o)+'</span><b>'+p+'%<small>'+c+'표</small></b></div>'}).join('')+'</div>'+
+    (I.multi&&I.n?'<p class="cnt" style="margin:6px 2px 0">여러 개 고를 수 있어서 비율을 더하면 100%가 넘을 수 있어요.</p>':'')+
+    (!I.closed?(I.mine?'<div class="rcact"><button class="btn s" data-pledit="'+pid+'">다시 고르기</button><button class="btn s" data-plcxl="'+pid+'">내 표 빼기</button></div>':'<button class="pllink" data-plsee="'+pid+'">투표하러 가기</button>'):'');
+  var form='<form class="plvote" data-plv="'+pid+'">'+I.opts.map(function(o,i){return '<label class="plo"><input type="'+(I.multi?'checkbox':'radio')+'" name="pv" value="'+i+'"'+(I.mine&&I.mine.indexOf(i)>-1?' checked':'')+'><span>'+esc(o)+'</span></label>'}).join('')+
+    '<button class="btn p" type="submit" style="width:100%;margin-top:12px">'+(I.mine?'이걸로 다시 투표':'투표하기')+'</button></form>'+
+    (I.mine?'<button class="pllink" data-plback="'+pid+'">그대로 두고 결과 보기</button>':'<button class="pllink" data-plsee="'+pid+'">투표 안 하고 결과 먼저 보기</button>');
+  vDet.innerHTML='<a class="back" href="'+(fromS?'#/s':'#/polls')+'">‹ '+(fromS?'"'+esc(q.value.trim())+'" 검색 결과':'🗳️ 투표')+'</a>'+
+    '<h1 style="margin-top:8px">'+esc(x.q)+'</h1>'+
+    '<div class="meta">'+(x.asker?'<span>'+av(x.asker,'sm')+'</span><span>'+esc(x.asker)+' 투표</span>':'')+(x.date?'<span>· '+esc(x.date.replace(/-/g,'.'))+'</span>':'')+
+    (canDel?'<button class="dq" data-delq="'+pid+'" style="color:#D23B3B;font-size:13px;margin-left:auto">글 지우기</button>':'')+'</div>'+
+    '<div class="plst"><em class="dfst'+(I.closed?'':' ok')+'" style="margin-left:0">'+plDue(I)+(I.dl&&!I.closed?' · '+plDate(I.dl)+'까지':'')+'</em><em class="dfst sf" style="margin-left:0">🗳️ '+I.n+'명 참여</em>'+(I.multi?'<em class="dfst" style="margin-left:0">여러 개 고르기</em>':'')+'</div>'+
+    (I.desc?'<div class="bub" style="margin-top:10px;background:var(--bl)">'+esc(I.desc)+'</div>':'')+
+    (I.closed?'<p class="cnt" style="margin:12px 2px 0">마감된 투표예요. 최종 결과예요.</p>':'')+
+    (showRes?res:form)+
+    '<div class="chat"><p class="lbl">💬 의견 '+Math.max(0,a.length-1)+'개</p>'+(a.length>1?a.slice(1).map(function(y){return bubble(y)}).join(''):'<p class="lbl">아직 의견이 없어요. 고른 이유를 남겨 주세요.</p>')+'</div>'+composer(x)+
+    '<div class="btns"><button class="btn p" data-share="'+esc(x.id)+'">이 투표 공유</button><a class="btn s" href="#/polls">다른 투표 보기</a></div>'+
+    '<p class="warn" style="margin-top:14px">누가 어디에 투표했는지는 보이지 않아요. 한 사람 표는 하나만 세요.</p>'}
+document.addEventListener('click',function(e){var b;
+  if((b=e.target.closest('[data-plf]'))){PL.f=b.getAttribute('data-plf');renderPolls();return}
+  if(e.target.closest('#plAdd')){var box=$('plOpts');if(!box)return;var n=box.querySelectorAll('input').length;if(n>=8){toast('선택지는 8개까지예요');return}box.insertAdjacentHTML('beforeend',plOptIn(n));box.lastChild.focus();return}
+  if((b=e.target.closest('[data-plsee]'))){var id=+b.getAttribute('data-plsee');PL.see[id]=PL.see[id]?0:1;route();return}
+  if((b=e.target.closest('[data-pledit]'))){PL.edit[+b.getAttribute('data-pledit')]=1;route();return}
+  if((b=e.target.closest('[data-plback]'))){PL.edit[+b.getAttribute('data-plback')]=0;route();return}
+  if((b=e.target.closest('[data-plcxl]'))){plCancel(+b.getAttribute('data-plcxl'));return}});
+document.addEventListener('submit',function(e){var f=e.target;if(f.id==='plFm'){e.preventDefault();plSave(f);return}if(f.matches('form.plvote')){e.preventDefault();plVote(f)}});
 var RV={p:'',s:''};
 function pics(list){list=(list||[]).filter(function(x){return PH[x]});if(!list.length)return '';return '<div class="pics">'+list.map(function(x){return '<a href="'+esc(PH[x])+'" target="_blank" rel="noopener"><img src="'+esc(PH[x])+'" alt="현장 사진" loading="lazy"></a>'}).join('')+'</div>'}
 function nick(uid){var m=C.members[uid];return m&&m.nick?m.nick:'이름 없는 대표님'}
@@ -755,8 +843,8 @@ function card(x,words){
   var t=T[x.topic]||{name:''},a=x._a,first=a[0];
   var names=[];a.forEach(function(y){if(names.indexOf(y.who)<0)names.push(y.who)});
   return '<a class="qc" href="#/q/'+esc(x.id)+'"><span class="tp">'+(EM[x.topic]||'')+' '+esc(t.name)+'</span><b>'+hl(x.q,words)+'</b>'+
-    (first?'<div class="pv">'+av(first.who,'sm')+'<span><strong>'+esc(first.who)+'</strong> '+hl(x.topic==='defect'?dfPlain(first.text):x.topic==='rec'?rcPlain(first.text):first.text,words)+'</span></div>':'<div class="pv"><span>아직 답이 없어요. 첫 답을 남겨 주세요.</span></div>')+
-    '<div class="ft">'+(((x.photos||[]).length||(x._a[0]&&(x._a[0].photos||[]).length))?'<span>📷</span>':'')+'<span class="stack">'+names.slice(0,4).map(function(n){return av(n)}).join('')+'</span><b>답 '+a.length+'개</b>'+(names.length>1?'<span>· 대표님 '+names.length+'명</span>':'')+'</div></a>';
+    (first?'<div class="pv">'+av(first.who,'sm')+'<span><strong>'+esc(first.who)+'</strong> '+hl(x.topic==='defect'?dfPlain(first.text):x.topic==='rec'?rcPlain(first.text):x.topic==='poll'&&x.src==='app'?plPlain(x):first.text,words)+'</span></div>':'<div class="pv"><span>아직 답이 없어요. 첫 답을 남겨 주세요.</span></div>')+
+    '<div class="ft">'+(((x.photos||[]).length||(x._a[0]&&(x._a[0].photos||[]).length))?'<span>📷</span>':'')+'<span class="stack">'+names.slice(0,4).map(function(n){return av(n)}).join('')+'</span>'+(x.topic==='poll'&&x.src==='app'?'<b>💬 의견 '+Math.max(0,a.length-1)+'개</b>':'<b>답 '+a.length+'개</b>')+(names.length>1?'<span>· 대표님 '+names.length+'명</span>':'')+'</div></a>';
 }
 function renderChips(){
   chips.innerHTML='<button class="chip'+(curTopic?'':' on')+'" data-t="">전체</button>'+D.topics.map(function(t){return '<button class="chip'+(curTopic===t.id?' on':'')+'" data-t="'+t.id+'">'+(EM[t.id]||'')+' '+esc(SHORT[t.id]||t.name)+'</button>'}).join('');
@@ -769,8 +857,8 @@ chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b
 function renderHome(){
   var many=QS.slice().sort(function(a,b){return b._a.length-a._a.length||(b.date||'').localeCompare(a.date||'')}).slice(0,6);
   var recent=QS.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).filter(function(x){return many.indexOf(x)<0}).slice(0,6);
-  var nRv=QS.filter(function(x){return x.topic!=='defect'&&x.topic!=='rec'&&(x.products||[]).length&&(x.kind==='tip'||x.src==='chat')}).length,go=function(h,em,t,n){return '<a href="'+h+'"><span>'+em+'</span><b>'+t+'</b><i>'+(n||'')+'</i></a>'};
-  var hgo='<div class="hgo">'+go('#/defects','⚠️','하자 사례',dfList().length?dfList().length+'건':'')+go('#/recs','👍','추천 업체',rcList().length?rcList().length+'곳':'')+go('#/reviews','⭐','제품 후기',nRv?nRv+'개':'')+go('#/ask','❓','질문하기','')+'</div>'+
+  var nRv=QS.filter(function(x){return x.topic!=='defect'&&x.topic!=='rec'&&x.topic!=='poll'&&(x.products||[]).length&&(x.kind==='tip'||x.src==='chat')}).length,go=function(h,em,t,n){return '<a href="'+h+'"><span>'+em+'</span><b>'+t+'</b><i>'+(n||'')+'</i></a>'};
+  var hgo='<div class="hgo h5">'+go('#/defects','⚠️','하자 사례',dfList().length?dfList().length+'건':'')+go('#/recs','👍','추천 업체',rcList().length?rcList().length+'곳':'')+go('#/reviews','⭐','제품 후기',nRv?nRv+'개':'')+go('#/polls','🗳️','투표',(function(){var n=plList().filter(function(x){return !plInfo(x).closed}).length;return n?'진행 '+n:''})())+go('#/ask','❓','질문하기','')+'</div>'+
     (ptState().on?'<a class="hpt" href="#/w">🔔 지금 광장 타임이에요<b>광장 가기 ›</b></a>':'');
   vMain.innerHTML=dash(hgo)+
     '<h2>대표님들 답이 많은 질문</h2><div class="list">'+many.map(function(x){return card(x,[])}).join('')+'</div>'+
@@ -799,6 +887,7 @@ function renderDet(id){
   if(!x){vDet.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty" style="margin-top:12px"><b>질문을 찾을 수 없어요</b>지워졌거나 주소가 바뀌었어요.</div>';return}
   if(x.topic==='defect'&&x.src==='app'){renderDefDet(x);return}
   if(x.topic==='rec'&&x.src==='app'){renderRecDet(x);return}
+  if(x.topic==='poll'&&x.src==='app'){renderPollDet(x);return}
   var t=T[x.topic]||{name:''},a=x._a;
   document.title=x.q+' · 청소업 드림빌더';
   var canDelQ=x.src==='app'&&C.ready&&(x.uid===C.uid||isAdmin());
@@ -823,7 +912,7 @@ function glance(x){var a=x._a;if(a.length<2||!(x.products||[]).length)return '';
   var c=x.products.map(function(p){var al=(ALIAS[p]||[p]).map(norm);var n=a.filter(function(y){var t=norm(y.text);return al.some(function(k){return t.indexOf(k)>-1})}).length;return {p:p,n:n}}).filter(function(o){return o.n>0}).sort(function(m,n){return n.n-m.n});
   if(!c.length)return '';return '<div class="glance"><b>답에 나온 제품</b>'+c.map(function(o){return esc(o.p)+' '+o.n+'번'}).join(' · ')+'</div>'}
 function concl(x,str){var a=x._a;
-  var h='<div class="concl"><b>대표님들 결론 · '+esc(x.q)+'</b><p>'+esc(x.sum||(a[0]?a[0].who+': '+(x.topic==='defect'?dfPlain(a[0].text):x.topic==='rec'?rcPlain(a[0].text):a[0].text):''))+'</p><a class="more" href="#/q/'+esc(x.id)+'">'+(x.topic==='defect'?'하자 사례':x.topic==='rec'?'추천 글':'대표님 답 '+a.length+'개')+' 보기 ›</a></div>';
+  var h='<div class="concl"><b>대표님들 결론 · '+esc(x.q)+'</b><p>'+esc(x.sum||(a[0]?a[0].who+': '+(x.topic==='defect'?dfPlain(a[0].text):x.topic==='rec'?rcPlain(a[0].text):x.topic==='poll'&&x.src==='app'?plPlain(x):a[0].text):''))+'</p><a class="more" href="#/q/'+esc(x.id)+'">'+(x.topic==='defect'?'하자 사례':x.topic==='rec'?'추천 글':x.topic==='poll'?'투표':'대표님 답 '+a.length+'개')+' 보기 ›</a></div>';
   if(aiOn())h+='<button class="ai-btn" data-ai="'+esc(str)+'">AI에게 내 상황 물어보기</button><div id="aiOut"></div>';
   return h}
 function aiOn(){return !!(C.ready&&CFG.ai)}
@@ -848,8 +937,8 @@ function bubble(y){
 function composer(x){
   if(!C.on)return '<div class="compose"><p class="hint" style="margin:0;text-align:center">내 방법을 답으로 남기는 기능은 곧 열려요. 지금은 단톡방에 남겨 주세요.</p></div>';
   if(!C.ready)return '<div class="compose"><p class="hint" style="margin:0;text-align:center">'+(C.err?'답 남기기를 지금 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.':'불러오는 중이에요…')+'</p></div>';
-  var cm=x.kind==='tip',df=x.topic==='defect',rc=x.topic==='rec';
-  return '<form class="compose" data-ans="'+esc(x.id)+'"><div class="row"><textarea name="t" rows="1" maxlength="2000" placeholder="'+(cm?(df?'비슷한 일이나 복구 방법을 남겨요':rc?'맡겨 본 경험이나 가격을 남겨요':C.me&&C.me.nick?'써 보신 후기나 의견을 댓글로 남겨요':'댓글 남기기 (처음엔 이름을 정해요)'):(C.me&&C.me.nick?'저는 이렇게 해요…':'내 방법 남기기 (처음엔 이름을 정해요)'))+'"></textarea><button type="submit">'+(cm?'댓글 달기':'남기기')+'</button></div><p class="hint">'+(C.me&&C.me.nick?esc(C.me.nick)+' 이름으로 남겨요 · 내 '+(cm?'댓글':'답')+'은 내가 고치거나 지울 수 있어요':'남길 때 상호나 이름을 한 번만 정해요')+'</p></form>';
+  var cm=x.kind==='tip',df=x.topic==='defect',rc=x.topic==='rec',pl=x.topic==='poll';
+  return '<form class="compose" data-ans="'+esc(x.id)+'"><div class="row"><textarea name="t" rows="1" maxlength="2000" placeholder="'+(cm?(df?'비슷한 일이나 복구 방법을 남겨요':pl?'고른 이유나 의견을 남겨요':rc?'맡겨 본 경험이나 가격을 남겨요':C.me&&C.me.nick?'써 보신 후기나 의견을 댓글로 남겨요':'댓글 남기기 (처음엔 이름을 정해요)'):(C.me&&C.me.nick?'저는 이렇게 해요…':'내 방법 남기기 (처음엔 이름을 정해요)'))+'"></textarea><button type="submit">'+(cm?'댓글 달기':'남기기')+'</button></div><p class="hint">'+(C.me&&C.me.nick?esc(C.me.nick)+' 이름으로 남겨요 · 내 '+(cm?'댓글':'답')+'은 내가 고치거나 지울 수 있어요':'남길 때 상호나 이름을 한 번만 정해요')+'</p></form>';
 }
 var PK={office:'🏢 사무실',toilet:'🚽 화장실·상가',medical:'🏥 병원',shop:'🍽️ 식당·학원·카페',first:'🧽 초도·입주'};var curPK='';
 function renderPrice(){
@@ -864,7 +953,7 @@ function renderPrice(){
     '<p class="warn">지역·현장·범위마다 다른 참고용 금액이에요. 내 견적은 내 기준으로 정하세요.</p>';
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pk]');if(!b)return;curPK=b.getAttribute('data-pk');renderPrice()});
-function seg(on){return '<div class="seg"><a href="#/tip" class="'+(on==='tip'?'on':'')+'">✍️ 청소법·후기 올리기</a><a href="#/ask" class="'+(on==='ask'?'on':'')+'">❓ 질문하기</a></div>'}
+function seg(on){return '<div class="seg s3"><a href="#/tip" class="'+(on==='tip'?'on':'')+'">✍️ 청소법·후기</a><a href="#/ask" class="'+(on==='ask'?'on':'')+'">❓ 질문하기</a><a href="#/poll/new" class="'+(on==='poll'?'on':'')+'">🗳️ 투표 올리기</a></div>'}
 var TIPF=[];
 /* ---------- 내 글 고치기 ---------- */
 var ED=null;
@@ -1678,7 +1767,7 @@ document.addEventListener('click',function(e){
     C.sb.from('answers').delete().eq('id',+b.getAttribute('data-dela')).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('지웠어요');route()}).catch(function(){toast('지우지 못했어요')});return}
   if((b=e.target.closest('[data-delq]'))){if(!confirm('이 글과 달린 답, 사진을 모두 지울까요? 되돌릴 수 없어요.'))return;var pid=+b.getAttribute('data-delq');
     var post=C.posts.filter(function(p){return p.id===pid})[0]||{};
-    C.sb.from('answers').delete().eq('target','p'+pid).then(function(){return (post.photos||[]).length?C.sb.storage.from('photos').remove(post.photos).catch(function(){}):null}).then(function(){return C.sb.from('posts').delete().eq('id',pid)}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('지웠어요');location.hash='#/'}).catch(function(){toast('지우지 못했어요')});return}
+    C.sb.from('answers').delete().eq('target','p'+pid).then(function(){return post.topic==='poll'?C.sb.from('answers').delete().eq('target','v'+pid).then(function(){},function(){}):null}).then(function(){return (post.photos||[]).length?C.sb.storage.from('photos').remove(post.photos).catch(function(){}):null}).then(function(){return C.sb.from('posts').delete().eq('id',pid)}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('지웠어요');location.hash='#/'}).catch(function(){toast('지우지 못했어요')});return}
   if((b=e.target.closest('[data-delp]'))){if(!confirm('이 단가를 지울까요? 되돌릴 수 없어요.'))return;C.sb.from('prices').delete().eq('id',+b.getAttribute('data-delp')).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('지웠어요');renderPrice()}).catch(function(){toast('지우지 못했어요')});return}
   if((b=e.target.closest('[data-vip]'))){C.sb.rpc('set_vip',{target:b.getAttribute('data-vip'),on_:b.getAttribute('data-on')==='1'}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(route).catch(function(){toast('바꾸지 못했어요')});return}
   if((b=e.target.closest('[data-ai]'))){var qq=b.getAttribute('data-ai'),out=$('aiOut');b.disabled=true;out.innerHTML='<div class="ai"><span class="av">AI</span><div class="bub">대표님들 답을 읽고 정리하는 중이에요…</div></div>';
@@ -1972,7 +2061,7 @@ function tabSet(h){var tb=$('tabbar');if(!tb)return;tb.hidden=false;document.bod
   [].forEach.call(tb.querySelectorAll('[data-tb]'),function(a){a.classList.toggle('on',a.getAttribute('data-tb')===k)});var d=$('menuDot');if(d)d.hidden=!(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'}))}
 function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.status==='wait'}).length,it=function(href,em,t,sub,id){return (id?'<button type="button" id="'+id+'">':'<a href="'+href+'" data-close>')+'<span>'+em+'</span><b>'+t+(sub?'<small>'+sub+'</small>':'')+'</b>'+(id?'</button>':'</a>')};
   sheet('<div class="mnu"><h2 style="margin:0 0 4px">전체 메뉴</h2>'+
-    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제 칩')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+'</div>'+
+    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제 칩')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+it('#/polls','🗳️','투표','선택지로 의견 모으기')+'</div>'+
     '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/recs','👍','이 업체 추천해요','폐기물·사다리차 등')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/ymap','🗺️','영맵 체험','제안서 넣은 곳 기록')+'</div>'+
     '<h3>광장</h3><div class="mg">'+it('#/w','🏘️','드림빌더 광장','같이 있는 대표님')+it('#/reps','👥','대표님들','캐릭터·사무실·활동도')+it('#/shop','🛍️','상점','코인으로 옷·탈것 사기·펫 뽑기')+it('#/notice','📢','공지사항')+'</div>'+
     '<h3>나</h3><div class="mg">'+(C.ready?it('#/me','👤','내 정보'):'')+it('','🔗','링크 공유','단톡방에 보내기','mShare')+'</div></div>')}
@@ -1994,6 +2083,7 @@ function route(){ymStop();if(location.hash!=='#/tip')RVNEW=0;
   if(h==='#/recs'||h==='#/rec/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='이 업체 추천해요 · 청소업 드림빌더';if(h==='#/recs'){lastList='#/recs';renderRecs()}else renderRecForm();window.scrollTo(0,0);return}
   if((m=h.match(/^#\/edit\/(\d+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;renderEdit(+m[1]);window.scrollTo(0,0);return}
   if(h==='#/reps'||/^#\/rep\//.test(h)){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='대표님들 · 청소업 드림빌더';if(h==='#/reps')renderReps();else renderRep(decodeURIComponent(h.slice(6)));window.scrollTo(0,0);return}
+  if(h==='#/polls'||h==='#/poll/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='투표 · 청소업 드림빌더';if(h==='#/polls'){lastList='#/polls';renderPolls()}else renderPollForm();window.scrollTo(0,0);return}
   if(h==='#/reviews'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='제품 후기 · 청소업 드림빌더';renderReviews();window.scrollTo(0,0);return}
   if(h==='#/ymap'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='영맵 체험 · 청소업 드림빌더';renderYmap();window.scrollTo(0,0);return}
   if(h==='#/biz'||h==='#/jobs'||h==='#/sites'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title=(h==='#/sites'?'회원 가게':'업체·일감')+' · 청소업 드림빌더';if(h==='#/biz')renderBiz();else if(h==='#/sites')renderSites();else renderJobs();window.scrollTo(0,0);return}
