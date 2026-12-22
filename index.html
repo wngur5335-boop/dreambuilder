@@ -417,7 +417,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222182000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222182500';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -849,7 +849,7 @@ function composer(x){
   if(!C.on)return '<div class="compose"><p class="hint" style="margin:0;text-align:center">내 방법을 답으로 남기는 기능은 곧 열려요. 지금은 단톡방에 남겨 주세요.</p></div>';
   if(!C.ready)return '<div class="compose"><p class="hint" style="margin:0;text-align:center">'+(C.err?'답 남기기를 지금 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.':'불러오는 중이에요…')+'</p></div>';
   var cm=x.kind==='tip',df=x.topic==='defect',rc=x.topic==='rec';
-  return '<form class="compose" data-ans="'+esc(x.id)+'"><div class="row"><textarea name="t" rows="1" maxlength="2000" placeholder="'+(cm?(df?'비슷한 일이나 복구 방법을 남겨요':rc?'맡겨 본 경험이나 가격을 남겨요':C.me&&C.me.nick?'써 보신 후기나 의견을 댓글로 남겨요':'댓글 남기기 (처음엔 이름을 정해요)'):(C.me&&C.me.nick?'저는 이렇게 해요…':'내 방법 남기기 (처음엔 이름을 정해요)'))+'"></textarea><button type="submit">'+(cm?'댓글 달기':'남기기')+'</button></div><p class="hint">'+(C.me&&C.me.nick?esc(C.me.nick)+' 이름으로 남겨요 · 내 '+(cm?'댓글':'답')+'은 내가 지울 수 있어요':'남길 때 상호나 이름을 한 번만 정해요')+'</p></form>';
+  return '<form class="compose" data-ans="'+esc(x.id)+'"><div class="row"><textarea name="t" rows="1" maxlength="2000" placeholder="'+(cm?(df?'비슷한 일이나 복구 방법을 남겨요':rc?'맡겨 본 경험이나 가격을 남겨요':C.me&&C.me.nick?'써 보신 후기나 의견을 댓글로 남겨요':'댓글 남기기 (처음엔 이름을 정해요)'):(C.me&&C.me.nick?'저는 이렇게 해요…':'내 방법 남기기 (처음엔 이름을 정해요)'))+'"></textarea><button type="submit">'+(cm?'댓글 달기':'남기기')+'</button></div><p class="hint">'+(C.me&&C.me.nick?esc(C.me.nick)+' 이름으로 남겨요 · 내 '+(cm?'댓글':'답')+'은 내가 고치거나 지울 수 있어요':'남길 때 상호나 이름을 한 번만 정해요')+'</p></form>';
 }
 var PK={office:'🏢 사무실',toilet:'🚽 화장실·상가',medical:'🏥 병원',shop:'🍽️ 식당·학원·카페',first:'🧽 초도·입주'};var curPK='';
 function renderPrice(){
