@@ -481,7 +481,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223082659';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261223083015';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1117,9 +1117,9 @@ function dlHtml(tid,urls){
     'section{background:#fff;border:1px solid #e3e8ee;border-radius:14px;padding:12px 14px;margin:0 0 10px}h3{font-size:16px;margin:0 0 2px}.mt,.who{color:#5b6573;font-size:13px;margin:0}.pd{font-size:14px;color:#14715f;margin:6px 0 0}'+
     '.bd{margin:8px 0 0}.sm{background:#eef5ff;border-radius:10px;padding:8px 10px;margin:8px 0 0}.an{border-top:1px solid #eef1f4;margin-top:10px;padding-top:8px}.an p{margin:2px 0 0}.ph{font-size:14px;margin:6px 0 0}.ph a{color:#1E7BE6;margin-right:6px}'+
     '.nt{color:#8a93a0;font-size:12px;margin-top:20px}</style></head><body><main>'+
-    '<h1>청소업 드림빌더 · '+(tid&&T[tid]?(EM[tid]||'')+' ':'')+e(title)+'</h1><p class="top">'+day+' 내려받음 · 글 '+total+'개</p><p style="color:#B3261E;font-weight:800;text-align:center;border:1.5px solid #B3261E;border-radius:8px;padding:6px 10px;margin:0 0 12px;font-size:14px">🔒 이 자료는 청소업 드림빌더 회원 전용입니다. 외부 공유·유출을 금합니다.</p>'+
+    '<h1>청소업 드림빌더 · '+(tid&&T[tid]?(EM[tid]||'')+' ':'')+e(title)+'</h1><p class="top">'+day+' 내려받음 · 글 '+total+'개</p><p style="color:#B3261E;font-weight:800;text-align:center;border:1.5px solid #B3261E;border-radius:8px;padding:6px 10px;margin:0 0 12px;font-size:14px">이 자료는 청소업 드림빌더 회원분들이 나눠 주신 귀중한 자료입니다. 외부 공유·유출을 금합니다.</p>'+
     (ts.length>1?'<nav class="toc">'+toc+'</nav>':'')+(body||'<p>아직 글이 없어요.</p>')+
-    '<p class="nt"><b style="color:#B3261E">🔒 이 자료는 청소업 드림빌더 회원 전용입니다. 외부 공유·유출을 금합니다.</b><br>사진 링크는 내려받은 날부터 30일 동안 열려요. '+e(NOTE_TXT)+'</p></main></body></html>';
+    '<p class="nt"><b style="color:#B3261E">이 자료는 청소업 드림빌더 회원분들이 나눠 주신 귀중한 자료입니다. 외부 공유·유출을 금합니다.</b><br>사진 링크는 내려받은 날부터 30일 동안 열려요. '+e(NOTE_TXT)+'</p></main></body></html>';
 }
 function dlGo(tid,btn){if(!C.ready){toast('입장한 회원만 내려받을 수 있어요');return}
   if(/KAKAOTALK/i.test(navigator.userAgent||'')){sheet('<h2 style="margin:0 0 6px">카톡 안에서는 저장이 안 돼요</h2><p class="wsub">크롬으로 열어서 한 번 더 눌러 주세요.</p><button class="btn p" style="width:100%;margin-top:10px" id="dlExt">크롬으로 열기</button>');
@@ -1649,7 +1649,7 @@ function isGb(r){return /^\[gb\]/.test(r&&r.body||'')}
 function isGd(p){return p&&p.topic==='guide'}
 function isSell(r){return /^\[sell\]/.test(r&&r.body||'')}
 function slN(p){var k=norm(p),u={};(C.sells||[]).forEach(function(a){try{var o=JSON.parse(String(a.body).slice(6));if(o&&norm(o.n)===k)u[a.uid]=1}catch(e){}});return Object.keys(u).length}
-function gdGo(name){var want=location.hash;if(!window.DBX)window.DBX={get C(){return C},get QS(){return QS},get PH(){return PH},get SZ(){return SZ},get vForm(){return vForm},esc:esc,nick:nick,norm:norm,pcImg:pcImg,isAdmin:isAdmin,szLoad:szLoad,szUrl:szUrl,bzLink:bzLink,toast:toast,sheet:sheet,closeSheet:closeSheet,cLoad:cLoad};Promise.all([window.DBG?0:loadScript('guide.js?v=20261223082659'),C.ready&&!SZ.loaded?szLoad():0]).then(function(){if(location.hash!==want||!window.DBG)return;if(name==='#gears')DBG.gears();else if(name)DBG.show(name);else DBG.list()}).catch(function(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
+function gdGo(name){var want=location.hash;if(!window.DBX)window.DBX={get C(){return C},get QS(){return QS},get PH(){return PH},get SZ(){return SZ},get vForm(){return vForm},esc:esc,nick:nick,norm:norm,pcImg:pcImg,isAdmin:isAdmin,szLoad:szLoad,szUrl:szUrl,bzLink:bzLink,toast:toast,sheet:sheet,closeSheet:closeSheet,cLoad:cLoad};Promise.all([window.DBG?0:loadScript('guide.js?v=20261223083015'),C.ready&&!SZ.loaded?szLoad():0]).then(function(){if(location.hash!==want||!window.DBG)return;if(name==='#gears')DBG.gears();else if(name)DBG.show(name);else DBG.list()}).catch(function(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
 function gbD0(){var d=new Date(Date.now()+9*36e5);return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-9*36e5)}
 function gbMiss(e){var t=String((e&&((e.code||'')+' '+(e.message||'')))||'');return /PGRST205|PGRST200|42P01|guestbook/.test(t)&&!/permission|42501|row-level/i.test(t)}
 function gbRowsA(u){return (C.gbA||[]).filter(function(r){return r.target==='g'+u}).map(function(r){return {id:r.id,owner:u,uid:r.uid,body:String(r.body||'').slice(4),created_at:r.created_at,a:1}}).reverse()}
