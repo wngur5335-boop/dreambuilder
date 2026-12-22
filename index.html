@@ -481,7 +481,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223062500';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261223063923';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -605,7 +605,7 @@ function cLoad(){
   return Promise.all([sb.from('members').select('uid,nick,is_admin,vip,look,title'),sb.from('posts').select('*').order('id'),sb.from('answers').select('*').order('id'),sb.from('likes').select('answer_id,uid'),sb.from('prices').select('*').order('id',{ascending:false})]).then(function(rs){
     rs.forEach(function(r){if(r.error)throw r.error});
     C.members={};rs[0].data.forEach(function(m){C.members[m.uid]=m});
-    C.me=C.members[C.uid]||null;C.posts=rs[1].data;C.votes=rs[2].data.filter(isVote);C.answers=rs[2].data.filter(function(r){return !isVote(r)&&!isGb(r)});C.gbA=rs[2].data.filter(isGb);C.likes=rs[3].data;C.prices=rs[4].data||[];C.ready=true;
+    C.me=C.members[C.uid]||null;C.guides=rs[1].data.filter(isGd);C.posts=rs[1].data.filter(function(p){return !isGd(p)});C.votes=rs[2].data.filter(isVote);C.sells=rs[2].data.filter(isSell);C.answers=rs[2].data.filter(function(r){return !isVote(r)&&!isGb(r)&&!isSell(r)});C.gbA=rs[2].data.filter(isGb);C.likes=rs[3].data;C.prices=rs[4].data||[];C.ready=true;
     $('meBtn').hidden=false;$('fab').hidden=false;
     QS=D.qs.slice();QS.forEach(function(x){x.src='chat'});
     C.posts.forEach(function(p){if(p.topic==='soap')return;var tip=p.kind==='tip',d=(p.created_at||'').slice(0,10);
@@ -665,7 +665,7 @@ function won(n){return (+n||0).toLocaleString('ko-KR')+'원'}
 function pcCard(p,big){var im=pcImg(p),x=PC.m[p],d=x&&x.at?new Date(x.at):null,can=C.ready&&!PC.err&&(isAdmin()||(x&&x.uid===C.uid)||!x),sp=!(x&&x.img&&(/^https:/.test(x.img)||PH[x.img]))&&im?spOf(p):null;
   return '<div class="pcard'+(big?' big':'')+'">'+(im?(sp?'<a href="#/soap/'+sp.id+'">':'<a href="'+esc(pcLink(p))+'" target="_blank" rel="noopener noreferrer">')+'<img src="'+esc(im)+'" alt="'+esc(p)+'" loading="lazy" referrerpolicy="no-referrer"></a>':'<span class="pcn">📦<small>제품 사진<br>없음</small></span>')+
     '<div class="pct"><b>'+esc(p)+'</b>'+(x&&x.price?'<small>'+(d?(d.getMonth()+1)+'월 '+d.getDate()+'일 ':'')+'최저가 '+won(x.price)+(x.mall?' · '+esc(x.mall):'')+'</small>':'')+
-    '<a class="pcgo" href="'+esc(pcLink(p))+'" target="_blank" rel="noopener noreferrer">🛒 '+(x&&x.link?'판매 페이지 보기':'네이버 쇼핑에서 찾기')+' ›</a>'+
+    '<a class="pcgo" href="'+esc(pcLink(p))+'" target="_blank" rel="noopener noreferrer">🛒 '+(x&&x.link?'판매 페이지 보기':'네이버 쇼핑에서 찾기')+' ›</a>'+(slN(p)?'<a class="pcgo" href="#/guide/'+encodeURIComponent(p)+'">🏪 파는 회원 대표님 '+slN(p)+'명 ›</a>':'')+'<a class="pcgo" href="#/guide/'+encodeURIComponent(p)+'">📄 교육 자료 (A4) ›</a>'+
     (can&&(!im||isAdmin()||(x&&x.uid===C.uid))?'<button class="pced" data-pcedit="'+esc(p)+'">'+(im?'제품 사진 바꾸기':'📷 진짜 제품 사진 넣기')+'</button>':!im&&C.ready?'<a class="pced" href="#/soap/new" data-sppre="'+esc(p)+'">📷 진짜 제품 사진 넣기</a>':'')+(sp?'<small class="pcby">'+esc(nick(sp.uid))+' 대표님이 올린 사진</small>':'')+'</div></div>'}
 function prodRow(x){if(x.kind!=='tip'||!(x.products||[]).length)return '';return '<div class="pcrow">'+x.products.slice(0,4).map(function(p){return pcCard(p,1)}).join('')+'</div>'}
 function pcPickHTML(){var q=PC.q||'',hit=[];if(q){var n=norm(q);hit=Object.keys(PC.m).filter(function(k){return pcImg(k)&&norm(k).indexOf(n)>-1&&k!==q}).slice(0,6)}
@@ -707,7 +707,7 @@ function renderReviews(){var L=QS.filter(function(x){return x.topic!=='defect'&&
 
 /* ---------- 세제 사진 (posts 표 topic='soap'. 노하우 검색·질문 목록에는 안 섞여요) ---------- */
 /* 용도를 늘리려면 SPU에 한 줄만 더하면 돼요. */
-var SPU=['요석·물때','기름때','바닥','유리·거울','스텐','곰팡이','왁스·코팅','다용도','기타'],SP={q:'',u:'',s:'new',pre:'',f:[]};
+var SPU=['요석·물때','기름때','바닥','유리·거울','스텐','곰팡이','왁스·코팅','다용도','장비·도구','기타'],SP={q:'',u:'',s:'new',pre:'',f:[]};
 function spList(){return (C.posts||[]).filter(function(p){return p.topic==='soap'})}
 function spGet(id){return spList().filter(function(p){return p.id===id})[0]}
 function spPh(p){return (p.photos||[]).filter(function(k){return PH[k]})}
@@ -764,7 +764,7 @@ function renderSoap(id){var p=spGet(id);
     (canDel?'<button class="dq" data-delsp="'+p.id+'" style="color:#D23B3B;font-size:13px;margin-left:auto">사진 지우기</button>':'')+'</div>'+
     (ph.length?'<div class="spbig">'+ph.map(function(x){return '<button type="button" data-spzoom="'+esc(PH[x])+'"><img src="'+esc(PH[x])+'" alt="'+esc(p.title)+' 사진" loading="lazy"></button>'}).join('')+'</div><p class="cnt" style="margin:4px 2px 0;text-align:center">사진을 누르면 크게 볼 수 있어요</p>':'<div class="empty"><b>사진을 불러오지 못했어요</b>잠시 뒤 새로고침해 주세요.</div>')+
     (m?'<div class="dfsec dfbx"><h3>한마디</h3><p>'+esc(m)+'</p></div>':'')+
-    '<div class="spact">'+(rv.n?'<button class="btn p" data-sprv="'+esc(rv.p)+'">⭐ '+esc(rv.p)+' 후기 '+rv.n+'개 보기</button>':'<a class="btn p" href="#/tip" data-rvnew data-spnm="'+esc(p.title)+'">⭐ 이 제품 후기 첫 번째로 쓰기</a>')+
+    '<div class="spact"><a class="btn s" href="#/guide/'+encodeURIComponent(p.title)+'">📄 '+esc(p.title)+' 교육 자료 (A4)</a>'+(rv.n?'<button class="btn p" data-sprv="'+esc(rv.p)+'">⭐ '+esc(rv.p)+' 후기 '+rv.n+'개 보기</button>':'<a class="btn p" href="#/tip" data-rvnew data-spnm="'+esc(p.title)+'">⭐ 이 제품 후기 첫 번째로 쓰기</a>')+
     '<div class="spact2"><a class="btn s" href="'+esc(naverURL(p.title))+'" target="_blank" rel="noopener noreferrer">🛒 네이버 쇼핑</a><a class="btn s" href="#/soap/new" data-sppre="'+esc(p.title)+'">📷 이 제품 사진 더 올리기</a></div></div>'+
     (same.length?'<h2 style="margin:18px 0 8px;font-size:17px">같은 제품 사진 '+same.length+'개</h2><div class="spgrid">'+same.map(spTile).join('')+'</div>':'')}
 function spAddPh(name,file){return shrink(file).then(function(b){var path=C.uid+'/'+Date.now()+'-sp.jpg';return C.sb.storage.from('photos').upload(path,b,{contentType:'image/jpeg',upsert:false}).then(function(r){if(r.error)throw r.error;
@@ -1642,6 +1642,11 @@ function officeSheet(o){if(o.empty){sheet('<h2 style="margin:0 0 6px">🏗️ '+
 /* ---------- 사무실 방명록: 서버에 guestbook 표(gb.sql)가 있으면 거기, 아직 없으면 answers 표 target 'g주인uid' body '[gb]한마디' ---------- */
 var GB={max:60,perOff:2,perDay:10,quick:['다녀갑니다 👋','사무실 멋져요 👍','번창하세요 🙏','자주 놀러 올게요 😊'],mode:null,cache:{},n:{},newN:0,busy:0};
 function isGb(r){return /^\[gb\]/.test(r&&r.body||'')}
+/* 제품 교육 자료(guide.js): 저장본은 posts topic='guide', 판매 중인 대표님은 answers body '[sell]…' */
+function isGd(p){return p&&p.topic==='guide'}
+function isSell(r){return /^\[sell\]/.test(r&&r.body||'')}
+function slN(p){var k=norm(p),u={};(C.sells||[]).forEach(function(a){try{var o=JSON.parse(String(a.body).slice(6));if(o&&norm(o.n)===k)u[a.uid]=1}catch(e){}});return Object.keys(u).length}
+function gdGo(name){var want=location.hash;if(!window.DBX)window.DBX={get C(){return C},get QS(){return QS},get PH(){return PH},get SZ(){return SZ},get vForm(){return vForm},esc:esc,nick:nick,norm:norm,pcImg:pcImg,isAdmin:isAdmin,szLoad:szLoad,szUrl:szUrl,bzLink:bzLink,toast:toast,sheet:sheet,closeSheet:closeSheet,cLoad:cLoad};Promise.all([window.DBG?0:loadScript('guide.js?v=20261223063923'),C.ready&&!SZ.loaded?szLoad():0]).then(function(){if(location.hash!==want||!window.DBG)return;if(name)DBG.show(name);else DBG.list()}).catch(function(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
 function gbD0(){var d=new Date(Date.now()+9*36e5);return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-9*36e5)}
 function gbMiss(e){var t=String((e&&((e.code||'')+' '+(e.message||'')))||'');return /PGRST205|PGRST200|42P01|guestbook/.test(t)&&!/permission|42501|row-level/i.test(t)}
 function gbRowsA(u){return (C.gbA||[]).filter(function(r){return r.target==='g'+u}).map(function(r){return {id:r.id,owner:u,uid:r.uid,body:String(r.body||'').slice(4),created_at:r.created_at,a:1}}).reverse()}
@@ -2245,7 +2250,7 @@ document.addEventListener('submit',function(e){
     askNick().then(function(ok){if(!ok)return;
       return Promise.all(TIPF.map(function(file,i){return shrink(file).then(function(b){var path=C.uid+'/'+Date.now()+'-'+i+'.jpg';return C.sb.storage.from('photos').upload(path,b,{contentType:'image/jpeg',upsert:false}).then(function(r){if(r.error)throw r.error;return path})})}))
       .then(function(paths){row.photos=edPhotos(paths);return pW(row).then(function(r){if(!r.error)return r;cut=1;var r2=Object.assign({},row);delete r2.rating;delete r2.site;delete r2.rebuy;return pW(r2)})})
-      .then(function(r){if(r.error)throw r.error;var id=r.data.id,pf=PC.file;RVNEW=0;return pcSave(pr).then(function(){return pf&&row.topic==='chem'?spAddPh(pr,pf):0}).then(function(){return cLoad()}).then(function(){toast(ED?edT(''):cut?'후기를 올렸어요. 별점은 서버 준비 뒤부터 저장돼요':'후기를 올렸어요');location.hash='#/q/p'+id})})})
+      .then(function(r){if(r.error)throw r.error;var id=r.data.id,pf=PC.file;RVNEW=0;return pcSave(pr).then(function(){return pf&&(row.topic==='chem'||PC.err)?spAddPh(pr,pf):0}).then(function(){return cLoad()}).then(function(){toast(ED?edT(''):cut?'후기를 올렸어요. 별점은 서버 준비 뒤부터 저장돼요':'후기를 올렸어요');location.hash='#/q/p'+id})})})
     .catch(function(){toast(edF('올리지 못했어요. 다시 해 주세요.'))}).finally(function(){busy(f,false)})}
   if(f.id==='tipF'){e.preventDefault();var E2=f.elements,ti2=E2.title.value.trim(),bd=E2.body.value.trim();
     if(ti2.length<2||bd.length<5){toast('상황과 방법을 적어 주세요');return}busy(f,true);
@@ -2580,7 +2585,7 @@ function tabSet(h){var tb=$('tabbar');if(!tb)return;tb.hidden=false;document.bod
   [].forEach.call(tb.querySelectorAll('[data-tb]'),function(a){a.classList.toggle('on',a.getAttribute('data-tb')===k)});var d=$('menuDot');if(d)d.hidden=!(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'}))}
 function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.status==='wait'}).length,it=function(href,em,t,sub,id){return (id?'<button type="button" id="'+id+'">':'<a href="'+href+'" data-close>')+'<span>'+em+'</span><b>'+t+(sub?'<small>'+sub+'</small>':'')+'</b>'+(id?'</button>':'</a>')};
   sheet('<div class="mnu"><h2 style="margin:0 0 4px">전체 메뉴</h2>'+
-    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제 칩')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/soaps','🧴','세제 사진','쓰는 세제 모아 보기')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+it('#/polls','🗳️','투표','선택지로 의견 모으기')+(C.ready?it('','⬇','전체 내려받기','노하우를 파일로 저장','mDl'):'')+'</div>'+
+    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제 칩')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/soaps','🧴','세제 사진','쓰는 세제 모아 보기')+it('#/guides','📄','교육 자료','제품별 A4 인쇄')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+it('#/polls','🗳️','투표','선택지로 의견 모으기')+(C.ready?it('','⬇','전체 내려받기','노하우를 파일로 저장','mDl'):'')+'</div>'+
     '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/recs','👍','이 업체 추천해요','폐기물·사다리차 등')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/ymap','🗺️','영맵 체험','제안서 넣은 곳 기록')+'</div>'+
     '<h3>광장</h3><div class="mg">'+it('#/w','🏘️','드림빌더 광장','같이 있는 대표님')+it('#/reps','👥','대표님들','캐릭터·사무실·활동도')+it('#/shop','🛍️','상점','코인으로 옷·탈것 사기·펫 뽑기')+it('#/notice','📢','공지사항')+it('','❔','광장 사용법','움직이기·시점·놀거리','mWGuide')+'</div>'+
     '<h3>나</h3><div class="mg">'+(C.ready?it('#/me','👤','내 정보'):'')+it('','🧭','처음 안내','같이 크는 기능 한눈에','mGuide')+it('','🔗','링크 공유','단톡방에 보내기','mShare')+'</div></div>')}
@@ -2603,6 +2608,7 @@ function route(){ymStop();if(typeof OB!=='undefined'&&OB.pend&&location.hash!=='
   if((m=h.match(/^#\/edit\/(\d+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;renderEdit(+m[1]);window.scrollTo(0,0);return}
   if(/^#\/x\/(wait|wk|wa)$/.test(h)){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;lastList=h;renderXs(h.slice(4));window.scrollTo(0,0);return}
   if(h==='#/reps'||/^#\/rep\//.test(h)){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='대표님들 · 청소업 드림빌더';if(h==='#/reps')renderReps();else renderRep(decodeURIComponent(h.slice(6)));window.scrollTo(0,0);return}
+  if(h==='#/guides'||/^#\/guide\//.test(h)){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='교육 자료 · 청소업 드림빌더';var gn='';if(h!=='#/guides'){try{gn=decodeURIComponent(h.slice(8))}catch(e){gn=h.slice(8)}}if(!gn&&h!=='#/guides'){location.replace('#/guides');return}vForm.innerHTML='<div class="empty" style="margin-top:12px"><b>불러오는 중이에요…</b></div>';gdGo(gn);window.scrollTo(0,0);return}
   if(h==='#/polls'||h==='#/poll/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='투표 · 청소업 드림빌더';if(h==='#/polls'){lastList='#/polls';renderPolls()}else renderPollForm();window.scrollTo(0,0);return}
   if(h==='#/soaps'||h==='#/soap/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='세제 사진 · 청소업 드림빌더';if(h==='#/soaps'){lastList='#/soaps';renderSoaps()}else renderSoapNew();window.scrollTo(0,0);return}
   if((m=h.match(/^#\/soap\/(\d+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vDet.hidden=false;renderSoap(+m[1]);window.scrollTo(0,0);return}
