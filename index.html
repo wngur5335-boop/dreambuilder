@@ -359,6 +359,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .rpbig b{font-size:30px;color:var(--bd);line-height:1.1}
 .rpbig span{font-size:14px;color:var(--t2);font-weight:700}
 .xst small.pt{display:block;color:var(--b);font-weight:700}
+.xsa a{display:block;background:var(--bl);border-radius:14px;padding:8px 6px;text-align:center;color:inherit;position:relative;border:1px solid transparent}.xsa a:active{background:#D9E9FB;border-color:var(--b)}.xsa b::after{content:'›';font-size:16px;margin-left:4px;color:var(--b);opacity:.6;vertical-align:2px}.xsa small{display:block;white-space:nowrap}
 .lksh{padding-top:14px}.lk .lkhd{display:flex;align-items:center;gap:8px;padding-right:40px}.lk .lkhd h2{margin:0;font-size:18px;flex:1}
 .lkcoin{background:#FFF6E5;color:#B35C00;border:1px solid #FFE0A8;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800;white-space:nowrap}
 .lkstage{position:relative;margin:10px 0 0;height:190px;border-radius:18px;background:radial-gradient(ellipse at 50% 92%,#CFE3FF 0,#CFE3FF 18%,transparent 19%),linear-gradient(180deg,#F3F8FF,#E3EEFF);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
@@ -1081,7 +1082,7 @@ function renderDet(id){
   var t=T[x.topic]||{name:''},a=x._a;
   document.title=x.q+' · 청소업 드림빌더';
   var canDelQ=x.src==='app'&&C.ready&&(x.uid===C.uid||isAdmin());
-  var fromS=lastList==='#/s'&&q.value.trim(),bh=fromS?'#/s':lastList.indexOf('#/t/')===0?lastList:'#/';
+  var fromS=lastList==='#/s'&&q.value.trim(),bh=fromS?'#/s':/^#\/(t|x)\//.test(lastList)?lastList:'#/';
   var h='<a class="back" href="'+bh+'">‹ '+(fromS?'"'+esc(q.value.trim())+'" 검색 결과':bh==='#/'?'처음으로':(function(){var tid=bh.slice(4),tt=T[tid]||t;return (EM[tid]||'')+' '+esc(tt.name)})())+'</a><h1>'+esc(x.q)+'</h1><div class="meta">'+
     (x.asker?'<span>'+av(x.asker,'sm')+'</span><span>'+esc(x.asker)+(x.kind==='tip'?' 노하우':' 질문')+'</span>':'')+(x.date?'<span>· '+esc(x.date.replace(/-/g,'.'))+(x.src==='chat'?' 단톡방':'')+'</span>':'')+
     (canDelQ?edDelBtns(x,x.kind==='tip'?'글 지우기':'질문 지우기'):'')+'</div>'+
@@ -2222,14 +2223,22 @@ function xLoad(){if(!C.sb)return Promise.resolve();var sb=C.sb;
 setInterval(function(){if(C.ready&&!document.hidden)C.sb.rpc('ping').then(function(){},function(){})},60000);
 
 /* 처음 화면 위쪽: 공지 띠 + 숫자 + 신입회원 + 바로가기 */
+function xsWa(x){return x._a.filter(function(a){return a.app&&weekAgo(a.app.created_at)}).length}
+function xsList(k){var L=QS.filter(function(x){return x.src==='app'||k==='wa'});
+  L=k==='wait'?L.filter(function(x){return x.kind==='ask'&&!x._a.length}):k==='wk'?L.filter(function(x){return weekAgo(x.at)}):L.filter(function(x){return xsWa(x)>0});
+  return L.sort(function(a,b){return (b.at||b.date||'').localeCompare(a.at||a.date||'')})}
+function renderXs(k){var L=C.ready?xsList(k):[],ti={wait:'답 기다리는 질문',wk:'이번 주 새 글',wa:'이번 주 답이 달린 글'}[k]||'',sub={wait:'아직 답이 없어요. 아는 대표님이 먼저 답해 주세요.',wk:'최근 7일 동안 올라온 글이에요.',wa:'최근 7일 동안 답이 달린 글이에요.'}[k]||'';
+  document.title=ti+' · 청소업 드림빌더';
+  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><h2 style="margin-top:8px">'+ti+' <small>'+L.length+'개</small></h2><p class="cnt" style="margin-top:0">'+sub+'</p>'+
+    (L.length?'<div class="list">'+L.map(function(x){return card(x,[])}).join('')+'</div>':'<div class="empty"><b>'+(k==='wait'?'답 기다리는 질문이 없어요':'아직 없어요')+'</b></div>')}
 function dash(go){go=go||'';if(!C.ready)return go;
   var mem=Object.keys(C.members).map(function(k){return C.members[k]});
   var newM=mem.filter(function(m){return m.joined_at&&weekAgo(m.joined_at)}).sort(function(a,b){return (b.joined_at||'').localeCompare(a.joined_at||'')});
-  var wk=C.posts.filter(function(p){return weekAgo(p.created_at)}).length,wa=C.answers.filter(function(a){return weekAgo(a.created_at)}).length;
-  var wait=QS.filter(function(x){return x.src==='app'&&x.kind==='ask'&&!x._a.length}).length;
+  var wk=xsList('wk').length,wa=xsList('wa').reduce(function(n,x){return n+xsWa(x)},0);
+  var wait=xsList('wait').length;
   var n=(C.notices||[]).slice(0,2);
   return (n.length?'<a class="xnb" href="#/notice"><em>공지</em><span>'+n.map(function(x){return '<b>'+esc(x.title)+'</b>'}).join('')+'</span><i>›</i></a>':'')+go+
-    '<div class="xst"><div><span>이번 주 글</span><b>'+wk+'</b></div><div><span>답 기다림</span><b'+(wait?' class="o"':'')+'>'+wait+'</b></div><div><span>이번 주 답</span><b>'+wa+'</b></div><div><span>회원</span><b>'+mem.length+'</b>'+(newM.length?'<small>+'+newM.length+'</small>':'')+'</div></div>'+
+    '<div class="xst xsa"><a href="#/x/wk"><span>이번 주 글</span><b>'+wk+'</b></a><a href="#/x/wait"><span>답 기다림</span><b'+(wait?' class="o"':'')+'>'+wait+'</b></a><a href="#/x/wa"><span>이번 주 답</span><b>'+wa+'</b></a><a href="#/reps"><span>회원</span><b>'+mem.length+'</b>'+(newM.length?'<small>이번 주 +'+newM.length+'</small>':'')+'</a></div>'+
     
     (newM.length?'<h2>새로 들어온 대표님</h2><div class="xnew">'+newM.slice(0,8).map(function(m){return '<a href="#/w">'+avatarHTML(m.look||defLook(m.uid))+'<b>'+esc(m.nick||'이름 없는 대표님')+'</b>'+tierB(m.uid)+'<small>'+ago(m.joined_at)+'</small></a>'}).join('')+'</div>':'');
 }
@@ -2481,7 +2490,7 @@ document.addEventListener('click',function(e){var b;
 });
 document.addEventListener('change',function(e){var c=e.target.closest('[data-hd]');if(!c||!HED)return;var d=HED.cfg.decor||[],k=c.getAttribute('data-hd'),i=d.indexOf(k);if(c.checked&&i<0)d.push(k);if(!c.checked&&i>-1)d.splice(i,1);HED.cfg.decor=d;$('hPrev').innerHTML=houseSVG(HED.cfg,tierI(HED.uid),260)});
 
-function tabSet(h){var tb=$('tabbar');if(!tb)return;tb.hidden=false;document.body.classList.add('hastb');var k=h==='#/'||h==='#'||h===''||/^#\/(t|s|q|k)\b/.test(h)?'home':h==='#/w'?'w':/^#\/(reps|rep\/.+)$/.test(h)?'reps':/^#\/(biz|jobs|sites|recs|rec\/new)$/.test(h)?'biz':h==='#/price'?'price':'';
+function tabSet(h){var tb=$('tabbar');if(!tb)return;tb.hidden=false;document.body.classList.add('hastb');var k=h==='#/'||h==='#'||h===''||/^#\/(t|s|q|k|x)\b/.test(h)?'home':h==='#/w'?'w':/^#\/(reps|rep\/.+)$/.test(h)?'reps':/^#\/(biz|jobs|sites|recs|rec\/new)$/.test(h)?'biz':h==='#/price'?'price':'';
   [].forEach.call(tb.querySelectorAll('[data-tb]'),function(a){a.classList.toggle('on',a.getAttribute('data-tb')===k)});var d=$('menuDot');if(d)d.hidden=!(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'}))}
 function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.status==='wait'}).length,it=function(href,em,t,sub,id){return (id?'<button type="button" id="'+id+'">':'<a href="'+href+'" data-close>')+'<span>'+em+'</span><b>'+t+(sub?'<small>'+sub+'</small>':'')+'</b>'+(id?'</button>':'</a>')};
   sheet('<div class="mnu"><h2 style="margin:0 0 4px">전체 메뉴</h2>'+
@@ -2506,6 +2515,7 @@ function route(){ymStop();if(typeof OB!=='undefined'&&OB.pend&&location.hash!=='
   if(h==='#/defects'||h==='#/defect/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='하자 사례 · 청소업 드림빌더';if(h==='#/defects'){lastList='#/defects';renderDefects()}else renderDefForm();window.scrollTo(0,0);return}
   if(h==='#/recs'||h==='#/rec/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='이 업체 추천해요 · 청소업 드림빌더';if(h==='#/recs'){lastList='#/recs';renderRecs()}else renderRecForm();window.scrollTo(0,0);return}
   if((m=h.match(/^#\/edit\/(\d+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;renderEdit(+m[1]);window.scrollTo(0,0);return}
+  if(/^#\/x\/(wait|wk|wa)$/.test(h)){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;lastList=h;renderXs(h.slice(4));window.scrollTo(0,0);return}
   if(h==='#/reps'||/^#\/rep\//.test(h)){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='대표님들 · 청소업 드림빌더';if(h==='#/reps')renderReps();else renderRep(decodeURIComponent(h.slice(6)));window.scrollTo(0,0);return}
   if(h==='#/polls'||h==='#/poll/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='투표 · 청소업 드림빌더';if(h==='#/polls'){lastList='#/polls';renderPolls()}else renderPollForm();window.scrollTo(0,0);return}
   if(h==='#/soaps'||h==='#/soap/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='세제 사진 · 청소업 드림빌더';if(h==='#/soaps'){lastList='#/soaps';renderSoaps()}else renderSoapNew();window.scrollTo(0,0);return}
