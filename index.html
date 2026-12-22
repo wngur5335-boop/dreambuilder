@@ -381,6 +381,12 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .lkown{display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 6px 6px 12px;border-radius:12px;background:#F6F9FD;border:1.5px solid transparent}.lkown.on{border-color:var(--b);background:var(--bl)}.lkown label{font-size:13px;font-weight:800;color:var(--bd);white-space:nowrap}
 .lkown input{flex:1;min-width:0;border:0;background:#fff;border-radius:9px;padding:9px 10px;font-size:15px;box-shadow:inset 0 0 0 1px var(--line)}.lkown span{font-size:11px;color:var(--t2);padding-right:4px}
 .lkfoot{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:14px -18px calc(-20px - env(safe-area-inset-bottom));padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 22%)}.lkfoot .btn{width:100%}
+.spgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-top:12px}.sptile{display:flex;flex-direction:column;gap:2px;color:var(--t);min-width:0}.spim{position:relative;display:block;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--bl);border:1px solid var(--line)}.spim img{width:100%;height:100%;object-fit:cover;display:block}.spim i{display:grid;place-items:center;height:100%;font-style:normal;font-size:30px}.spim em{position:absolute;right:5px;bottom:5px;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:rgba(20,36,59,.62);border-radius:999px;padding:2px 7px}.sptile b{font-size:13.5px;line-height:1.3;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}.sptile small{font-size:12px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sptile:active .spim{opacity:.8}
+.sphd{display:flex;align-items:flex-start;gap:8px;margin-top:10px}.sphd .spu{flex:1;min-width:0;margin:0}.spsort{flex:none;font-size:13px;font-weight:700;color:var(--bd);padding:6px 4px;background:none;border:0}
+.sppick{display:block}.sppick input{position:absolute;width:1px;height:1px;opacity:0}.sppick span{display:block;text-align:center;padding:22px 10px;border:1.5px dashed var(--line);border-radius:14px;background:var(--bl);color:var(--bd);font-weight:700;font-size:15px}.spth{position:relative}.spth button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:#14243B;color:#fff;font-size:12px;line-height:24px;border:2px solid #fff;padding:0}
+.spbig{display:flex;flex-direction:column;gap:8px;margin-top:10px}.spbig button{padding:0;border:0;background:none;display:block;width:100%}.spbig img{width:100%;max-height:62vh;object-fit:contain;border-radius:16px;background:#F3F5F8;display:block}
+.spact{display:flex;flex-direction:column;gap:8px;margin-top:14px}.spact .btn{display:block;text-align:center;width:100%}.spact2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spact2 .btn{font-size:14px;padding-left:4px;padding-right:4px;white-space:nowrap}
+.spzoom{position:fixed;inset:0;z-index:60;background:rgba(10,16,26,.94);display:flex;align-items:center;justify-content:center;padding:12px}.spzoom img{max-width:100%;max-height:100%;object-fit:contain;touch-action:pinch-zoom}.spzoom button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:18px;border:0}
 </style>
 </head>
 <body>
@@ -441,7 +447,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222230000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222221525';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -505,7 +511,7 @@ function cLoad(){
     C.me=C.members[C.uid]||null;C.posts=rs[1].data;C.votes=rs[2].data.filter(isVote);C.answers=rs[2].data.filter(function(r){return !isVote(r)});C.likes=rs[3].data;C.prices=rs[4].data||[];C.ready=true;
     $('meBtn').hidden=false;$('fab').hidden=false;
     QS=D.qs.slice();QS.forEach(function(x){x.src='chat'});
-    C.posts.forEach(function(p){var tip=p.kind==='tip',d=(p.created_at||'').slice(0,10);
+    C.posts.forEach(function(p){if(p.topic==='soap')return;var tip=p.kind==='tip',d=(p.created_at||'').slice(0,10);
       QS.push({id:'p'+p.id,pid:p.id,kind:tip?'tip':'ask',topic:p.topic,q:p.title,body:tip?'':(p.body||''),photos:p.photos||[],asker:nick(p.uid),uid:p.uid,date:d,tags:[],products:p.products||[],
         answers:tip?[{who:nick(p.uid),date:d,text:p.body||'',photos:[],post:p}]:[],src:'app',at:p.created_at||'',rating:p.rating||0,site:p.site||'',rebuy:p.rebuy==null?null:!!p.rebuy})});
     reindex();C.plikes={};sb.from('post_likes').select('post_id,uid').then(function(r){if(r.error){C.plErr=1;return}C.plErr=0;(r.data||[]).forEach(function(x){(C.plikes[x.post_id]=C.plikes[x.post_id]||[]).push(x.uid)})},function(){C.plErr=1});sb.from('app_settings').select('k,v').then(function(r){if(r.error)return;C.settings={};(r.data||[]).forEach(function(x){C.settings[x.k]=x.v})},function(){});return Promise.all([signPhotos(),xLoad(),pcLoad()]);
@@ -586,13 +592,92 @@ function renderReviews(){var L=QS.filter(function(x){return x.topic!=='defect'&&
   V=V.slice().sort(RV.s==='new'?function(a,b){return (b.at||b.date||'').localeCompare(a.at||a.date||'')}:RV.s==='like'?function(a,b){return plCount(b)-plCount(a)}:function(a,b){return (hasPh(b)-hasPh(a))||(plCount(b)-plCount(a))});
   var sum={};L.forEach(function(x){if(!x.rating)return;x.products.forEach(function(p){var o=sum[p]=sum[p]||{n:0,t:0,rb:0,rbn:0,ph:0};o.n++;o.t+=x.rating;if(x.rebuy!=null){o.rbn++;if(x.rebuy)o.rb++}if(hasPh(x))o.ph++})});
   var sk=top.slice();
-  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><h2 style="margin:6px 0 2px">⭐ 제품 후기</h2><p class="cnt">대표님들이 직접 써 본 제품 후기예요. 글을 열면 아래에 댓글을 달 수 있어요.</p>'+
+  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+spTabs('rv')+'<h2 style="margin:10px 0 2px">⭐ 제품 후기</h2><p class="cnt">대표님들이 직접 써 본 제품 후기예요. 글을 열면 아래에 댓글을 달 수 있어요.</p>'+
     (C.ready?'<a class="btn p" style="display:block;text-align:center" href="#/tip" data-rvnew>⭐ 제품 후기 쓰기</a>':'')+
-    (sk.length?'<div class="rvsum">'+sk.map(function(p){var o=sum[p],av=o?o.t/o.n:0,im=pcImg(p);return '<button class="rvs'+(pf===p?' on':'')+'" data-rvp="'+esc(p)+'">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="rvsn">📦</span>')+'<span class="rvst"><b>'+esc(p)+'</b>'+(o?stars(av)+'<span>'+av.toFixed(1)+' · 후기 '+o.n+(o.rbn?' · 재구매 '+Math.round(o.rb/o.rbn*100)+'%':'')+'</span>':'<span>후기 '+prods[p]+'</span>')+'</span></button>'}).join('')+'</div>':'')+(pf?prodRow({kind:'tip',products:[pf]}):'')+
+    (sk.length?'<div class="rvsum">'+sk.map(function(p){var o=sum[p],av=o?o.t/o.n:0,im=pcImg(p);return '<button class="rvs'+(pf===p?' on':'')+'" data-rvp="'+esc(p)+'">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="rvsn">📦</span>')+'<span class="rvst"><b>'+esc(p)+'</b>'+(o?stars(av)+'<span>'+av.toFixed(1)+' · 후기 '+o.n+(o.rbn?' · 재구매 '+Math.round(o.rb/o.rbn*100)+'%':'')+'</span>':'<span>후기 '+prods[p]+'</span>')+'</span></button>'}).join('')+'</div>':'')+(pf?prodRow({kind:'tip',products:[pf]})+(function(){var sp=spList().filter(function(x){return norm(x.title)===norm(pf)});return sp.length?'<a class="btn s" style="display:block;text-align:center;margin-top:8px" href="#/soap/'+sp.sort(function(a,b){return b.id-a.id})[0].id+'">🧴 '+esc(pf)+' 세제 사진 '+sp.length+'개 보기</a>':''})():'')+
     '<div class="kw" style="margin-top:8px">'+[['ph','사진 먼저'],['like','도움돼요 순'],['new','최신순']].map(function(o){return '<button data-rvs="'+o[0]+'" class="'+((RV.s||'ph')===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'+
     (pf?'<div class="kw" style="margin-top:10px"><button data-rvp="">‹ 전체 제품 보기</button></div>':'')+
     '<div class="rvl">'+(V.length?V.map(function(x){var ph=(x.photos||[]).filter(function(k){return PH[k]})[0],n=Math.max(0,x._a.length-(x.src==='app'?1:0));
       var pim=pcImg(x.products[0]),nph=(x.photos||[]).filter(function(k){return PH[k]}).length;return '<a class="rvc" href="#/q/'+esc(x.id)+'">'+(pim?'<img class="pimg" src="'+esc(pim)+'" alt="'+esc(x.products[0])+'" loading="lazy" referrerpolicy="no-referrer">':ph?'<img src="'+esc(PH[ph])+'" alt="" loading="lazy">':'<span class="rvn">'+esc(x.products[0].slice(0,6))+'</span>')+'<span class="rvt"><b>'+esc(x.q)+(nph?'<em class="rvph">📷 '+nph+'</em>':'')+'</b>'+(x.rating?'<span class="rvline">'+stars(x.rating)+(x.site?' <em>'+esc(x.site)+'</em>':'')+(x.rebuy===true?' <em class="ok">재구매 의향</em>':x.rebuy===false?' <em>재구매 안 함</em>':'')+'</span>':'<small>'+esc(x.products.slice(0,3).join(' · '))+'</small>')+'<small>'+(x.src==='chat'?'단톡방 · ':'')+esc(x.asker||'')+' · 👍 '+plCount(x)+' · 💬 '+n+'</small></span></a>'}).join(''):'<div class="empty"><b>아직 후기가 없어요</b>써 본 제품 후기를 첫 번째로 올려 보세요.</div>')+'</div>'}
+
+/* ---------- 세제 사진 (posts 표 topic='soap'. 노하우 검색·질문 목록에는 안 섞여요) ---------- */
+/* 용도를 늘리려면 SPU에 한 줄만 더하면 돼요. */
+var SPU=['요석·물때','기름때','바닥','유리·거울','스텐','곰팡이','왁스·코팅','다용도','기타'],SP={q:'',u:'',s:'new',pre:'',f:[]};
+function spList(){return (C.posts||[]).filter(function(p){return p.topic==='soap'})}
+function spGet(id){return spList().filter(function(p){return p.id===id})[0]}
+function spPh(p){return (p.photos||[]).filter(function(k){return PH[k]})}
+function spMemo(p){var o=dfParse(p.body||'');return o['한마디']!=null?o['한마디']:(Object.keys(o).length?'':String(p.body||''))}
+function spUse(p){return p.site||dfParse(p.body||'')['용도']||''}
+function spRv(n){var k=norm(n),c={};QS.forEach(function(x){if(x.topic==='defect'||x.topic==='rec'||!(x.kind==='tip'||x.src==='chat'))return;(x.products||[]).forEach(function(p){if(norm(p)===k)c[p]=(c[p]||0)+1})});
+  var best='',n2=0;Object.keys(c).forEach(function(p){if(c[p]>n2){best=p;n2=c[p]}});return {p:best,n:Object.keys(c).reduce(function(s,p){return s+c[p]},0)}}
+function spNames(){var s={};Object.keys(PC.m||{}).forEach(function(k){s[k]=1});QS.forEach(function(x){if(x.topic!=='defect'&&x.topic!=='rec')(x.products||[]).forEach(function(p){s[p]=1})});spList().forEach(function(p){if(p.title)s[p.title]=1});return Object.keys(s).sort()}
+function spTabs(on){return '<div class="seg"><a href="#/reviews" class="'+(on==='rv'?'on':'')+'">⭐ 제품 후기</a><a href="#/soaps" class="'+(on==='sp'?'on':'')+'">🧴 세제 사진</a></div>'}
+function spTile(p){var ph=spPh(p),n=ph.length,u=spUse(p);
+  return '<a class="sptile" href="#/soap/'+p.id+'"><span class="spim">'+(n?'<img src="'+esc(PH[ph[0]])+'" alt="'+esc(p.title)+'" loading="lazy">':'<i>🧴</i>')+(n>1?'<em>📷 '+n+'</em>':'')+'</span><b>'+esc(p.title)+'</b>'+(u?'<small>'+esc(u)+'</small>':'')+'</a>'}
+function spFiltered(){var w=norm(SP.q);return spList().filter(function(p){return (!SP.u||spUse(p)===SP.u)&&(!w||norm([p.title,spUse(p),spMemo(p),nick(p.uid)].join(' ')).indexOf(w)>-1)})
+  .sort(SP.s==='name'?function(a,b){return String(a.title).localeCompare(String(b.title),'ko')||b.id-a.id}:function(a,b){return b.id-a.id})}
+function spGrid(){var L=spList(),V=spFiltered();return V.length?'<div class="spgrid">'+V.map(spTile).join('')+'</div>':'<div class="empty"><b>'+(L.length?'맞는 사진이 없어요':'아직 올라온 세제 사진이 없어요')+'</b>'+(L.length?'다른 이름이나 용도로 찾아 보세요.':'쓰고 있는 세제를 찍어서 첫 번째로 올려 주세요.')+'</div>'}
+function renderSoaps(){
+  if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+spTabs('sp')+'<div class="empty" style="margin-top:12px"><b>입장한 회원만 볼 수 있어요</b>입장 코드를 넣으면 대표님들이 쓰는 세제 사진을 보고 올릴 수 있어요.</div>';return}
+  var L=spList(),uc={};L.forEach(function(p){var u=spUse(p);if(u)uc[u]=(uc[u]||0)+1});
+  var us=SPU.filter(function(u){return uc[u]}).concat(Object.keys(uc).filter(function(u){return SPU.indexOf(u)<0}));
+  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+spTabs('sp')+'<p class="cnt">대표님들이 현장에서 쓰는 세제를 사진으로 모아요. 사진을 누르면 크게 보고, 같은 제품 후기로 넘어가요.</p>'+
+    '<a class="btn p" style="display:block;text-align:center" href="#/soap/new">📷 세제 사진 올리기</a>'+
+    '<input id="spQ" class="bzq" placeholder="제품 이름으로 찾기 (예: 파워픽스젤)" value="'+esc(SP.q)+'" autocomplete="off">'+
+    '<div class="sphd">'+(us.length?'<div class="kw spu"><button data-spu="" class="'+(SP.u?'':'on')+'">전체 '+L.length+'</button>'+us.map(function(u){return '<button data-spu="'+esc(u)+'" class="'+(SP.u===u?'on':'')+'">'+esc(u)+' '+uc[u]+'</button>'}).join('')+'</div>':'<span class="cnt" style="margin:0">'+(L.length?'사진 '+L.length+'개':'')+'</span>')+
+    '<button class="spsort" data-sps>'+(SP.s==='name'?'가나다순':'최신순')+' ⇅</button></div>'+
+    '<div id="spList">'+spGrid()+'</div>'}
+function spBack(){return '<a class="back" href="#/soaps">‹ 🧴 세제 사진</a>'}
+function renderSoapNew(){SP.f=[];
+  if(!C.ready){vForm.innerHTML=spBack()+'<div class="empty" style="margin-top:12px"><b>입장한 회원만 올릴 수 있어요</b>입장 코드를 넣은 뒤 다시 열어 주세요.</div>';return}
+  var pre=SP.pre;SP.pre='';
+  vForm.innerHTML=spBack()+'<h2 style="margin:6px 0 2px">📷 세제 사진 올리기</h2><p class="cnt">쓰고 있는 세제를 이름이 보이게 찍어 올려 주세요. 같은 제품이 이미 있어도 괜찮아요.</p>'+
+    '<form class="form" id="spF"><label>사진 (3장까지)</label><label class="sppick"><input type="file" name="sph" accept="image/*" multiple><span>📷 사진 고르기·찍기</span></label><div class="thumbs" id="spThumbs"></div>'+
+    '<label>제품 이름</label><input name="title" maxlength="40" required list="spNm" placeholder="통에 적힌 이름 (예: 파워픽스젤)" autocomplete="off" value="'+esc(pre)+'"><datalist id="spNm">'+spNames().map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist>'+
+    '<label>어디에 쓰나요 (선택)</label><div class="bzchk">'+SPU.map(function(u){return '<label><input type="radio" name="use" value="'+esc(u)+'"> '+esc(u)+'</label>'}).join('')+'</div>'+
+    '<label>한마디 (선택)</label><textarea name="memo" maxlength="300" style="min-height:84px" placeholder="희석비, 잘 듣는 곳, 주의할 점"></textarea>'+
+    '<p class="cnt" style="margin:0">직접 찍은 사진만 올려 주세요. 고객사 이름이나 사람 얼굴이 나오지 않게 해 주세요.</p>'+
+    '<button class="btn p" type="submit">사진 올리기</button></form>'}
+function spDraw(){var t=$('spThumbs');if(t)t.innerHTML=SP.f.map(function(f,i){return '<span class="spth"><img src="'+URL.createObjectURL(f)+'" alt=""><button type="button" data-sprm="'+i+'" aria-label="이 사진 빼기">✕</button></span>'}).join('')}
+function spSave(f){var E=f.elements,name=(E.title.value||'').trim(),memo=(E.memo.value||'').trim(),uz=f.querySelector('input[name=use]:checked'),use=uz?uz.value:'';
+  if(!SP.f.length){toast('세제 사진을 한 장 이상 골라 주세요');return}
+  if(name.length<2){toast('제품 이름을 적어 주세요');return}
+  var parts=[];if(memo)parts.push('■ 한마디',memo);
+  var row={kind:'tip',topic:'soap',title:name.slice(0,40),body:parts.join('\n').slice(0,600)||null,products:[name.slice(0,40)],site:use||null};busy(f,true);
+  askNick().then(function(ok){if(!ok)return;
+    return Promise.all(SP.f.map(function(file,i){return shrink(file).then(function(b){var path=C.uid+'/'+Date.now()+'-s'+i+'.jpg';return C.sb.storage.from('photos').upload(path,b,{contentType:'image/jpeg',upsert:false}).then(function(r){if(r.error)throw r.error;return path})})}))
+    .then(function(paths){row.photos=paths;return C.sb.from('posts').insert(row).select('id').single().then(function(r){if(!r.error||!use)return r;var r2=Object.assign({},row);delete r2.site;r2.body=(['■ 용도',use].concat(parts)).join('\n');return C.sb.from('posts').insert(r2).select('id').single()})})
+    .then(function(r){if(r.error)throw r.error;var id=r.data.id;SP.f=[];return cLoad().then(function(){toast('세제 사진을 올렸어요');location.hash='#/soap/'+id})})})
+  .catch(function(){toast('올리지 못했어요. 다시 해 주세요.')}).finally(function(){busy(f,false)})}
+function renderSoap(id){var p=spGet(id);
+  if(!p){vDet.innerHTML=spBack()+'<div class="empty" style="margin-top:12px"><b>'+(C.ready?'사진을 찾을 수 없어요':'불러오는 중이에요…')+'</b>'+(C.ready?'지워졌거나 주소가 바뀌었어요.':'')+'</div>';return}
+  document.title=p.title+' · 세제 사진';
+  var ph=spPh(p),u=spUse(p),m=spMemo(p),rv=spRv(p.title),k=norm(p.title),same=spList().filter(function(x){return x.id!==p.id&&norm(x.title)===k}).sort(function(a,b){return b.id-a.id}),
+    canDel=C.ready&&(p.uid===C.uid||isAdmin()),d=(p.created_at||'').slice(0,10);
+  vDet.innerHTML=spBack()+'<h1>'+esc(p.title)+'</h1>'+
+    '<div class="meta">'+(u?'<em class="dfst sf" style="margin-left:0">'+esc(u)+'</em>':'')+'<span>'+av(nick(p.uid),'sm')+'</span><span>'+esc(nick(p.uid))+' 올림</span>'+(d?'<span>· '+esc(d.replace(/-/g,'.'))+'</span>':'')+
+    (canDel?'<button class="dq" data-delsp="'+p.id+'" style="color:#D23B3B;font-size:13px;margin-left:auto">사진 지우기</button>':'')+'</div>'+
+    (ph.length?'<div class="spbig">'+ph.map(function(x){return '<button type="button" data-spzoom="'+esc(PH[x])+'"><img src="'+esc(PH[x])+'" alt="'+esc(p.title)+' 사진" loading="lazy"></button>'}).join('')+'</div><p class="cnt" style="margin:4px 2px 0;text-align:center">사진을 누르면 크게 볼 수 있어요</p>':'<div class="empty"><b>사진을 불러오지 못했어요</b>잠시 뒤 새로고침해 주세요.</div>')+
+    (m?'<div class="dfsec dfbx"><h3>한마디</h3><p>'+esc(m)+'</p></div>':'')+
+    '<div class="spact">'+(rv.n?'<button class="btn p" data-sprv="'+esc(rv.p)+'">⭐ '+esc(rv.p)+' 후기 '+rv.n+'개 보기</button>':'<a class="btn p" href="#/tip" data-rvnew data-spnm="'+esc(p.title)+'">⭐ 이 제품 후기 첫 번째로 쓰기</a>')+
+    '<div class="spact2"><a class="btn s" href="'+esc(naverURL(p.title))+'" target="_blank" rel="noopener noreferrer">🛒 네이버 쇼핑</a><a class="btn s" href="#/soap/new" data-sppre="'+esc(p.title)+'">📷 이 제품 사진 더 올리기</a></div></div>'+
+    (same.length?'<h2 style="margin:18px 0 8px;font-size:17px">같은 제품 사진 '+same.length+'개</h2><div class="spgrid">'+same.map(spTile).join('')+'</div>':'')}
+function spZoom(src){var z=document.createElement('div');z.className='spzoom';z.innerHTML='<img src="'+esc(src)+'" alt=""><button type="button" aria-label="닫기">✕</button>';z.onclick=function(){z.remove()};document.body.appendChild(z)}
+document.addEventListener('click',function(e){var b;
+  if((b=e.target.closest('[data-spu]'))){SP.u=b.getAttribute('data-spu');renderSoaps();return}
+  if((b=e.target.closest('[data-sps]'))){SP.s=SP.s==='name'?'new':'name';renderSoaps();return}
+  if((b=e.target.closest('[data-spzoom]'))){spZoom(b.getAttribute('data-spzoom'));return}
+  if((b=e.target.closest('[data-sprm]'))){SP.f.splice(+b.getAttribute('data-sprm'),1);spDraw();return}
+  if((b=e.target.closest('[data-sppre]'))){SP.pre=b.getAttribute('data-sppre');return}
+  if((b=e.target.closest('[data-sprv]'))){RV.p=b.getAttribute('data-sprv');location.hash='#/reviews';return}
+  if((b=e.target.closest('[data-spnm]'))){var nm=b.getAttribute('data-spnm');setTimeout(function(){var f=$('rvF');if(f&&f.elements.prod&&!f.elements.prod.value){f.elements.prod.value=nm;PC.q=nm;pcDraw()}},150);return}
+  if((b=e.target.closest('[data-delsp]'))){if(!confirm('이 세제 사진을 지울까요? 되돌릴 수 없어요.'))return;var pid=+b.getAttribute('data-delsp'),p=spGet(pid)||{};b.disabled=true;
+    C.sb.from('posts').delete().eq('id',pid).then(function(r){if(r.error)throw r.error;if((p.photos||[]).length)C.sb.storage.from('photos').remove(p.photos).catch(function(){});return cLoad()}).then(function(){toast('지웠어요');location.hash='#/soaps'}).catch(function(){b.disabled=false;toast('지우지 못했어요')});return}
+});
+document.addEventListener('input',function(e){if(e.target.id==='spQ'){SP.q=e.target.value;var l=$('spList');if(l)l.innerHTML=spGrid()}});
+document.addEventListener('change',function(e){if(e.target.name!=='sph')return;var fs=[].slice.call(e.target.files||[]),room=3-SP.f.length;if(fs.length>room)toast('사진은 3장까지예요');SP.f=SP.f.concat(fs.slice(0,Math.max(0,room)));e.target.value='';spDraw()});
+document.addEventListener('submit',function(e){if(e.target.id==='spF'){e.preventDefault();spSave(e.target)}});
+
 
 /* ---------- 하자 사례 ---------- */
 var DFS=['타일 바닥','줄눈','대리석·인조석','스텐','유리·거울','코팅 바닥','목재·마루','벽·도장면','기타'],DFR=['아직 모름','복구함','일부만 복구','복구 못 함'],DF={p:'',s:''};
@@ -908,6 +993,7 @@ function renderList(){
 function find(id){return QS.filter(function(x){return x.id===id})[0]}
 function renderDet(id){
   var x=find(id);
+  if(!x&&/^p\d+$/.test(id)&&spGet(+id.slice(1))){location.replace('#/soap/'+id.slice(1));return}
   if(!x){vDet.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty" style="margin-top:12px"><b>질문을 찾을 수 없어요</b>지워졌거나 주소가 바뀌었어요.</div>';return}
   if(x.topic==='defect'&&x.src==='app'){renderDefDet(x);return}
   if(x.topic==='rec'&&x.src==='app'){renderRecDet(x);return}
@@ -2123,7 +2209,7 @@ function tabSet(h){var tb=$('tabbar');if(!tb)return;tb.hidden=false;document.bod
   [].forEach.call(tb.querySelectorAll('[data-tb]'),function(a){a.classList.toggle('on',a.getAttribute('data-tb')===k)});var d=$('menuDot');if(d)d.hidden=!(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'}))}
 function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.status==='wait'}).length,it=function(href,em,t,sub,id){return (id?'<button type="button" id="'+id+'">':'<a href="'+href+'" data-close>')+'<span>'+em+'</span><b>'+t+(sub?'<small>'+sub+'</small>':'')+'</b>'+(id?'</button>':'</a>')};
   sheet('<div class="mnu"><h2 style="margin:0 0 4px">전체 메뉴</h2>'+
-    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제 칩')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+it('#/polls','🗳️','투표','선택지로 의견 모으기')+'</div>'+
+    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제 칩')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/soaps','🧴','세제 사진','쓰는 세제 모아 보기')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+it('#/polls','🗳️','투표','선택지로 의견 모으기')+'</div>'+
     '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/recs','👍','이 업체 추천해요','폐기물·사다리차 등')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/ymap','🗺️','영맵 체험','제안서 넣은 곳 기록')+'</div>'+
     '<h3>광장</h3><div class="mg">'+it('#/w','🏘️','드림빌더 광장','같이 있는 대표님')+it('#/reps','👥','대표님들','캐릭터·사무실·활동도')+it('#/shop','🛍️','상점','코인으로 옷·탈것 사기·펫 뽑기')+it('#/notice','📢','공지사항')+'</div>'+
     '<h3>나</h3><div class="mg">'+(C.ready?it('#/me','👤','내 정보'):'')+it('','🔗','링크 공유','단톡방에 보내기','mShare')+'</div></div>')}
@@ -2146,6 +2232,8 @@ function route(){ymStop();if(location.hash!=='#/tip')RVNEW=0;
   if((m=h.match(/^#\/edit\/(\d+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;renderEdit(+m[1]);window.scrollTo(0,0);return}
   if(h==='#/reps'||/^#\/rep\//.test(h)){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='대표님들 · 청소업 드림빌더';if(h==='#/reps')renderReps();else renderRep(decodeURIComponent(h.slice(6)));window.scrollTo(0,0);return}
   if(h==='#/polls'||h==='#/poll/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='투표 · 청소업 드림빌더';if(h==='#/polls'){lastList='#/polls';renderPolls()}else renderPollForm();window.scrollTo(0,0);return}
+  if(h==='#/soaps'||h==='#/soap/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='세제 사진 · 청소업 드림빌더';if(h==='#/soaps'){lastList='#/soaps';renderSoaps()}else renderSoapNew();window.scrollTo(0,0);return}
+  if((m=h.match(/^#\/soap\/(\d+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vDet.hidden=false;renderSoap(+m[1]);window.scrollTo(0,0);return}
   if(h==='#/reviews'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='제품 후기 · 청소업 드림빌더';renderReviews();window.scrollTo(0,0);return}
   if(h==='#/ymap'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='영맵 체험 · 청소업 드림빌더';renderYmap();window.scrollTo(0,0);return}
   if(h==='#/biz'||h==='#/jobs'||h==='#/sites'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title=(h==='#/sites'?'회원 가게':'업체·일감')+' · 청소업 드림빌더';if(h==='#/biz')renderBiz();else if(h==='#/sites')renderSites();else renderJobs();window.scrollTo(0,0);return}
