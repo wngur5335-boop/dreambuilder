@@ -278,6 +278,8 @@ body.wfull .sheet{z-index:41}body.wfull .shade{z-index:40}body.wfull .toast{z-in
 .world .road.h3{left:0;right:0;top:72.5%;height:2.2%}
 .offs .off{position:absolute;transform:translate(-50%,-50%);width:15%;background:#fff;border:1.5px solid #DCCFB8;border-radius:10px;text-align:center;padding:3px 1px;font-size:10px;font-weight:700;line-height:1.2;z-index:5;color:var(--t)}
 .offs .off i{font-style:normal;font-size:20px;display:block}.offs .off small{display:block;font-size:9px;color:var(--t2)}.offs .off.mine{border-color:#F2C94C;box-shadow:0 0 0 2px #F7E3A1}.offs .off.te{opacity:.55;border-style:dashed}
+.offs .off:not(.te)::after{content:'';position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:#EF4444;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.offs .off.lit::after{background:#22C55E}
 .bld.pond{background:#DFF0FD;border-color:#8CC4F0}
 .tbar{height:10px;border-radius:6px;background:var(--bl);overflow:hidden;margin:6px 0 2px}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#7FB6F2,var(--b));border-radius:6px}
 .olad{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.ols{flex:0 0 31%;min-width:92px;scroll-snap-align:start;background:#F3F6FA;border:2px solid transparent;border-radius:12px;padding:6px 4px 7px;text-align:center;position:relative}.ols b{display:block;font-size:12px;line-height:1.25}.ols small{display:block;font-size:10.5px;color:var(--t3);line-height:1.3}.ols.now{background:var(--bl);border-color:var(--b)}.ols.now small{color:var(--bd);font-weight:700}.ols.done small{color:#2E8B57}.olp{display:flex;align-items:center;justify-content:center;height:64px;position:relative}.olp img{max-width:100%;max-height:64px}.olp i{font-style:normal;font-size:34px}.ols.lock .olp img,.ols.lock .olp i{filter:grayscale(1) brightness(1.05);opacity:.45}.olp em{position:absolute;font-style:normal;font-size:22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}.ols.lock b{color:var(--t3)}.ols .oln{color:#C2410C;font-weight:700}.olb{display:block;height:5px;border-radius:4px;background:#E2E8F0;overflow:hidden;margin:4px 6px 0}.olb i{display:block;height:100%;background:#94A3B8}
@@ -479,7 +481,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223043000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261223061000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -1416,7 +1418,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
     if(el._lk!==o.look){el.querySelector('.fig').innerHTML=avatarSVG(o.look);el._lk=o.look}
     el.querySelector('.nm').textContent=o.name;var t=el.querySelector('.tt');t.textContent=o.title||'';t.hidden=!o.title;el.classList.toggle('away',!!o.away);el.classList.toggle('me',!!o.me);walk(el,o.x,o.y)}
   var regs=document.createElement('div');regs.className='regs2';map.insertBefore(regs,offs);
-  return {mode:'2d',regions:function(list){regs.innerHTML=list.map(function(r){return '<span style="left:'+r.x+'%;top:'+(r.y-r.h/2/(W.S||45)*100)+'%">'+esc(r.name)+(r.id==='jeju'?' 🍊':'')+'</span>'}).join('')},boats:function(list){var bt=st.querySelector('.boats2'),pz=ZBY.pond;if(!pz)return;if(!bt){bt=document.createElement('div');bt.className='boats2';st.querySelector('.world').appendChild(bt)}bt.style.left=pz.x+'%';bt.style.top=Y(pz.y)+'%';bt.innerHTML=list.slice(0,24).map(function(b){return '<button data-boat="'+esc(b.id)+'" class="'+(b.mine?'mine':'')+'" title="'+esc(b.name)+'">⛵</button>'}).join('')},offices:function(list){var k=JSON.stringify(list);if(k===offK)return;offK=k;offs.innerHTML=list.map(function(o){return '<button class="off t'+(o.empty?'e':o.tier)+(o.mine?' mine':'')+'" data-o="'+esc(o.id)+'" style="left:'+o.x+'%;top:'+Y(o.y)+'%"><i>'+(o.empty?'🏗️':['🏚️','🏠','🏪','🏢','🏙️'][o.tier])+'</i>'+esc(o.empty?'':String(o.name).slice(0,6)+(o.cap?' '+o.cap:''))+(o.empty?'':'<small>'+OFFN[o.tier]+'</small>')+'</button>'}).join('')},sync:function(list){var seen={};list.forEach(function(o){person(o);seen[o.id]=1});Object.keys(P).forEach(function(u){if(!seen[u]){P[u].remove();delete P[u]}})},
+  return {mode:'2d',presence:function(on){offs.querySelectorAll('.off[data-o]').forEach(function(b){b.classList.toggle('lit',!!on[b.getAttribute('data-o')])})},regions:function(list){regs.innerHTML=list.map(function(r){return '<span style="left:'+r.x+'%;top:'+(r.y-r.h/2/(W.S||45)*100)+'%">'+esc(r.name)+(r.id==='jeju'?' 🍊':'')+'</span>'}).join('')},boats:function(list){var bt=st.querySelector('.boats2'),pz=ZBY.pond;if(!pz)return;if(!bt){bt=document.createElement('div');bt.className='boats2';st.querySelector('.world').appendChild(bt)}bt.style.left=pz.x+'%';bt.style.top=Y(pz.y)+'%';bt.innerHTML=list.slice(0,24).map(function(b){return '<button data-boat="'+esc(b.id)+'" class="'+(b.mine?'mine':'')+'" title="'+esc(b.name)+'">⛵</button>'}).join('')},offices:function(list){var k=JSON.stringify(list);if(k===offK)return;offK=k;offs.innerHTML=list.map(function(o){return '<button class="off t'+(o.empty?'e':o.tier)+(o.mine?' mine':'')+'" data-o="'+esc(o.id)+'" style="left:'+o.x+'%;top:'+Y(o.y)+'%"><i>'+(o.empty?'🏗️':['🏚️','🏠','🏪','🏢','🏙️'][o.tier])+'</i>'+esc(o.empty?'':String(o.name).slice(0,6)+(o.cap?' '+o.cap:''))+(o.empty?'':'<small>'+OFFN[o.tier]+'</small>')+'</button>'}).join('')},sync:function(list){var seen={};list.forEach(function(o){person(o);seen[o.id]=1});Object.keys(P).forEach(function(u){if(!seen[u]){P[u].remove();delete P[u]}})},
     go:function(id,x,y){return P[id]?walk(P[id],x,y):0},
     say:function(id,t){var el=P[id];if(!el)return;var old=el.querySelector('.say');if(old)old.remove();var d=document.createElement('div');d.className='say';d.textContent=t;el.appendChild(d);setTimeout(function(){d.remove()},6500)},
     emo:function(id,e){var el=P[id];if(!el)return;var d=document.createElement('div');d.className='emo';d.textContent=e;el.appendChild(d);setTimeout(function(){d.remove()},1700)},
@@ -1435,7 +1437,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=58')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=59')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1454,19 +1456,10 @@ function wList(){var me=meId(),L=[{id:me,x:W.me.x,y:W.me.y,look:myLook(),name:wN
   Object.keys(ON.meta||{}).forEach(function(u){if(u===me)return;var m=ON.meta[u]||{},p=m.w?{x:clamp(+m.x||50,4,96),y:clamp(+m.y||50,4,96)}:spot(m.z,u);
     var lk2=m.lk||(C.members[u]||{}).look||defLook(u);L.push({id:u,x:p.x,y:p.y,look:lk2,name:wName(u),title:titleFor(u,m.tt),away:!m.w,veh:m.w?vehOf(lk2):0})});
   if(!C.ready)NPC.forEach(function(n){L.push({id:n.id,x:n.x,y:n.y,look:n.look,name:n.name,title:'',veh:vehOf(n.look)})});
-  if(C.ready)idleList().forEach(function(q){L.push(q)});return L}
-/* 접속 안 한 회원: 자기 사무실 앞에 서 있다가 가끔 몇 걸음 (가볍게: 많아야 8명, 펫·탈것 없이) */
-function idleList(){var me=meId(),on=ON.meta||{},cap=(navigator.hardwareConcurrency||4)<=4?5:8,S=W.S||45;W.idle=W.idle||{};
-  var offs=(W.offL||[]).filter(function(o){return !o.empty&&o.id!==me&&!on[o.id]&&C.members[o.id]&&!lookHide(C.members[o.id].look)});
-  offs.sort(function(a,b){return (b.p||0)-(a.p||0)||(a.id<b.id?-1:1)});var keep={};
-  var out=offs.slice(0,cap).map(function(o){var q=W.idle[o.id];if(!q){var f=offFront(o),r=(hash(o.id)%7-3)*.35;q=W.idle[o.id]={bx:f.x+r,by:f.y+1,x:f.x+r,y:f.y+1}}keep[o.id]=1;
-    var lk=String((C.members[o.id]||{}).look||defLook(o.id)).split(',');while(lk.length<8)lk.push('');lk[7]='0';
-    return {id:o.id,x:q.x,y:q.y,look:lk.join(','),name:wName(o.id),title:'💤 접속 안 함',veh:0}});
-  Object.keys(W.idle).forEach(function(k){if(!keep[k])delete W.idle[k]});return out}
-function idleStart(){clearInterval(W.idT);W.idT=setInterval(function(){if(!W.on||!C.ready||!W.R||document.hidden)return;var ks=Object.keys(W.idle||{});if(!ks.length)return;
-  var k=ks[rint(ks.length)],q=W.idle[k];if(!q||(ON.meta||{})[k])return;q.x=clamp(q.bx+(rint(5)-2)*.9,4,96);q.y=clamp(q.by+(rint(3)-1)*.7,4,96);W.R.go(k,q.x,q.y)},5000)}
-
-function wDraw(){if(!W.on)return;toolBtn();if(W.R&&W.R.setEnv&&W.envR!==W.R){W.envR=W.R;wxApply()}if(W.openShop&&W.R){W.openShop=0;setTimeout(renderShop,500)}if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null,W.capZ)}catch(e){}if(W.R.regions)W.R.regions(regionList());if(W.goOff&&W.offL){var g0=W.goOff;W.goOff=0;setTimeout(function(){if(W.on)wTapOffice(g0)},700)}}
+  return L}
+/* 사무실 접속 불: 주인이 지금 접속 중이면 초록, 아니면 빨강 (주차장 빈자리 표시등처럼) */
+function onMap(){var m={},me=meId();m[me]=1;Object.keys(ON.meta||{}).forEach(function(u){m[u]=1});if(!C.ready)NPC.forEach(function(n){m[n.id]=1});return m}
+function wDraw(){if(!W.on)return;toolBtn();if(W.R&&W.R.setEnv&&W.envR!==W.R){W.envR=W.R;wxApply()}if(W.openShop&&W.R){W.openShop=0;setTimeout(renderShop,500)}if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.presence)W.R.presence(onMap());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null,W.capZ)}catch(e){}if(W.R.regions)W.R.regions(regionList());if(W.goOff&&W.offL){var g0=W.goOff;W.goOff=0;setTimeout(function(){if(W.on)wTapOffice(g0)},700)}}
   if(G&&C.ready&&G.host!==meId()&&!ON.meta[G.host]){G=null;cgDraw()}
   var c=$('wCnt');if(!c)return;if(!C.ready){c.textContent='미리보기';return}
   var n=Math.max(1,ON.ids.length),here=Object.keys(ON.meta||{}).filter(function(u){return u!==meId()&&ON.meta[u].w}).length+1;c.textContent=ON.sub?'지금 '+n+'명 · 광장에 '+here+'명':'실시간 연결 중…'}
@@ -1545,7 +1538,7 @@ function waterAsk(){sheet('<div style="text-align:center"><div style="font-size:
 function wishOpen(){closeSheet();if(WP)return;(window.WishPond?Promise.resolve():loadScript('wish.js?v=20261222042337')).then(function(){if(!W.on||WP)return;
   WP=window.WishPond({sb:C.ready?C.sb:null,admin:isAdmin(),esc:esc,toast:toast,sheet:sheet,closeSheet:closeSheet,myName:(C.me&&C.me.nick)||'',onClose:function(){WP=null}})}).catch(function(){toast('소원의 물가를 불러오지 못했어요')})}
 function wishClose(){if(WP){try{WP.close()}catch(e){}WP=null}}
-function wLeave(){wishClose();bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearInterval(W.idT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
+function wLeave(){wishClose();bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
 function renderWorld(){
   vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wSnd" class="wsnd"></button><button id="wView" class="wview" hidden></button><button id="wMode"></button></div>'+
     '<div class="wmid"><div class="wstage" id="wStage"></div><div class="wxchip" id="wxChip" hidden></div><button class="gbnew" id="gbNew" hidden></button><button class="ntban" id="ntBan" hidden></button><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
@@ -1554,7 +1547,7 @@ function renderWorld(){
   W.S=67.5;setZones();officeList();
   W.on=true;W.cgOpen=false;modeBtn();bgmBtn();if(BGM.ctx&&BGM.on)bgmStart();ptDraw();clearInterval(W.pt);W.pt=setInterval(function(){ptDraw();wxLoad()},30000);setTimeout(wxLoad,900);cgDraw();wLog();wStart($('wStage'));fwSync();gbCheck();track();
   setTimeout(giftCheck,1400);wgEnter();ntDraw();capLoad().then(function(){if(W.on)wDraw()});if(capDay())setTimeout(function(){if(W.on)toast('🎁 오늘은 타임캡슐 여는 날이에요. 연못가 종이배를 눌러 보세요')},2600);
-  if(C.ready){cgSend({op:'hello'});idleStart()}else{npcStart();if(!sessionStorage.getItem('db-wtip')){sessionStorage.setItem('db-wtip','1');setTimeout(function(){if(W.on)toast('바닥을 누르면 걸어가요 · 건물을 누르면 그 주제로')},900)}}}
+  if(C.ready){cgSend({op:'hello'})}else{npcStart();if(!sessionStorage.getItem('db-wtip')){sessionStorage.setItem('db-wtip','1');setTimeout(function(){if(W.on)toast('바닥을 누르면 걸어가요 · 건물을 누르면 그 주제로')},900)}}}
 /* 내 사무실 */
 var OFFN=['무너진 창고','작은 사무실','2층 상가','빌딩','고층 빌딩'],OFFP=[0,20,60,150,400];
 /* 지역: 대략 한국 지도 배치 (x 동쪽, z 남쪽, 광장 가운데) */
@@ -2201,9 +2194,10 @@ document.addEventListener('click',function(e){var b;
     if(h){if(location.hash!==h)location.hash=h;else if(h!=='#/w')route()}
     if(op){var k=0,t=setInterval(function(){var el=document.querySelector(op);if(el){clearInterval(t);el.click()}else if(++k>30)clearInterval(t)},150)}return}});
 /* 이미 가입했는데 사무실(주 활동 지역)이 없는 회원: 다음 접속 때 한 번 */
-function offAskShow(){OB.pend=0;try{localStorage.setItem('db-offask-'+C.uid,'1')}catch(e){}
+function offAskShow(){OB.pend=0;try{sessionStorage.setItem('db-offask-'+C.uid,'1')}catch(e){}
   sheet('<div style="text-align:center"><div style="font-size:52px;line-height:1.2">🏢</div><h2 style="margin:4px 0">내 사무실을 받으세요</h2><p class="wsub">아직 광장에 대표님 사무실이 없어요.<br><b>주 활동 지역</b>만 고르면 그 지역에 <b>내 사무실(창고)</b>이 바로 생겨요.<br>정확한 주소는 받지 않아요.</p><p class="wsub">글·답을 올리고 도움돼요를 받을수록 작은 사무실, 상가, 빌딩으로 커져요.</p><button class="btn p" style="width:100%;margin-top:8px" id="offAskGo">📍 지역 고르고 사무실 받기</button><button class="btn s" style="width:100%;margin-top:8px" data-close>나중에 할게요</button></div>')}
-function offAskNeed(){try{return C.ready&&C.me&&C.me.nick&&!lookReg(C.me.look)&&!localStorage.getItem('db-offask-'+C.uid)}catch(e){return false}}
+/* 지역 미정 회원: 고를 때까지 접속할 때마다(앱을 새로 열 때마다) 한 번씩 물어요 */
+function offAskNeed(){try{return C.ready&&C.me&&C.me.nick&&!lookReg(C.me.look)&&!sessionStorage.getItem('db-offask-'+C.uid)}catch(e){return false}}
 function obMaybe(){if(!C.ready||!C.me||!C.me.nick)return;
   var off=function(){if(!offAskNeed())return;if(location.hash==='#/w'||!$('sheet').hidden){OB.pend='off';return}offAskShow()};
   if(obSeen()){off();return}

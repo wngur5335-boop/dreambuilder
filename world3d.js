@@ -251,7 +251,16 @@ window.DBWorld3D=function(THREE,o){
   function offices(list){var k=JSON.stringify(list);if(k===offKey)return;offKey=k;hit=hit.filter(function(m){return m.userData.office==null});
     for(var ek in EVS){var eo=EVS[ek];if(eo.cab){scene.remove(eo.cab);eo.cab.geometry.dispose()}var keep=list.some(function(x){return x.id===ek&&x.ev});EVS[ek]=null;delete EVS[ek];if(keep)evKeep[ek]=eo.pct}
     offG.children.slice().forEach(function(c){offG.remove(c);c.traverse(function(n){if(n.geometry&&!n.isSprite)n.geometry.dispose();if(n.material&&n.material.map){n.material.map.dispose();n.material.dispose()}})});
-    list.forEach(function(o2){var g=new THREE.Group();g.position.copy(P(o2.x,o2.y));offG.add(g);buildOffice(g,o2);if(EVS[o2.id]&&evKeep[o2.id]!=null)EVS[o2.id].pct=evKeep[o2.id]});offLights(list);wake()}
+    list.forEach(function(o2){var g=new THREE.Group();g.position.copy(P(o2.x,o2.y));offG.add(g);buildOffice(g,o2);if(EVS[o2.id]&&evKeep[o2.id]!=null)EVS[o2.id].pct=evKeep[o2.id]});offLights(list);offDots(list);wake()}
+  // 사무실 접속 불: 주차장 빈자리 표시등처럼 작은 기둥 위 공 하나 (주인 접속 중=초록, 아니면 빨강). 공·기둥 각각 한 번에 그림
+  var dtBG=new THREE.SphereGeometry(.17,10,8),dtPG=new THREE.CylinderGeometry(.035,.035,1,6),dtBM=new THREE.MeshBasicMaterial({color:'#fff'}),dtPM=M('#6B7280'),dtL=null,DTON={},DTG=new THREE.Color('#22C55E'),DTR=new THREE.Color('#EF4444');
+  function offDots(list){if(dtL){scene.remove(dtL.b);scene.remove(dtL.p);dtL.b.dispose();dtL.p.dispose();dtL=null}
+    var L=list.filter(function(o2){return !o2.empty});if(!L.length)return;var n=L.length,b=new THREE.InstancedMesh(dtBG,dtBM,n),p=new THREE.InstancedMesh(dtPG,dtPM,n),d=new THREE.Object3D(),ids=[];
+    L.forEach(function(o2,k){var q=P(o2.x,o2.y),sx=o2.tier===0?-1.38:1.38,h=o2.tier>=3?1.5:1.1;ids.push(o2.id);
+      d.position.set(q.x+sx,h/2,q.z+1.42);d.scale.set(1,h,1);d.updateMatrix();p.setMatrixAt(k,d.matrix);
+      d.position.set(q.x+sx,h+.12,q.z+1.42);d.scale.setScalar(1);d.updateMatrix();b.setMatrixAt(k,d.matrix);b.setColorAt(k,DTON[o2.id]?DTG:DTR)});
+    b.instanceMatrix.needsUpdate=true;p.instanceMatrix.needsUpdate=true;if(b.instanceColor)b.instanceColor.needsUpdate=true;scene.add(p);scene.add(b);dtL={b:b,p:p,ids:ids}}
+  function presence(on){on=on||{};var ch=false;if(dtL)dtL.ids.forEach(function(id,k){var v=!!on[id];if(v!==!!DTON[id]||dtL.first!==1){dtL.b.setColorAt(k,v?DTG:DTR);ch=true}});DTON={};for(var u in on)if(on[u])DTON[u]=1;if(dtL){dtL.first=1;if(ch&&dtL.b.instanceColor){dtL.b.instanceColor.needsUpdate=true;wake()}}}
   // 사무실 문 앞 등: 단계마다 자리, 창고는 희미하게
   var ofBM=new THREE.MeshBasicMaterial({color:'#EDE6D3'}),ofPM=glowM('#FFC56E'),ofHM=haloM(1.5),ofL=null,ofBG=new THREE.SphereGeometry(.09,8,6);
   var DOOR=[[.15,1.02,.72],[-.45,.98,1.03],[0,.8,1.06],[0,1.0,1.04],[0,1.0,1.04]];
@@ -624,6 +633,6 @@ window.DBWorld3D=function(THREE,o){
       var box=new THREE.Box3().setFromObject(obj),cn=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3()),r=Math.max(sz.x,sz.y,sz.z*.9);
       wrap.position.set(-cn.x,-cn.y,-cn.z);var dd=r*2.75;TCam.position.set(0,r*.5,dd);TCam.lookAt(0,0,0);TR.render(TSc,TCam);var url=TR.domElement.toDataURL('image/png');TSc.remove(wrap);
       TCache[key]=url;return url}catch(e){return ''}}
-  return {thumb:thumb,setEnv:setEnv,fx:fx,breath:breath,sit:sit,lamp:lamp,lampN:function(){return LAMPS.length},sync:sync,go:go,say:say,emo:emo,offices:offices,regions:regions,boats:boats,setView:setView,mode:'3d',destroy:function(){cancelAnimationFrame(raf);clearTimeout(idleT);if(io)io.disconnect();if(ro)ro.disconnect();document.removeEventListener('visibilitychange',onVis);
+  return {thumb:thumb,setEnv:setEnv,fx:fx,breath:breath,sit:sit,lamp:lamp,lampN:function(){return LAMPS.length},sync:sync,go:go,say:say,emo:emo,offices:offices,presence:presence,regions:regions,boats:boats,setView:setView,mode:'3d',destroy:function(){cancelAnimationFrame(raf);clearTimeout(idleT);if(io)io.disconnect();if(ro)ro.disconnect();document.removeEventListener('visibilitychange',onVis);
     scene.traverse(function(n){if(n.geometry)n.geometry.dispose();if(n.material){(Array.isArray(n.material)?n.material:[n.material]).forEach(function(m){if(m.map)m.map.dispose();m.dispose()})}});renderer.dispose();try{renderer.forceContextLoss()}catch(e){}canvas.remove();lab.remove();fx1.remove()}};
 };
