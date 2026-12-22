@@ -125,6 +125,9 @@ var CSS=
 '.gdbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.gdbar .btn{flex:1 1 auto;text-align:center}.gdadm{margin-top:12px}.gdadm p{margin:4px 2px}.gdsm{color:#8A929C;font-size:12.5px;margin:6px 2px 0}'+
 '.gdl a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E3E8EE;border-radius:12px;padding:9px 11px;margin:0 0 7px;color:inherit;text-decoration:none}.gdl img,.gdl .ni{width:46px;height:46px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:#F4F6F9;display:flex;align-items:center;justify-content:center}.gdl span{flex:1;min-width:0}.gdl b{display:block}.gdl small{color:#5B6573}.gdl em{font-style:normal;font-size:11px;border-radius:6px;padding:1px 6px;background:#E9F0FB;color:#17386B;white-space:nowrap}.gdl em.s{background:#E6F5F0;color:#14715F}'+
 '.gear .gimg{width:100%;max-height:300px;object-fit:contain;background:#F4F6F9;border-radius:14px;display:block}.gear .gno{height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:44px;color:#9AA3AE}.gear .gno small{font-size:13px}.gear .gsl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 0;border-bottom:1px solid #E3E8EE}.gear .gsl .btn{margin-left:auto;padding:6px 12px}.gear .gsl small{width:100%;color:#5B6573}.gear .grv{display:flex;flex-direction:column;gap:2px;border:1px solid #E3E8EE;border-radius:12px;padding:9px 11px;margin:0 0 7px;color:inherit;text-decoration:none;background:#fff}.gear .grv em{font-style:normal;font-size:11px;background:#F2F3F5;border-radius:6px;padding:0 6px;color:#3A424D}.gear .grv small{color:#5B6573}.gear .st{color:#F2A900}.gear .st i{color:#D9DDE2;font-style:normal}'+
+'.gcps{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch}.gcps.sub{margin-top:2px}.gcp{flex:0 0 auto;border:1px solid #D5DCE5;background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-weight:700;font-size:14px;color:#1B2430}.gcp.s{font-weight:600;font-size:13px;padding:5px 11px}.gcp span{color:#8A929C;font-weight:600}.gcp.on{background:#17386B;border-color:#17386B;color:#fff}.gcp.on span{color:#C9D6EA}'+
+'.gsec{display:flex;align-items:baseline;gap:8px;margin:18px 2px 4px;padding-top:12px;border-top:2px solid #17386B;font-size:18px}.gsec span{font-size:12.5px;color:#5B6573;font-weight:500}.gsub{margin:12px 2px 6px;font-size:15px;color:#17386B}.gsub span{color:#8A929C;font-weight:500;font-size:13px}'+
+'.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gcd{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #E3E8EE;border-radius:14px;padding:8px;color:inherit;text-decoration:none;box-shadow:0 1px 4px rgba(20,36,59,.05)}.gcd img,.gcd .gni{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#F4F6F9;display:flex;align-items:center;justify-content:center;font-size:34px}.gcd b{margin:7px 2px 1px;font-size:14.5px;line-height:1.3}.gcd small{margin:0 2px;color:#5B6573;font-size:12px}.gcd .ac{font-style:normal;background:#E9F0FB;color:#17386B;border-radius:6px;padding:0 6px;margin-right:5px;font-weight:700}.gcd .sv{position:absolute;top:12px;right:12px;font-style:normal;font-size:11px;background:#E6F5F0;color:#14715F;border-radius:6px;padding:1px 6px}'+
 '.gdf label{font-weight:800;font-size:13.5px;display:block;margin:9px 0 3px}.gdf input,.gdf textarea{width:100%;box-sizing:border-box}.gdf textarea{min-height:64px}';
 function injectCss(){if(document.getElementById('gdCss'))return;var s=document.createElement('style');s.id='gdCss';s.textContent=CSS;document.head.appendChild(s)}
 function st(n){n=Math.round(n||0);return '<span class="st">'+'★★★★★'.slice(0,n)+'<i>'+'★★★★★'.slice(n)+'</i></span>'}
@@ -217,13 +220,33 @@ function gearShow(m){document.title=m.name+' · 장비 추천';var o=m.off,adm=X
     '<div class="dfsec"><h3>대표님 후기 '+m.rv.length+'개</h3>'+(m.rv.length?m.rv.map(function(x){var t=rvText(x),n=rvCmts(x).length,sel=badgeOn()&&x.uid&&isSeller(m,x.uid);return '<a class="grv" href="#/q/'+E(x.id)+'"><span><b>'+E(x.asker||'대표님')+'</b>'+(x.rating?' '+st(x.rating):'')+(x.site?' <em>'+E(x.site)+'</em>':'')+(sel?' <em>판매자 후기</em>':'')+'</span><span>'+E(cut(t,140))+'</span><small>💬 댓글 '+n+' · 눌러서 보기 ›</small></a>'}).join(''):'<p class="cnt" style="margin:0">아직 후기가 없어요.</p>')+'</div>'+
     (adm?'<div class="me-box gdadm"><b>관리자</b><p class="cnt" style="margin:2px 0 6px">돌돌이처럼 쓰는 법을 가르쳐야 하는 장비면 교육 자료로 옮기세요. 옮기면 A4 자료가 생겨요.</p><button class="btn s" style="width:100%" id="gdEdu1">📄 교육 자료로 옮기기</button><button class="btn s" style="width:100%;margin-top:8px" id="gdEdit">✏️ 모델명·사양 고치기</button></div>':'')+'</div>';
   X.vForm.innerHTML=h}
+/* 교육 자료 목록 묶음: 세제·약품은 브랜드별, 장비는 따로. 브랜드를 늘리려면 BRD에 한 줄 더해요: [표시, 칸 이름, 찾을 말(제조사·제품 이름에 들어 있으면 그 칸)]. 어디에도 안 맞으면 '기타 세제'. */
+var BRD=[['🏷️','킬 세제',['킬(kiehl','kiehl','파워픽스','powerfix']]];
+var GRP=BRD.concat([['🧴','기타 세제',[]]]);
+function grpOf(o){var b=OFF[offKey(o.n)]||{},sv=gData(guidePost(o.n))||{},t=String([b.maker||'',(sv.off&&sv.off.maker)||'',o.n,(b.alias||[]).join(' ')].join(' ')).toLowerCase();
+  for(var i=0;i<BRD.length;i++){if(BRD[i][2].some(function(w){return t.indexOf(w.toLowerCase())>-1}))return i}return GRP.length-1}
+function acid(o){var b=OFF[offKey(o.n)],ph=b&&b.ph||'';return /강산성|산성/.test(ph)?(/강산성/.test(ph)?'강산성':'산성'):/강알칼리|알칼리/.test(ph)?(/강알칼리/.test(ph)?'강알칼리':'알칼리'):/중성/.test(ph)?'중성':''}
+function gCard(o){var im=pcImg(o.n),a=acid(o);return '<a class="gcd" href="#/guide/'+enc(o.n)+'">'+(im?'<img src="'+E(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="gni">'+(o.k==='tool'?'🔧':'🧴')+'</span>')+
+  '<b>'+E(o.n)+'</b><small>'+(a?'<em class="ac">'+E(a)+'</em>':'')+'후기 '+o.rv+'개</small>'+(o.s?'<i class="sv">저장됨</i>':'')+'</a>'}
 function list(){injectCss();document.title='교육 자료 · 청소업 드림빌더';
-  var L=allNames().filter(function(o){return o.edu}),q=G.q||'';
-  if(q)L=L.filter(function(o){return norm(o.n).indexOf(norm(q))>-1});
-  L.sort(function(a,b){return (b.s-a.s)||((b.off?1:0)-(a.off?1:0))||(b.rv-a.rv)||a.n.localeCompare(b.n)});
-  X.vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+tabs('g')+'<h2 style="margin:8px 0 2px">📄 제품 교육 자료</h2><p class="cnt">제품마다 제조사 설명, 대표님들 실제 후기, "된다"와 "현장에서 쓴다"의 차이를 A4로 묶었어요. 눌러서 인쇄하거나 PDF로 저장하세요.</p>'+
-    '<input id="gdQ" placeholder="제품 이름 찾기" value="'+E(q)+'" style="width:100%;box-sizing:border-box;margin:6px 0 10px">'+
-    '<div class="gdl">'+(L.length?L.slice(0,200).map(function(o){var im=pcImg(o.n);return '<a href="#/guide/'+enc(o.n)+'">'+(im?'<img src="'+E(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="ni">📦</span>')+'<span><b>'+E(o.n)+'</b><small>후기 '+o.rv+'개'+(o.off?' · 제조사 정보 있음':'')+'</small></span>'+(o.s?'<em class="s">저장됨</em>':'<em>자동 정리</em>')+'</a>'}).join(''):'<div class="empty"><b>찾는 제품이 없어요</b>제품 후기가 올라오면 여기 생겨요.</div>')+'</div>'}
+  var all=allNames().filter(function(o){return o.edu}),q=G.q||'',f=G.f||'';
+  all.forEach(function(o){o.g=o.k==='tool'?-1:grpOf(o)});
+  var L=q?all.filter(function(o){return norm(o.n).indexOf(norm(q))>-1}):all;
+  var sorter=function(a,b){return (b.s-a.s)||((b.off?1:0)-(a.off?1:0))||(b.rv-a.rv)||a.n.localeCompare(b.n)};
+  var chem=L.filter(function(o){return o.g>=0}),tool=L.filter(function(o){return o.g<0});
+  var chip=function(k,t,n){return '<button class="gcp'+(f===k?' on':'')+'" data-gdf="'+k+'">'+t+' <span>'+n+'</span></button>'};
+  var used=GRP.map(function(g,i){return chem.filter(function(o){return o.g===i}).length});
+  var h='<a class="back" href="#/">‹ 처음으로</a>'+tabs('g')+'<h2 style="margin:8px 0 2px">📄 제품 교육 자료</h2><p class="cnt">제조사 설명, 대표님들 실제 후기, "된다"와 "현장에서 쓴다"의 차이를 A4로 묶었어요.</p>'+
+    '<input id="gdQ" placeholder="제품 이름 찾기" value="'+E(q)+'" style="width:100%;box-sizing:border-box;margin:6px 0 8px">'+
+    '<div class="gcps">'+chip('','전체',L.length)+chip('c','🧴 세제·약품',chem.length)+chip('t','🔧 장비',tool.length)+'</div>'+
+    (f!=='t'&&chem.length?'<div class="gcps sub">'+GRP.map(function(g,i){return used[i]?'<button class="gcp s'+(f==='g'+i?' on':'')+'" data-gdf="g'+i+'">'+g[0]+' '+E(g[1])+' <span>'+used[i]+'</span></button>':''}).join('')+'</div>':'');
+  var showChem=f===''||f==='c'||/^g/.test(f),showTool=f===''||f==='t';
+  if(showChem&&chem.length){h+='<h3 class="gsec">🧴 세제·약품 <span>'+chem.length+'개</span></h3>';
+    GRP.forEach(function(g,i){if(/^g/.test(f)&&f!=='g'+i)return;var xs=chem.filter(function(o){return o.g===i}).sort(sorter);if(!xs.length)return;
+      h+='<h4 class="gsub">'+g[0]+' '+E(g[1])+' <span>'+xs.length+'</span></h4><div class="ggrid">'+xs.map(gCard).join('')+'</div>'})}
+  if(showTool){h+='<h3 class="gsec">🔧 장비 <span>쓰는 법을 배우는 장비</span></h3>'+(tool.length?'<div class="ggrid">'+tool.sort(sorter).map(gCard).join('')+'</div>':'<p class="cnt" style="margin:2px 2px 0">아직 없어요. 돌돌이처럼 쓰는 법이 있는 장비는 장비 추천 화면에서 관리자가 교육 자료로 옮길 수 있어요. <a href="#/gears">🔧 장비 추천 보기 ›</a></p>')}
+  if(!L.length)h+='<div class="empty"><b>찾는 제품이 없어요</b>제품 후기가 올라오면 여기 생겨요.</div>';
+  X.vForm.innerHTML=h}
 
 /* ---- 인쇄·파일 ---- */
 function printNow(){var m=G.m;if(!m)return;var d=document.getElementById('gdPrint');if(!d){d=document.createElement('div');d.id='gdPrint';document.body.appendChild(d)}d.innerHTML=docHTML(m);
@@ -289,6 +312,7 @@ document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='gdSF
     .catch(function(){toast('올리지 못했어요. 다시 해 주세요');[].forEach.call(f.querySelectorAll('button'),function(b){b.disabled=false})})});
 
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b;
+  if((b=t.closest('[data-gdf]'))){var v=b.getAttribute('data-gdf');G.f=G.f===v&&v?'':v;list();return}
   if(t.closest('#gdPrintB')){printNow();return}
   if((b=t.closest('#gdFileB'))){fileNow(b);return}
   if(t.closest('#gdExt')){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}
