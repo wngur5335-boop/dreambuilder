@@ -455,7 +455,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block'});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222223000';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261222233500';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -1212,11 +1212,11 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function defLook(u){var h=hash(u);return (h%8)+','+((h>>3)%3)+','+(1+(h>>5)%6)}
 function myLook(){return (C.me&&C.me.look)||localStorage.getItem('db-look')||defLook(meId())}
 function myTitleRaw(){return (C.me&&C.me.title!=null)?C.me.title:(localStorage.getItem('db-title')||'')}
-var PETN=['없음','고양이','강아지','토끼','병아리','여우','펭귄','판다','부엉이','파랑새','불 뿜는 용','말','햄스터','거북이','오리','너구리','수달','북극곰','유니콘','로봇청소기','물 뿜는 용','불사조','황금 용','우주 고래'],PETE=['','🐱','🐶','🐰','🐥','🦊','🐧','🐼','🦉','🐦','🐉','🐴','🐹','🐢','🦆','🦝','🦦','🐻‍❄️','🦄','🤖','🐲','🐦‍🔥','🐉','🐋'],PETR=['','일반','일반','일반','일반','희귀','희귀','희귀','영웅','영웅','전설','영웅','일반','일반','일반','희귀','희귀','희귀','영웅','영웅','전설','전설','SSS','SSS'],PRIDE={10:5,11:4,18:7,20:8,22:9},PETRC={'일반':'#14A37F','희귀':'#1E7BE6','영웅':'#7A5AF0','전설':'#F08C2B','SSS':'#C99A06'},FLYP={8:1,9:1,10:1,20:1,21:1,22:1,23:1},PBR={10:'🔥 불 뿜기',20:'💧 물 뿜기',21:'🔥 불꽃 뿜기',22:'✨ 황금 불 뿜기',23:'⛲ 물 뿜기'},PBRT={10:'불을 뿜어요',20:'물을 뿜어요',21:'불꽃을 뿜어요',22:'황금 불을 뿜어요',23:'물을 뿜어 올려요'};
-var OUTF=['기본 앞치마','형광 작업조끼','정장','후드티','방역복'],VEHN=['걸어 다니기','자전거','경차','승합차','말 타기','불 뿜는 용 타고 날기','전기 밴','유니콘 타기','물 뿜는 용 타고 날기','황금 용 타고 날기'],VEHE=['🚶','🚲','🚗','🚐','🐴','🐉','⚡','🦄','🐲','🐉'],VPETI={4:11,5:10,7:18,8:20,9:22};function vehOf(lk){var L=parseLook(lk);return L.v||PRIDE[L.p]||0}
+var PETN=['없음','고양이','강아지','토끼','병아리','여우','펭귄','판다','부엉이','파랑새','용','말','햄스터','거북이','오리','너구리','수달','북극곰','유니콘','로봇청소기','물 뿜는 용','불사조','황금 용','우주 고래','불 뿜는 용','얼음 뿜는 용'],PETE=['','🐱','🐶','🐰','🐥','🦊','🐧','🐼','🦉','🐦','🐉','🐴','🐹','🐢','🦆','🦝','🦦','🐻‍❄️','🦄','🤖','🐲','🐦‍🔥','🐉','🐋','🐉','🐲'],PETR=['','일반','일반','일반','일반','희귀','희귀','희귀','영웅','영웅','전설','영웅','일반','일반','일반','희귀','희귀','희귀','영웅','영웅','전설','전설','SSS','SSS','전설','전설'],PRIDE={10:5,11:4,18:7,20:8,22:9,24:10,25:11},PETRC={'일반':'#14A37F','희귀':'#1E7BE6','영웅':'#7A5AF0','전설':'#F08C2B','SSS':'#C99A06'},FLYP={8:1,9:1,10:1,20:1,21:1,22:1,23:1,24:1,25:1},PBR={24:'🔥 불 뿜기',25:'❄️ 얼음 뿜기',20:'💧 물 뿜기',21:'🔥 불꽃 뿜기',22:'✨ 황금 불 뿜기',23:'⛲ 물 뿜기'},PBRT={24:'불을 뿜어요',25:'얼음을 뿜어요',20:'물을 뿜어요',21:'불꽃을 뿜어요',22:'황금 불을 뿜어요',23:'물을 뿜어 올려요'};
+var OUTF=['기본 앞치마','형광 작업조끼','정장','후드티','방역복'],VEHN=['걸어 다니기','자전거','경차','승합차','말 타기','용 타고 날기','전기 밴','유니콘 타기','물 뿜는 용 타고 날기','황금 용 타고 날기','불 뿜는 용 타고 날기','얼음 뿜는 용 타고 날기'],VEHE=['🚶','🚲','🚗','🚐','🐴','🐉','⚡','🦄','🐲','🐉','🐉','🐲'],VPETI={4:11,5:10,7:18,8:20,9:22,10:24,11:25};function vehOf(lk){var L=parseLook(lk);return L.v||PRIDE[L.p]||0}
 function vehOwn(i){return VPETI[i]?owns('p'+VPETI[i]):(!i||owns('v'+i))}
 function hasEV(u){if(u===meId())return owns('v6')||parseLook(myLook()).v===6;var m=C.members&&C.members[u];return !!(m&&parseLook(m.look).v===6)}
-function parseLook(s){var a=String(s||'').split(',').map(function(n){return parseInt(n,10)||0});return {c:clamp(a[0]||0,0,7),h:clamp(a[1]||0,0,WHAT.length-1),i:clamp(a[2]||0,0,WITEM.length-1),o:clamp(a[5]||0,0,OUTF.length-1),v:clamp(a[6]||0,0,9),p:clamp(a[7]||0,0,23)}}
+function parseLook(s){var a=String(s||'').split(',').map(function(n){return parseInt(n,10)||0});return {c:clamp(a[0]||0,0,7),h:clamp(a[1]||0,0,WHAT.length-1),i:clamp(a[2]||0,0,WITEM.length-1),o:clamp(a[5]||0,0,OUTF.length-1),v:clamp(a[6]||0,0,11),p:clamp(a[7]||0,0,25)}}
 function lookStr(L,reg,hide){var a=[L.c,L.h,L.i];var x=L.o||L.v||L.p;if(reg||hide||x)a.push(reg||'');if(hide||x)a.push(hide?'h':'');if(x)a.push(L.o||0,L.v||0);if(L.p)a.push(L.p);return a.join(',')}
 function avBody(L,c,c2){var O=L.o||0,bc=O===2?'#26324A':O===4?'#F4F6F9':c,r='<rect x="9" y="24" width="22" height="20" rx="9" fill="'+bc+'"'+(O===4?' stroke="#D5DCE6"':'')+'/>';
   if(O===0)return r+'<rect x="14" y="28" width="12" height="12" rx="3" fill="#fff" opacity=".9"/><rect x="18.5" y="31" width="3" height="3" rx="1" fill="'+c+'"/>';
@@ -1284,7 +1284,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=55')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=56')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -2131,11 +2131,11 @@ function renderShop(){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">�
     '<p class="glg">'+['일반','희귀','영웅','전설'].map(function(g){return '<em class="tb" style="background:'+PETRC[g]+'">'+g+'</em>'}).join(' ')+' <span class="wsub">값에 따라 등급이 나뉘어요</span></p><p class="wsub">코인 모으는 법: 하루 첫 접속 10 · 글이나 답 1개 10 · 내 답에 도움돼요 5 (하루 최대 100). 광장 낚시터에서 코인을 걸고 불릴 수도 있어요. 코인은 돈으로 살 수 없고, 사무실 크기와는 상관없어요.</p></div>'+
     '<h2>🥚 펫 뽑기</h2><div class="me-box"><p class="wsub">100코인으로 하나 뽑아요. 이미 있는 펫이 나오면 30코인을 돌려받아요.</p>'+petOdds()+
     '<button class="btn p" id="petDraw" style="width:100%"'+(c<100?' disabled':'')+'>🥚 100코인으로 뽑기</button>'+
-    '</div>'+(C.pdv>=2?petGrid('👑 SSS급','200번에 한 번 나올까 말까 해요. 광장에서 황금빛으로 빛나고, 이름 옆에 왕관이 붙어요.',[22,23],'sssg'):'')+petGrid('🏇 탈 수 있는 펫','용은 하늘을 날고, 말·유니콘은 달려요. 타면 걷는 것보다 훨씬 빨라요. 용은 광장에서 불·물을 뿜어요.',C.pdv>=2?[10,20,11,18]:[10,11])+petGrid('🐾 데리고 다니는 펫','광장에서 졸졸 따라다녀요. 새들은 날아다니고, 불사조는 불꽃을 뿜어요.',C.pdv>=2?[21,8,9,19,5,6,7,15,16,17,1,2,3,4,12,13,14]:[1,2,3,4,5,6,7,8,9])+
+    '</div>'+(C.pdv>=2?petGrid('👑 SSS급','100번에 한 번 나올까 말까 해요. 광장에서 황금빛으로 빛나고, 이름 옆에 왕관이 붙어요.',[22,23],'sssg'):'')+petGrid('🏇 탈 수 있는 펫','용은 하늘을 날고, 말·유니콘은 달려요. 타면 걷는 것보다 훨씬 빨라요. 불·얼음·물 뿜는 용은 광장에서 버튼으로 뿜어요.',C.pdv>=2?[10,24,25,20,11,18]:[10,11])+petGrid('🐾 데리고 다니는 펫','광장에서 졸졸 따라다녀요. 새들은 날아다니고, 불사조는 불꽃을 뿜어요.',C.pdv>=2?[21,8,9,19,5,6,7,15,16,17,1,2,3,4,12,13,14]:[1,2,3,4,5,6,7,8,9])+
     sec('🚗 탈것','veh')+sec('🧹 청소도구 (빗자루는 기본, 광장에서 \'쓰기\'로 써 봐요)','tool')+sec('👕 옷','cloth')+sec('🧢 모자·손에 드는 것','wear')+'<button class="btn s" data-golook="" style="width:100%;margin-top:12px">👕 산 물건 입히러 꾸미기로 가기</button>';
   if(W.on){var sy=$('shopS')?$('sheet').scrollTop:0;sheet('<div id="shopS">'+html+'</div>');$('sheet').scrollTop=sy}else vForm.innerHTML='<a class="back" href="#/w">‹ 광장으로</a>'+html;thFill()}
 function petOdds(){if(C.pdv==null&&C.ready&&!C.pdvAsk){C.pdvAsk=1;C.sb.rpc('pet_draw_ver').then(function(r){C.pdv=r.error?1:(+r.data||1);if(C.pdv>=2&&($('shopS')||location.hash==='#/shop'))renderShop()},function(){C.pdv=1})}
-  var od=C.pdv>=2?[['일반',59],['희귀',28],['영웅',10],['전설',2.5],['SSS',.5]]:[['일반',60],['희귀',28],['영웅',10],['전설',2]];
+  var od=C.pdv>=2?[['일반',58.5],['희귀',28],['영웅',10],['전설',2.5],['SSS',1]]:[['일반',60],['희귀',28],['영웅',10],['전설',2]];
   return '<div class="odds">'+od.map(function(x){return '<span class="'+(x[0]==='SSS'?'sss':'')+'"><em class="tb'+(x[0]==='SSS'?' sssb':'')+'" style="background:'+PETRC[x[0]]+'">'+(x[0]==='SSS'?'👑 SSS':x[0])+'</em><b>'+x[1]+'%</b></span>'}).join('')+'</div><p class="wsub" style="margin:4px 0 8px">합계 100%. 뽑는 결과는 서버가 정해요.</p>'}
 function gradeOf(p){return p>=800?'전설':p>=400?'영웅':p>=200?'희귀':'일반'}var GRK={'일반':'n','희귀':'r','영웅':'e','전설':'l'};
 function thFill(){if(!W.R||!W.R.thumb)return;var L=[].slice.call(document.querySelectorAll('img[data-th]:not(.ok)'));
