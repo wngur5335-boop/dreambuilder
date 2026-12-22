@@ -119,7 +119,7 @@ var CSS=
 '.gdoc .rv p{margin:4px 0 0;white-space:pre-wrap;font-size:12.5px}.gdoc .rv .cm{border-top:1px dashed var(--l);margin-top:6px;padding-top:4px;font-size:11.5px;color:#3A424D}.gdoc .rv .cm b{color:var(--nv)}'+
 '.gdoc .pics{display:flex;gap:6px;margin-top:6px}.gdoc .pics img{width:86px;height:86px;object-fit:cover;border-radius:6px;border:1px solid var(--l)}'+
 '.gdoc .sl{display:flex;gap:8px;align-items:baseline;border-bottom:1px solid var(--l);padding:5px 0;font-size:12.5px}.gdoc .sl a{color:var(--nv);word-break:break-all}.gdoc .sl small{color:var(--g)}'+
-'.gdoc .lk{color:#8A929C;font-size:10.5px;margin:0 0 8px}.gdoc .gf{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--l);margin:14px 22px 0;padding:8px 0 14px;font-size:10.5px;color:#8A929C}'+
+'.gdoc .lk{color:#B3261E;font-size:12.5px;font-weight:800;text-align:center;border:1.5px solid #B3261E;border-radius:6px;padding:5px 8px;margin:0 0 10px}.gdoc .gf .lkf{color:#B3261E;font-weight:800}.gdoc .gf{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--l);margin:14px 22px 0;padding:8px 0 14px;font-size:10.5px;color:#8A929C}'+
 '@media print{@page{size:A4;margin:10mm}html,body{background:#fff!important}body>*:not(#gdPrint){display:none!important}#gdPrint{display:block!important}#gdPrint .gdoc{max-width:none;margin:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
 '#gdPrint{display:none}.gdwrap{margin:10px -4px 0;padding:10px;background:#E9EDF2;border-radius:14px;overflow:hidden}.gdwrap .gdoc{box-shadow:0 2px 10px rgba(20,36,59,.12);border-radius:4px;overflow:hidden}'+
 '.gdbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.gdbar .btn{flex:1 1 auto;text-align:center}.gdadm{margin-top:12px}.gdadm p{margin:4px 2px}.gdsm{color:#8A929C;font-size:12.5px;margin:6px 2px 0}'+
@@ -143,7 +143,7 @@ function docHTML(m,imgs){imgs=imgs||{};var o=m.off,tool=m.k==='tool',n=0,sec=fun
   facts.push(['현장 평점',m.nRated?m.avg.toFixed(1)+' / 5 · 후기 '+m.nRated+'개':(m.rv.length?'별점 없음 · 후기 '+m.rv.length+'개':'아직 후기 없음')]);
   facts.push(['다시 살 대표님',m.rbPct==null?'—':m.rbPct+'%']);
   if(facts.length%2)facts.push(['많이 쓴 현장',Object.keys(m.sites).sort(function(a,b){return m.sites[b]-m.sites[a]}).slice(0,3).join(' · ')||'—']);
-  var h='<div class="gdoc"><div class="gh"><small>청소업 드림빌더 제품 교육자료 · '+(tool?'장비·도구':'약품·세제')+'</small><h1>'+E(m.name)+(o.en?' <span style="font-size:15px;font-weight:400;opacity:.8">'+E(o.en)+'</span>':'')+'</h1><p>'+E([o.maker&&!tool?o.maker:'',o.type||''].filter(Boolean).join(' · ')||'대표님들이 직접 써 본 후기를 모은 자료예요.')+'</p></div><div class="gb"><p class="lk">이 자료는 청소업 드림빌더 회원 전용입니다. 외부 공유·유출을 금합니다.</p>'+
+  var h='<div class="gdoc"><div class="gh"><small>청소업 드림빌더 제품 교육자료 · '+(tool?'장비·도구':'약품·세제')+'</small><h1>'+E(m.name)+(o.en?' <span style="font-size:15px;font-weight:400;opacity:.8">'+E(o.en)+'</span>':'')+'</h1><p>'+E([o.maker&&!tool?o.maker:'',o.type||''].filter(Boolean).join(' · ')||'대표님들이 직접 써 본 후기를 모은 자료예요.')+'</p></div><div class="gb"><p class="lk">🔒 이 자료는 청소업 드림빌더 회원 전용입니다. 외부 공유·유출을 금합니다.</p>'+
     '<div class="top">'+(im?'<img src="'+E(im)+'" alt="'+E(m.name)+'" referrerpolicy="no-referrer">':'<span class="noimg">제품 사진<br>없음</span>')+'<div class="facts">'+facts.map(function(f){return '<div class="fc"><em>'+E(f[0])+'</em><b>'+E(f[1])+'</b></div>'}).join('')+'</div></div>';
   /* 1. 기본 정보 */
   h+=sec('기본 정보','제조사 설명');
@@ -176,7 +176,7 @@ function docHTML(m,imgs){imgs=imgs||{};var o=m.off,tool=m.k==='tool',n=0,sec=fun
   else h+='<p class="emp">아직 후기가 없어요. 제품 후기 칸에 후기가 올라오면 여기에 모여요.</p>';
   /* 4. 판매 */
   if(m.sells.length){h+=sec('이 제품을 파는 회원 대표님','');h+=m.sells.map(function(s){return '<div class="sl"><b>'+E(s.nick)+'</b>'+(s.shop?'<span>'+E(s.shop)+'</span>':'')+(s.url?'<a href="'+E(s.url)+'" target="_blank" rel="noopener noreferrer">'+E(s.url.replace(/^https:\/\//,''))+'</a>':'')+(s.memo?'<small>'+E(s.memo)+'</small>':'')+'</div>'}).join('')}
-  h+='</div><div class="gf"><span>이 자료는 청소업 드림빌더 회원 전용입니다. 외부 공유·유출을 금합니다.</span><span>'+(m.sv&&m.sv.at?day(m.sv.at)+' 저장':day()+' 기준')+'</span></div></div>';
+  h+='</div><div class="gf"><span class="lkf">🔒 이 자료는 청소업 드림빌더 회원 전용입니다. 외부 공유·유출을 금합니다.</span><span>'+(m.sv&&m.sv.at?day(m.sv.at)+' 저장':day()+' 기준')+'</span></div></div>';
   return h}
 
 /* ---- 화면 ---- */
