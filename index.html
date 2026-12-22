@@ -187,6 +187,7 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
 .gate button:disabled{opacity:.6}
 .gate .err{color:#D23B3B;font-size:14px;margin-top:8px;min-height:20px}
 .warn{margin:16px 2px 0;font-size:12px;line-height:1.5;color:var(--t3)}
+.dlrow{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}.dlb{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--b)}.dlb:disabled{opacity:.6}
 .whead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .wsub{font-size:13px;color:var(--t2);margin:4px 0 8px}
 .world{position:relative;width:100%;aspect-ratio:5/7;max-height:72vh;margin:0 auto;background:#EAF3FC;border:1px solid var(--line);border-radius:18px;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
@@ -480,7 +481,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261222230500';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
+var BUILD_ID='20261223031500';function verCheck(){if(location.protocol!=='https:')return;fetch('./?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/BUILD_ID='([^']+)'/);if(m&&m[1]!==BUILD_ID&&document.getElementById('sheet').hidden&&!document.querySelector('form:focus-within'))location.reload()}).catch(function(){})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)verCheck()});setInterval(verCheck,60000);
 if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -1056,11 +1057,65 @@ function renderHome(){
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-kw2]');if(!b)return;q.value=b.getAttribute('data-kw2');sbox.classList.add('has');curTopic='';location.hash='#/s'});
 vMain.addEventListener('click',function(e){var b=e.target.closest('[data-kw]');if(!b)return;q.value=b.getAttribute('data-kw');sbox.classList.add('has');history.replaceState(null,'','#/s');route()});
+/* ---------- 주제별 내려받기 (회원만, 보기 좋은 HTML 한 파일) ---------- */
+function dlTopics(){return D.topics.concat([T.defect,T.rec,T.poll].filter(Boolean))}
+function dlBtn(tid){if(!C.ready)return '';return '<button class="dlb" data-dl="'+esc(tid||'')+'">⬇ '+(tid?'이 주제 내려받기':'전체 내려받기')+'</button>'}
+function dlSign(keys){if(!keys.length)return Promise.resolve({});
+  return C.sb.storage.from('photos').createSignedUrls(keys,60*60*24*30).then(function(r){var m={};(r.data||[]).forEach(function(o){if(o.signedUrl)m[o.path]=o.signedUrl});return m}).catch(function(){return {}})}
+function dlHtml(tid,urls){
+  var ts=tid?[T[tid]].filter(Boolean):dlTopics(),now=new Date(),day=now.getFullYear()+'.'+('0'+(now.getMonth()+1)).slice(-2)+'.'+('0'+now.getDate()).slice(-2);
+  var e=esc,br=function(s){return e(s).replace(/\n/g,'<br>')},ph=function(k){return urls[k]||PH[k]||''};
+  var pl=function(list){list=(list||[]).map(ph).filter(Boolean);return list.length?'<p class="ph">📷 사진 '+list.map(function(u,i){return '<a href="'+e(u)+'" target="_blank" rel="noopener">'+(i+1)+'</a>'}).join(' ')+'</p>':''};
+  var total=0,toc='',body='';
+  ts.forEach(function(t){
+    var xs=QS.filter(function(x){return x.topic===t.id}).sort(function(a,b){return b._a.length-a._a.length||(b.date||'').localeCompare(a.date||'')});
+    if(!xs.length)return;total+=xs.length;
+    toc+='<a href="#t-'+e(t.id)+'">'+(EM[t.id]||'')+' '+e(t.name)+' <i>'+xs.length+'</i></a>';
+    body+='<h2 id="t-'+e(t.id)+'">'+(EM[t.id]||'')+' '+e(t.name)+(t.sub?' <small>'+e(t.sub)+'</small>':'')+'</h2>'+xs.map(function(x,i){
+      var a=x._a,pk=x.pid&&C.plikes?(C.plikes[x.pid]||[]).length:0;
+      var h='<section><h3>'+(i+1)+'. '+e(x.q)+'</h3><p class="mt">'+(x.asker?e(x.asker)+(x.kind==='tip'?' 노하우':' 질문'):'')+(x.date?' · '+e(x.date.replace(/-/g,'.'))+(x.src==='chat'?' 단톡방':''):'')+(pk?' · 👍 도움돼요 '+pk:'')+'</p>';
+      if((x.products||[]).length&&x.topic!=='poll')h+='<p class="pd">제품: '+x.products.map(e).join(', ')+'</p>';
+      if(x.topic==='poll'&&x.src==='app'){try{h+='<p class="bd">'+e(plPlain(x))+'</p>'}catch(er){}}
+      if(x.body)h+='<p class="bd">'+br(x.body)+'</p>';
+      h+=pl(x.photos);
+      if(x.sum)h+='<p class="sm"><b>대표님들 결론</b> '+br(x.sum)+'</p>';
+      h+=a.map(function(y){var r=y.app,n=r?C.likes.filter(function(l){return l.answer_id===r.id}).length:0;
+        return '<div class="an"><p class="who"><b>'+e(y.who)+'</b>'+(y.date?' · '+e(y.date.replace(/-/g,'.')):'')+(n?' · 👍 '+n:'')+'</p><p>'+br(y.text)+'</p>'+pl(y.photos||(y.post&&y.post.photos))+'</div>'}).join('');
+      return h+'</section>'}).join('');
+  });
+  var title=tid&&T[tid]?T[tid].name:'전체';
+  return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>드림빌더 '+e(title)+' 모음 '+day+'</title><style>'+
+    'body{margin:0;font:16px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1b2430;background:#f4f6f9}main{max-width:720px;margin:0 auto;padding:18px 14px 40px}'+
+    'h1{font-size:22px;margin:0 0 4px}.top{color:#5b6573;font-size:14px;margin:0 0 12px}.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.toc a{background:#fff;border:1px solid #dde3ea;border-radius:999px;padding:4px 11px;color:#1b2430;text-decoration:none;font-size:14px}.toc i{color:#1E7BE6;font-style:normal;font-weight:700}'+
+    'h2{font-size:19px;margin:26px 0 8px;padding-top:6px;border-top:2px solid #1E7BE6}h2 small{font-size:13px;color:#5b6573;font-weight:400}'+
+    'section{background:#fff;border:1px solid #e3e8ee;border-radius:14px;padding:12px 14px;margin:0 0 10px}h3{font-size:16px;margin:0 0 2px}.mt,.who{color:#5b6573;font-size:13px;margin:0}.pd{font-size:14px;color:#14715f;margin:6px 0 0}'+
+    '.bd{margin:8px 0 0}.sm{background:#eef5ff;border-radius:10px;padding:8px 10px;margin:8px 0 0}.an{border-top:1px solid #eef1f4;margin-top:10px;padding-top:8px}.an p{margin:2px 0 0}.ph{font-size:14px;margin:6px 0 0}.ph a{color:#1E7BE6;margin-right:6px}'+
+    '.nt{color:#8a93a0;font-size:12px;margin-top:20px}</style></head><body><main>'+
+    '<h1>청소업 드림빌더 · '+(tid&&T[tid]?(EM[tid]||'')+' ':'')+e(title)+'</h1><p class="top">'+day+' 내려받음 · 글 '+total+'개 · 회원 전용 자료예요</p>'+
+    (ts.length>1?'<nav class="toc">'+toc+'</nav>':'')+(body||'<p>아직 글이 없어요.</p>')+
+    '<p class="nt">사진 링크는 내려받은 날부터 30일 동안 열려요. '+e(NOTE_TXT)+'</p></main></body></html>';
+}
+function dlGo(tid,btn){if(!C.ready){toast('입장한 회원만 내려받을 수 있어요');return}
+  if(/KAKAOTALK/i.test(navigator.userAgent||'')){sheet('<h2 style="margin:0 0 6px">카톡 안에서는 저장이 안 돼요</h2><p class="wsub">크롬으로 열어서 한 번 더 눌러 주세요.</p><button class="btn p" style="width:100%;margin-top:10px" id="dlExt">크롬으로 열기</button>');
+    $('dlExt').onclick=function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)};return}
+  if(btn){btn.disabled=true;btn.textContent='만드는 중…'}
+  var ts=tid?[tid]:dlTopics().map(function(t){return t.id}),keys=[];
+  QS.forEach(function(x){if(ts.indexOf(x.topic)<0)return;[].concat.apply((x.photos||[]).slice(),x._a.map(function(y){return y.photos||(y.post&&y.post.photos)||[]})).forEach(function(k){if(k&&keys.indexOf(k)<0)keys.push(k)})});
+  dlSign(keys).then(function(urls){
+    var html=dlHtml(tid,urls),d=new Date(),nm='드림빌더_'+(tid&&T[tid]?T[tid].name:'전체').replace(/[\\\/:*?"<>|\s·]+/g,'_')+'_'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.html';
+    var blob=new Blob([html],{type:'text/html;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);
+    var f=null;try{f=new File([blob],nm,{type:'text/html'})}catch(er){}
+    var cs=f&&navigator.canShare&&navigator.canShare({files:[f]});
+    sheet('<h2 style="margin:0 0 6px">📄 내려받았어요</h2><p class="wsub"><b>'+esc(nm)+'</b><br>알림이나 휴대폰 \'다운로드\' 폴더에서 누르면 인터넷 창으로 열려요.</p>'+(cs?'<button class="btn s" style="width:100%;margin-top:10px" id="dlShare">카톡 나에게 등 다른 곳으로 보내기</button>':''));
+    if(cs)$('dlShare').onclick=function(){navigator.share({files:[f],title:nm}).catch(function(){})};
+  }).catch(function(){toast('만들지 못했어요. 잠시 뒤 다시 눌러 주세요')}).then(function(){if(btn){btn.disabled=false;btn.textContent='⬇ '+(tid?'이 주제 내려받기':'전체 내려받기')}});
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-dl]');if(!b)return;e.preventDefault();dlGo(b.getAttribute('data-dl'),b.tagName==='BUTTON'?b:null)});
 function renderList(){
   var str=q.value.trim(),words=str?str.split(/\s+/):[];
   var res=str?search(str):QS.filter(function(x){return !curTopic||x.topic===curTopic}).sort(function(a,b){return b._a.length-a._a.length});
   var t=T[curTopic];
-  var head=t?'<h2>'+(EM[t.id]||'')+' '+esc(t.name)+' <small>'+esc(t.sub||'')+'</small></h2>':'';
+  var head=t?'<h2>'+(EM[t.id]||'')+' '+esc(t.name)+' <small>'+esc(t.sub||'')+'</small></h2>'+(C.ready&&!str?'<div class="dlrow">'+dlBtn(t.id)+dlBtn('')+'</div>':''):'';
   var body;
   var near=(res.near||[]).slice(0,6);
   if(res.length&&str){var top=res[0];body=concl(top,str)}else body='';
@@ -2120,6 +2175,7 @@ document.addEventListener('click',function(e){var b;
   if(e.target.closest('#obN')){var T=$('obT');if(!T)return;if(OB.i>=OB.L.length-1){closeSheet();return}OB.i++;T.scrollTo({left:OB.i*T.clientWidth,behavior:'smooth'});OB.dot&&OB.dot();return}
   if(e.target.closest('#obK')){closeSheet();return}
   if(e.target.closest('#mGuide')){closeSheet();setTimeout(obShow,200);return}
+  if(e.target.closest('#mDl')){closeSheet();setTimeout(function(){dlGo('')},200);return}
   if(e.target.closest('#mWGuide')){closeSheet();if(location.hash==='#/w')setTimeout(wgShow,200);else{W.wgNow=1;location.hash='#/w'}return}
   if(e.target.closest('#offAskGo')){closeSheet();OBF.reg();return}
   if((b=e.target.closest('[data-obgo]'))){e.preventDefault();var h=b.getAttribute('data-obgo'),op=b.getAttribute('data-obop'),fn=b.getAttribute('data-obfn');closeSheet();
@@ -2506,7 +2562,7 @@ function tabSet(h){var tb=$('tabbar');if(!tb)return;tb.hidden=false;document.bod
   [].forEach.call(tb.querySelectorAll('[data-tb]'),function(a){a.classList.toggle('on',a.getAttribute('data-tb')===k)});var d=$('menuDot');if(d)d.hidden=!(isAdmin()&&SZ.L.some(function(x){return x.status==='wait'}))}
 function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.status==='wait'}).length,it=function(href,em,t,sub,id){return (id?'<button type="button" id="'+id+'">':'<a href="'+href+'" data-close>')+'<span>'+em+'</span><b>'+t+(sub?'<small>'+sub+'</small>':'')+'</b>'+(id?'</button>':'</a>')};
   sheet('<div class="mnu"><h2 style="margin:0 0 4px">전체 메뉴</h2>'+
-    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제 칩')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/soaps','🧴','세제 사진','쓰는 세제 모아 보기')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+it('#/polls','🗳️','투표','선택지로 의견 모으기')+'</div>'+
+    '<h3>노하우</h3><div class="mg">'+it('#/','🔍','노하우 찾기','검색·주제 칩')+it('#/reviews','⭐','제품 후기','별점·사진·댓글')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/soaps','🧴','세제 사진','쓰는 세제 모아 보기')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+it('#/polls','🗳️','투표','선택지로 의견 모으기')+(C.ready?it('','⬇','전체 내려받기','노하우를 파일로 저장','mDl'):'')+'</div>'+
     '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/recs','👍','이 업체 추천해요','폐기물·사다리차 등')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/ymap','🗺️','영맵 체험','제안서 넣은 곳 기록')+'</div>'+
     '<h3>광장</h3><div class="mg">'+it('#/w','🏘️','드림빌더 광장','같이 있는 대표님')+it('#/reps','👥','대표님들','캐릭터·사무실·활동도')+it('#/shop','🛍️','상점','코인으로 옷·탈것 사기·펫 뽑기')+it('#/notice','📢','공지사항')+it('','❔','광장 사용법','움직이기·시점·놀거리','mWGuide')+'</div>'+
     '<h3>나</h3><div class="mg">'+(C.ready?it('#/me','👤','내 정보'):'')+it('','🧭','처음 안내','같이 크는 기능 한눈에','mGuide')+it('','🔗','링크 공유','단톡방에 보내기','mShare')+'</div></div>')}
