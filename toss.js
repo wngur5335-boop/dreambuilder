@@ -109,7 +109,8 @@ window.TossGame=function(o){
   function hud(){$('tgS').textContent=S.score;var h='';for(var i=0;i<N;i++)h+='<i class="'+(i<S.i?'u':'')+'"></i>';$('tgB').innerHTML=h;
     var cb=$('tgCb');if(S.combo>=2){cb.hidden=false;cb.textContent='🔥 '+S.combo+'연속! 다음 ×'+Math.min(1+S.combo*0.5,4);cb.style.transform='translateX(-50%) scale(1.12)';setTimeout(function(){cb.style.transform='translateX(-50%)'},150)}else cb.hidden=true}
   function hint(t){$('tgH').textContent=t||''}
-  function loop(t){S.raf=0;var b=S.bag,go=false;
+  function loop(t){S.raf=0;try{loop2(t)}catch(e){if(!S.errShown){S.errShown=1;o.toast('게임 화면 오류: '+((e&&e.message)||e))}if(S.alive)S.raf=requestAnimationFrame(loop)}}
+  function loop2(t){var b=S.bag,go=false;
     if(b&&b.on){var e=(t-b.t0)/1000*b.sp;
       if(b.ph==='air'){var tt=Math.min(e,b.T);b.x=b.vx*tt+.5*b.wx*tt*tt;b.y=Y0+b.vy*tt-.5*G*tt*tt;b.z=b.vz*tt+.5*b.wz*tt*tt;b.rot=e*7;if(e>=b.T)resolve(t);go=true}
       else if(b.ph==='in'){var k=Math.min(1,(t-b.t1)/220);b.y=-k*.4;b.a=1-k;if(k<1)go=true;else b.on=false}
@@ -150,13 +151,16 @@ window.TossGame=function(o){
   function card(h){$('tgCard').innerHTML=h?'<div class="tgcard">'+h+'</div>':''}
   function start(){card('');S.i=0;S.score=0;S.combo=0;S.bestc=0;S.hits=0;S.throws=[];S.bag=null;S.fx=[];S.run=null;S.bin=1;
     var go=function(lay){S.lay=lay;S.t0=performance.now();S.st='play';$('tgHud').hidden=false;hud();hint('봉투를 위로 쓱 밀어서 던지세요');kick()};
-    if(sb&&S.srv!==0){hint('준비 중…');sb.rpc('toss_start').then(function(r){if(r.error)throw r.error;S.srv=1;S.run=r.data.id;go(r.data.layout)}).catch(function(e){if(noFn(e)){S.srv=0;go(localLayout());return}
-      hint('');o.toast((e&&e.message)||'시작하지 못했어요');intro()})}else go(localLayout())}
+    S.err='';S.busy=1;
+    if(sb&&S.srv!==0){hint('준비 중…');var done=0,to=setTimeout(function(){if(done)return;done=1;S.busy=0;S.err='기록 서버가 늦게 답해요';go(localLayout());o.toast('기록 서버가 늦어서 연습 판으로 시작해요')},6000);
+      Promise.resolve().then(function(){return sb.rpc('toss_start')}).then(function(r){if(r.error)throw r.error;var d=r.data;if(typeof d==='string')d=JSON.parse(d);if(!d||!d.id||!Array.isArray(d.layout)||d.layout.length<N)throw new Error('판 정보가 이상해요');if(done)return;done=1;clearTimeout(to);S.busy=0;S.srv=1;S.run=d.id;go(d.layout)})
+      .catch(function(e){if(done)return;done=1;clearTimeout(to);S.busy=0;if(noFn(e)){S.srv=0;go(localLayout());return}
+        S.err=(e&&e.message)||'기록 서버 오류';go(localLayout());o.toast('연습 판으로 시작해요 ('+S.err+')')})}else{S.busy=0;go(localLayout())}}
   function saveLocal(s){try{var k='db-toss-best',v=JSON.parse(localStorage.getItem(k)||'{}');if(v.d!==kday()){v.d=kday();v.day=0}v.day=Math.max(v.day||0,s);v.all=Math.max(v.all||0,s);localStorage.setItem(k,JSON.stringify(v));return v}catch(e){return {}}}
   function finish(){S.st='done';$('tgCb').hidden=true;hint('');SND.end();var s=S.score,lv=saveLocal(s);
     var base='<div class="big">'+s+'<span style="font-size:18px">점</span></div><p style="text-align:center">10개 중 <b>'+S.hits+'개</b> 골인 · 최고 '+S.bestc+'연속</p>';
     var btns='<div class="tgrow"><button class="tgbtn" data-tg="board">🏆 등수판</button><button class="tgbtn p" data-tg="again">한 판 더</button></div>';
-    if(!(sb&&S.srv===1&&S.run)){card('<h2>끝!</h2>'+base+'<div class="tgrk"><div><small>오늘 내 최고</small><b>'+(lv.day||s)+'</b></div><div><small>내 최고</small><b>'+(lv.all||s)+'</b></div></div><p>'+(sb?'등수판은 곧 열려요. 지금은 이 폰에만 기록이 남아요.':'입장하면 등수판에 이름이 올라가요.')+'</p>'+btns);return}
+    if(!(sb&&S.srv===1&&S.run)){card('<h2>끝!</h2>'+base+'<div class="tgrk"><div><small>오늘 내 최고</small><b>'+(lv.day||s)+'</b></div><div><small>내 최고</small><b>'+(lv.all||s)+'</b></div></div><p>'+(S.err?'이번 판은 등수판에 기록되지 않았어요. ('+esc(S.err)+')':sb?'등수판은 곧 열려요. 지금은 이 폰에만 기록이 남아요.':'입장하면 등수판에 이름이 올라가요.')+'</p>'+btns);return}
     card('<h2>끝!</h2>'+base+'<p style="text-align:center">기록 올리는 중…</p>');
     sb.rpc('toss_finish',{run_:S.run,throws_:S.throws}).then(function(r){if(r.error)throw r.error;var d=r.data||{};S.board={};
       var top=d.day_rank===1,gap=(d.day_top||0)-(d.day_best||0);
@@ -189,7 +193,7 @@ window.TossGame=function(o){
     if(b.id==='tgX'){close();return}if(b.id==='tgSnd'){snd=!snd;localStorage.setItem('db-toss-snd',snd?'1':'0');sndBtn();if(snd)SND.miss();return}
     if(b.id==='tgRk'){if(S.st==='play'||S.st==='fly'||S.st==='wait'){o.toast('판이 끝나면 볼 수 있어요');return}if(S.st==='done'&&!S.prev)S.prev=$('tgCard').innerHTML;board();return}
     if(b.hasAttribute('data-tgt')){board(b.getAttribute('data-tgt'));return}
-    var k=b.getAttribute('data-tg');if(k==='start'||k==='again'){S.prev=null;start()}else if(k==='board'){S.prev=$('tgCard').innerHTML;board()}else if(k==='result'){card('');$('tgCard').innerHTML=S.prev||'';S.prev=null}else if(k==='intro')intro()});
+    var k=b.getAttribute('data-tg');if(k==='start'||k==='again'){if(S.busy)return;S.prev=null;start()}else if(k==='board'){S.prev=$('tgCard').innerHTML;board()}else if(k==='result'){card('');$('tgCard').innerHTML=S.prev||'';S.prev=null}else if(k==='intro')intro()});
   var ro=window.ResizeObserver?new ResizeObserver(function(){size()}):null;if(ro)ro.observe(root);else window.addEventListener('resize',size);
   function close(){S.alive=false;cancelAnimationFrame(S.raf);if(ro)ro.disconnect();else window.removeEventListener('resize',size);try{if(AC)AC.close()}catch(e){}root.remove();if(o.onClose)o.onClose()}
   S.alive=true;size();intro();
