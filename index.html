@@ -483,7 +483,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223200932';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261223201922';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1609,7 +1609,9 @@ function wishClose(){if(WP){try{WP.close()}catch(e){}WP=null}}
 /* 쓰레기통 던지기 (toss.js) — 여는 동안 광장 화면은 숨겨서 쉬게 함 */
 var TG=null;
 function tossOpen(){closeSheet();if(TG||!W.on)return;(window.TossGame?Promise.resolve():loadScript('toss.js?v='+(window.DB_BUILD||Date.now()))).then(function(){if(!W.on||TG)return;var st=$('wStage');if(st)st.style.display='none';
-  try{TG=window.TossGame({sb:C.ready?C.sb:null,uid:C.uid,nick:nick,esc:esc,toast:toast,announce:function(t){if(W.on&&C.ready)wSend(t,true)},onClose:function(){TG=null;var s2=$('wStage');if(s2)s2.style.display=''}})}catch(e){TG=null;if(st)st.style.display='';var g=document.querySelector('.tg');if(g)g.remove();toast('게임을 열지 못했어요: '+((e&&e.message)||e))}}).catch(function(){toast('게임 파일을 받지 못했어요. 인터넷을 확인하고 다시 눌러 주세요')})}
+  if(C.ready&&!BZ.loaded)bzLoad();
+  try{TG=window.TossGame({sb:C.ready?C.sb:null,uid:C.uid,nick:nick,esc:esc,toast:toast,who:tossWho,announce:function(t){if(W.on&&C.ready)wSend(t,true)},onClose:function(){TG=null;var s2=$('wStage');if(s2)s2.style.display=''}})}catch(e){TG=null;if(st)st.style.display='';var g=document.querySelector('.tg');if(g)g.remove();toast('게임을 열지 못했어요: '+((e&&e.message)||e))}}).catch(function(){toast('게임 파일을 받지 못했어요. 인터넷을 확인하고 다시 눌러 주세요')})}
+function tossWho(u){var co=(BZ.co||[]).filter(function(c){return c.uid===u})[0],h=((C.houses||{})[u])||{},b=(co&&co.name)||h.sign||'',r=regionOf(u);return {biz:String(b).slice(0,20),reg:r&&r!=='etc'?regShort(r):''}}
 function tossClose(){if(TG){try{TG.close()}catch(e){}TG=null}}
 function wLeave(){wishClose();tossClose();bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
 function renderWorld(){

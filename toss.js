@@ -27,7 +27,7 @@ var CSS='.tg [hidden]{display:none!important}.tg{position:fixed;inset:0;z-index:
 '.tgrow{display:flex;gap:8px;margin-top:8px}.tgrow .tgbtn{margin-top:0}'+
 '.tgrk{display:flex;gap:6px;margin:10px 0 4px}.tgrk div{flex:1;background:#F2F5F9;border-radius:12px;padding:8px 4px;text-align:center}.tgrk small{display:block;font-size:11px;color:#667085}.tgrk b{font-size:19px}'+
 '.tgtabs{display:flex;gap:6px;margin:8px 0}.tgtabs button{flex:1;padding:8px;border-radius:10px;font-weight:800;background:#EEF2F7;color:#475467}.tgtabs button.on{background:#14243B;color:#fff}'+
-'.tgl{list-style:none;margin:0;padding:0}.tgl li{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #EEF2F7;font-size:15px}.tgl li.me{background:#E8F2FF;border-radius:10px}.tgl .n{width:30px;text-align:center;font-weight:900;color:#667085}.tgl .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.tgl .s{font-weight:900;font-variant-numeric:tabular-nums}'+
+'.tgl{list-style:none;margin:0;padding:0}.tgl li{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #EEF2F7;font-size:15px}.tgl li.me{background:#E8F2FF;border-radius:10px}.tgl .n{width:30px;text-align:center;font-weight:900;color:#667085}.tgl .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.tgl .nm small{display:block;font-weight:600;font-size:12px;color:#667085;overflow:hidden;text-overflow:ellipsis}.tgl .s{font-weight:900;font-variant-numeric:tabular-nums}'+
 '.tgmy{position:sticky;bottom:-16px;background:#14243B;color:#fff;border-radius:12px;padding:9px 12px;margin-top:8px;display:flex;justify-content:space-between;font-weight:800}'+
 '.tgtop3{margin:8px 0 2px;padding:8px 10px;background:#FFF7E0;border-radius:12px;font-size:14px;color:#7A5300}.tgtop3 b{color:#14243B}';
 
@@ -163,15 +163,17 @@ window.TossGame=function(o){
     if(!(sb&&S.srv===1&&S.run)){card('<h2>끝!</h2>'+base+'<div class="tgrk"><div><small>오늘 내 최고</small><b>'+(lv.day||s)+'</b></div><div><small>내 최고</small><b>'+(lv.all||s)+'</b></div></div><p>'+(S.err?'이번 판은 등수판에 기록되지 않았어요. ('+esc(S.err)+')':sb?'등수판은 곧 열려요. 지금은 이 폰에만 기록이 남아요.':'입장하면 등수판에 이름이 올라가요.')+'</p>'+btns);return}
     card('<h2>끝!</h2>'+base+'<p style="text-align:center">기록 올리는 중…</p>');
     sb.rpc('toss_finish',{run_:S.run,throws_:S.throws}).then(function(r){if(r.error)throw r.error;var d=r.data||{};S.board={};
-      var top=d.day_rank===1,gap=(d.day_top||0)-(d.day_best||0);
-      card('<h2>'+(top?'🥇 오늘 1등!':'끝!')+'</h2><div class="big">'+d.score+'<span style="font-size:18px">점</span></div><p style="text-align:center">10개 중 <b>'+d.hits+'개</b> 골인 · 최고 '+d.combo+'연속</p>'+
+      var nb=!!d.new_best_today,top=d.day_rank===1,gap=(d.day_top||0)-(d.day_best||0),newTop=nb&&top;
+      card('<h2>'+(newTop?'🥇 오늘 1등 기록!':nb?'🎉 오늘 내 최고 기록!':'끝!')+'</h2><p style="text-align:center;margin:0">이번 판</p><div class="big">'+d.score+'<span style="font-size:18px">점</span></div><p style="text-align:center">10개 중 <b>'+d.hits+'개</b> 골인 · 최고 '+d.combo+'연속</p>'+
+        (nb?'':'<p style="text-align:center">오늘 내 최고는 <b>'+d.day_best+'점</b>이고, 등수는 그 점수로 매겨요.</p>')+
         '<div class="tgrk"><div><small>오늘</small><b>'+d.day_rank+'등</b></div><div><small>이번 주</small><b>'+d.week_rank+'등</b></div><div><small>전체</small><b>'+d.all_rank+'등</b></div></div>'+
-        (top?(d.new_best_today&&d.day_n>1?'<p style="text-align:center">광장에 1등 소식을 알렸어요. 누가 따라잡을까요?</p>':''):'<p style="text-align:center">오늘 1등까지 <b>'+gap+'점</b> 남았어요'+(d.score<d.day_best?' (오늘 내 최고 '+d.day_best+'점)':'')+'</p>')+btns);
-      if(top&&d.new_best_today&&o.announce)o.announce('🗑️ 쓰레기통 던지기 오늘 1등! '+d.score+'점')}).catch(function(e){
+        '<p style="text-align:center">'+(top?(newTop&&d.day_n>1?'광장에 1등 소식을 알렸어요. 누가 따라잡을까요?':'지금 오늘 1등이에요.'):'오늘 1등('+(d.day_top||0)+'점)까지 <b>'+gap+'점</b> 남았어요.')+'</p>'+btns);
+      if(newTop&&o.announce)o.announce('🗑️ 쓰레기통 던지기 오늘 1등! '+d.score+'점')}).catch(function(e){
       card('<h2>끝!</h2>'+base+'<p style="text-align:center;color:#E0527A">기록하지 못했어요. '+esc((e&&e.message)||'')+'</p>'+btns)})}
 
   /* 등수판 */
-  function nm(u){return u===uid?'나':o.nick(u)}
+  function nm(u){return u===uid?o.nick(u)+' (나)':o.nick(u)}
+  function nmw(u){var w=o.who?o.who(u):{};return nm(u)+(w.biz?' · '+w.biz:'')}
   function getBoard(p){var c=S.board[p];if(c&&Date.now()-c.t<20000)return Promise.resolve(c.d);
     return sb.rpc('toss_board',{period_:p}).then(function(r){if(r.error)throw r.error;S.srv=1;S.board[p]={t:Date.now(),d:r.data||{}};return r.data||{}})}
   function board(p){S.tab=p||S.tab;var back=S.st==='done'?'<button class="tgbtn" data-tg="result">‹ 결과로</button>':'<button class="tgbtn" data-tg="intro">‹ 돌아가기</button>';
@@ -180,7 +182,7 @@ window.TossGame=function(o){
     if(!sb||S.srv===0){var lv=saveLocal(0);card('<h2>🏆 등수판</h2><p>'+(sb?'등수판은 곧 열려요(서버 준비 중). 지금은 이 폰 기록만 보여요.':'입장한 회원끼리 등수를 겨뤄요.')+'</p><div class="tgrk"><div><small>오늘 내 최고</small><b>'+(lv.day||0)+'</b></div><div><small>내 최고</small><b>'+(lv.all||0)+'</b></div></div>'+back);return}
     card('<h2>🏆 등수판</h2>'+tabs+'<p>불러오는 중…</p>'+back);
     getBoard(S.tab).then(function(d){var top=d.top||[],me=d.me;
-      var li=top.map(function(x){var md=x.r===1?'🥇':x.r===2?'🥈':x.r===3?'🥉':x.r;return '<li class="'+(x.u===uid?'me':'')+'"><span class="n">'+md+'</span><span class="nm">'+esc(nm(x.u))+'</span><span class="s">'+x.s+'</span></li>'}).join('');
+      var li=top.map(function(x){var md=x.r===1?'🥇':x.r===2?'🥈':x.r===3?'🥉':x.r;var w=o.who?o.who(x.u):{},sub=[w.biz?'🏢 '+w.biz:'',w.reg?'📍'+w.reg:''].filter(Boolean).join(' · ');return '<li class="'+(x.u===uid?'me':'')+'"><span class="n">'+md+'</span><span class="nm">'+esc(nm(x.u))+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="s">'+x.s+'</span></li>'}).join('');
       card('<h2>🏆 등수판</h2>'+tabs+(top.length?'<ul class="tgl">'+li+'</ul>':'<p>아직 기록이 없어요. 첫 1등이 되어 보세요!</p>')+
         '<div class="tgmy"><span>내 등수</span><span>'+(me?me.r+'등 · '+me.s+'점':'아직 기록 없음')+' / '+(d.n||0)+'명</span></div>'+back)}).catch(function(e){
       if(noFn(e)){S.srv=0;board(S.tab);return}card('<h2>🏆 등수판</h2>'+tabs+'<p>불러오지 못했어요. 잠시 뒤 다시 해 주세요.</p>'+back)})}
@@ -188,7 +190,7 @@ window.TossGame=function(o){
     var rules='<p>봉투를 <b>위로 쓱 밀어서</b> 던져요. 빨리 밀수록 멀리, 옆으로 비스듬히 밀면 옆으로 가요.</p><p>봉투는 10개. 쓰레기통이 점점 멀어지고 <b>바람</b>이 바뀌어요. <b>연속으로 넣으면</b> 점수가 커지고, 정중앙은 1.5배!</p>';
     card('<h2>🗑️ 쓰레기통 던지기</h2>'+rules+'<div id="tgTop"></div><button class="tgbtn p" data-tg="start">시작하기</button><button class="tgbtn" data-tg="board">🏆 등수판 보기</button>');
     if(sb&&S.srv!==0)getBoard('day').then(function(d){var t=(d.top||[])[0],me=d.me,el=$('tgTop');if(!el)return;
-      el.innerHTML='<div class="tgtop3">'+(t?'오늘 1등 <b>'+esc(nm(t.u))+'</b> '+t.s+'점'+(me?' · 내 오늘 '+me.r+'등 '+me.s+'점':' · 나는 아직 기록 없음'):'오늘 아직 아무도 안 했어요. 첫 1등 자리가 비었어요!')+'</div>'}).catch(function(e){if(noFn(e))S.srv=0})}
+      el.innerHTML='<div class="tgtop3">'+(t?'오늘 1등 <b>'+esc(nmw(t.u))+'</b> '+t.s+'점'+(me?' · 내 오늘 '+me.r+'등 '+me.s+'점':' · 나는 아직 기록 없음'):'오늘 아직 아무도 안 했어요. 첫 1등 자리가 비었어요!')+'</div>'}).catch(function(e){if(noFn(e))S.srv=0})}
   root.addEventListener('click',function(e){var b=e.target.closest('[data-tg],[data-tgt],#tgX,#tgSnd,#tgRk');if(!b)return;
     if(b.id==='tgX'){close();return}if(b.id==='tgSnd'){snd=!snd;localStorage.setItem('db-toss-snd',snd?'1':'0');sndBtn();if(snd)SND.miss();return}
     if(b.id==='tgRk'){if(S.st==='play'||S.st==='fly'||S.st==='wait'){o.toast('판이 끝나면 볼 수 있어요');return}if(S.st==='done'&&!S.prev)S.prev=$('tgCard').innerHTML;board();return}
