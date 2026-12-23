@@ -2,7 +2,7 @@
    봉투를 위로 밀어 던져 쓰레기통에 넣어요. 바람·거리가 매번 바뀌고, 연속으로 넣으면 점수가 커져요.
    점수는 서버(toss_finish)가 던진 방향·세기로 다시 계산해서 정해요. 계산식은 toss_game.sql과 똑같아야 해요. */
 (function(){
-var G=9.8,Y0=1.0,CA=0.7316888688738209,SA=0.6816387600233341,RR=0.32,N=10,FLOOR=-0.7,CAMY=2.0,CAMZ=-2.0;
+var G=9.8,Y0=1.0,CA=0.7316888688738209,SA=0.6816387600233341,RR=0.32,N=10,FLOOR=-0.7,CAMY=3.2,CAMZ=-2.0;
 /* 서버와 같은 순서로 계산 (바꾸면 toss_game.sql도 같이) */
 function land(p,a,L){var vz=p*CA,vy=p*SA,vx=vz*a,t=(vy+Math.sqrt(vy*vy+2*G*Y0))/G,
   x=vx*t+0.5*L[2]*t*t,z=vz*t+0.5*L[3]*t*t,dx=x-L[0],dz=z-L[1];return {vx:vx,vy:vy,vz:vz,t:t,x:x,z:z,d:Math.sqrt(dx*dx+dz*dz)}}
@@ -53,7 +53,7 @@ window.TossGame=function(o){
 
   /* 화면 크기·원근 */
   function size(){var r=root.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);S.W=r.width;S.H=r.height;cv.width=Math.round(S.W*d);cv.height=Math.round(S.H*d);ctx.setTransform(d,0,0,d,0,0);
-    bg.width=cv.width;bg.height=cv.height;bgx.setTransform(d,0,0,d,0,0);S.hy=S.H*.33;S.f=Math.min(S.W*2.4,(S.H*.82-S.hy)*(0-CAMZ)/(CAMY-Y0));paintBg();draw()}
+    bg.width=cv.width;bg.height=cv.height;bgx.setTransform(d,0,0,d,0,0);S.hy=S.H*.25;S.f=Math.min(S.W*2.4,(S.H*.82-S.hy)*(0-CAMZ)/(CAMY-Y0));paintBg();draw()}
   function P(x,y,z){var k=S.f/(z-CAMZ);return {x:S.W/2+x*k,y:S.hy+(CAMY-y)*k,k:k}}
   function paintBg(){var c=bgx,W=S.W,H=S.H,hy=S.hy,g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#8FC8FF');g.addColorStop(1,'#E6F3FF');c.fillStyle=g;c.fillRect(0,0,W,hy+1);
     /* 먼 건물들 */
