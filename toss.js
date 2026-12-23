@@ -2,7 +2,7 @@
    봉투를 위로 밀어 던져 쓰레기통에 넣어요. 바람·거리가 매번 바뀌고, 연속으로 넣으면 점수가 커져요.
    점수는 서버(toss_finish)가 던진 방향·세기로 다시 계산해서 정해요. 계산식은 toss_game.sql과 똑같아야 해요. */
 (function(){
-var G=9.8,Y0=1.0,CA=0.7316888688738209,SA=0.6816387600233341,RR=0.32,N=10,FLOOR=-0.7,CAMY=2.0,CAMZ=-1.3;
+var G=9.8,Y0=1.0,CA=0.7316888688738209,SA=0.6816387600233341,RR=0.32,N=10,FLOOR=-0.7,CAMY=2.0,CAMZ=-2.0;
 /* 서버와 같은 순서로 계산 (바꾸면 toss_game.sql도 같이) */
 function land(p,a,L){var vz=p*CA,vy=p*SA,vx=vz*a,t=(vy+Math.sqrt(vy*vy+2*G*Y0))/G,
   x=vx*t+0.5*L[2]*t*t,z=vz*t+0.5*L[3]*t*t,dx=x-L[0],dz=z-L[1];return {vx:vx,vy:vy,vz:vz,t:t,x:x,z:z,d:Math.sqrt(dx*dx+dz*dz)}}
@@ -77,7 +77,7 @@ window.TossGame=function(o){
     ctx.fillStyle='rgba(255,255,255,.9)';var mid=P(bx,FLOOR*.45,bz);ctx.fillRect(mid.x-rx*.6,mid.y-2*sc,rx*1.2,Math.max(2,4*sc*top.k/60));
     ctx.fillStyle='#0E1F33';ctx.beginPath();ctx.ellipse(tx,ty,rx,ry,0,0,7);ctx.fill();
     ctx.strokeStyle='#7FB6FF';ctx.lineWidth=Math.max(2,rx*.12);ctx.beginPath();ctx.ellipse(tx,ty,rx,ry,0,0,7);ctx.stroke()}
-  function drawBag(x,y,z,rot,a){var p=P(x,y,z),r=Math.max(5,.13*p.k);if(a!=null)ctx.globalAlpha=a;
+  function drawBag(x,y,z,rot,a){var p=P(x,y,z),r=Math.max(4,.1*p.k);if(a!=null)ctx.globalAlpha=a;
     var sh=P(x,FLOOR,z),hh=Math.max(0,y-FLOOR);ctx.fillStyle='rgba(0,0,0,'+(.22/(1+hh*.8))+')';ctx.beginPath();ctx.ellipse(sh.x,sh.y,r*1.1,r*.35,0,0,7);ctx.fill();
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(rot||0);
     ctx.fillStyle='#F7F9FB';ctx.strokeStyle='#9AA7B6';ctx.lineWidth=Math.max(1,r*.08);
@@ -100,7 +100,7 @@ window.TossGame=function(o){
       if(b&&b.inn&&b.a>0){var tp=P(L[0],0,L[1]),ry=Math.max(3,(P(L[0],0,L[1]-RR).y-P(L[0],0,L[1]+RR).y)/2);ctx.save();ctx.beginPath();ctx.ellipse(tp.x,tp.y,RR*tp.k*sc,ry*sc,0,0,7);ctx.rect(0,0,S.W,tp.y);ctx.clip();drawBag(b.x,b.y,b.z,b.rot,b.a);ctx.restore()}
       if(S.st==='play'||S.st==='fly')drawWind(L,t)}
     if(S.st==='play'&&!S.bag){var d=S.drag,hx=0,hy=0;if(d){var k=P(0,Y0,0).k;hx=Math.max(-.5,Math.min(.5,(d.x-d.x0)/k));hy=Math.max(-.3,Math.min(.5,(d.y0-d.y)/k))}drawBag(hx,Y0+hy,0,d?(d.x-d.x0)/200:Math.sin(t/400)*.08);
-      if(!d){var bp=P(0,Y0,0),bob=(t/900)%1;ctx.globalAlpha=Math.max(0,1-bob);ctx.strokeStyle='#1E7BE6';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(bp.x,bp.y-30-bob*40);ctx.lineTo(bp.x-9,bp.y-21-bob*40);ctx.moveTo(bp.x,bp.y-30-bob*40);ctx.lineTo(bp.x+9,bp.y-21-bob*40);ctx.stroke();ctx.globalAlpha=1}}
+      if(!d){var bp=P(0,Y0,0),bob=(t/900)%1;bp.y-=.1*bp.k;ctx.globalAlpha=Math.max(0,1-bob);ctx.strokeStyle='#1E7BE6';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(bp.x,bp.y-30-bob*40);ctx.lineTo(bp.x-9,bp.y-21-bob*40);ctx.moveTo(bp.x,bp.y-30-bob*40);ctx.lineTo(bp.x+9,bp.y-21-bob*40);ctx.stroke();ctx.globalAlpha=1}}
     S.fx=S.fx.filter(function(f){return t-f.t<(f.life||900)});S.fx.forEach(function(f){var e=(t-f.t)/(f.life||900);
       if(f.k==='txt'){ctx.globalAlpha=Math.max(0,1-e*e);ctx.fillStyle=f.c;ctx.font='900 '+f.s+'px sans-serif';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.strokeText(f.m,f.x,f.y-e*36);ctx.fillText(f.m,f.x,f.y-e*36)}
       else if(f.k==='pc'){f.ps.forEach(function(q){ctx.globalAlpha=Math.max(0,1-e);ctx.fillStyle=q.c;ctx.fillRect(f.x+q.vx*e*60,f.y+q.vy*e*60+e*e*40,4,4)})}ctx.globalAlpha=1})}
