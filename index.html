@@ -481,7 +481,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223095000';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261223101000';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -540,7 +540,7 @@ function cInit(){
     if(r.data&&r.data.session)return r.data.session;
     return authChoose().then(function(ss){if(ss)return ss;return C.sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session})});
   }).then(function(s){C.uid=s.user.id;C.token=s.access_token;return C.sb.rpc('join_app',{code:CODE})})
-  .then(function(r){if(r.error){if(/banned/.test(r.error.message||'')){try{localStorage.removeItem(KEY)}catch(_){}setTimeout(function(){toast('운영진이 내보낸 계정이라 들어갈 수 없어요')},800)}throw r.error}C.sb.rpc('log_visit').then(function(){},function(){});return cLoad()})
+  .then(function(r){if(r.error){var jm=String((r.error.code||'')+' '+(r.error.message||''));if(/merged|23503|foreign key/.test(jm)){try{if(!sessionStorage.getItem('db-mgout')){sessionStorage.setItem('db-mgout','1');C.sb.auth.signOut({scope:'local'}).finally(function(){toast('이 기기 계정은 다른 계정으로 합쳐졌어요. 남긴 계정으로 들어가 주세요');setTimeout(function(){location.reload()},1500)})}}catch(_){}}if(/banned/.test(r.error.message||'')){try{localStorage.removeItem(KEY)}catch(_){}setTimeout(function(){toast('운영진이 내보낸 계정이라 들어갈 수 없어요')},800)}throw r.error}try{sessionStorage.removeItem('db-mgout')}catch(_){}C.sb.rpc('log_visit').then(function(){},function(){});return cLoad()})
   .then(function(){startPresence();setTimeout(nameAsk,900);setTimeout(lgNudge,3500);setTimeout(a2hsShow,2500)})
   .catch(function(e){console.warn('community',e);C.err=true});
 }
@@ -581,6 +581,38 @@ document.addEventListener('submit',function(e){var f=e.target;if(f.id!=='lgF'&&f
   var nm=f.elements.id.value,pw=f.elements.pw.value;
   (f.id==='lgF'?lgSet(nm,pw).then(function(n){toast('🔐 다른 기기에서도 들어가지는 것까지 확인했어요');if(!$('lgBox'))closeSheet();else lgBoxFill();C.sb.auth.refreshSession().catch(function(){})})
     :lgIn(nm,pw).then(function(){toast('그 계정으로 바꿨어요');setTimeout(function(){location.reload()},600)})).catch(function(x){er.textContent=lgErr(x)}).finally(function(){b.disabled=false})},true);
+/* ---------- 계정 합치기: 폰·PC에서 따로 생긴 두 계정을 하나로 ----------
+   두 계정 모두 실제로 로그인해서 확인(다른 계정은 아이디·비밀번호로 따로 로그인), 서버 merge_offer → merge_accept */
+var MG={};
+var MGL={posts:'글',answers:'답·댓글',likes:'도움돼요',post_likes:'좋아요',inventory:'옷·펫·탈것',title_grants:'칭호',guestbook:'방명록',sites:'가게',companies:'업체 정보',jobs:'일감',ym_spots:'영맵 기록',prices:'단가',wishes:'소원',scores:'게임 기록',wish_cheers:'응원'};
+function mgBox(){return '<h2>🔗 계정 합치기</h2><div class="me-box" id="mgBox"><p class="cnt">폰과 PC에서 따로 들어가 계정이 두 개가 됐다면 하나로 합칠 수 있어요. 다른 계정의 아이디와 비밀번호를 넣으면, 두 계정을 보여 드리고 어느 쪽을 남길지 고르게 해요.</p>'+
+  '<form class="form" id="mgF"><label>다른 계정 아이디</label><input name="id" maxlength="20" autocomplete="off" required><label>다른 계정 비밀번호</label><input name="pw" type="password" maxlength="40" autocomplete="off" required><button class="btn s" type="submit">두 계정 확인하기</button><p class="acerr"></p></form>'+
+  '<p class="cnt" style="margin-top:8px">다른 계정에 아직 비밀번호가 없으면, 반대로 그 기기에서 이 계정의 아이디·비밀번호를 넣어도 돼요. 둘 다 없으면 한쪽에서 먼저 🔐 로그인을 정해 주세요.</p></div>'}
+function mgCnt(st){var c=(st&&st.counts)||{},o=[],etc=0;Object.keys(c).forEach(function(k){if(/^(wallets|ym_trial|fireworks|houses|play_time|visits|ai_log)$/.test(k))return;if(MGL[k])o.push(MGL[k]+' '+c[k]+'개');else etc+=c[k]});
+  if(st&&st.coins)o.unshift('코인 '+st.coins);if(etc)o.push('그 밖의 기록 '+etc+'개');return o.length?o.join(' · '):'쌓인 기록 없음'}
+function mgErr(x){var m=String(x&&((x.code||'')+' '+(x.message||''))||'');return /merge_|PGRST202|42883/.test(m)?'계정 합치기가 아직 서버에 안 열렸어요. 운영진이 열면 바로 돼요':/not member/.test(m)?'그 계정은 드림빌더에 들어온 적이 없어요':/no offer|no source/.test(m)?'확인 시간이 지났어요. 처음부터 다시 해 주세요':lgErr(x)}
+function mgCard(st,who,i){return '<div class="me-box" style="margin:8px 0"><p style="margin:0 0 4px"><b>'+who+'</b> · 닉네임 <b>'+esc(st.nick||'(없음)')+'</b>'+(st.is_admin?' · 관리자':'')+'</p><p class="cnt" style="margin:0 0 6px">'+(st.has_login?'아이디 있음':'아이디 없음')+' · '+esc(mgCnt(st))+'</p><button class="btn '+(i?'s':'p')+'" type="button" data-mgkeep="'+i+'">이 계정 남기기</button></div>'}
+function mgPick(){var a=MG.me,b=MG.other;
+  sheet('<h2 style="margin:0 0 4px">🔗 어느 계정을 남길까요?</h2><p class="wsub">남기지 않은 쪽의 글·답·코인·물건·펫·칭호·방명록·가게 같은 기록이 남길 계정으로 옮겨지고, 그 계정은 없어져요. 코인과 광장 시간은 더해지고, 닉네임·캐릭터·사무실 꾸미기는 남길 계정 것이 남아요.</p>'+
+    mgCard(a,'이 기기 계정',0)+mgCard(b,'다른 계정',1)+'<p class="cnt">보통은 글과 코인이 더 많은 쪽을 남겨요.</p>')}
+function mgSure(k){var keep=k?MG.other:MG.me,gone=k?MG.me:MG.other;MG.keep=k;
+  var login=keep.has_login?'남길 계정의 아이디·비밀번호 그대로':(gone.has_login?'없어질 계정의 아이디·비밀번호를 남길 계정이 넘겨받아요':'아이디 없음');
+  sheet('<h2 style="margin:0 0 4px">⚠️ 정말 합칠까요?</h2><div class="me-box" style="margin:8px 0"><p style="margin:0 0 4px">남길 계정: <b>'+esc(keep.nick||'(없음)')+'</b></p><p style="margin:0 0 4px">없어질 계정: <b>'+esc(gone.nick||'(없음)')+'</b></p><p class="cnt" style="margin:0 0 4px">옮겨지는 것: '+esc(mgCnt(gone))+'</p><p class="cnt" style="margin:0">로그인: '+login+'</p></div>'+
+    '<p><b>합치면 되돌릴 수 없어요.</b> 없어질 계정으로는 다시 들어갈 수 없고, 그 기기에서는 남길 계정으로 다시 들어가야 해요.</p>'+
+    '<button class="btn p" type="button" id="mgGo" style="background:#D33;border-color:#D33">되돌릴 수 없어요 · 합치기</button><button class="btn s" type="button" data-close>취소</button><p class="acerr" id="mgEr"></p>')}
+function mgRun(){var b=$('mgGo'),er=$('mgEr');if(!b||MG.busy)return;MG.busy=true;b.disabled=true;b.textContent='합치는 중…';
+  var keepMain=!MG.keep,from=keepMain?MG.tc:C.sb,to=keepMain?C.sb:MG.tc,toUid=keepMain?C.uid:MG.other.uid;
+  from.rpc('merge_offer',{to_:toUid}).then(function(r){if(r.error)throw r.error;return to.rpc('merge_accept',{code_:r.data})}).then(function(r){if(r.error)throw r.error;
+    if(keepMain){closeSheet();toast('두 계정을 합쳤어요');MG={};return cLoad().then(function(){route()})}
+    return C.sb.auth.signInWithPassword({email:MG.em,password:'dbpw:'+MG.pw}).then(function(x){MG={};toast('두 계정을 합쳤어요. 남긴 계정으로 다시 열게요');setTimeout(function(){location.reload()},900)})})
+  .catch(function(x){MG.busy=false;b.disabled=false;b.textContent='되돌릴 수 없어요 · 합치기';if(er)er.textContent=mgErr(x)})}
+document.addEventListener('submit',function(e){var f=e.target;if(f.id!=='mgF')return;e.preventDefault();e.stopImmediatePropagation();var er=f.querySelector('.acerr'),bt=f.querySelector('button');er.textContent='';bt.disabled=true;
+  var id=f.elements.id.value,pw=f.elements.pw.value,tc=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'db-merge'}});
+  lgMail(id).then(function(em){MG={tc:tc,em:em,pw:pw};return tc.auth.signInWithPassword({email:em,password:'dbpw:'+pw})}).then(function(r){if(r.error)throw r.error;
+    if(r.data.user.id===C.uid){var y=new Error('same');y.same=1;throw y}
+    return Promise.all([C.sb.rpc('merge_stats'),tc.rpc('merge_stats')])}).then(function(rs){if(rs[0].error)throw rs[0].error;if(rs[1].error)throw rs[1].error;MG.me=rs[0].data;MG.other=rs[1].data;f.elements.pw.value='';mgPick()})
+  .catch(function(x){er.textContent=x&&x.same?'지금 들어와 있는 계정과 같은 계정이에요':mgErr(x)}).finally(function(){bt.disabled=false})},true);
+document.addEventListener('click',function(e){var b=e.target.closest('[data-mgkeep]');if(b){mgSure(+b.getAttribute('data-mgkeep'));return}if(e.target.closest('#mgGo'))mgRun()});
 function kTime(t){if(!t)return '가입 시각 모름';var d=new Date(new Date(t).getTime()+9*36e5),z=function(n){return (n<10?'0':'')+n};return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+z(d.getUTCHours())+':'+z(d.getUTCMinutes())+' 가입'}
 function kickRows(){var today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
   return Object.keys(C.members).map(function(k){return C.members[k]}).filter(function(m){return m.uid!==C.uid}).sort(function(a,b){return String(b.joined_at||b.created_at||'').localeCompare(String(a.joined_at||a.created_at||''))}).map(function(m){
@@ -1347,7 +1379,7 @@ function renderMe(){
     '<p>남긴 질문·답 '+s.n+'개 · 받은 도움돼요 '+s.l+'개</p>'+
     '<form class="form" id="nickF"><label>닉네임 바꾸기 (처음엔 단톡방 카톡 이름 그대로)</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="단톡방 카톡 이름"><button class="btn s" type="submit">저장</button><p class="cnt" style="margin:6px 0 0">닉네임을 바꿔도 계정·글·코인·사무실은 그대로예요. 다른 폰·PC 로그인은 아래 🔐 로그인에 적힌 로그인 아이디로 해요.</p></form>'+
     '<ul class="lvls"><li>새싹 → 일꾼 → 고수 → 달인 순서로 올라가요.</li><li>질문·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점, 접속 30분마다 1점(하루 최대 2점)이에요. 8점 일꾼, 25점 고수, 60점 달인.</li><li>등급이 오르면 내 사무실이 커지고, 꾸미기 소품·상점 물건이 풀리고, 코인을 더 받아요(일꾼 +10% · 고수 +20% · 달인 +30% · VIP +50%).</li><li>내 코인 <b>'+myCoins()+'</b> · <a href="#/house/'+C.uid+'" style="color:var(--b)">내 사무실 가기 ›</a></li><li>VIP는 운영진이 정해요.</li></ul></div>'+
-    lgBox()+(setTimeout(lgBoxFill,0),'')+
+    lgBox()+(setTimeout(lgBoxFill,0),'')+mgBox()+
     (isAdmin()?'<h2>관리자: 방문자</h2><div class="me-box" id="visitBox"><p>불러오는 중이에요…</p></div><h2>관리자: 광장 타임</h2><form class="form me-box" id="ptF"><label>매일 시작 시각</label><input type="time" name="t" value="'+ptCfg().t+'"><label>몇 분 동안</label><input type="number" name="m" min="10" max="240" value="'+ptCfg().m+'"><button class="btn s" type="submit">저장</button></form><h2>관리자: 회원 지우기·방출</h2><div class="me-box"><p class="cnt" style="margin:0 0 8px">새로 들어온 순이에요. <b>지우기</b>는 기록만 없애고(내 중복 캐릭터 정리용), <b>방출</b>은 지우고 그 계정이 다시 못 들어오게 막아요.</p><div class="list" id="kickL">'+kickRows()+'</div></div><h2>관리자: VIP 정하기</h2><div class="list">'+list.map(function(m){return '<div class="qc" style="display:flex;align-items:center;gap:10px">'+av(m.nick)+'<b style="flex:1;margin:0">'+esc(m.nick)+'</b><button class="btn s" style="flex:0 0 auto;padding:8px 12px" data-vip="'+m.uid+'" data-on="'+(m.vip?0:1)+'">'+(m.vip?'VIP 빼기':'VIP 주기')+'</button></div>'}).join('')+'</div>':'');
 }
 
