@@ -6,7 +6,7 @@ window.DBWorld3D=function(THREE,o){
   var el=o.el,cw=el.clientWidth||360,ch=el.clientHeight||390;
   var canvas=document.createElement('canvas');canvas.className='w3c';el.appendChild(canvas);
   var sgl=document.createElement('div');sgl.className='w3s';sgl.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden';el.appendChild(sgl);
-  if(!document.getElementById('w3sCss')){var cs=document.createElement('style');cs.id='w3sCss';cs.textContent='.w3sg{position:absolute;left:0;top:0;transform-origin:50% 100%;background:#fff;border:2.5px solid #1E7BE6;border-radius:12px;padding:2px 10px 3px;text-align:center;white-space:nowrap;line-height:1.25;box-shadow:0 2px 6px rgba(20,36,59,.2);color:#14243B;-webkit-font-smoothing:antialiased}.w3sg b{display:block;font-size:15px;font-weight:800}.w3sg i{display:block;font-style:normal;font-size:12px;font-weight:700;color:#1E7BE6}.w3sg.g{background:#FFF7DA;border-color:#E2B33C}.w3sg.g i{color:#B07F0A}.w3sg.rg{border:2.5px solid #fff;border-radius:999px;color:#fff;padding:3px 14px 4px;box-shadow:0 2px 8px rgba(20,36,59,.3)}.w3sg.rg b{font-size:16px;font-weight:900}';document.head.appendChild(cs)}
+  if(!document.getElementById('w3sCss')){var cs=document.createElement('style');cs.id='w3sCss';cs.textContent='.w3sg{position:absolute;left:0;top:0;transform-origin:50% 100%;background:#fff;border:2.5px solid #1E7BE6;border-radius:12px;padding:2px 10px 3px;text-align:center;white-space:nowrap;line-height:1.25;box-shadow:0 2px 6px rgba(20,36,59,.2);color:#14243B;-webkit-font-smoothing:antialiased}.w3sg b{display:block;font-size:15px;font-weight:800}.w3sg i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#1E7BE6}.w3sg.g{background:#FFF7DA;border-color:#E2B33C}.w3sg.g i{color:#B07F0A}.w3sg.rg{border:2.5px solid #fff;border-radius:999px;color:#fff;padding:3px 14px 4px;box-shadow:0 2px 8px rgba(20,36,59,.3)}.w3sg.rg b{font-size:16px;font-weight:900}';document.head.appendChild(cs)}
   var lab=document.createElement('div');lab.className='w3l';el.appendChild(lab);var fx1=document.createElement('div');fx1.className='w3fx';fx1.innerHTML='<i class="tt1"></i><i class="tt2"></i><i class="vg"></i>';el.insertBefore(fx1,lab);
   var dpr=window.devicePixelRatio||1;
   var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:dpr<2,powerPreference:'low-power'});
@@ -60,12 +60,15 @@ window.DBWorld3D=function(THREE,o){
     var d=document.createElement('div');d.className='w3sg'+(gold?' g':'')+(cls?' '+cls:'');var b=document.createElement('b');b.textContent=t1;d.appendChild(b);
     if(t2){var i=document.createElement('i');i.textContent=t2;if(c2)i.style.color=c2;d.appendChild(i)}if(bg)d.style.background=bg;d.style.visibility='hidden';sgl.appendChild(d);
     SG.push({a:a,d:d,hw:(t2?1.65:1.15)*(k||1),w:0,h:0,x:-1e4,y:0,s:0,z:-1,vis:false,top:cls==='rg'});wake();return a}
+  // 예전 그림 간판과 같은 가로세로 비율 안에 들게 글자를 줄임(긴 이름이 옆으로 길게 퍼지지 않게)
+  function sgFit(q){q.w=q.d.offsetWidth||100;q.h=q.d.offsetHeight||40;var mA=q.top?3.75:(q.d.childNodes.length>1?2.67:3.8);if(q.w/q.h>mA&&q.d.offsetWidth){var f=mA*q.h/q.w;
+      Array.prototype.forEach.call(q.d.childNodes,function(n){n.style.fontSize=(parseFloat(getComputedStyle(n).fontSize)*f).toFixed(1)+'px'});q.w=q.d.offsetWidth;q.h=q.d.offsetHeight}}
   function sgOn(o){while(o.parent)o=o.parent;return o===scene}
-  function sgDraw(rw,rh){for(var j=SG.length-1;j>=0;j--){var q=SG[j];if(!sgOn(q.a)){q.d.remove();SG.splice(j,1);continue}
+  var sgUp=new THREE.Vector3();function sgDraw(rw,rh){sgUp.set(0,1,0).applyQuaternion(cam.quaternion);for(var j=SG.length-1;j>=0;j--){var q=SG[j];if(!sgOn(q.a)){q.d.remove();SG.splice(j,1);continue}
       var vv=q.a.visible,pp=q.a.parent;while(vv&&pp){vv=pp.visible;pp=pp.parent}
       q.a.getWorldPosition(sgV);sgU.copy(sgV);sgV.project(cam);var show=vv&&sgV.z<1&&sgV.x>-1.3&&sgV.x<1.3&&sgV.y>-1.3&&sgV.y<1.4;
-      if(show){sgU.addScaledVector(cam.up,q.hw).project(cam);var px=Math.abs(sgU.y-sgV.y)/2*rh;if(!q.h){q.w=q.d.offsetWidth||100;q.h=q.d.offsetHeight||40}
-        var sc=px/q.h;if(sc<.4&&!q.top)show=false;else sc=Math.max(.78,Math.min(1.15,sc))}
+      if(show){sgU.addScaledVector(sgUp,q.hw).project(cam);var px=Math.abs(sgU.y-sgV.y)/2*rh;if(!q.h)sgFit(q);
+        var sc=px/q.h;if(sc<.08)show=false}
       if(show!==q.vis){q.vis=show;q.d.style.visibility=show?'':'hidden'}if(!show)continue;
       var x=(sgV.x+1)/2*rw,y=(1-sgV.y)/2*rh,zz=(q.top?20000:10000)-Math.round(sgV.z*9000);
       if(Math.abs(x-q.x)>.25||Math.abs(y-q.y)>.25||Math.abs(sc-q.s)>.008){q.x=x;q.y=y;q.s=sc;q.d.style.transform='translate('+(x-q.w/2).toFixed(1)+'px,'+(y-q.h).toFixed(1)+'px) scale('+sc.toFixed(3)+')'}
