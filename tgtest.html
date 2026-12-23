@@ -1,0 +1,8 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>tg test</title>
+<style>body{margin:0;font-family:-apple-system,system-ui,sans-serif}button{border:0;font:inherit;cursor:pointer}</style></head><body>
+<script src="toss.js?v=t1"></script><script>
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var T=TossGame({sb:null,uid:'me',nick:function(){return '테스트'},esc:esc,toast:function(t){console.log('toast',t)},onClose:function(){document.body.innerHTML='closed'}});
+window.autoThrow=function(miss){var S=T._s;if(S.st!=='play')return 'state '+S.st;var L=S.lay[S.i],best=null;for(var p=3;p<=16;p+=.01)for(var a=-.6;a<=.6;a+=.02){var r=T._land(p,a,L);if(!best||r.d<best.d)best={p:p,a:a,d:r.d}}
+  S.drag=null;var e=document.createEvent('Event');return JSON.stringify(best)};
+</script></body></html>
