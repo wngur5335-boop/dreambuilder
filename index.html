@@ -483,7 +483,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223191500';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261223193000';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -542,7 +542,7 @@ function cInit(){
     if(r.data&&r.data.session)return r.data.session;
     return authChoose().then(function(ss){if(ss)return ss;return C.sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session})});
   }).then(function(s){C.uid=s.user.id;C.token=s.access_token;return C.sb.rpc('join_app',{code:CODE})})
-  .then(function(r){if(r.error){var jm=String((r.error.code||'')+' '+(r.error.message||''));if(/merged|23503|foreign key/.test(jm)){try{if(!sessionStorage.getItem('db-mgout')){sessionStorage.setItem('db-mgout','1');C.sb.auth.signOut({scope:'local'}).finally(function(){toast('이 기기 계정은 다른 계정으로 합쳐졌어요. 남긴 계정으로 들어가 주세요');setTimeout(function(){location.reload()},1500)})}}catch(_){}}if(/banned/.test(r.error.message||'')){try{localStorage.removeItem(KEY)}catch(_){}setTimeout(function(){toast('운영진이 내보낸 계정이라 들어갈 수 없어요')},800)}throw r.error}try{sessionStorage.removeItem('db-mgout')}catch(_){}C.sb.rpc('log_visit').then(function(){},function(){});return cLoad()})
+  .then(function(r){if(r.error){var jm=String((r.error.code||'')+' '+(r.error.message||''));if(/merged|23503|foreign key/.test(jm)){try{if(!sessionStorage.getItem('db-mgout')){sessionStorage.setItem('db-mgout','1');C.sb.auth.signOut({scope:'local'}).finally(function(){toast('이 기기 계정은 다른 계정으로 합쳐졌어요. 남긴 계정으로 들어가 주세요');setTimeout(function(){location.reload()},1500)})}}catch(_){}}if(/banned/.test(r.error.message||'')){setTimeout(bnShow,600)}throw r.error}try{sessionStorage.removeItem('db-mgout')}catch(_){}C.sb.rpc('log_visit').then(function(){},function(){});return cLoad()})
   .then(function(){startPresence();setTimeout(nameAsk,900);setTimeout(lgNudge,3500);setTimeout(a2hsShow,2500)})
   .catch(function(e){console.warn('community',e);C.err=true});
 }
@@ -617,6 +617,11 @@ document.addEventListener('submit',function(e){var f=e.target;if(f.id!=='mgF')re
     return Promise.all([C.sb.rpc('merge_stats'),tc.rpc('merge_stats')])}).then(function(rs){if(rs[0].error)throw rs[0].error;if(rs[1].error)throw rs[1].error;MG.me=rs[0].data;MG.other=rs[1].data;f.elements.pw.value='';mgPick()})
   .catch(function(x){er.textContent=x&&x.same?'지금 들어와 있는 계정과 같은 계정이에요':mgErr(x)}).finally(function(){bt.disabled=false})},true);
 document.addEventListener('click',function(e){var b=e.target.closest('[data-mgkeep]');if(b){mgSure(+b.getAttribute('data-mgkeep'));return}if(e.target.closest('#mgGo'))mgRun()});
+/* 이 기기에 저장된 계정이 운영진이 내보낸 계정일 때: 막다른 길 대신 다른 계정으로 들어가거나 이 기기에서 나가기 */
+function bnShow(){sheet('<h2 style="margin:0 0 4px">🚪 이 기기 계정은 들어갈 수 없어요</h2><p class="wsub">이 폰·PC에 저장된 계정은 운영진이 내보낸(방출한) 계정이에요. 중복 캐릭터를 정리하다 이 기기 계정이 방출됐을 수도 있어요.</p>'+
+  '<div class="me-box" style="margin:8px 0"><b>원래 계정이 있으면</b> 아이디·비밀번호로 들어오세요.'+lgForm('lgSw','','내 계정으로 들어가기')+'</div>'+
+  '<button class="btn s" type="button" id="bnOut">이 기기 계정에서 나가기</button><p class="cnt" style="margin-top:6px">나가면 처음 화면에서 \'이미 가입했어요\'로 원래 계정에 들어갈 수 있어요. 아이디가 없으면 원래 쓰던 기기에서 먼저 내 정보 › 🔐 로그인을 정해 주세요.</p>')}
+document.addEventListener('click',function(e){if(!e.target.closest('#bnOut'))return;var b=e.target.closest('#bnOut');b.disabled=true;C.sb.auth.signOut({scope:'local'}).catch(function(){}).finally(function(){try{localStorage.removeItem('dreambuilder-auth')}catch(_){}location.reload()})});
 function kTime(t){if(!t)return '가입 시각 모름';var d=new Date(new Date(t).getTime()+9*36e5),z=function(n){return (n<10?'0':'')+n};return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+z(d.getUTCHours())+':'+z(d.getUTCMinutes())+' 가입'}
 function kickRows(){var today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
   return Object.keys(C.members).map(function(k){return C.members[k]}).filter(function(m){return m.uid!==C.uid}).sort(function(a,b){return String(b.joined_at||b.created_at||'').localeCompare(String(a.joined_at||a.created_at||''))}).map(function(m){
