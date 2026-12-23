@@ -474,14 +474,14 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 var KEY='dreambuilder-code';
 /* 카톡 안 브라우저는 크롬과 저장 공간이 따로라 새 회원으로 잡혀요. 처음 여는 거면 폰 기본 브라우저로 넘겨요 */
 (function(){try{if(/KAKAOTALK/i.test(navigator.userAgent||'')&&!localStorage.getItem(KEY)&&!localStorage.getItem('dreambuilder-auth')&&!sessionStorage.getItem('db-kext')){sessionStorage.setItem('db-kext','1');location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}}catch(e){}})();
-/* 로그인: 로그인 이름(단톡방 카톡 이름) + 비밀번호. 어느 폰·PC에서든 같은 계정으로 들어와요 */
+/* 로그인: 로그인 아이디(처음엔 닉네임, 닉네임과 따로) + 비밀번호. 어느 폰·PC에서든 같은 계정으로 들어와요 */
 function lgNorm(n){return String(n||'').normalize('NFC').replace(/\s+/g,'').toLowerCase()}
 function lgMail(n){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(lgNorm(n))).then(function(h){return 'n'+Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2)}).join('').slice(0,24)+'@dreambuilder.example.com'})}
 function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').toLowerCase()}
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223094000';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261223095000';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -546,31 +546,40 @@ function cInit(){
 }
 function lgIn(name,pw){return lgMail(name).then(function(em){return C.sb.auth.signInWithPassword({email:em,password:'dbpw:'+pw})}).then(function(r){if(r.error)throw r.error;try{localStorage.setItem('db-login',lgNorm(name))}catch(_){}return r.data.session})}
 function lgHas(){return C.sb.auth.getUser().then(function(r){var u=r.data&&r.data.user;return !!(u&&/^n[0-9a-f]{24}@dreambuilder\.example\.com$/.test(u.email||''))}).catch(function(){return null})}
-function lgSet(name,pw){return C.sb.rpc('set_login',{login_:lgNorm(name),pw:pw}).then(function(r){if(r.error)throw r.error;try{localStorage.setItem('db-login',lgNorm(name))}catch(_){}return r.data})}
-function lgErr(e){var m=String(e&&(e.message||e.code)||'');return /taken/.test(m)?'이미 다른 대표님이 쓰는 로그인 이름이에요. 이름 뒤에 지역 같은 걸 붙여 주세요':/bad name/.test(m)?'로그인 이름은 2~20자로 적어 주세요':/bad pw/.test(m)?'비밀번호는 4자 이상으로 적어 주세요':/set_login|PGRST202|42883/.test(m)?'로그인 기능이 아직 서버에 안 열렸어요. 운영진이 열면 바로 돼요':/invalid|credentials/i.test(m)?'로그인 이름이나 비밀번호가 맞지 않아요':'잠시 뒤 다시 해 주세요'}
-function lgForm(id,nm,btn){return '<form class="form" id="'+id+'"><label>로그인 이름 (단톡방 카톡 이름)</label><input name="id" maxlength="20" autocomplete="username" required value="'+esc(nm||'')+'"><label>비밀번호 (4자 이상)</label><input name="pw" type="password" maxlength="40" minlength="4" autocomplete="'+(id==='lgF'?'new-password':'current-password')+'" required><button class="btn p" type="submit">'+btn+'</button><p class="acerr"></p></form>'}
+/* 서버에 로그인 기능(set_login)이 열렸는지: true / false / null(모름). 없는 함수면 PGRST202, 있으면 권한·이름 오류가 나요 */
+function lgOpen(){if(C.lgOpen===true||C.lgOpen===false)return Promise.resolve(C.lgOpen);if(!C.sb)return Promise.resolve(null);return C.sb.rpc('set_login',{login_:'',pw:''}).then(function(r){var e=r.error,m=e?String((e.code||'')+' '+(e.message||'')):'';var v=/PGRST202|42883|Could not find the function/i.test(m)?false:/Failed to fetch|NetworkError|Load failed/i.test(m)?null:true;if(v!==null)C.lgOpen=v;return v},function(){return null})}
+/* 정한 이름·비밀번호로 다른 기기처럼 실제로 들어가 봐요(지금 로그인은 그대로 둠) */
+function lgVerify(name,pw){return lgMail(name).then(function(em){var t=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'db-verify'}});return t.auth.signInWithPassword({email:em,password:'dbpw:'+pw})}).then(function(r){if(r.error)throw r.error;return true})}
+function lgSet(name,pw){return C.sb.rpc('set_login',{login_:lgNorm(name),pw:pw}).then(function(r){if(r.error)throw r.error;C.lgOpen=true;try{localStorage.setItem('db-login',lgNorm(name))}catch(_){}var n=r.data;
+  return lgVerify(name,pw).then(function(){return n},function(x){var y=new Error('verify: '+String(x&&((x.code||'')+' '+(x.message||''))||''));y.lgSaved=true;throw y})})}
+function lgErr(e){var m=String(e&&((e.code||'')+' '+(e.message||''))||'').replace(/^\s+|\s+$/g,'');var why=m.slice(0,70);
+  if(/^verify:/.test(m)){var w=m.replace(/^verify:\s*/,'');if(/email_provider_disabled|Email logins are disabled|Database error|rate|429|too many|Failed to fetch|NetworkError|Load failed/i.test(w))return '비밀번호는 저장됐어요. 그런데 '+lgErr({message:w});return '비밀번호는 저장됐는데, 다른 기기에서 들어가는 시험이 안 됐어요. 이 문구를 운영진에게 보여 주세요 ('+w.slice(0,60)+')'}
+  return /taken/.test(m)?'이 아이디는 이미 다른 계정이 쓰고 있어요. 본인 계정이면 아래 "다른 계정으로 바꾸기"에 그 비밀번호를 넣어 주세요':/bad name/.test(m)?'로그인 아이디는 2~20자로 적어 주세요':/bad pw/.test(m)?'비밀번호는 4자 이상으로 적어 주세요':/set_login|PGRST202|42883/.test(m)?'로그인 기능이 아직 서버에 안 열렸어요. 비밀번호가 저장되지 않았어요. 운영진이 열면 다시 정해 주세요':/email_provider_disabled|Email logins are disabled/i.test(m)?'서버에서 이메일 로그인이 꺼져 있어요. 운영진에게 알려 주세요 (수파베이스 Authentication › Sign In / Providers › Email 켜기)':/Database error/i.test(m)?'서버 계정 정보 오류예요. 운영진에게 알려 주세요 ('+why+')':/rate|429|too many/i.test(m)?'시도가 많아 잠시 막혔어요. 몇 분 뒤 다시 해 주세요':/Failed to fetch|NetworkError|Load failed/i.test(m)?'인터넷 연결을 확인하고 다시 해 주세요':/invalid|credentials/i.test(m)?'로그인 아이디나 비밀번호가 맞지 않아요. 원래 폰의 내 정보 › 🔐 로그인에 적힌 로그인 아이디를 그대로 넣어 주세요':'잠시 뒤 다시 해 주세요 ('+why+')'}
+function lgForm(id,nm,btn){return '<form class="form" id="'+id+'"><label>로그인 아이디 (닉네임과 따로예요)</label><input name="id" maxlength="20" autocomplete="username" required value="'+esc(nm||'')+'"><label>비밀번호 (4자 이상)</label><input name="pw" type="password" maxlength="40" minlength="4" autocomplete="'+(id==='lgF'?'new-password':'current-password')+'" required><button class="btn p" type="submit">'+btn+'</button><p class="acerr"></p></form>'}
 /* 이 폰·PC에 저장된 계정이 없을 때: 새 회원을 만들기 전에 먼저 물어요 */
 function authChoose(){return new Promise(function(ok){var d=document.createElement('div');d.className='authch';
   d.innerHTML='<div class="acb"><h2>👋 이 폰·PC에서는 처음 여셨어요</h2><p class="wsub">드림빌더에 이미 가입하셨나요?</p><div id="acBtns"><button class="btn p" id="acOld" type="button">이미 가입했어요 · 내 계정으로 들어가기</button><button class="btn s" id="acNew" type="button">처음이에요 · 새로 가입하기</button></div>'+
     '<div id="acIn" hidden>'+lgForm('acF','','내 계정으로 들어가기')+'<p class="cnt">비밀번호를 아직 안 정했다면, 원래 쓰던 폰에서 <b>내 정보 › 🔐 로그인</b>을 먼저 정해 주세요. 비밀번호를 잊었으면 부방장에게 말해 주세요.</p><button class="btn s" type="button" id="acBack">‹ 뒤로</button></div></div>';
   document.body.appendChild(d);var f=d.querySelector('#acF'),e=f.querySelector('.acerr'),done=function(v){d.remove();ok(v)};
   d.querySelector('#acNew').onclick=function(){done(null)};
-  d.querySelector('#acOld').onclick=function(){d.querySelector('#acBtns').hidden=true;d.querySelector('#acIn').hidden=false;f.elements.id.focus()};
+  d.querySelector('#acOld').onclick=function(){d.querySelector('#acBtns').hidden=true;d.querySelector('#acIn').hidden=false;f.elements.id.focus();lgOpen().then(function(v){if(v===false)e.textContent='다른 기기 로그인은 아직 운영진이 서버에 여는 중이에요. 그전까지는 원래 쓰던 폰(브라우저)에서 계속 써 주세요.'})};
   d.querySelector('#acBack').onclick=function(){d.querySelector('#acBtns').hidden=false;d.querySelector('#acIn').hidden=true;e.textContent=''};
   f.onsubmit=function(ev){ev.preventDefault();ev.stopImmediatePropagation();var b=f.querySelector('button');b.disabled=true;e.textContent='';lgIn(f.elements.id.value,f.elements.pw.value).then(done).catch(function(x){e.textContent=lgErr(x)}).finally(function(){b.disabled=false})}})}
 /* 로그인을 안 정한 회원에게 하루 한 번: 비밀번호 정하기 */
 function lgNudge(){if(!C.me||!C.me.nick)return;var k='db-lgn-'+C.uid,d=new Date(Date.now()+9*36e5).toISOString().slice(0,10);try{if(localStorage.getItem(k)===d)return}catch(_){}
-  lgHas().then(function(has){if(has!==false)return;return C.sb.rpc('set_login',{login_:'',pw:''}).then(function(r){var m=String(r.error&&r.error.message||'');if(!/bad name/.test(m))return;
+  lgHas().then(function(has){if(has!==false)return;return lgOpen().then(function(v){if(v!==true)return;
     if(!$('sheet').hidden)return;try{localStorage.setItem(k,d)}catch(_){}
-    sheet('<h2 style="margin:0 0 4px">🔐 다른 폰·PC에서도 내 계정으로</h2><p class="wsub">로그인 이름과 비밀번호를 정해 두면, 새 폰이나 PC에서 <b>이미 가입했어요</b>를 눌러 지금 이 계정(이름·글·코인·사무실) 그대로 들어와요.</p>'+lgForm('lgF',C.me.nick,'이걸로 정하기'))})}).catch(function(){})}
+    sheet('<h2 style="margin:0 0 4px">🔐 다른 폰·PC에서도 내 계정으로</h2><p class="wsub">로그인 아이디와 비밀번호를 정해 두면, 새 폰이나 PC에서 <b>이미 가입했어요</b>를 눌러 지금 이 계정(이름·글·코인·사무실) 그대로 들어와요.</p>'+lgForm('lgF',C.me.nick,'이걸로 정하기'))})}).catch(function(){})}
 function lgBox(){return '<h2>🔐 로그인 (어느 폰·PC에서든 내 계정)</h2><div class="me-box" id="lgBox"><p class="cnt">확인하는 중…</p></div>'}
-function lgBoxFill(){var b=$('lgBox');if(!b)return;lgHas().then(function(has){if(!$('lgBox'))return;var nm='';try{nm=localStorage.getItem('db-login')||''}catch(_){}
-  $('lgBox').innerHTML=(has?'<p>✅ 로그인이 정해져 있어요'+(nm?' (로그인 이름: <b>'+esc(nm)+'</b>)':'')+'. 새 폰·PC에서 <b>이미 가입했어요</b>를 누르고 넣으면 이 계정으로 들어와요.</p><details><summary>로그인 이름·비밀번호 바꾸기</summary>'+lgForm('lgF',nm||(C.me&&C.me.nick)||'','바꾸기')+'</details>'
-    :'<p>아직 안 정했어요. 정해 두면 새 폰·PC에서도 지금 이 계정 그대로 들어와요.</p>'+lgForm('lgF',(C.me&&C.me.nick)||'','정하기'))+
-    '<details style="margin-top:10px"><summary>이 폰에서 다른 계정으로 바꾸기</summary><p class="cnt">이 폰·PC에 새 캐릭터가 따로 생겼다면, 원래 계정의 로그인 이름·비밀번호로 바꿔 들어가세요.</p>'+lgForm('lgSw','','그 계정으로 바꾸기')+'</details>'})}
+function lgBoxFill(){var b=$('lgBox');if(!b)return;Promise.all([lgHas(),lgOpen(),C.sb.from('members').select('login_name').eq('uid',C.uid).maybeSingle().then(function(r){return r&&r.data&&r.data.login_name||''},function(){return ''})]).then(function(a){var has=a[0];if(!$('lgBox'))return;var nm=a[2]||'';if(!nm)try{nm=localStorage.getItem('db-login')||''}catch(_){}
+  if(!has&&a[1]===false){$('lgBox').innerHTML='<p>🔧 다른 폰·PC 로그인은 운영진이 서버에 여는 중이에요. 열리면 여기서 비밀번호를 정할 수 있어요.</p><p class="cnt">그전에 정했다고 나온 비밀번호는 저장되지 않았어요. 지금은 이 폰(브라우저)에서 계속 써 주세요.</p>';return}
+  var idl='<p class="lgid" style="font-size:16px;margin:0 0 6px">내 로그인 아이디: '+(has?(nm?'<b style="font-size:18px">'+esc(nm)+'</b>':'<b>정해져 있어요</b> <span class="cnt">(이 기기에선 아이디가 안 보여요. 바꾸기에서 다시 정하면 보여요)</span>'):'<b style="color:#D33">아직 안 정함</b>')+'</p>';
+  $('lgBox').innerHTML=idl+(has?'<p class="cnt">닉네임을 바꿔도 이 아이디는 그대로예요. 새 폰·PC에서 <b>이미 가입했어요</b>를 누르고 이 아이디와 비밀번호를 넣으면 지금 계정으로 들어와요.</p><details><summary>아이디·비밀번호 바꾸기</summary>'+lgForm('lgF',nm||(C.me&&C.me.nick)||'','바꾸기')+'</details>'
+    :'<p class="cnt">정해 두면 새 폰·PC에서도 지금 계정(닉네임·글·코인·사무실) 그대로 들어와요. 처음엔 닉네임이 적혀 있는데, 기억하기 쉬운 걸로 바꿔도 돼요.</p>'+lgForm('lgF',(C.me&&C.me.nick)||'','아이디·비밀번호 정하기'))+
+    '<details style="margin-top:10px"><summary>이 폰에서 다른 계정으로 바꾸기</summary><p class="cnt">이 폰·PC에 새 캐릭터가 따로 생겼다면, 원래 계정의 아이디·비밀번호로 바꿔 들어가세요.</p>'+lgForm('lgSw','','그 계정으로 바꾸기')+'</details>'})}
 document.addEventListener('submit',function(e){var f=e.target;if(f.id!=='lgF'&&f.id!=='lgSw')return;e.preventDefault();e.stopImmediatePropagation();var er=f.querySelector('.acerr'),b=f.querySelector('button');er.textContent='';b.disabled=true;
   var nm=f.elements.id.value,pw=f.elements.pw.value;
-  (f.id==='lgF'?lgSet(nm,pw).then(function(n){toast('🔐 로그인을 정했어요. 다른 기기에서 '+n+' 으로 들어오세요');if(!$('lgBox'))closeSheet();else lgBoxFill();C.sb.auth.refreshSession().catch(function(){})})
+  (f.id==='lgF'?lgSet(nm,pw).then(function(n){toast('🔐 다른 기기에서도 들어가지는 것까지 확인했어요');if(!$('lgBox'))closeSheet();else lgBoxFill();C.sb.auth.refreshSession().catch(function(){})})
     :lgIn(nm,pw).then(function(){toast('그 계정으로 바꿨어요');setTimeout(function(){location.reload()},600)})).catch(function(x){er.textContent=lgErr(x)}).finally(function(){b.disabled=false})},true);
 function kTime(t){if(!t)return '가입 시각 모름';var d=new Date(new Date(t).getTime()+9*36e5),z=function(n){return (n<10?'0':'')+n};return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+z(d.getUTCHours())+':'+z(d.getUTCMinutes())+' 가입'}
 function kickRows(){var today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
@@ -1336,7 +1345,7 @@ function renderMe(){
   vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><h2 style="margin-top:8px">내 정보</h2><div class="me-box">'+
     '<p>이름: <b>'+esc(me.nick||'아직 안 정했어요')+'</b> '+(me.nick?badges(C.uid).replace(/<em/g,'<em style="font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;margin-left:4px"'):'')+'</p>'+
     '<p>남긴 질문·답 '+s.n+'개 · 받은 도움돼요 '+s.l+'개</p>'+
-    '<form class="form" id="nickF"><label>이름 바꾸기 (처음엔 단톡방 카톡 이름 그대로)</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="단톡방 카톡 이름"><button class="btn s" type="submit">저장</button></form>'+
+    '<form class="form" id="nickF"><label>닉네임 바꾸기 (처음엔 단톡방 카톡 이름 그대로)</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="단톡방 카톡 이름"><button class="btn s" type="submit">저장</button><p class="cnt" style="margin:6px 0 0">닉네임을 바꿔도 계정·글·코인·사무실은 그대로예요. 다른 폰·PC 로그인은 아래 🔐 로그인에 적힌 로그인 아이디로 해요.</p></form>'+
     '<ul class="lvls"><li>새싹 → 일꾼 → 고수 → 달인 순서로 올라가요.</li><li>질문·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점, 접속 30분마다 1점(하루 최대 2점)이에요. 8점 일꾼, 25점 고수, 60점 달인.</li><li>등급이 오르면 내 사무실이 커지고, 꾸미기 소품·상점 물건이 풀리고, 코인을 더 받아요(일꾼 +10% · 고수 +20% · 달인 +30% · VIP +50%).</li><li>내 코인 <b>'+myCoins()+'</b> · <a href="#/house/'+C.uid+'" style="color:var(--b)">내 사무실 가기 ›</a></li><li>VIP는 운영진이 정해요.</li></ul></div>'+
     lgBox()+(setTimeout(lgBoxFill,0),'')+
     (isAdmin()?'<h2>관리자: 방문자</h2><div class="me-box" id="visitBox"><p>불러오는 중이에요…</p></div><h2>관리자: 광장 타임</h2><form class="form me-box" id="ptF"><label>매일 시작 시각</label><input type="time" name="t" value="'+ptCfg().t+'"><label>몇 분 동안</label><input type="number" name="m" min="10" max="240" value="'+ptCfg().m+'"><button class="btn s" type="submit">저장</button></form><h2>관리자: 회원 지우기·방출</h2><div class="me-box"><p class="cnt" style="margin:0 0 8px">새로 들어온 순이에요. <b>지우기</b>는 기록만 없애고(내 중복 캐릭터 정리용), <b>방출</b>은 지우고 그 계정이 다시 못 들어오게 막아요.</p><div class="list" id="kickL">'+kickRows()+'</div></div><h2>관리자: VIP 정하기</h2><div class="list">'+list.map(function(m){return '<div class="qc" style="display:flex;align-items:center;gap:10px">'+av(m.nick)+'<b style="flex:1;margin:0">'+esc(m.nick)+'</b><button class="btn s" style="flex:0 0 auto;padding:8px 12px" data-vip="'+m.uid+'" data-on="'+(m.vip?0:1)+'">'+(m.vip?'VIP 빼기':'VIP 주기')+'</button></div>'}).join('')+'</div>':'');
@@ -2160,7 +2169,8 @@ document.addEventListener('submit',function(e){if(e.target.id==='ptF'){e.prevent
 
 /* ---------- 동작 ---------- */
 function nameAsk(){if(C.ready&&C.me&&C.me.nick){obMaybe();return}if(!C.ready||!C.me||C.me.nick||location.hash==='#/w')return;
-  sheet('<h2 style="margin:0 0 4px">👋 드림빌더에 오신 걸 환영해요</h2><p class="wsub">단톡방에서 쓰는 카톡 이름을 그대로 적어 주세요. 다른 대표님들이 알아볼 수 있게요. 나중에 "내 정보"에서 언제든 바꿀 수 있어요.</p><form class="form" id="nameF"><input name="nick" maxlength="20" placeholder="단톡방 카톡 이름" required autocomplete="username"><label>비밀번호 (4자 이상)</label><input name="pw" type="password" maxlength="40" minlength="4" autocomplete="new-password" placeholder="다른 폰·PC에서 들어올 때 써요"><button class="btn p" type="submit">이 이름으로 시작하기</button><p class="cnt" style="margin:6px 0 0">새 폰이나 PC에서는 이름과 이 비밀번호로 지금 계정 그대로 들어와요.</p></form>')}
+  lgOpen().then(function(v){if(!C.me||C.me.nick||!$('sheet').hidden&&$('nameF'))return;var pwOk=v!==false;
+  sheet('<h2 style="margin:0 0 4px">👋 드림빌더에 오신 걸 환영해요</h2>'+(pwOk?'<div class="me-box" style="margin:6px 0 12px"><b>이미 다른 폰·PC에서 가입하셨나요?</b><details><summary>네, 내 계정으로 들어갈게요</summary>'+lgForm('lgSw','','내 계정으로 들어가기')+'</details></div>':'')+'<p class="wsub">처음이시면 단톡방에서 쓰는 카톡 이름을 그대로 적어 주세요. 다른 대표님들이 알아볼 수 있게요. 나중에 "내 정보"에서 언제든 바꿀 수 있어요.</p><form class="form" id="nameF"><input name="nick" maxlength="20" placeholder="단톡방 카톡 이름" required autocomplete="username">'+(pwOk?'<label>비밀번호 (4자 이상)</label><input name="pw" type="password" maxlength="40" minlength="4" autocomplete="new-password" placeholder="다른 폰·PC에서 들어올 때 써요">':'')+'<button class="btn p" type="submit">이 이름으로 시작하기</button><p class="acerr"></p>'+(pwOk?'<p class="cnt" style="margin:6px 0 0">적은 이름이 처음 로그인 아이디가 돼요. 새 폰이나 PC에서는 이 아이디와 비밀번호로 지금 계정 그대로 들어와요. 닉네임은 나중에 바꿔도 아이디는 그대로예요.</p>':'')+'</form>')})}
 /* 처음 안내: 새 회원 첫 입장 때 한 번, 메뉴 '처음 안내'로 다시 보기 */
 /* 카드 = [이모지, 제목, 글, 버튼들]  버튼 = [주소, 글자, 누를 곳(선택자), 흰 버튼이면 1, 특별 동작] */
 var OBC=[
@@ -2269,9 +2279,13 @@ document.addEventListener('submit',function(e){
   if(f.id==='priceF'){e.preventDefault();var E=f.elements,row={kind:E.kind.value,scale:E.scale.value.trim(),freq:E.freq.value.trim(),price:E.price.value.trim(),region:E.region.value.trim()||null,note:E.note.value.trim()||null};
     if(!row.scale||!row.price){toast('규모와 금액을 적어 주세요');return}busy(f,true);
     C.sb.from('prices').insert(row).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('익명으로 올렸어요');renderPrice()}).catch(function(){toast('올리지 못했어요')}).finally(function(){busy(f,false)})}
-  if(f.id==='nameF'){e.preventDefault();var n0=f.elements.nick.value.trim().slice(0,20);if(!n0)return;busy(f,true);var pw0=f.elements.pw?f.elements.pw.value:'';C.sb.rpc('set_nick',{nick:n0}).then(function(r){if(r.error)throw r.error;return pw0?lgSet(n0,pw0).catch(function(x){setTimeout(function(){toast('로그인: '+lgErr(x)+' (내 정보에서 다시 정할 수 있어요)')},1800)}):0}).then(function(){return cLoad()}).then(function(){closeSheet();toast(n0+' 대표님, 반가워요');route();if(!obSeen())setTimeout(obShow,700)}).catch(function(){toast('저장하지 못했어요')}).finally(function(){busy(f,false)});return}
+  if(f.id==='nameF'){e.preventDefault();var n0=f.elements.nick.value.trim().slice(0,20);if(!n0)return;var pw0=f.elements.pw?f.elements.pw.value:'',er=f.querySelector('.acerr'),warn='';if(er)er.textContent='';busy(f,true);
+    var go=function(){return C.sb.rpc('set_nick',{nick:n0}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){closeSheet();toast(n0+' 대표님, 반가워요');route();if(warn)setTimeout(function(){sheet('<h2 style="margin:0 0 4px">🔐 로그인 확인</h2><p>'+esc(warn)+'</p><p class="cnt">내 정보 › 🔐 로그인에서 다시 정할 수 있어요.</p>')},900);else if(!obSeen())setTimeout(obShow,700)}).catch(function(){if(er)er.textContent='저장하지 못했어요. 잠시 뒤 다시 해 주세요'})};
+    var stop=function(x){if(er)er.textContent=lgErr(x)};
+    (!pw0?go():lgIn(n0,pw0).then(function(){toast('원래 계정으로 들어왔어요');setTimeout(function(){location.reload()},600)},function(x){var m=String(x&&((x.code||'')+' '+(x.message||''))||'');if(/rate|429|Failed to fetch|NetworkError|Load failed/i.test(m))return stop(x);
+      return lgSet(n0,pw0).then(go,function(y){var t=String(y&&((y.code||'')+' '+(y.message||''))||'');if(/taken/.test(t)){if(er)er.textContent='이 이름은 이미 누군가의 로그인 아이디예요. 본인이면 그때 정한 비밀번호를 정확히 넣어 주세요(잊었으면 부방장에게). 처음이시면 이름 뒤에 지역 같은 걸 붙여 주세요.';return}if(/bad name|bad pw/.test(t))return stop(y);warn=lgErr(y);return go()})})).finally(function(){busy(f,false)});return}
   if(f.id==='nickF'){e.preventDefault();var n=f.elements.nick.value.trim().slice(0,20);if(!n)return;busy(f,true);
-    C.sb.rpc('set_nick',{nick:n}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('이름을 바꿨어요');route()}).catch(function(){toast('저장하지 못했어요')}).finally(function(){busy(f,false)})}
+    C.sb.rpc('set_nick',{nick:n}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast('닉네임을 바꿨어요. 로그인 아이디는 그대로예요');route()}).catch(function(){toast('저장하지 못했어요')}).finally(function(){busy(f,false)})}
 });
 document.addEventListener('click',function(e){
   var b;
