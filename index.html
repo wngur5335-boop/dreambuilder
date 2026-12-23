@@ -483,7 +483,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223193803';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261223194500';/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1527,7 +1527,7 @@ function wList(){var me=meId(),L=[{id:me,x:W.me.x,y:W.me.y,look:myLook(),name:wN
   return L}
 /* 사무실 접속 불: 주인이 지금 접속 중이면 초록, 아니면 빨강 (주차장 빈자리 표시등처럼) */
 function onMap(){var m={},me=meId();m[me]=1;Object.keys(ON.meta||{}).forEach(function(u){m[u]=1});if(!C.ready)NPC.forEach(function(n){m[n.id]=1});return m}
-function wDraw(){if(!W.on)return;toolBtn();if(W.R&&W.R.setEnv&&W.envR!==W.R){W.envR=W.R;wxApply()}if(W.openShop&&W.R){W.openShop=0;setTimeout(renderShop,500)}if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.presence)W.R.presence(onMap());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null,W.capZ)}catch(e){}if(W.R.regions)W.R.regions(regionList());if(W.goOff&&W.offL){var g0=W.goOff;W.goOff=0;setTimeout(function(){if(W.on)wTapOffice(g0)},700)}}
+function wDraw(){if(!W.on)return;toolBtn();if(W.R&&W.R.setEnv&&W.envR!==W.R){W.envR=W.R;wxApply()}if(W.openShop&&W.R){W.openShop=0;setTimeout(renderShop,500)}if(W.openToss&&W.R){W.openToss=0;setTimeout(tossOpen,400)}if(W.R){W.R.sync(wList());if(W.R.setView&&!W.vSet){W.vSet=W.R;W.R.setView(wViewOf())}if(W.vSet!==W.R)W.vSet=0;viewBtn();if(W.R.offices)W.R.offices(officeList());if(W.R.presence)W.R.presence(onMap());if(W.R.boats)try{W.R.boats(boatList(),capDay(),Date.now()-(W.capFreshT||0)<6000?W.capFresh:null,W.capZ)}catch(e){}if(W.R.regions)W.R.regions(regionList());if(W.goOff&&W.offL){var g0=W.goOff;W.goOff=0;setTimeout(function(){if(W.on)wTapOffice(g0)},700)}}
   if(G&&C.ready&&G.host!==meId()&&!ON.meta[G.host]){G=null;cgDraw()}
   var c=$('wCnt');if(!c)return;if(!C.ready){c.textContent='미리보기';return}
   var n=Math.max(1,ON.ids.length),here=Object.keys(ON.meta||{}).filter(function(u){return u!==meId()&&ON.meta[u].w}).length+1;c.textContent=ON.sub?'지금 '+n+'명 · 광장에 '+here+'명':'실시간 연결 중…'}
@@ -1606,7 +1606,12 @@ function waterAsk(){sheet('<div style="text-align:center"><div style="font-size:
 function wishOpen(){closeSheet();if(WP)return;(window.WishPond?Promise.resolve():loadScript('wish.js?v=20261222042337')).then(function(){if(!W.on||WP)return;
   WP=window.WishPond({sb:C.ready?C.sb:null,admin:isAdmin(),esc:esc,toast:toast,sheet:sheet,closeSheet:closeSheet,myName:(C.me&&C.me.nick)||'',onClose:function(){WP=null}})}).catch(function(){toast('소원의 물가를 불러오지 못했어요')})}
 function wishClose(){if(WP){try{WP.close()}catch(e){}WP=null}}
-function wLeave(){wishClose();bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
+/* 쓰레기통 던지기 (toss.js) — 여는 동안 광장 화면은 숨겨서 쉬게 함 */
+var TG=null;
+function tossOpen(){closeSheet();if(TG||!W.on)return;(window.TossGame?Promise.resolve():loadScript('toss.js?v='+BUILD_ID)).then(function(){if(!W.on||TG)return;var st=$('wStage');if(st)st.style.display='none';
+  TG=window.TossGame({sb:C.ready?C.sb:null,uid:C.uid,nick:nick,esc:esc,toast:toast,announce:function(t){if(W.on&&C.ready)wSend(t,true)},onClose:function(){TG=null;var s2=$('wStage');if(s2)s2.style.display=''}})}).catch(function(){toast('게임을 불러오지 못했어요')})}
+function tossClose(){if(TG){try{TG.close()}catch(e){}TG=null}}
+function wLeave(){wishClose();tossClose();bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
 function renderWorld(){
   vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wSnd" class="wsnd"></button><button id="wView" class="wview" hidden></button><button id="wMode"></button></div>'+
     '<div class="wmid"><div class="wstage" id="wStage"></div><div class="wxchip" id="wxChip" hidden></div><button class="gbnew" id="gbNew" hidden></button><button class="ntban" id="ntBan" hidden></button><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
@@ -2169,6 +2174,7 @@ document.addEventListener('click',function(e){var b;
   if(e.target.id==='jbNew'){jbForm();return}
   if((b=e.target.closest('[data-bzf]'))){BZ.f=b.getAttribute('data-bzf');renderBiz();return}
   if(e.target.id==='wishIn'){wishOpen();return}
+  if(e.target.id==='tossIn'){tossOpen();return}
   if(e.target.id==='fishIn'){closeSheet();setTimeout(fishSheet,200);return}
   if((b=e.target.closest('[data-rvp]'))){var np=b.getAttribute('data-rvp');RV.p=RV.p===np&&b.classList.contains('rvs')?'':np;renderReviews();return}
   if((b=e.target.closest('[data-rvs]'))){RV.s=b.getAttribute('data-rvs');renderReviews();return}
@@ -2199,7 +2205,7 @@ document.addEventListener('click',function(e){var b;
   if(e.target.id==='giftGo'){closeSheet();wTapOffice(meId());return}
   if(e.target.id==='fBtn'){fishTap();return}
   if((b=e.target.closest('[data-stk]'))){PF.stake=+b.getAttribute('data-stk');[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});return}
-  if(e.target.id==='cgBtn'){sheet('<div class="cg" id="cgBox"></div>'+(C.ready?'':'<p class="wsub" style="margin-top:8px">미리보기에서는 체험 대표님들이 같이 참가해요.</p>'));cgDraw();return}
+  if(e.target.id==='cgBtn'){sheet('<button class="btn p" id="tossIn" style="width:100%;margin:0 0 14px">🗑️ 쓰레기통 던지기 · 오늘 등수 겨루기</button><div class="cg" id="cgBox"></div>'+(C.ready?'':'<p class="wsub" style="margin-top:8px">미리보기에서는 체험 대표님들이 같이 참가해요.</p>'));cgDraw();return}
   if(e.target.id==='wMode'){var to2=!(localStorage.getItem('db-w2d')==='2'||W.slow2d);W.slow2d=0;localStorage.setItem('db-w2d',to2?'2':'0');modeBtn();if(W.on)wStart($('wStage'));return}
   if(e.target.id==='emoT'){var ep=$('emoPop');if(ep)ep.hidden=!ep.hidden;return}
   if(e.target.id==='wShop'){renderShop();return}
@@ -2241,7 +2247,7 @@ function wgCards(){var has=!!lookReg(C.me&&C.me.look);return [
  ['🛍️','상점과 꾸미기','<p>코인은 하루 첫 접속, 글·답, 도움돼요를 받을 때 쌓여요(현금 가치는 없어요).</p><p><em>🛍️ 상점</em>에서 옷·모자·도구·탈것을 사고 펫을 뽑아요. 산 물건은 <em>꾸미기</em>에서 입히고 칭호도 골라요.</p>',[['','🛍️ 상점 열기','#wShop'],['','👕 꾸미기','.wbot .look',1]]],
  ['🐉','펫·탈것·도구','<p>탈것이나 <em>용·말·유니콘</em> 같은 펫을 꾸미기에서 고르면 바로 타고 다녀요.</p><p>불·물·얼음을 뿜는 펫이면 아래 <em>뿜기 버튼</em>이, 빗자루 같은 도구를 들면 <em>쓰기 버튼</em>이 생겨요.</p>',[]],
  ['🎣','연못: 소원과 낚시','<p>연못(🎣)을 누르면 <em>소원의 물가</em>에 들어가 종이배로 소원·응원을 띄울 수 있어요.</p><p>같은 곳에서 <em>낚시</em>도 해요. 코인을 걸고 던졌다가 "입질!"이 뜨면 바로 당겨요.</p>',[]],
- ['🎮','같이 놀기','<p><em>🎮 게임</em>을 누르면 커피내기 판(사다리·돌림판)을 열고, 광장에 있는 대표님이 같이 참가해요.</p><p><em>🎆 폭죽</em>은 하루 3번, 다른 대표님 화면에도 터져요. <em>가로등</em>을 누르면 켜고 끄고, <em>벤치</em>를 누르면 앉아요.</p>',[]],
+ ['🎮','같이 놀기','<p><em>🎮 게임</em>을 누르면 <em>🗑️ 쓰레기통 던지기</em>(오늘·이번 주 등수)와 커피내기 판(사다리·돌림판)이 있어요.</p><p><em>🎆 폭죽</em>은 하루 3번, 다른 대표님 화면에도 터져요. <em>가로등</em>을 누르면 켜고 끄고, <em>벤치</em>를 누르면 앉아요.</p>',[]],
  ['📢','공지·날씨·음악','<p>광장 가운데 <em>📢 공지 게시판</em>을 누르면 운영진 공지를 볼 수 있어요.</p><p>광장의 날씨와 밤낮은 내 지역의 실제 날씨·시간을 따라가요. 위쪽 <em>🔊</em>로 음악을 켜고 꺼요.</p>',[]]]}
 var OB={pend:0};
 function obKey(){return 'db-guide-'+(C.uid||'x')}
@@ -2657,7 +2663,7 @@ function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.statu
   sheet('<div class="mnu"><h2 style="margin:0 0 4px">전체 메뉴</h2>'+
     '<h3>노하우</h3><div class="mg">'+it('#/guides','📄','교육 자료','제품별 A4 인쇄')+it('#/','🔍','노하우 찾기','검색·주제 칩')+it('#/gears','🔧','장비 추천','써 본 장비·파는 곳')+it('#/defects','⚠️','하자 사례','이렇게 하면 망가져요')+it('#/soaps','🧴','세제 사진','쓰는 세제 모아 보기')+it('#/tip','✍️','내 청소법 올리기')+it('#/ask','❓','질문하기')+it('#/polls','🗳️','투표','선택지로 의견 모으기')+(C.ready?it('','⬇','전체 내려받기','노하우를 파일로 저장','mDl'):'')+'</div>'+
     '<h3>일·거래</h3><div class="mg">'+it('#/biz','🏢','업체 찾기')+it('#/recs','👍','이 업체 추천해요','폐기물·사다리차 등')+it('#/jobs','📋','일감')+it('#/sites','🏡','회원 가게',adm&&nw?'승인 대기 '+nw:'펜션·용품점')+it('#/ymap','🗺️','영맵 체험','제안서 넣은 곳 기록')+'</div>'+
-    '<h3>광장</h3><div class="mg">'+it('#/w','🏘️','드림빌더 광장','같이 있는 대표님')+it('#/reps','👥','대표님들','캐릭터·사무실·활동도')+it('#/shop','🛍️','상점','코인으로 옷·탈것 사기·펫 뽑기')+it('#/notice','📢','공지사항')+it('','❔','광장 사용법','움직이기·시점·놀거리','mWGuide')+'</div>'+
+    '<h3>광장</h3><div class="mg">'+it('#/w','🏘️','드림빌더 광장','같이 있는 대표님')+it('#/toss','🗑️','쓰레기통 던지기','미니게임 · 오늘 등수')+it('#/reps','👥','대표님들','캐릭터·사무실·활동도')+it('#/shop','🛍️','상점','코인으로 옷·탈것 사기·펫 뽑기')+it('#/notice','📢','공지사항')+it('','❔','광장 사용법','움직이기·시점·놀거리','mWGuide')+'</div>'+
     '<h3>나</h3><div class="mg">'+(C.ready?it('#/me','👤','내 정보'):'')+it('','🧭','처음 안내','같이 크는 기능 한눈에','mGuide')+it('','🔗','링크 공유','단톡방에 보내기','mShare')+'</div></div>')}
 var YM=null;function ymStop(){if(YM){try{YM.destroy()}catch(e){}YM=null}}
 function renderYmap(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div id="ymRoot"><p class="cnt">불러오는 중…</p></div>';
@@ -2672,6 +2678,7 @@ function route(){ymStop();if(typeof OB!=='undefined'&&OB.pend&&location.hash!=='
   if((m=h.match(/^#\/(?:q|k)\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vDet.hidden=false;renderDet(decodeURIComponent(m[1]));window.scrollTo(0,0);return}
   if(h==='#/town'||h==='#/fish'||h==='#/game'||h==='#/price'||/^#\/house\//.test(h)){location.replace('#/');return}
   if(h==='#/shop'&&C.ready){W.openShop=1;location.replace('#/w');return}
+  if(h==='#/toss'){W.openToss=1;location.replace('#/w');return}
   if(h==='#/notice'||h==='#/town'||h==='#/shop'||h==='#/fish'||h==='#/game'||(m=h.match(/^#\/house\/(.+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;if(h==='#/notice')renderNotice();else if(h==='#/town')renderTown();else if(h==='#/shop')renderShop();else if(h==='#/fish')renderFish();else if(h==='#/game')renderGame();else{if(!HED||HED.uid!==m[1])HED=null;renderHouse(m[1])}window.scrollTo(0,0);return}
   if(h==='#/defects'||h==='#/defect/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='하자 사례 · 청소업 드림빌더';if(h==='#/defects'){lastList='#/defects';renderDefects()}else renderDefForm();window.scrollTo(0,0);return}
   if(h==='#/recs'||h==='#/rec/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='이 업체 추천해요 · 청소업 드림빌더';if(h==='#/recs'){lastList='#/recs';renderRecs()}else renderRecForm();window.scrollTo(0,0);return}
