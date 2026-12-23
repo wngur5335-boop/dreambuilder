@@ -402,9 +402,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 <div class="toast" id="toast"></div>
 <div class="shade" id="shade" hidden></div><div class="sheet" id="sheet" role="dialog" hidden></div>
 <script>
-window.onerror=function(m,u,l,c){document.getElementById('err').textContent+='ERR '+m+' @'+l+':'+c+'
-'};window.addEventListener('unhandledrejection',function(e){document.getElementById('err').textContent+='REJ '+(e.reason&&e.reason.stack||e.reason)+'
-'});
+window.onerror=function(m,u,l,c){document.getElementById('err').textContent+='ERR '+m+' @'+l+':'+c+String.fromCharCode(10)};window.addEventListener('unhandledrejection',function(e){document.getElementById('err').textContent+='REJ '+(e.reason&&e.reason.stack||e.reason)+String.fromCharCode(10)});
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast(s){var t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1800)}
