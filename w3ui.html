@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>광장 화면 시험</title></head>
+<body class="wfull"><div id="vWorld"></div>
+<script>
+fetch('index.html?'+Date.now()).then(function(r){return r.text()}).then(function(t){var m=t.match(/<style>([\s\S]*?)<\/style>/);var s=document.createElement('style');s.textContent=m?m[1]:'';document.head.appendChild(s);
+  document.getElementById('vWorld').innerHTML='<div class="wtop"><a class="wback" href="#">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span>12명 접속</span></span><button class="wsnd">🔊</button><button class="wview">👀 내 시점</button><button id="wMode">가볍게 2D로</button></div>'+
+  '<div class="wmid joy"><div class="wstage" style="background:linear-gradient(#78AEE6,#B7D7F4 40%,#9FCB76 41%,#7FB35A)"></div><div class="ptban">🎉 오늘 밤 9시 파티!</div><div class="wlog"><div><b>김대표</b> 안녕하세요</div><div><b>이대표</b> 반가워요</div></div><div class="wxchip">☀️ 3°</div>'+
+  '<div class="wjoy"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><b></b></div></div>'+
+  '<div class="wbot"><div class="emos"><button class="emot">😊</button><button class="shopb">🛍️ 상점</button><button class="toolb fwb">🎆 폭죽 3/3</button><button class="look">👕 꾸미기</button></div><div class="wrow"><form class="wbar"><input placeholder="광장에 한마디 (40자)"><button class="btn p" type="button">말하기</button></form><button class="cgbtn">🎮 게임</button></div></div>'});
+</script></body></html>

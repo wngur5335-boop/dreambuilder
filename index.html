@@ -415,6 +415,31 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .gbr{padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}.gbr .gh{display:flex;align-items:center;gap:6px}.gbr .gh b{font-size:13px}.gbr .gh small{color:var(--t2);font-size:12px}.gbr .gh button{margin-left:auto;border:0;background:none;color:var(--t2);font:inherit;font-size:12px;padding:2px 4px}.gbr p{margin:2px 0 0;word-break:break-all}.gbr .nw{background:#E8453C;color:#fff;border-radius:6px;font-size:10px;font-weight:800;padding:1px 5px}
 .gbnew{position:absolute;right:8px;bottom:36px;z-index:4;border:0;border-radius:12px;padding:6px 10px;background:#163C78;color:#fff;font:inherit;font-size:12.5px;font-weight:800;box-shadow:0 2px 8px rgba(20,36,59,.2)}
 .pcby{display:block;font-size:11.5px;color:var(--t3);margin-top:2px}.pcsel button[data-pcmore]{flex:none;font-size:12.5px;font-weight:700;color:var(--bd);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}.authch{position:fixed;inset:0;z-index:60;background:rgba(20,36,59,.55);display:flex;align-items:center;justify-content:center;padding:18px}.acb{background:#fff;border-radius:18px;padding:20px 18px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25)}.acb h2{margin:0 0 4px;font-size:19px}.acb .btn{width:100%;margin-top:10px}.acerr{color:#D33;font-size:13px;margin:6px 0 0;min-height:1em}.wnet{position:absolute;left:8px;bottom:8px;z-index:5;font-size:11px;background:rgba(255,255,255,.85);border-radius:8px;padding:2px 7px;color:#14243B;pointer-events:none}.wnet.off{color:#B5600B}
+/* 광장 화면: 위 줄은 장면 위에 뜬 반투명 알약, 아래 줄은 어두운 유리판 */
+body.wfull .wtop{position:absolute;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:6;padding:6px 8px 6px 6px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(26,28,34,.58);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:0 6px 20px rgba(0,0,0,.18);color:#fff}
+body.wfull .wtop b{color:#fff;font-weight:800;letter-spacing:-.2px}
+body.wfull .wtop .wback{color:#fff;width:34px;height:34px;display:flex;align-items:center;justify-content:center;padding:0 0 3px;border-radius:50%;background:rgba(255,255,255,.12)}
+body.wfull .wtop .online{background:rgba(255,255,255,.12);color:#E6F7EC;border-radius:999px}
+body.wfull .wtop .wsnd,body.wfull .wtop .wview,body.wfull .wtop #wMode{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;border:0}
+body.wfull .wtop #wMode{padding:6px 10px}
+body.wfull .wmid .ptban,body.wfull .wmid .ntban{top:calc(62px + env(safe-area-inset-top))}
+body.wfull .wmid .ptban{background:rgba(26,28,34,.55);color:#fff;border-radius:999px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}body.wfull .wmid .ptban.on{background:rgba(255,236,170,.92);color:#5A3D00}
+body.wfull .wmid .ntban{border-radius:999px;background:rgba(26,28,34,.58);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.wfull .wmid .wlog div{background:rgba(26,28,34,.55);color:#fff;border-radius:999px;padding:3px 10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}body.wfull .wmid .wlog b{color:#FFE08A}
+body.wfull .wxchip{background:rgba(26,28,34,.55);color:#fff;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.wfull .wbot{background:rgba(24,26,32,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.08);border-radius:22px 22px 0 0;margin-top:-22px;z-index:5}
+body.wfull .wbot .emos button{background:rgba(255,255,255,.1);border-radius:999px;color:#fff}
+body.wfull .wbot .emos .toolb,body.wfull .wbot .emos .shopb{background:rgba(255,255,255,.12);color:#fff;border-radius:999px;font-weight:700;width:auto;padding:0 13px;font-size:14px}
+body.wfull .wbot .emos .look{border-radius:999px;box-shadow:-14px 0 12px 2px rgba(24,26,32,.95),0 2px 10px rgba(30,123,230,.45)}
+body.wfull .wbar input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:10px 14px}body.wfull .wbar input::placeholder{color:rgba(255,255,255,.55)}
+body.wfull .wbar .btn{border-radius:999px}body.wfull .cgbtn{border-radius:999px;background:rgba(255,213,74,.16);color:#FFD54A;border-color:rgba(255,213,74,.55)}
+body.wfull .emopop{background:rgba(26,28,34,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* 걷기 조이스틱(3D에서만) */
+.wjoy{position:absolute;left:16px;bottom:34px;z-index:4;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.06),rgba(26,28,34,.42) 70%);border:1.5px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);touch-action:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.wjoy i{position:absolute;width:0;height:0;border:6px solid transparent;opacity:.75}.wjoy .u{left:50%;top:9px;margin-left:-6px;border-bottom-color:#fff;border-top:0}.wjoy .d{left:50%;bottom:9px;margin-left:-6px;border-top-color:#fff;border-bottom:0}.wjoy .l{top:50%;left:9px;margin-top:-6px;border-right-color:#fff;border-left:0}.wjoy .r{top:50%;right:9px;margin-top:-6px;border-left-color:#fff;border-right:0}
+.wjoy b{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFFFFF,#E4ECF6 60%,#C8D4E4);box-shadow:0 4px 12px rgba(0,0,0,.28),inset 0 -2px 4px rgba(0,0,0,.08);transition:transform .12s}
+.wjoy.on b{transition:none}
+body.wfull .wmid .wlog{bottom:30px}body.wfull .wxchip{bottom:30px}body.wfull .gbnew{bottom:58px}body.wfull .wmid.joy .wlog{bottom:160px}
 </style>
 </head>
 <body>
@@ -483,7 +508,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223221218';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261223223000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -686,7 +711,7 @@ function startPresence(){
       .on('broadcast',{event:'fx'},function(m){var p=m&&m.payload;if(p&&p.u&&W.on&&W.R&&W.R.fx)W.R.fx(p.u)})
       .on('broadcast',{event:'fw'},function(m){fwRecv(m&&m.payload)})
       .on('broadcast',{event:'br'},function(m){var p=m&&m.payload;if(p&&p.u&&W.on&&W.R&&W.R.breath)W.R.breath(p.u)})
-      .on('broadcast',{event:'lamp'},function(m){var p=m&&m.payload;if(p&&W.on&&W.R&&W.R.lamp&&p.i>=0&&p.i<(W.R.lampN?W.R.lampN():4))W.R.lamp(p.i,!!p.on)});
+      .on('broadcast',{event:'lamp'},function(){/* 가로등은 밤에 자동으로만 켜짐 */});
     ch.subscribe(function(st){if(ON.ch!==ch)return;if(st==='SUBSCRIBED'){ON.sub=true;track()}
       else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){ON.sub=false;ON.err=(ON.err||0)+1;onStat();try{C.sb.removeChannel(ch)}catch(e){}if(ON.ch===ch)ON.ch=null;
         clearTimeout(ON.rt);ON.rt=setTimeout(function(){if(ON.ch)return;C.sb.auth.getSession().then(function(r){var t=r.data&&r.data.session&&r.data.session.access_token;if(t&&C.sb.realtime.setAuth)return C.sb.realtime.setAuth(t)}).catch(function(){}).then(function(){if(!ON.ch)mk(true)})},Math.min(30000,2000*ON.err))}
@@ -1508,10 +1533,10 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=65')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=66')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
-function wStart(st){av3Free();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
+function wStart(st){av3Free();joyOff();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
   if(localStorage.getItem('db-w2d')==='2'||W.slow2d){W.R=R2D(st);wDraw();return}
   st.innerHTML='<div class="wload">마을을 불러오는 중…</div>';
   load3D().then(function(mod){if(!W.on||$('wStage')!==st)return;st.innerHTML='';
@@ -1519,7 +1544,19 @@ function wStart(st){av3Free();if(W.R){W.R.destroy();W.R=null}st.classList.remove
       zones:ZONES.map(function(z){return {id:z.id,x:z.x,y:z.y,em:z.em,name:z.name,sub:z.id==='price'?(D.prices||[]).length+'건':(T[z.id]?'질문 '+QS.filter(function(x){return x.topic===z.id}).length:'')}}),
       onGround:wTapGround,onZone:wTapZone,onPerson:wTapPerson,onOffice:wTapOffice,onBoat:boatSheet,onBench:wBench,onLamp:wLamp,
       onSlow:function(){W.slow2d=1;toast('이 폰에서는 가벼운 화면으로 보여 드릴게요');wStart(st);modeBtn()}});
-    wDraw()}).catch(function(e){console.warn('3d',e);if(!W.on||$('wStage')!==st)return;if(W.R){try{W.R.destroy()}catch(_){}W.R=null}st.innerHTML='';W.R=R2D(st);wDraw();var tl=document.querySelector('.wtool span');if(tl)tl.textContent='이 기기에서는 3D를 띄우지 못해 가벼운 화면으로 보여요'+(/dbg/.test(location.search)?' ('+(e&&e.message||e)+')':'')})}
+    wDraw();joyOn()}).catch(function(e){console.warn('3d',e);if(!W.on||$('wStage')!==st)return;if(W.R){try{W.R.destroy()}catch(_){}W.R=null}st.innerHTML='';W.R=R2D(st);wDraw();var tl=document.querySelector('.wtool span');if(tl)tl.textContent='이 기기에서는 3D를 띄우지 못해 가벼운 화면으로 보여요'+(/dbg/.test(location.search)?' ('+(e&&e.message||e)+')':'')})}
+// 걷기 조이스틱(3D 광장): 카메라가 보는 방향 기준으로 앞·뒤·옆으로 걸음
+function joyOff(){clearInterval(W.joyT);W.joyT=0;var j=document.querySelector('.wjoy');if(j)j.remove();var m=document.querySelector('.wmid');if(m)m.classList.remove('joy')}
+function joyOn(){joyOff();var mid=document.querySelector('.wmid');if(!mid||!W.R||W.R.mode!=='3d'||!W.R.camDir)return;
+  var j=document.createElement('div');j.className='wjoy';j.setAttribute('aria-label','걷기 조이스틱');j.innerHTML='<i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><b></b>';mid.appendChild(j);mid.classList.add('joy');
+  var kn=j.querySelector('b'),pid=null,cx=0,cy=0,v={x:0,y:0},R0=40;
+  function step(){if(!W.R||!W.R.camDir||!W.on)return;var L=Math.hypot(v.x,v.y);if(L<.18)return;var d=W.R.camDir(),p=(W.R.where&&W.R.where(meId()))||W.me,S=W.S||67.5,
+      mx=(-d.fz)*v.x+d.fx*(-v.y),mz=d.fx*v.x+d.fz*(-v.y),k=2.4*Math.min(1,L)/S*100;wTapGround(p.x+mx*k,p.y+mz*k)}
+  function mv(e){var dx=e.clientX-cx,dy=e.clientY-cy,l=Math.hypot(dx,dy);if(l>R0){dx*=R0/l;dy*=R0/l}v.x=dx/R0;v.y=dy/R0;kn.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)'}
+  function end(){if(pid==null)return;pid=null;j.classList.remove('on');v.x=v.y=0;kn.style.transform='';clearInterval(W.joyT);W.joyT=0;var p=W.R&&W.R.where&&W.R.where(meId());if(p)wTapGround(p.x,p.y)}
+  j.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();pid=e.pointerId;try{j.setPointerCapture(pid)}catch(_){}var r=j.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;j.classList.add('on');mv(e);step();clearInterval(W.joyT);W.joyT=setInterval(step,140)});
+  j.addEventListener('pointermove',function(e){if(e.pointerId!==pid)return;e.preventDefault();mv(e)});
+  j.addEventListener('pointerup',end);j.addEventListener('pointercancel',end);j.addEventListener('lostpointercapture',end)}
 function wViewOf(){var v=localStorage.getItem('db-view');return v==='top'||v==='fp'?v:'near'}
 function viewBtn(){var b=$('wView');if(!b)return;var is3=!!(W.R&&W.R.setView);b.hidden=!is3;b.textContent={near:'👀 내 시점',fp:'🗺️ 전체 보기',top:'📍 내 주변'}[wViewOf()]}
 function modeBtn(){var b=$('wMode');if(b)b.textContent=(localStorage.getItem('db-w2d')==='2'||W.slow2d)?'3D로 보기':'가볍게 2D로'}
@@ -1616,7 +1653,7 @@ function tossOpen(){closeSheet();if(TG||!W.on)return;(window.TossGame?Promise.re
   try{TG=window.TossGame({sb:C.ready?C.sb:null,uid:C.uid,nick:nick,esc:esc,toast:toast,who:tossWho,announce:function(t){if(W.on&&C.ready)wSend(t,true)},onClose:function(){TG=null;var s2=$('wStage');if(s2)s2.style.display=''}})}catch(e){TG=null;if(st)st.style.display='';var g=document.querySelector('.tg');if(g)g.remove();toast('게임을 열지 못했어요: '+((e&&e.message)||e))}}).catch(function(){toast('게임 파일을 받지 못했어요. 인터넷을 확인하고 다시 눌러 주세요')})}
 function tossWho(u){var co=(BZ.co||[]).filter(function(c){return c.uid===u})[0],h=((C.houses||{})[u])||{},b=(co&&co.name)||h.sign||'',r=regionOf(u);return {biz:String(b).slice(0,20),reg:r&&r!=='etc'?regShort(r):''}}
 function tossClose(){if(TG){try{TG.close()}catch(e){}TG=null}}
-function wLeave(){wishClose();tossClose();bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
+function wLeave(){joyOff();wishClose();tossClose();bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
 function renderWorld(){
   vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wSnd" class="wsnd"></button><button id="wView" class="wview" hidden></button><button id="wMode"></button></div>'+
     '<div class="wmid"><div class="wstage" id="wStage"></div><div class="wxchip" id="wxChip" hidden></div><button class="gbnew" id="gbNew" hidden></button><button class="ntban" id="ntBan" hidden></button><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
