@@ -792,10 +792,10 @@ window.DBWorld3D=function(THREE,o){
   function say(id,t){var a=A[id];if(!a)return;var o2=a.lb.querySelector('.say');if(o2)o2.remove();var b=document.createElement('div');b.className='say';b.textContent=t;a.lb.insertBefore(b,a.lb.firstChild);setTimeout(function(){b.remove()},6500);wake()}
   function emo(id,e){var a=A[id];if(!a)return;var b=document.createElement('div');b.className='emo';b.textContent=e;a.lb.appendChild(b);setTimeout(function(){b.remove()},1700);a.jump=1;wake()}
   // 입력
-  var view=o.view==='top'||o.view==='fp'?o.view:'near',nZoom=.6,fpZ=1.7,fYaw=0,fLast=-9,fLook=new THREE.Vector3();var ZK='db-zoom3';try{var zs=JSON.parse(localStorage.getItem(ZK)||'null');if(zs){if(zs.n>=.24&&zs.n<=1.15)nZoom=zs.n;if(zs.f>=1&&zs.f<=3.2)fpZ=zs.f}}catch(e){}
+  var view=o.view==='top'||o.view==='fp'?o.view:'near',nZoom=.46,fpZ=1.7,fYaw=0,fLast=-9,fLook=new THREE.Vector3();var ZK='db-zoom3';try{var zs=JSON.parse(localStorage.getItem(ZK)||'null');if(zs){if(zs.n>=.24&&zs.n<=1)nZoom=zs.n;if(zs.f>=1&&zs.f<=3.2)fpZ=zs.f}}catch(e){}
   var zsT=0;function zSave(){clearTimeout(zsT);zsT=setTimeout(function(){try{localStorage.setItem(ZK,JSON.stringify({n:+nZoom.toFixed(3),f:+fpZ.toFixed(3)}))}catch(e){}},400)}
   function zGet(){return view==='near'?nZoom:view==='fp'?fpZ:zoom}
-  function zSet(v){if(view==='near')nZoom=Math.max(.24,Math.min(1.15,v));else if(view==='fp')fpZ=Math.max(1,Math.min(3.2,v));else zoom=Math.max(.55,Math.min(2.2,v));zSave();wake()}
+  function zSet(v){if(view==='near')nZoom=Math.max(.24,Math.min(1,v));else if(view==='fp')fpZ=Math.max(1,Math.min(3.2,v));else zoom=Math.max(.55,Math.min(2.2,v));zSave();wake()}
   var ray=new THREE.Raycaster(),v2=new THREE.Vector2(),down=null,ptrs={},pinch=null,yaw=0,zoom=1,base=dir.clone(),baseN=new THREE.Vector3(.18,.92,1).normalize();window.__b3=base;fit();
   canvas.addEventListener('pointerdown',function(e){ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var ks=Object.keys(ptrs);
     if(ks.length===2){var a=ptrs[ks[0]],b=ptrs[ks[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:zGet()};down=null}else{down={x:e.clientX,y:e.clientY,yaw:yaw,mv:0}}});
