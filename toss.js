@@ -91,7 +91,7 @@ window.TossGame=function(o){
     var len=Math.min(44,8+Math.abs(wx)*15),dir=wx<0?-1:1,ax=cx+16;
     if(Math.abs(wx)<.08){ctx.fillText('잔잔',ax-8,cy+5)}else{var wig=Math.sin(t/120)*1.5;ctx.strokeStyle=m>1.6?'#E0527A':'#1E7BE6';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=4;ctx.lineCap='round';
       ctx.beginPath();ctx.moveTo(ax-dir*len/2,cy+wig*.3);ctx.lineTo(ax+dir*len/2,cy-wig*.3);ctx.stroke();ctx.beginPath();ctx.moveTo(ax+dir*(len/2+7),cy);ctx.lineTo(ax+dir*(len/2-3),cy-7);ctx.lineTo(ax+dir*(len/2-3),cy+7);ctx.closePath();ctx.fill()}
-    ctx.fillStyle='#14243B';ctx.font='800 12px sans-serif';ctx.textAlign='right';ctx.fillText(Math.abs(wx).toFixed(1),cx+68,cy+5);
+    if(Math.abs(wx)>=.08){ctx.fillStyle='#14243B';ctx.font='800 12px sans-serif';ctx.textAlign='right';ctx.fillText(Math.abs(wx).toFixed(1),cx+68,cy+5)}
     if(Math.abs(wz)>.15){ctx.font='700 11px sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(20,36,59,.75)';ctx.fillText(wz>0?'뒤에서 미는 바람':'앞에서 오는 바람',cx,cy+31)}
     var bp=P(L[0],0,L[1]);ctx.font='800 12px sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(20,36,59,.7)';ctx.fillText(L[1].toFixed(1)+'m',bp.x,P(L[0],FLOOR,L[1]).y+22)}
   function draw(t){t=t||performance.now();if(!S.W)return;ctx.drawImage(bg,0,0,S.W,S.H);
