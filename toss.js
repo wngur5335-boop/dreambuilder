@@ -193,6 +193,6 @@ window.TossGame=function(o){
   var ro=window.ResizeObserver?new ResizeObserver(function(){size()}):null;if(ro)ro.observe(root);else window.addEventListener('resize',size);
   function close(){S.alive=false;cancelAnimationFrame(S.raf);if(ro)ro.disconnect();else window.removeEventListener('resize',size);try{if(AC)AC.close()}catch(e){}root.remove();if(o.onClose)o.onClose()}
   S.alive=true;size();intro();
-  return {close:close,_s:S,_land:land,_pts:pts};
+  return {close:close,_s:S,_land:land,_pts:pts,_throw:throwBag};
 };
 })();
