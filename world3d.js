@@ -364,7 +364,7 @@ window.DBWorld3D=function(THREE,o){
     g.traverse(function(n){if(n.isMesh)n.userData.who=a.id});a.hitM=[];g.traverse(function(n){if(n.isMesh)a.hitM.push(n)});a.built=a.look+(a.away?'a':'');a.bn=(a.bn||0)+1}
   function avatar(id){var a={id:id,g:new THREE.Group(),t:new THREE.Vector3(),moving:false,ph:Math.random()*6};a.g.scale.setScalar(.52);scene.add(a.g);
     a.lb=document.createElement('div');a.lb.className='lb3';a.lb.innerHTML='<span class="nm" data-who=""></span><span class="tt"></span>';a.lb.firstChild.setAttribute('data-who',id);lab.appendChild(a.lb);A[id]=a;return a}
-  var VSP=[1,1.7,2.4,2.6,2.8,3,2.7,2.9,3.1,3.3,3.1,3.1],VPET={4:11,5:10,7:18,8:20,9:22,10:24,11:25},VFLY={5:1,8:1,9:1,10:1,11:1},FLYP={8:1,9:1,10:1,20:1,21:1,22:1,23:1,24:1,25:1},SSSP={22:1,23:1},gWh=new THREE.CylinderGeometry(.3,.3,.16,14),gTire=new THREE.TorusGeometry(.32,.06,6,16);
+  var VSP=[1,1.7,2.4,2.6,2.8,3,2.7,2.9,3.1,3.3,3.1,3.1,3.4],VPET={4:11,5:10,7:18,8:20,9:22,10:24,11:25},VFLY={5:1,8:1,9:1,10:1,11:1},FLYP={8:1,9:1,10:1,20:1,21:1,22:1,23:1,24:1,25:1},SSSP={22:1,23:1},gWh=new THREE.CylinderGeometry(.3,.3,.16,14),gTire=new THREE.TorusGeometry(.32,.06,6,16);
   function ext(pts,w,mm,bev,sh){var S=new THREE.Shape();pts.forEach(function(p,i){if(i)S.lineTo(p[0],p[1]);else S.moveTo(p[0],p[1])});bev=bev||0;
     var g=new THREE.ExtrudeGeometry(S,{depth:Math.max(.01,w-2*bev),bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:6});g.rotateY(-Math.PI/2);g.translate((w-2*bev)/2,0,0);g.computeVertexNormals();
     var n=new THREE.Mesh(g,mm);if(sh!==0){n.castShadow=true;n.receiveShadow=true}return n}
@@ -419,6 +419,31 @@ window.DBWorld3D=function(THREE,o){
       // 충전구(왼쪽 뒤)
       var port=mesh(new THREE.BoxGeometry(.04,.2,.26),new THREE.MeshLambertMaterial({color:'#2B3A4A',emissive:'#20E07A',emissiveIntensity:0}),-.905,1.0,-1.3,0);v.add(port);v.userData.port=port;
       [1.12,-1.12].forEach(function(z){arch(0,z,.38,1.8);wheel(-.78,z,.32);wheel(.78,z,.32);[-.78,.78].forEach(function(x){var cap=cyl(.2,.25,M('#E9EEF4'),x,.32,z,16,0);v.add(cap)})})}
+    else if(k===12){var gold=new THREE.MeshPhongMaterial({color:'#D4A72C',shininess:110,specular:'#FFF2B0'}),lth=new THREE.MeshPhongMaterial({color:'#3A2620',shininess:30,specular:'#5A4030'}),carb=M('#202329');v.position.set(.38,0,.3);
+      // 낮고 긴 2인승 오픈 스포츠카(오리지널 디자인): 긴 앞, 낮은 허리선, 뒤가 넓은 차체
+      v.add(ext([[-2.05,.34],[1.95,.34],[2.15,.42],[2.18,.55],[2.04,.66],[1.6,.73],[.76,.83],[-.9,.86],[-1.5,.9],[-1.95,.82],[-2.12,.66],[-2.12,.42]],1.7,paint,.11));
+      v.add(ext([[-1.94,.46],[-.7,.46],[-.86,.8],[-1.2,.92],[-1.8,.88]],1.86,paint,.09));v.add(ext([[.82,.46],[1.94,.46],[1.98,.62],[1.72,.8],[1.2,.88],[.95,.84]],1.82,paint,.09));
+      // 실내: 검은 바닥, 가죽 시트 두 개, 시트 뒤 둥근 혹(뒤 덮개)
+      v.add(mesh(new THREE.BoxGeometry(1.5,.06,1.5),dark,0,.87,-.05,0));
+      [-.38,.38].forEach(function(x){var sb=mesh(new THREE.BoxGeometry(.52,.6,.14),lth,x,1.1,-.62,0);sb.rotation.x=.16;v.add(sb);v.add(mesh(new THREE.BoxGeometry(.5,.035,.02),gold,x,1.2,-.54,0));
+        v.add(ext([[-.7,.86],[-.72,1.16],[-.95,1.15],[-1.7,.9]],.46,paint,.05).translateX(x))});
+      // 앞 유리와 금색 창틀(지붕 없음)
+      v.add(ext([[.78,.84],[.82,.84],[.46,1.36],[.42,1.36]],1.5,tint,0,0));
+      [-.76,.76].forEach(function(x){var ap=mesh(new THREE.BoxGeometry(.05,.66,.05),gold,x,1.1,.62,0);ap.rotation.x=-.6;v.add(ap)});v.add(mesh(new THREE.BoxGeometry(1.58,.05,.06),gold,0,1.37,.44,0));
+      // 운전대(앉는 자리 앞)
+      var sw=mesh(new THREE.TorusGeometry(.15,.025,6,18),dark,-.38,1.06,.3,0);sw.rotation.x=-.5;v.add(sw);v.add(mesh(new THREE.BoxGeometry(1.4,.1,.22),carb,0,.95,.6,0));
+      // 앞: 가는 LED 눈, 아래 큰 흡입구, 금색 립
+      [-.56,.56].forEach(function(x){var hl=mesh(new THREE.BoxGeometry(.44,.06,.06),head,x,.62,2.12,0);hl.rotation.z=x>0?-.12:.12;v.add(hl)});
+      v.add(mesh(new THREE.BoxGeometry(1.1,.14,.05),dark,0,.45,2.17,0));v.add(mesh(new THREE.BoxGeometry(1.5,.03,.12),gold,0,.36,2.12,0));
+      // 뒤: 가로 한 줄 빨간 등, 작은 오리꼬리 스포일러, 쌍 배기구
+      v.add(mesh(new THREE.BoxGeometry(1.62,.05,.04),tail,0,.76,-2.14,0));v.add(ext([[-1.9,.84],[-2.17,.86],[-2.17,.93],[-1.96,.91]],1.6,carb,0,0));
+      [-.3,.3].forEach(function(x){var ex=cyl(.06,.2,chrome,x,.42,-2.12,12,0);ex.rotation.set(Math.PI/2,0,0);v.add(ex)});v.add(mesh(new THREE.BoxGeometry(.36,.12,.02),M('#FFFFFF'),0,.56,-2.15,0));
+      // 옆: 금색 줄, 뒤 바퀴 앞 공기 흡입구, 거울
+      [-1,1].forEach(function(s){v.add(mesh(new THREE.BoxGeometry(.02,.03,3.5),gold,s*.875,.7,0,0));v.add(mesh(new THREE.BoxGeometry(.03,.18,.34),carb,s*.935,.66,-.72,0));
+        v.add(mesh(new THREE.BoxGeometry(.04,.03,.4),chrome,s*.875,.8,-.2,0));var mr=mesh(new THREE.BoxGeometry(.18,.1,.09),paint,s*.96,1.0,.5);v.add(mr)});
+      // 바퀴: 넓은 타이어 + 금색 휠(최고 등급 표시)
+      [1.36,-1.36].forEach(function(z){arch(0,z,.4,z>0?1.82:1.88);[-.82,.82].forEach(function(x){v.add(cyl(.35,.3,tire,x,.35,z,20));v.add(cyl(.25,.32,gold,x,.35,z,16,0));
+        for(var i=0;i<5;i++){var sp=mesh(new THREE.BoxGeometry(.33,.42,.05),gold,x,.35,z,0);sp.rotation.x=i*Math.PI/5*2;v.add(sp)}v.add(cyl(.07,.35,dark,x,.35,z,8,0))})})}
     else{var pearl=new THREE.MeshPhongMaterial({color:'#F2F4F7',shininess:80,specular:'#888888'});v.position.z=-.75;
       v.add(ext([[-1.8,.36],[1.62,.36],[1.86,.52],[1.88,.92],[1.72,1.14],[-1.8,1.14],[-1.86,.9],[-1.86,.52]],1.76,pearl,.07));
       v.add(ext([[-1.76,1.14],[1.66,1.14],[1.1,1.98],[-1.74,1.98]],1.62,tint,.02,0));
@@ -435,7 +460,7 @@ window.DBWorld3D=function(THREE,o){
     v.visible=false;return v}
   function setVeh(a,k){k=+k||0;if(a.vk===k&&a.vb===a.bn)return;if(a.riding)ride(a,false);a.vk=k;a.vb=a.bn;a.riding=false;if(a.veh){a.g.remove(a.veh);a.veh=null}
     if(k>0){var L=o.parse(a.look);a.veh=vehicle(k,cols[L.c],cols[(L.c+3)%8]);a.g.add(a.veh);a.veh.traverse(function(n){if(n.isMesh){n.userData.who=a.id;a.hitM&&a.hitM.push(n)}})}}
-  function ride(a,on){if(!a.veh)on=false;if(a.riding===on)return;a.riding=on;if(a.veh)a.veh.visible=on;var car=on&&(a.vk===2||a.vk===3||a.vk===6);a.legs.forEach(function(l){l.visible=!car});
+  function ride(a,on){if(!a.veh)on=false;if(a.riding===on)return;a.riding=on;if(a.veh)a.veh.visible=on;var car=on&&(a.vk===2||a.vk===3||a.vk===6||a.vk===12);a.legs.forEach(function(l){l.visible=!car});
     var hp=a.arms&&a.arms[1];a.g.children.forEach(function(n){if(n.geometry===gBlob)n.visible=!(on&&a.vk>=2)})}
   function petMesh(n){var g=new THREE.Group(),P={g:g,n:n,fly:!!FLYP[n],wings:[],legs:[]};
     var C1=['','#F2A65A','#C89B6D','#F7F2EE','#FFD84A','#F07A2E','#2D3340','#F7F7F7','#8A6A4A','#4AA3F0','#3FBF8A','#8B5A3C','#E8A15A','#6DB35F','#FFFFFF','#8E8E96','#7A5236','#F4F7FA','#FFFFFF','#D9DEE5','#3D8BF0','#FF6A1F','#F2C230','#3A3F8F','#E0483A','#BFE8FF'][n]||'#CCCCCC',C2=['','#FFF1E0','#FFF1E0','#FFC6D0','#FF9A3C','#FFFFFF','#FFFFFF','#222222','#E9D7B8','#FFFFFF','#8E6CF0','#3A2418','#FFF3E0','#3C6B34','#FF9A3C','#2B2B30','#E8D2B0','#DDE6EE','#F7A8D8','#2F7FD0','#9FE3FF','#FFD84A','#FFF6C8','#B9C8FF','#FFB13C','#FFFFFF'][n]||'#FFFFFF',
