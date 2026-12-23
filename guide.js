@@ -120,7 +120,10 @@ var CSS=
 '.gdoc .pics{display:flex;gap:6px;margin-top:6px}.gdoc .pics img{width:86px;height:86px;object-fit:cover;border-radius:6px;border:1px solid var(--l)}'+
 '.gdoc .sl{display:flex;gap:8px;align-items:baseline;border-bottom:1px solid var(--l);padding:5px 0;font-size:12.5px}.gdoc .sl a{color:var(--nv);word-break:break-all}.gdoc .sl small{color:var(--g)}'+
 '.gdoc .lk{color:#B3261E;font-size:12.5px;font-weight:800;text-align:center;border:1.5px solid #B3261E;border-radius:6px;padding:5px 8px;margin:0 0 10px}.gdoc .gf .lkf{color:#B3261E;font-weight:800}.gdoc .gf{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--l);margin:14px 22px 0;padding:8px 0 14px;font-size:10.5px;color:#8A929C}'+
-'@media print{@page{size:A4;margin:10mm}html,body{background:#fff!important}body>*:not(#gdPrint){display:none!important}#gdPrint{display:block!important}#gdPrint .gdoc{max-width:none;margin:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
+'@media print{@page{size:A4;margin:12mm 11mm 15mm;@bottom-left{content:"청소업 드림빌더 회원 전용 · 외부 공유·유출 금지";font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:7.5pt;color:#B3261E}@bottom-right{content:counter(page) " / " counter(pages);font-family:sans-serif;font-size:7.5pt;color:#8A929C}}'+
+'html,body{background:#fff!important;margin:0!important;padding:0!important}body>*:not(#gdPrint){display:none!important}#gdPrint{display:block!important}'+
+'#gdPrint .gdoc{max-width:none;margin:0;box-shadow:none;border-radius:0;font-size:9.6pt;line-height:1.55}#gdPrint .gdoc .care{columns:2;column-gap:18px}#gdPrint .gdoc .care li{break-inside:avoid}#gdPrint .gdoc h2{margin:12px 0 6px}#gdPrint .gdoc,#gdPrint .gdoc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}#gdPrint .gdoc .gh{border-radius:6px}#gdPrint .gdoc .gb{padding:10px 2px 0}#gdPrint .gdoc .gf{margin:12px 2px 0;padding-bottom:0}'+
+'#gdPrint .gdoc p,#gdPrint .gdoc li{orphans:3;widows:3}#gdPrint .gdoc .top,#gdPrint .gdoc .memo,#gdPrint .gdoc .lk,#gdPrint .gdoc .sl,#gdPrint .gdoc .chips{break-inside:avoid;page-break-inside:avoid}#gdPrint .gdoc h2,#gdPrint .gdoc .lb{break-after:avoid;page-break-after:avoid}#gdPrint .gdoc thead{display:table-header-group}#gdPrint .gdoc .rv,#gdPrint .gdoc tr{page-break-inside:avoid}}'+
 '#gdPrint{display:none}.gdwrap{margin:10px -4px 0;padding:10px;background:#E9EDF2;border-radius:14px;overflow:hidden}.gdwrap .gdoc{box-shadow:0 2px 10px rgba(20,36,59,.12);border-radius:4px;overflow:hidden}'+
 '.gdbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.gdbar .btn{flex:1 1 auto;text-align:center}.gdadm{margin-top:12px}.gdadm p{margin:4px 2px}.gdsm{color:#8A929C;font-size:12.5px;margin:6px 2px 0}'+
 '.gdl a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E3E8EE;border-radius:12px;padding:9px 11px;margin:0 0 7px;color:inherit;text-decoration:none}.gdl img,.gdl .ni{width:46px;height:46px;border-radius:8px;object-fit:cover;flex:0 0 auto;background:#F4F6F9;display:flex;align-items:center;justify-content:center}.gdl span{flex:1;min-width:0}.gdl b{display:block}.gdl small{color:#5B6573}.gdl em{font-style:normal;font-size:11px;border-radius:6px;padding:1px 6px;background:#E9F0FB;color:#17386B;white-space:nowrap}.gdl em.s{background:#E6F5F0;color:#14715F}'+
@@ -128,6 +131,7 @@ var CSS=
 '.gcps{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch}.gcps.sub{margin-top:2px}.gcp{flex:0 0 auto;border:1px solid #D5DCE5;background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-weight:700;font-size:14px;color:#1B2430}.gcp.s{font-weight:600;font-size:13px;padding:5px 11px}.gcp span{color:#8A929C;font-weight:600}.gcp.on{background:#17386B;border-color:#17386B;color:#fff}.gcp.on span{color:#C9D6EA}'+
 '.gsec{display:flex;align-items:baseline;gap:8px;margin:18px 2px 4px;padding-top:12px;border-top:2px solid #17386B;font-size:18px}.gsec span{font-size:12.5px;color:#5B6573;font-weight:500}.gsub{margin:12px 2px 6px;font-size:15px;color:#17386B}.gsub span{color:#8A929C;font-weight:500;font-size:13px}'+
 '.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gcd{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #E3E8EE;border-radius:14px;padding:8px;color:inherit;text-decoration:none;box-shadow:0 1px 4px rgba(20,36,59,.05)}.gcd img,.gcd .gni{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#F4F6F9;display:flex;align-items:center;justify-content:center;font-size:34px}.gcd b{margin:7px 2px 1px;font-size:14.5px;line-height:1.3}.gcd small{margin:0 2px;color:#5B6573;font-size:12px}.gcd .ac{font-style:normal;background:#E9F0FB;color:#17386B;border-radius:6px;padding:0 6px;margin-right:5px;font-weight:700}.gcd .sv{position:absolute;top:12px;right:12px;font-style:normal;font-size:11px;background:#E6F5F0;color:#14715F;border-radius:6px;padding:1px 6px}'+
+'.gdst{margin:6px 0 0;padding-left:20px;font-size:14.5px;line-height:1.7}.gdck{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px;font-size:13px;color:#5B6573}'+
 '.gdf label{font-weight:800;font-size:13.5px;display:block;margin:9px 0 3px}.gdf input,.gdf textarea{width:100%;box-sizing:border-box}.gdf textarea{min-height:64px}';
 function injectCss(){if(document.getElementById('gdCss'))return;var s=document.createElement('style');s.id='gdCss';s.textContent=CSS;document.head.appendChild(s)}
 function st(n){n=Math.round(n||0);return '<span class="st">'+'★★★★★'.slice(0,n)+'<i>'+'★★★★★'.slice(n)+'</i></span>'}
@@ -186,7 +190,7 @@ function show(name){injectCss();
   var m=model(name);G.m=m;if(!m.edu){gearShow(m);return}document.title=m.name+' 교육 자료 · 청소업 드림빌더';
   var adm=X.C.ready&&isAdmin(),saved=!!m.sv;
   var h=back()+'<h2 style="margin:8px 0 2px">📄 '+E(m.name)+' 교육 자료</h2><p class="cnt">A4 한 장(후기가 많으면 여러 장)으로 나와요. 직원 교육용으로 바로 인쇄하거나 PDF로 저장하세요.</p>'+
-    '<div class="gdbar"><button class="btn p" id="gdPrintB">🖨️ 인쇄 · PDF로 저장</button><button class="btn s" id="gdFileB">⬇ 파일로 받기</button></div>'+
+    '<div class="gdbar"><button class="btn p" id="gdPrintB">📄 PDF로 저장 · 인쇄</button><button class="btn s" id="gdFileB">⬇ 파일로 받기</button></div>'+
     '<p class="gdsm">'+(saved?day(m.sv.at)+'에 저장한 자료예요.'+(m.newN?' 그 뒤로 새 후기 '+m.newN+'개가 올라왔어요.':''):'아직 저장 전이라 지금 있는 후기로 묶어서 보여 드려요.')+'</p>';
   if(X.C.ready)h+='<div class="gdbar"><a class="btn s" href="#/tip" data-rvnew data-spnm="'+E(m.name)+'">⭐ 이 제품 후기 쓰기</a><button class="btn s" id="gdSell">🛒 이 제품 팔고 있어요</button></div>';
   if(adm)h+='<div class="me-box gdadm"><b>관리자</b><p class="cnt" style="margin:2px 0 6px">저장하면 그때 후기로 자료가 고정돼요. 새 후기를 넣으려면 다시 만들기를 눌러요.</p>'+
@@ -249,17 +253,25 @@ function list(){injectCss();document.title='교육 자료 · 청소업 드림빌
   X.vForm.innerHTML=h}
 
 /* ---- 인쇄·파일 ---- */
-function printNow(){var m=G.m;if(!m)return;var d=document.getElementById('gdPrint');if(!d){d=document.createElement('div');d.id='gdPrint';document.body.appendChild(d)}d.innerHTML=docHTML(m);
+function prSkip(){try{return localStorage.getItem('db-gdpr-x')==='1'}catch(e){return false}}
+function printNow(force){var m=G.m;if(!m)return;
+  if(/KAKAOTALK/i.test(navigator.userAgent||'')){sheet('<h2 style="margin:0 0 6px">카톡 안에서는 PDF 저장이 안 돼요</h2><p class="wsub">크롬으로 열어서 한 번 더 눌러 주세요. 또는 \'파일로 받기\'를 눌러요.</p><button class="btn p" style="width:100%;margin-top:10px" id="gdExt">크롬으로 열기</button>');return}
+  if(!force&&!prSkip()){var mob=/Android|iPhone|iPad/i.test(navigator.userAgent||'');
+    sheet('<h2 style="margin:0 0 6px">📄 PDF로 저장하기</h2><p class="wsub">다음 화면이 인쇄 창이에요. A4에 맞춰 나와요.</p><ol class="gdst">'+
+      (mob?'<li>위쪽 <b>프린터 고르는 칸</b>을 눌러 <b>PDF로 저장</b>을 골라요</li><li>파란 <b>PDF</b> 버튼(⬇)을 누르고 저장할 곳을 골라요</li><li>종이로 뽑으려면 그 칸에서 프린터를 골라요</li>'
+          :'<li><b>대상</b>에서 <b>PDF로 저장</b>을 골라요</li><li><b>설정 더보기</b>에서 <b>머리글과 바닥글</b>은 끄고 <b>배경 그래픽</b>은 켜요</li><li><b>저장</b>을 눌러요. 종이로 뽑으려면 대상에서 프린터를 골라요</li>')+
+      '</ol><button class="btn p" style="width:100%;margin-top:10px" id="gdPrGo">인쇄 창 열기</button><label class="gdck"><input type="checkbox" id="gdPrX"> 다음부터 이 안내 없이 바로 열기</label>');return}
+  var d=document.getElementById('gdPrint');if(!d){d=document.createElement('div');d.id='gdPrint';document.body.appendChild(d)}d.innerHTML=docHTML(m);
   var imgs=[].slice.call(d.querySelectorAll('img')),wait=imgs.map(function(i){return i.complete?0:new Promise(function(ok){i.onload=i.onerror=ok;setTimeout(ok,2500)})});
-  if(/KAKAOTALK/i.test(navigator.userAgent||'')){sheet('<h2 style="margin:0 0 6px">카톡 안에서는 인쇄가 안 돼요</h2><p class="wsub">크롬으로 열어서 한 번 더 눌러 주세요. 또는 \'파일로 받기\'를 눌러요.</p><button class="btn p" style="width:100%;margin-top:10px" id="gdExt">크롬으로 열기</button>');return}
-  Promise.all(wait).then(function(){try{window.print()}catch(e){toast('이 화면에서는 인쇄가 안 돼요. 파일로 받기를 눌러 주세요')}})}
+  var t0=document.title,nt=('드림빌더_'+m.name+'_교육자료').replace(/[\\\/:*?"<>|\s·]+/g,'_'),back=function(){document.title=t0;window.removeEventListener('afterprint',back)};
+  Promise.all(wait).then(function(){document.title=nt;window.addEventListener('afterprint',back);try{window.print()}catch(e){back();toast('이 화면에서는 인쇄가 안 돼요. 파일로 받기를 눌러 주세요')}setTimeout(back,60000)})}
 function dataUrl(u){return fetch(u,{referrerPolicy:'no-referrer'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return new Promise(function(ok){var f=new FileReader();f.onload=function(){ok(f.result)};f.onerror=function(){ok('')};f.readAsDataURL(b)})}).catch(function(){return ''})}
 function fileNow(btn){var m=G.m;if(!m)return;if(btn){btn.disabled=true;btn.textContent='만드는 중…'}
   var keys=[];m.rv.slice(0,12).forEach(function(x){(x.photos||[]).slice(0,3).forEach(function(k){if(X.PH[k])keys.push(k)})});
   var jobs=keys.map(function(k){return dataUrl(X.PH[k]).then(function(d){return [k,d]})});if(m.img)jobs.push(dataUrl(m.img).then(function(d){return ['__prod',d]}));
   Promise.all(jobs).then(function(rs){var imgs={};rs.forEach(function(r){if(r[1])imgs[r[0]]=r[1]});var html=docHTML(m,imgs);
     if(m.img&&!imgs.__prod)html=html.replace(/<img src="[^"]*" alt="[^"]*" referrerpolicy="no-referrer">/,'<span class="noimg">제품 사진<br>없음</span>');
-    var full='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(m.name)+' 교육자료</title><style>body{margin:0;background:#E9EDF2;padding:12px}'+CSS.replace(/body>\*:not\(#gdPrint\)\{display:none!important\}#gdPrint\{display:block!important\}#gdPrint /g,'body{padding:0!important} ').replace('#gdPrint{display:none}','')+'.pbar{max-width:794px;margin:0 auto 10px;text-align:center}.pbar button{font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;border:0;background:#17386B;color:#fff}@media print{.pbar{display:none}}</style></head><body><div class="pbar"><button onclick="print()">🖨️ 인쇄 · PDF로 저장</button></div>'+html+'</body></html>';
+    var full='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(m.name)+' 교육자료</title><style>body{margin:0;background:#E9EDF2;padding:12px}'+CSS.replace('#gdPrint{display:none}','')+'.pbar{max-width:794px;margin:0 auto 10px;text-align:center}.pbar p{font-size:12px;color:#5B6573;margin:6px 0 0}.pbar button{font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;border:0;background:#17386B;color:#fff}@media print{.pbar{display:none}}</style></head><body><div class="pbar"><button onclick="print()">📄 PDF로 저장 · 인쇄</button><p>인쇄 창에서 대상(프린터)을 PDF로 저장으로 고르면 PDF가 돼요.</p></div><div id="gdPrint">'+html+'</div></body></html>';
     var d=new Date(),nm='드림빌더_'+m.name.replace(/[\\\/:*?"<>|\s·]+/g,'_')+'_교육자료_'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.html';
     var blob=new Blob([full],{type:'text/html;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);
     var f=null;try{f=new File([blob],nm,{type:'text/html'})}catch(er){}var cs=f&&navigator.canShare&&navigator.canShare({files:[f]});
@@ -314,6 +326,7 @@ document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='gdSF
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b;
   if((b=t.closest('[data-gdf]'))){var v=b.getAttribute('data-gdf');G.f=G.f===v&&v?'':v;list();return}
   if(t.closest('#gdPrintB')){printNow();return}
+  if(t.closest('#gdPrGo')){var x=document.getElementById('gdPrX');if(x&&x.checked){try{localStorage.setItem('db-gdpr-x','1')}catch(er){}}closeSheet();setTimeout(function(){printNow(1)},250);return}
   if((b=t.closest('#gdFileB'))){fileNow(b);return}
   if(t.closest('#gdExt')){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}
   if((b=t.closest('#gdSave'))){if(G.m&&G.m.sv&&!confirm('지금 있는 후기로 자료를 다시 만들까요?'))return;saveNow(b);return}
