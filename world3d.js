@@ -792,15 +792,19 @@ window.DBWorld3D=function(THREE,o){
   function say(id,t){var a=A[id];if(!a)return;var o2=a.lb.querySelector('.say');if(o2)o2.remove();var b=document.createElement('div');b.className='say';b.textContent=t;a.lb.insertBefore(b,a.lb.firstChild);setTimeout(function(){b.remove()},6500);wake()}
   function emo(id,e){var a=A[id];if(!a)return;var b=document.createElement('div');b.className='emo';b.textContent=e;a.lb.appendChild(b);setTimeout(function(){b.remove()},1700);a.jump=1;wake()}
   // 입력
-  var view=o.view==='top'||o.view==='fp'?o.view:'near',nZoom=.46,fYaw=0,fLast=-9,fLook=new THREE.Vector3();var ray=new THREE.Raycaster(),v2=new THREE.Vector2(),down=null,ptrs={},pinch=null,yaw=0,zoom=1,base=dir.clone(),baseN=new THREE.Vector3(.18,.92,1).normalize();window.__b3=base;fit();
+  var view=o.view==='top'||o.view==='fp'?o.view:'near',nZoom=.6,fpZ=1.7,fYaw=0,fLast=-9,fLook=new THREE.Vector3();var ZK='db-zoom3';try{var zs=JSON.parse(localStorage.getItem(ZK)||'null');if(zs){if(zs.n>=.24&&zs.n<=1.15)nZoom=zs.n;if(zs.f>=1&&zs.f<=3.2)fpZ=zs.f}}catch(e){}
+  var zsT=0;function zSave(){clearTimeout(zsT);zsT=setTimeout(function(){try{localStorage.setItem(ZK,JSON.stringify({n:+nZoom.toFixed(3),f:+fpZ.toFixed(3)}))}catch(e){}},400)}
+  function zGet(){return view==='near'?nZoom:view==='fp'?fpZ:zoom}
+  function zSet(v){if(view==='near')nZoom=Math.max(.24,Math.min(1.15,v));else if(view==='fp')fpZ=Math.max(1,Math.min(3.2,v));else zoom=Math.max(.55,Math.min(2.2,v));zSave();wake()}
+  var ray=new THREE.Raycaster(),v2=new THREE.Vector2(),down=null,ptrs={},pinch=null,yaw=0,zoom=1,base=dir.clone(),baseN=new THREE.Vector3(.18,.92,1).normalize();window.__b3=base;fit();
   canvas.addEventListener('pointerdown',function(e){ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var ks=Object.keys(ptrs);
-    if(ks.length===2){var a=ptrs[ks[0]],b=ptrs[ks[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:view==='near'?nZoom:zoom};down=null}else{down={x:e.clientX,y:e.clientY,yaw:yaw,mv:0}}});
+    if(ks.length===2){var a=ptrs[ks[0]],b=ptrs[ks[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:zGet()};down=null}else{down={x:e.clientX,y:e.clientY,yaw:yaw,mv:0}}});
   canvas.addEventListener('pointermove',function(e){var pv=ptrs[e.pointerId];if(!pv)return;var dx=e.clientX-pv.x,dy=e.clientY-pv.y;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var ks=Object.keys(ptrs);
-    if(ks.length===2&&pinch){var a=ptrs[ks[0]],b=ptrs[ks[1]];var zz=pinch.z*pinch.d/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));if(view==='near')nZoom=Math.max(.24,Math.min(1,zz));else zoom=Math.max(.55,Math.min(2.2,zz));wake();return}
+    if(ks.length===2&&pinch){var a=ptrs[ks[0]],b=ptrs[ks[1]];var zz=pinch.z*pinch.d/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));zSet(zz);return}
     if(down){down.mv+=Math.abs(dx)+Math.abs(dy);if(down.mv>12){if(view==='fp'){fYaw+=dx*.007;fLast=clock}else yaw+=dx*.008;wake()}}});
   function upP(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)pinch=null}
   canvas.addEventListener('pointercancel',function(e){upP(e);down=null});
-  canvas.addEventListener('wheel',function(e){e.preventDefault();var f=e.deltaY>0?1.08:.93;if(view==='near')nZoom=Math.max(.24,Math.min(1,nZoom*f));else zoom=Math.max(.55,Math.min(2.2,zoom*f));wake()},{passive:false});
+  canvas.addEventListener('wheel',function(e){e.preventDefault();var f=e.deltaY>0?1.08:.93;zSet(zGet()*f)},{passive:false});
   canvas.addEventListener('pointerup',function(e){upP(e);if(!down||down.mv>12){down=null;return}down=null;var r=canvas.getBoundingClientRect();
     v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);
     var av=[];Object.keys(A).forEach(function(k){if(!A[k].me)av=av.concat(A[k].hitM)});var h=ray.intersectObjects(av,false);if(h.length){o.onPerson(h[0].object.userData.who);return}
@@ -832,9 +836,9 @@ window.DBWorld3D=function(THREE,o){
     if(markT>0){markT-=dt*1.6;mark.material.opacity=Math.max(0,markT)*.8;mark.scale.setScalar(1+(1-markT)*.8);any=true}
     var tl=(view==='near'&&meA)?tmp.set(meA.g.position.x,0,meA.g.position.z):tmp.set(0,0,meA&&meA.g.position.z>H?6:0);look.lerp(tl,Math.min(1,dt*(view==='near'?3:2)));
     if(view==='fp'&&meA){var mp=meA.g.position;meA.g.visible=true;if(meMoving&&clock-fLast>1.2){var dfy=((meA.g.rotation.y-fYaw+Math.PI*3)%(Math.PI*2))-Math.PI;fYaw+=dfy*Math.min(1,dt*3);any=true}
-      var bk=meA.riding&&PV(meA.vk)?4.6:meA.riding&&meA.vk>=2?3.6:2.7;var bf=bk/.81;cam.position.set(mp.x-Math.sin(fYaw)*bf,1.35+mp.y+(bk-2.7)*.45,mp.z-Math.cos(fYaw)*bf);fLook.set(mp.x+Math.sin(fYaw)*7,.9+mp.y*.7,mp.z+Math.cos(fYaw)*7);cam.lookAt(fLook)}
+      var bk=meA.riding&&PV(meA.vk)?4.6:meA.riding&&meA.vk>=2?3.6:2.7;var bf=bk/.81*fpZ;cam.position.set(mp.x-Math.sin(fYaw)*bf,1.35+mp.y+(bk-2.7)*.45+(fpZ-1)*1.25,mp.z-Math.cos(fYaw)*bf);fLook.set(mp.x+Math.sin(fYaw)*7,.9+mp.y*.7-(fpZ-1)*1.1,mp.z+Math.cos(fYaw)*7);cam.lookAt(fLook)}
     else{dir.copy(view==='near'?baseN:base).applyAxisAngle(UP,yaw);cam.position.copy(look).addScaledVector(dir,dist*(view==='near'?nZoom/SF:zoom));cam.lookAt(look)}
-    if(view==='fp'&&meA)shFit(meA.g.position.x+Math.sin(fYaw)*10,meA.g.position.z+Math.cos(fYaw)*10,17);else if(view==='top')shFit(0,4,H+7);else{var cdd=cam.position.distanceTo(look);shFit(look.x,look.z,Math.min(H+4,Math.max(10,cdd*.45)));scene.fog.near=cdd*1.3;scene.fog.far=cdd*3.4}
+    if(view==='fp'&&meA)shFit(meA.g.position.x+Math.sin(fYaw)*(10-(fpZ-1)*3),meA.g.position.z+Math.cos(fYaw)*(10-(fpZ-1)*3),17+(fpZ-1)*3);else if(view==='top')shFit(0,4,H+7);else{var cdd=cam.position.distanceTo(look);shFit(look.x,look.z,Math.min(H+4,Math.max(10,cdd*.45)));scene.fog.near=cdd*1.3;scene.fog.far=cdd*3.4}
     if(nightG.visible)nightG.position.copy(cam.position);
     renderer.render(scene,cam);
     var rw=cw,rh=ch,LB=[];sgDraw(rw,rh);Object.keys(A).forEach(function(k){var a=A[k];tmp.copy(a.g.position);tmp.y+=1.45;tmp.project(cam);if(!a.lw){a.lw=Math.max(a.lb.querySelector('.nm').offsetWidth,a.lb.querySelector('.tt').offsetWidth)||60;a.lh=(a.lb.querySelector('.nm').offsetHeight+a.lb.querySelector('.tt').offsetHeight)||30}var hid=tmp.z>1||(view==='fp'&&a.me);a.lb.style.visibility=hid?'hidden':'';if(hid)return;LB.push({a:a,x:(tmp.x+1)/2*rw,y:(1-tmp.y)/2*rh,z:tmp.z})});
