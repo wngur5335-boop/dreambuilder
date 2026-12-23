@@ -508,7 +508,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261223223000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261223223031';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -704,6 +704,7 @@ function startPresence(){
   function mk(priv){var ch=C.sb.channel(priv?'online':'online-open',{config:{private:priv,presence:{key:C.uid},broadcast:{self:false}}});ON.ch=ch;
     ch.on('presence',{event:'sync'},function(){if(ON.ch!==ch)return;var st=ch.presenceState();ON.ids=Object.keys(st);ON.meta={};ON.ids.forEach(function(u){var a=st[u]||[];ON.meta[u]=a[a.length-1]||{}});drawOnline();if(W.on)wDraw()})
       .on('broadcast',{event:'gb'},function(m){gbHear(m&&m.payload)})
+      .on('broadcast',{event:'rg'},function(m){rgHear(m&&m.payload)})
       .on('broadcast',{event:'say'},function(m){var p=m&&m.payload;if(p&&p.u&&W.on)wSay(p.u,String(p.t||'').slice(0,40))})
       .on('broadcast',{event:'emo'},function(m){var p=m&&m.payload;if(p&&p.u&&W.on&&WEMO.indexOf(p.e)>-1)wEmo(p.u,p.e)})
       .on('broadcast',{event:'cg'},function(m){cgMsg(m&&m.payload)})
@@ -1423,6 +1424,7 @@ function renderMe(){
   vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><h2 style="margin-top:8px">내 정보</h2><div class="me-box">'+
     '<p>이름: <b>'+esc(me.nick||'아직 안 정했어요')+'</b> '+(me.nick?badges(C.uid).replace(/<em/g,'<em style="font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;margin-left:4px"'):'')+'</p>'+
     '<p>남긴 질문·답 '+s.n+'개 · 받은 도움돼요 '+s.l+'개</p>'+
+    '<p>📍 내 지역: <b>'+(REGBY[myRegion()]&&myRegion()!=='etc'?esc(REGBY[myRegion()][1]):'아직 안 골랐어요')+'</b> <button type="button" class="btn s" data-regpick="" style="padding:4px 10px;font-size:13px;margin-left:4px">지역 바꾸기</button></p>'+
     '<form class="form" id="nickF"><label>닉네임 바꾸기 (처음엔 단톡방 카톡 이름 그대로)</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="단톡방 카톡 이름"><button class="btn s" type="submit">저장</button><p class="cnt" style="margin:6px 0 0">닉네임을 바꿔도 계정·글·코인·사무실은 그대로예요. 다른 폰·PC 로그인은 아래 🔐 로그인에 적힌 로그인 아이디로 해요.</p></form>'+
     '<ul class="lvls"><li>새싹 → 일꾼 → 고수 → 달인 순서로 올라가요.</li><li>질문·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점, 접속 30분마다 1점(하루 최대 2점)이에요. 8점 일꾼, 25점 고수, 60점 달인.</li><li>등급이 오르면 내 사무실이 커지고, 꾸미기 소품·상점 물건이 풀리고, 코인을 더 받아요(일꾼 +10% · 고수 +20% · 달인 +30% · VIP +50%).</li><li>내 코인 <b>'+myCoins()+'</b> · <a href="#/house/'+C.uid+'" style="color:var(--b)">내 사무실 가기 ›</a></li><li>VIP는 운영진이 정해요.</li></ul></div>'+
     lgBox()+(setTimeout(lgBoxFill,0),'')+mgBox()+
@@ -1720,13 +1722,25 @@ function officeList(){var S=W.S||45,me=meId(),by={},L=[];REG.forEach(function(r)
       if(!o.empty){o.tier=tierOf(o.p);o.col=WCOL[hash(o.id)%8];o.cap=capMark(u);if(hasEV(u))o.ev=1}L.push(o)})});
   W.offL=L;return L}
 function regionList(){var S=W.S||45;return REG.map(function(r){var n=r.n||3,w=n>4?10.5:7,h=n>8?10.5:7;return {id:r[0],name:r[1],col:REGC[r[0]]||'#8A94A6',x:+((r[2]/S+.5)*100).toFixed(2),y:+((r[3]/S+.5)*100).toFixed(2),w:w,h:h}})}
-function regionSheet(after){W.regAfter=after||null;
-  sheet('<h2 style="margin:0 0 4px">📍 주 활동 지역을 골라 주세요</h2><p class="wsub">마을 지도에서 그 지역에 사무실이 생겨요. 정확한 주소는 받지 않아요.</p>'+
+function regionSheet(after,who){W.regAfter=after||null;W.regFor=who&&who!==meId()&&isAdmin()?who:null;var cur=W.regFor?regionOf(W.regFor):myRegion(),wn=W.regFor?(wName(W.regFor)||'이 대표님'):'';
+  sheet((W.regFor?'<i id="regAdm" hidden></i><h2 style="margin:0 0 4px">📍 '+esc(wn)+'님 지역 바꾸기</h2><p class="wsub">관리자만 보여요. 지금 '+(REGBY[cur]&&cur!=='etc'?'<b>'+esc(REGBY[cur][1])+'</b>':'지역 미정')+'이에요. 고르면 바로 광장 사무실이 그 지역으로 옮겨요.</p>':
+    '<h2 style="margin:0 0 4px">📍 주 활동 지역을 골라 주세요</h2><p class="wsub">'+(cur&&cur!=='etc'?'지금 <b>'+esc(REGBY[cur][1])+'</b>이에요. 다른 곳을 고르면 광장 사무실이 그 지역으로 옮겨요. ':'마을 지도에서 그 지역에 사무실이 생겨요. ')+'정확한 주소는 받지 않아요.</p>')+
     '<input id="regQ" class="bzq" placeholder="시·군 이름으로 찾기 (예: 경기광주, 구리)" autocomplete="off" style="width:100%;margin-top:6px"><div id="regHit" class="reghit"></div><div class="regs">'+
-    REG.filter(function(r){return r[0]!=='etc'}).map(function(r){return '<button data-reg="'+r[0]+'" class="'+(myRegion()===r[0]?'on':'')+'">'+esc(r[1])+'</button>'}).join('')+'</div>'+
-    '<button class="btn s" style="width:100%;margin-top:10px" data-reg="etc">나중에 고를게요</button>');
+    REG.filter(function(r){return r[0]!=='etc'}).map(function(r){return '<button data-reg="'+r[0]+'" class="'+(cur===r[0]?'on':'')+'">'+esc(r[1])+'</button>'}).join('')+'</div>'+
+    '<button class="btn s" style="width:100%;margin-top:10px" data-reg="etc">'+(W.regFor?'지역 미정으로 돌리기':'나중에 고를게요')+'</button>');
   var q=document.getElementById('regQ');if(q)q.addEventListener('input',regQ)}
-function setRegion(r){if(!REGBY[r])return;localStorage.setItem('db-region',r==='etc'?'':r);var lk=mkLook(myLook(),r==='etc'?'':r,lookHide(myLook()));
+/* 관리자: 다른 회원 지역 바꾸기 (서버 admin_set_region, region_admin.sql) */
+function adminRegion(u,r){var m=C.members[u]||{},reg=r==='etc'?'':r,base=m.look||defLook(u),lk=mkLook(base,reg,lookHide(base));
+  C.sb.rpc('admin_set_region',{uid_:u,reg_:reg,base_:base}).then(function(res){if(res.error)throw res.error;
+    if(C.members[u])C.members[u].look=lk;if(ON.meta[u])ON.meta[u].lk=lk;closeSheet();if(W.on)wDraw();toast((wName(u)||'이 대표님')+'님 지역을 '+(reg?REGBY[reg][1]:'지역 미정')+'(으)로 바꿨어요');
+    if(ON.ch)try{ON.ch.send({type:'broadcast',event:'rg',payload:{u:C.uid,t:u}})}catch(e){}if(location.hash==='#/rep/'+u)renderRep(u)})
+  .catch(function(e){var msg=String(e&&(e.message||e.code)||'');toast(/admin_set_region|PGRST202|function/i.test(msg)?'서버 준비가 아직이에요. region_admin.sql을 수파베이스에서 Run해 주세요':'바꾸지 못했어요. 잠시 뒤 다시 해 주세요')})}
+/* 지역이 바뀌었다는 알림: 그 회원 줄을 서버에서 다시 받아 반영 (알림 내용은 믿지 않음) */
+function rgHear(p){if(!p||!p.t||!C.ready)return;C.sb.from('members').select('uid,look').eq('uid',p.t).maybeSingle().then(function(r){var row=r&&r.data;if(!row)return;
+  if(C.members[row.uid])C.members[row.uid].look=row.look;if(ON.meta[row.uid])ON.meta[row.uid].lk=row.look;
+  if(row.uid===C.uid&&C.me&&row.look){C.me.look=row.look;localStorage.setItem('db-look',row.look);var rg=lookReg(row.look);localStorage.setItem('db-region',rg||'');track();toast('관리자가 내 지역을 '+(REGBY[rg]?REGBY[rg][1]:'지역 미정')+'(으)로 고쳐 줬어요')}
+  if(W.on)wDraw()},function(){})}
+function setRegion(r){if(!REGBY[r])return;if(W.regFor&&document.getElementById('regAdm')){var who=W.regFor;W.regFor=null;W.regAfter=null;adminRegion(who,r);return}W.regFor=null;localStorage.setItem('db-region',r==='etc'?'':r);var lk=mkLook(myLook(),r==='etc'?'':r,lookHide(myLook()));
   localStorage.setItem('db-look',lk);if(C.me)C.me.look=lk;if(C.ready)C.sb.rpc('set_look',{look_:lk,title_:myTitleRaw()}).then(function(){},function(){});
   closeSheet();wDraw();track();var f=W.regAfter;W.regAfter=null;if(f)setTimeout(f,250);else if(r!=='etc')setTimeout(function(){wTapOffice(meId())},250)}
 function wTapOffice(id){var o=(W.offL||[]).filter(function(x){return x.id===id})[0];if(!o)return;var f=offFront(o);W.me.x=f.x;W.me.y=f.y;var ms=W.R?W.R.go(meId(),f.x,f.y):0;track();clearTimeout(W.zt);W.zt=setTimeout(function(){if(W.on)officeSheet(o)},Math.min(3000,ms)+120)}
@@ -2250,6 +2264,7 @@ document.addEventListener('click',function(e){var b;
   if((b=e.target.closest('[data-boat]'))){boatSheet(b.getAttribute('data-boat'));return}
   if((b=e.target.closest('[data-reg]'))){setRegion(b.getAttribute('data-reg'));return}
   if(e.target.id==='regGo'){regionSheet();return}
+  if((b=e.target.closest('[data-regpick]'))){var ru=b.getAttribute('data-regpick');regionSheet(function(){if(location.hash==='#/me')renderMe();else if(ru&&location.hash==='#/rep/'+ru)renderRep(ru);else if(location.hash.indexOf('#/rep/')===0)renderRep(meId())},ru||null);return}
   if(e.target.id==='giftGo'){closeSheet();wTapOffice(meId());return}
   if(e.target.id==='fBtn'){fishTap();return}
   if((b=e.target.closest('[data-stk]'))){PF.stake=+b.getAttribute('data-stk');[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b)});return}
@@ -2570,6 +2585,7 @@ function renderRep(u){var back='<a class="back" href="#/reps">‹ 대표님들</
     '<div class="rphero"><div class="ch">'+avatarHTML(lk)+'<small>캐릭터</small></div><div class="of"><span data-offk="'+esc(okey)+'"><i>'+['🏚️','🏠','🏪','🏢','🏙️'][t]+'</i></span><small>'+OFFN[t]+'</small></div></div>'+
     '<h2 style="margin:6px 0 2px">'+(rpOn(u)?'<i class="rpo"></i>':'')+esc(r.nm)+(me?' (나)':'')+'</h2><div>'+rpBdg(u)+(tt?' <span class="tt2">'+esc(tt)+'</span>':'')+'</div>'+
     '<p class="wsub">'+(REGBY[r.reg]&&r.reg!=='etc'?'📍 '+esc(REGBY[r.reg][1])+' · ':'')+(days?'가입 '+days+'일째':'')+(rpOn(u)?' · 지금 광장에 있어요':A.last?' · 마지막 글·답 '+ago(A.last):'')+'</p>'+
+    (me||isAdmin()?'<button type="button" class="btn s" data-regpick="'+(me?'':esc(u))+'" style="padding:4px 10px;font-size:13px;margin:-2px 0 8px">📍 '+(me?'내 지역 바꾸기':'지역 바꾸기 (관리자)')+'</button>':'')+
     (r.bd?'<div class="bdview">🪧 '+esc(r.bd)+'</div>':(me?'<p class="wsub">입간판이 비어 있어요. 광장에서 내 사무실을 누르면 한마디를 세울 수 있어요.</p>':''))+
     rpGear(lk)+
     '<h2>활동도</h2><div class="rpbig"><b>'+A.p+'점</b><span>'+['🏚️','🏠','🏪','🏢','🏙️'][t]+' '+OFFN[t]+'</span></div>'+
