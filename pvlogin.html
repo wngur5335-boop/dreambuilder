@@ -398,10 +398,13 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 </style></head><body>
 <div style="padding:12px"><b>로그인 미리보기 (가짜 서버, mode=<span id="md"></span>)</b><br>
 <button class="btn s" id="b1">새 기기: 이미 가입했어요 창</button> <button class="btn s" id="b2">이름 없는 캐릭터: 환영 창</button> <button class="btn s" id="b3">내 정보 로그인 칸</button>
-<div id="me"></div><pre id="log" style="font-size:11px;white-space:pre-wrap"></pre></div>
+<div id="me"></div><pre id="err" style="color:red;font-size:11px;white-space:pre-wrap"></pre><pre id="log" style="font-size:11px;white-space:pre-wrap"></pre></div>
 <div class="toast" id="toast"></div>
 <div class="shade" id="shade" hidden></div><div class="sheet" id="sheet" role="dialog" hidden></div>
 <script>
+window.onerror=function(m,u,l,c){document.getElementById('err').textContent+='ERR '+m+' @'+l+':'+c+'
+'};window.addEventListener('unhandledrejection',function(e){document.getElementById('err').textContent+='REJ '+(e.reason&&e.reason.stack||e.reason)+'
+'});
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function toast(s){var t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1800)}
