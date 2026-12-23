@@ -53,7 +53,7 @@ window.TossGame=function(o){
 
   /* 화면 크기·원근 */
   function size(){var r=root.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);S.W=r.width;S.H=r.height;cv.width=Math.round(S.W*d);cv.height=Math.round(S.H*d);ctx.setTransform(d,0,0,d,0,0);
-    bg.width=cv.width;bg.height=cv.height;bgx.setTransform(d,0,0,d,0,0);S.f=Math.min(S.W*1.3,S.H*.75);S.hy=S.H*.82-S.f*(CAMY-Y0)/(0-CAMZ);paintBg();draw()}
+    bg.width=cv.width;bg.height=cv.height;bgx.setTransform(d,0,0,d,0,0);S.hy=S.H*.33;S.f=Math.min(S.W*2.4,(S.H*.82-S.hy)*(0-CAMZ)/(CAMY-Y0));paintBg();draw()}
   function P(x,y,z){var k=S.f/(z-CAMZ);return {x:S.W/2+x*k,y:S.hy+(CAMY-y)*k,k:k}}
   function paintBg(){var c=bgx,W=S.W,H=S.H,hy=S.hy,g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#8FC8FF');g.addColorStop(1,'#E6F3FF');c.fillStyle=g;c.fillRect(0,0,W,hy+1);
     /* 먼 건물들 */
