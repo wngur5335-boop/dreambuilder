@@ -28,7 +28,7 @@ var USE=[
 /* 제조사 설명(공식 자료에서 확인한 것만). k: chem 약품·세제 / tool 장비·도구 */
 var OFF={
   '파워픽스젤':{k:'chem',alias:['파워픽스','파워픽스 젤','powerfix','powerfixgel','powerfix-gel'],
-    en:'Powerfix-Gel',maker:'킬(Kiehl, 독일)',type:'변기·소변기용 산성 세정제 (젤)',
+    en:'Powerfix-Gel',maker:'키엘(KIEHL, 독일)',type:'변기·소변기용 산성 세정제 (젤)',
     ph:'강산성 · pH 약 0.5 (원액)',ing:'인산 등 무기·유기산, 비이온 계면활성제 5% 미만, 향료',size:'1L 병',
     main:['변기·소변기 안쪽 요석','잘 안 녹는 석회 찌꺼기','석회비누(비누 찌꺼기)'],
     how:['물에 타지 않고 원액 그대로 써요','변기 테두리 아래나 닦을 면에 뿌리고 변기솔로 문질러요','잠깐 두었다가 물을 내려 헹궈요','1㎡에 약 10ml 써요'],
@@ -132,6 +132,8 @@ var CSS=
 '.gsec{display:flex;align-items:baseline;gap:8px;margin:18px 2px 4px;padding-top:12px;border-top:2px solid #17386B;font-size:18px}.gsec span{font-size:12.5px;color:#5B6573;font-weight:500}.gsub{margin:12px 2px 6px;font-size:15px;color:#17386B}.gsub span{color:#8A929C;font-weight:500;font-size:13px}'+
 '.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gcd{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #E3E8EE;border-radius:14px;padding:8px;color:inherit;text-decoration:none;box-shadow:0 1px 4px rgba(20,36,59,.05)}.gcd img,.gcd .gni{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#F4F6F9;display:flex;align-items:center;justify-content:center;font-size:34px}.gcd b{margin:7px 2px 1px;font-size:14.5px;line-height:1.3}.gcd small{margin:0 2px;color:#5B6573;font-size:12px}.gcd .ac{font-style:normal;background:#E9F0FB;color:#17386B;border-radius:6px;padding:0 6px;margin-right:5px;font-weight:700}.gcd .sv{position:absolute;top:12px;right:12px;font-style:normal;font-size:11px;background:#E6F5F0;color:#14715F;border-radius:6px;padding:1px 6px}'+
 '.gdst{margin:6px 0 0;padding-left:20px;font-size:14.5px;line-height:1.7}.gdck{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px;font-size:13px;color:#5B6573}'+
+'.gdbr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}.gdbr>span{font-weight:800;font-size:14px;margin-right:2px}.gdbr small{width:100%;color:#5B6573;font-size:12px}'+
+'.gdbk{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid #E3E8EE}.gdbk b{flex:1;min-width:0;font-size:14.5px}.gdbk small{color:#8A929C;font-size:11.5px}.gdbk .gcp{padding:6px 11px;font-size:13px}'+
 '.gdf label{font-weight:800;font-size:13.5px;display:block;margin:9px 0 3px}.gdf input,.gdf textarea{width:100%;box-sizing:border-box}.gdf textarea{min-height:64px}';
 function injectCss(){if(document.getElementById('gdCss'))return;var s=document.createElement('style');s.id='gdCss';s.textContent=CSS;document.head.appendChild(s)}
 function st(n){n=Math.round(n||0);return '<span class="st">'+'★★★★★'.slice(0,n)+'<i>'+'★★★★★'.slice(n)+'</i></span>'}
@@ -192,6 +194,7 @@ function show(name){injectCss();
   var h=back()+'<h2 style="margin:8px 0 2px">📄 '+E(m.name)+' 교육 자료</h2><p class="cnt">A4 한 장(후기가 많으면 여러 장)으로 나와요. 직원 교육용으로 바로 인쇄하거나 PDF로 저장하세요.</p>'+
     '<div class="gdbar"><button class="btn p" id="gdPrintB">📄 PDF로 저장 · 인쇄</button><button class="btn s" id="gdFileB">⬇ 파일로 받기</button></div>'+
     '<p class="gdsm">'+(saved?day(m.sv.at)+'에 저장한 자료예요.'+(m.newN?' 그 뒤로 새 후기 '+m.newN+'개가 올라왔어요.':''):'아직 저장 전이라 지금 있는 후기로 묶어서 보여 드려요.')+'</p>';
+  if(X.C.ready&&m.k!=='tool'){var bi=brandInfo(m.name);h+='<div class="gdbr"><span>브랜드</span><button class="gcp'+(bi.b==='kiehl'?' on':'')+'" data-gdbrand="kiehl">키엘</button><button class="gcp'+(bi.b==='etc'?' on':'')+'" data-gdbrand="etc">다른 회사</button><small>'+(bi.by==='admin'?'관리자가 정했어요':bi.by==='member'?'회원이 골랐어요'+(isAdmin()?' · 누르면 관리자 선택으로 바뀌어요':''):'이름으로 자동 분류했어요')+'</small></div>'}
   if(X.C.ready)h+='<div class="gdbar"><a class="btn s" href="#/tip" data-rvnew data-spnm="'+E(m.name)+'">⭐ 이 제품 후기 쓰기</a><button class="btn s" id="gdSell">🛒 이 제품 팔고 있어요</button></div>';
   if(adm)h+='<div class="me-box gdadm"><b>관리자</b><p class="cnt" style="margin:2px 0 6px">저장하면 그때 후기로 자료가 고정돼요. 새 후기를 넣으려면 다시 만들기를 눌러요.</p>'+
     '<div class="gdbar" style="margin-top:0"><button class="btn p" id="gdSave">'+(saved?'🔄 다시 만들기 (새 후기 넣기)':'💾 이대로 저장')+'</button><button class="btn s" id="gdEdit">✏️ 기본 정보·현장 메모 고치기</button></div>'+
@@ -224,11 +227,26 @@ function gearShow(m){document.title=m.name+' · 장비 추천';var o=m.off,adm=X
     '<div class="dfsec"><h3>대표님 후기 '+m.rv.length+'개</h3>'+(m.rv.length?m.rv.map(function(x){var t=rvText(x),n=rvCmts(x).length,sel=badgeOn()&&x.uid&&isSeller(m,x.uid);return '<a class="grv" href="#/q/'+E(x.id)+'"><span><b>'+E(x.asker||'대표님')+'</b>'+(x.rating?' '+st(x.rating):'')+(x.site?' <em>'+E(x.site)+'</em>':'')+(sel?' <em>판매자 후기</em>':'')+'</span><span>'+E(cut(t,140))+'</span><small>💬 댓글 '+n+' · 눌러서 보기 ›</small></a>'}).join(''):'<p class="cnt" style="margin:0">아직 후기가 없어요.</p>')+'</div>'+
     (adm?'<div class="me-box gdadm"><b>관리자</b><p class="cnt" style="margin:2px 0 6px">돌돌이처럼 쓰는 법을 가르쳐야 하는 장비면 교육 자료로 옮기세요. 옮기면 A4 자료가 생겨요.</p><button class="btn s" style="width:100%" id="gdEdu1">📄 교육 자료로 옮기기</button><button class="btn s" style="width:100%;margin-top:8px" id="gdEdit">✏️ 모델명·사양 고치기</button></div>':'')+'</div>';
   X.vForm.innerHTML=h}
-/* 교육 자료 목록 묶음: 세제·약품은 브랜드별, 장비는 따로. 브랜드를 늘리려면 BRD에 한 줄 더해요: [표시, 칸 이름, 찾을 말(제조사·제품 이름에 들어 있으면 그 칸)]. 어디에도 안 맞으면 '기타 세제'. */
-var BRD=[['🏷️','킬 세제',['킬(kiehl','kiehl','파워픽스','powerfix']]];
-var GRP=BRD.concat([['🧴','기타 세제',[]]]);
-function grpOf(o){var b=OFF[offKey(o.n)]||{},sv=gData(guidePost(o.n))||{},t=String([b.maker||'',(sv.off&&sv.off.maker)||'',o.n,(b.alias||[]).join(' ')].join(' ')).toLowerCase();
-  for(var i=0;i<BRD.length;i++){if(BRD[i][2].some(function(w){return t.indexOf(w.toLowerCase())>-1}))return i}return GRP.length-1}
+/* 키엘(KIEHL) 제품 이름: 키엘 공식 제품 목록(kiehl-group.com, 2026-12 확인)과 한글 표기. 이름에 이 말이 들어 있으면 키엘로 봐요.
+   흔한 낱말이라 다른 회사 제품과 헷갈릴 수 있는 이름은 '='를 앞에 붙여, 이름이 똑같을 때만 키엘로 봐요. 한 줄 더하면 늘어나요. */
+var KIEHL=['키엘','kiehl','파워픽스','powerfix','칼리넥스','calinex','아리스톤','ariston','산텍스','santex','사니칼','sanikal','파트로날','patronal','듀오싯','듀오시트','duocit',
+ '리바시드','rivacid','아시도픽스','acidofix','파워젤111','powergel111','피노셋','pinoset','퍼시픽프레시','pacificfresh','옥시칼','oxycal','산푸리드','sanpurid','아시도데스','acidodes','아비니스폼','avenisfoam',
+ '클라리다','clarida','타핏','tafit','글라스퀸','glasqueen','글라스킹','glasking','에코나','econa','토르반','torvan','베리프롭','veriprop','케라데트','케라뎃','keradet','옴니프레시','omnifresh',
+ '프로플레스','profless','레지넥스','resinex','리바스','rivas','리바맷','rivamat','요덱스','iodex','피오라클린','fioraclean','도포맷','도포마트','dopomat','호드루파','hodrupa','고마솔','gommasol',
+ '엑스트라핏','extrafit','리엑스','liex','베로클린','veroclean','코펙스','copex','폴리엑스','polyex','디펙스','dipex','베라토','verator','세라듀어','세라두어','ceradur','써모듀어','서모듀어','테르모두르','thermodur','thermospeed','thermohospital',
+ '베로듀어','verodur','코르벳','corvett','레그노','legno','롤로맷','rollomat','테이블핏','tablefit','엘록사','eloxa','풀리테이블','pulitable','암비탈','ambital','프로큐어','procur','프로플로어','profloor','클라로넷','klaronet','프로펙트','profekt',
+ '카프데타','carpdeta','카파솔','carpasol','카프엑스트락타','carpextracta','카프아크릴','carpacryl','루긴오프','ruginoff','임프란','impran','리토듀어','lithodur','파케토','parketto','파케틴','parkettin','파케타','parketta','컬러픽스','colorfix',
+ '존포르테','xonforte','비녹스','vinox','그라셋','grasset','데시넷','desinet','디소만','disoman','데스고콰트','desgoquat','데스고민','desgomin','제트액티브','jetactive','커피사노','coffexano','프리고산','frigosan','퓨멕스','fumex','블루톡솔','blutoxol','오피박','opybac','라피데스','rapides','데시산','desisan','산에코','saneco','아크티브두프트','aktivduft','클린옥시','cleanoxy','스필블리츠','spülblitz','spulblitz',
+ '=토네이도','=tornado','=프레스토','=presto','=트렌드','=trend','=오렌지프로','=orangepro','=제트','=jet','=사니칼에코'];
+function kAuto(n){var x=norm(n);if(!x)return false;return KIEHL.some(function(w){return w.charAt(0)==='='?x===norm(w.slice(1)):x.indexOf(norm(w))>-1})}
+/* 브랜드: 관리자가 고른 것 → 회원이 고른 것(최근) → 제조사 정보 → 이름 */
+function brandInfo(n){var k=X.brKey(n),L=(X.C.brands||[]).filter(function(a){return a.target===k}).sort(function(a,b){return a.id-b.id}),adm=L.filter(function(a){var m=X.C.members[a.uid];return m&&m.is_admin}),pick=(adm.length?adm:L).slice(-1)[0];
+  if(pick)return {b:String(pick.body).slice(7)==='kiehl'?'kiehl':'etc',by:adm.length?'admin':'member'};
+  var b=OFF[offKey(n)]||{},sv=gData(guidePost(n))||{},mk=String([b.maker||'',(sv.off&&sv.off.maker)||''].join(' ')).toLowerCase();
+  return {b:(/kiehl|키엘/.test(mk)||kAuto(n)||(b.alias||[]).some(kAuto))?'kiehl':'etc',by:'auto'}}
+/* 교육 자료 목록 묶음: 세제·약품은 키엘 세제 / 기타 세제, 장비는 따로 */
+var GRP=[['🏷️','키엘 세제'],['🧴','기타 세제']];
+function grpOf(o){return brandInfo(o.n).b==='kiehl'?0:1}
 function acid(o){var b=OFF[offKey(o.n)],ph=b&&b.ph||'';return /강산성|산성/.test(ph)?(/강산성/.test(ph)?'강산성':'산성'):/강알칼리|알칼리/.test(ph)?(/강알칼리/.test(ph)?'강알칼리':'알칼리'):/중성/.test(ph)?'중성':''}
 function gCard(o){var im=pcImg(o.n),a=acid(o);return '<a class="gcd" href="#/guide/'+enc(o.n)+'">'+(im?'<img src="'+E(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="gni">'+(o.k==='tool'?'🔧':'🧴')+'</span>')+
   '<b>'+E(o.n)+'</b><small>'+(a?'<em class="ac">'+E(a)+'</em>':'')+'후기 '+o.rv+'개</small>'+(o.s?'<i class="sv">저장됨</i>':'')+'</a>'}
@@ -245,6 +263,8 @@ function list(){injectCss();document.title='교육 자료 · 청소업 드림빌
     '<div class="gcps">'+chip('','전체',L.length)+chip('c','🧴 세제·약품',chem.length)+chip('t','🔧 장비',tool.length)+'</div>'+
     (f!=='t'&&chem.length?'<div class="gcps sub">'+GRP.map(function(g,i){return used[i]?'<button class="gcp s'+(f==='g'+i?' on':'')+'" data-gdf="g'+i+'">'+g[0]+' '+E(g[1])+' <span>'+used[i]+'</span></button>':''}).join('')+'</div>':'');
   var showChem=f===''||f==='c'||/^g/.test(f),showTool=f===''||f==='t';
+  if(isAdmin()&&showChem&&chem.length)h+='<button class="btn s" style="width:100%;margin-top:10px" id="gdBk">'+(G.bk?'✓ 브랜드 고치기 끝내기':'🏷️ 관리자: 키엘·기타 한꺼번에 고치기')+'</button>';
+  if(G.bk&&isAdmin()&&showChem&&chem.length){h+='<h3 class="gsec">🏷️ 브랜드 고치기 <span>누르면 바로 바뀌어요</span></h3>'+chem.slice().sort(function(a,b){return a.g-b.g||a.n.localeCompare(b.n)}).map(function(o){var bi=brandInfo(o.n);return '<div class="gdbk"><b>'+E(o.n)+'<br><small>'+(bi.by==='admin'?'관리자가 정함':bi.by==='member'?'회원이 고름':'이름으로 자동')+' · 후기 '+o.rv+'</small></b><button class="gcp'+(bi.b==='kiehl'?' on':'')+'" data-gdbrand="kiehl" data-gdnm="'+E(o.n)+'">키엘</button><button class="gcp'+(bi.b==='etc'?' on':'')+'" data-gdbrand="etc" data-gdnm="'+E(o.n)+'">기타</button></div>'}).join('');showChem=false}
   if(showChem&&chem.length){h+='<h3 class="gsec">🧴 세제·약품 <span>'+chem.length+'개</span></h3>';
     GRP.forEach(function(g,i){if(/^g/.test(f)&&f!=='g'+i)return;var xs=chem.filter(function(o){return o.g===i}).sort(sorter);if(!xs.length)return;
       h+='<h4 class="gsub">'+g[0]+' '+E(g[1])+' <span>'+xs.length+'</span></h4><div class="ggrid">'+xs.map(gCard).join('')+'</div>'})}
@@ -325,6 +345,9 @@ document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='gdSF
 
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b;
   if((b=t.closest('[data-gdf]'))){var v=b.getAttribute('data-gdf');G.f=G.f===v&&v?'':v;list();return}
+  if((b=t.closest('[data-gdbrand]'))){if(!X.C.ready)return;var v=b.getAttribute('data-gdbrand'),nm=b.getAttribute('data-gdnm')||(G.m&&G.m.name);if(!nm)return;b.disabled=true;
+    X.brSave(nm,v).then(function(ok){if(!ok){toast('바꾸지 못했어요. 다시 해 주세요');b.disabled=false;return}return cLoad().then(function(){toast(v==='kiehl'?'키엘 세제로 옮겼어요':'기타 세제로 옮겼어요');if(G.bk)list();else if(G.m)show(G.m.ask)})});return}
+  if(t.closest('#gdBk')){G.bk=!G.bk;list();return}
   if(t.closest('#gdPrintB')){printNow();return}
   if(t.closest('#gdPrGo')){var x=document.getElementById('gdPrX');if(x&&x.checked){try{localStorage.setItem('db-gdpr-x','1')}catch(er){}}closeSheet();setTimeout(function(){printNow(1)},250);return}
   if((b=t.closest('#gdFileB'))){fileNow(b);return}
