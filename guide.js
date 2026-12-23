@@ -232,7 +232,7 @@ function grpOf(o){var b=OFF[offKey(o.n)]||{},sv=gData(guidePost(o.n))||{},t=Stri
 function acid(o){var b=OFF[offKey(o.n)],ph=b&&b.ph||'';return /강산성|산성/.test(ph)?(/강산성/.test(ph)?'강산성':'산성'):/강알칼리|알칼리/.test(ph)?(/강알칼리/.test(ph)?'강알칼리':'알칼리'):/중성/.test(ph)?'중성':''}
 function gCard(o){var im=pcImg(o.n),a=acid(o);return '<a class="gcd" href="#/guide/'+enc(o.n)+'">'+(im?'<img src="'+E(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="gni">'+(o.k==='tool'?'🔧':'🧴')+'</span>')+
   '<b>'+E(o.n)+'</b><small>'+(a?'<em class="ac">'+E(a)+'</em>':'')+'후기 '+o.rv+'개</small>'+(o.s?'<i class="sv">저장됨</i>':'')+'</a>'}
-function list(){injectCss();document.title='교육 자료 · 청소업 드림빌더';
+function list(){injectCss();document.title='교육 자료 · 청소업 드림빌더';if(window.__gdF!=null){G.f=window.__gdF;window.__gdF=null}
   var all=allNames().filter(function(o){return o.edu}),q=G.q||'',f=G.f||'';
   all.forEach(function(o){o.g=o.k==='tool'?-1:grpOf(o)});
   var L=q?all.filter(function(o){return norm(o.n).indexOf(norm(q))>-1}):all;
