@@ -100,15 +100,16 @@ window.DBWorld3D=function(THREE,o){
   // 나무 숲(줄기·잎을 종류마다 한 번에 그림): q=[x,z,크기,0~1 종류]
   var LEAFM=aoPatch(new THREE.MeshLambertMaterial({vertexColors:true})),BARKM=aoPatch(new THREE.MeshLambertMaterial({color:'#8E6240',vertexColors:true})),
     LEAFC=[['#6DBF58','#5DB04E','#7FCB62','#8BD06A','#64B95A'],['#58AE5E','#4CA35A','#6CBE66','#7CC870'],['#3E8E58','#4A9A62','#367F4F']];
-  if(SEASON==='au'){LEAFC[0]=['#E8A33A','#D9762B','#F2C14E','#C9552A','#E48A2E','#8BC060'];LEAFC[1]=['#D96A2B','#E8A33A','#B8452A','#F0B84A']}else if(SEASON==='sp'){LEAFC[0]=['#F6B3C7','#F4A0B9','#6DBF58','#F9C9D6','#7FCB62']}else if(SEASON==='w'){LEAFC[0]=['#5E9E58','#6AA862','#4F8F4E'];LEAFC[1]=['#55985A','#4A8B52']}
-  var SNOWM=new THREE.MeshLambertMaterial({color:'#F7FAFD'});
+  if(SEASON==='au'){LEAFC[0]=['#E8A33A','#D9762B','#F2C14E','#C9552A','#E48A2E','#8BC060'];LEAFC[1]=['#D96A2B','#E8A33A','#B8452A','#F0B84A']}else if(SEASON==='sp'){LEAFC[0]=['#F6B3C7','#F4A0B9','#6DBF58','#F9C9D6','#7FCB62']}
+  // 고드름: 끝이 아래로 뾰족한 얇은 얼음(나무 잎 아래·지붕 끝에 매달림)
+  var ICEG=new THREE.ConeGeometry(.045,.34,5,1).rotateX(Math.PI).translate(0,-.17,0),ICEM=new THREE.MeshPhongMaterial({color:'#D8F0FF',emissive:'#6FA8D0',emissiveIntensity:.18,shininess:120,specular:'#FFFFFF'});
   function forest(P,grp){var gs=[[],[],[]],dm=new THREE.Object3D(),col=new THREE.Color(),ti=0;P.forEach(function(q){gs[q[3]<.42?0:q[3]<.78?1:2].push(q)});
     var tr=new THREE.InstancedMesh(TRUNK,BARKM,P.length);
     gs.forEach(function(L,gi){if(!L.length)return;var m=new THREE.InstancedMesh(gi<2?CANOPY[gi]:PINE,LEAFM,L.length);
       L.forEach(function(q,k){var sc2=q[2];dm.rotation.set(0,q[3]*40,0);dm.scale.setScalar(sc2);dm.position.set(q[0],.5*sc2,q[1]);dm.updateMatrix();tr.setMatrixAt(ti++,dm.matrix);
         dm.position.y=(gi<2?1.42:.82)*sc2;if(gi<2)dm.scale.set(sc2,sc2*.92,sc2);dm.updateMatrix();m.setMatrixAt(k,dm.matrix);var pl=LEAFC[gi];m.setColorAt(k,col.set(pl[Math.floor(rnd(q[0]*3.1+q[1]*7.7)*pl.length)]))});
       m.castShadow=true;m.receiveShadow=!LITE;grp.add(m);
-      if(SEASON==='w'){var cap=new THREE.InstancedMesh(gi<2?CANOPY[0]:PINE,SNOWM,L.length);L.forEach(function(q,k){var sc3=q[2];dm.rotation.set(0,q[3]*40,0);if(gi<2){dm.position.set(q[0],(1.42+.42)*sc3,q[1]);dm.scale.set(sc3*.95,sc3*.42,sc3*.95)}else{dm.position.set(q[0],(.82+.62)*sc3,q[1]);dm.scale.set(sc3*.62,sc3*.5,sc3*.62)}dm.updateMatrix();cap.setMatrixAt(k,dm.matrix)});grp.add(cap)}});
+      if(SEASON==='w'){var per=LITE?4:6,ic=new THREE.InstancedMesh(ICEG,ICEM,L.length*per),n2=0;L.forEach(function(q,k){var sc3=q[2];for(var j=0;j<per;j++){var a=j/per*6.283+q[3]*9,rr=(gi<2?.62:.82)*sc3,yy=(gi<2?.98:.3)*sc3,ln=.6+rnd(k*7+j)*.8;dm.rotation.set(0,0,0);dm.position.set(q[0]+Math.cos(a)*rr,yy,q[1]+Math.sin(a)*rr);dm.scale.set(sc3,sc3*ln,sc3);dm.updateMatrix();ic.setMatrixAt(n2++,dm.matrix)}});ic.count=n2;grp.add(ic)}});
     tr.castShadow=true;grp.add(tr)}
   // 가로등: 받침·기둥·목, 등갓, 등 유리
   function lathe(pts,seg){return new THREE.LatheGeometry(pts.map(function(p){return new THREE.Vector2(p[0],p[1])}),seg||10)}
@@ -593,7 +594,10 @@ window.DBWorld3D=function(THREE,o){
   function offices(list){var k=JSON.stringify(list);if(k===offKey)return;offKey=k;hit=hit.filter(function(m){return m.userData.office==null});
     for(var ek in EVS){var eo=EVS[ek];if(eo.cab){scene.remove(eo.cab);eo.cab.geometry.dispose()}var keep=list.some(function(x){return x.id===ek&&x.ev});EVS[ek]=null;delete EVS[ek];if(keep)evKeep[ek]=eo.pct}
     offG.children.slice().forEach(function(c){offG.remove(c);c.traverse(function(n){if(n.geometry&&!n.isSprite)n.geometry.dispose();if(n.material&&n.material.map){n.material.map.dispose();n.material.dispose()}})});
-    AOF=list;aoPaint();list.forEach(function(o2){var g=new THREE.Group();g.position.copy(P(o2.x,o2.y));offG.add(g);buildOffice(g,o2);if(EVS[o2.id]&&evKeep[o2.id]!=null)EVS[o2.id].pct=evKeep[o2.id]});offLights(list);offDots(list);wake()}
+    AOF=list;aoPaint();list.forEach(function(o2){var g=new THREE.Group();g.position.copy(P(o2.x,o2.y));offG.add(g);buildOffice(g,o2);if(EVS[o2.id]&&evKeep[o2.id]!=null)EVS[o2.id].pct=evKeep[o2.id]});offLights(list);offDots(list);offIce(list);wake()}
+  var offIceM=null;function offIce(list){if(offIceM){scene.remove(offIceM);offIceM.dispose();offIceM=null}if(SEASON!=='w')return;var Q=[];list.forEach(function(o2){if(o2.empty||!(o2.tier>=1))return;var c=P(o2.x,o2.y),t=o2.tier,y=t===1?1.48:(t===2?2:t===3?4:7)*.85+.2,hw=t===1?1.2:((t===4?2.1:2.3)+.1)/2-.05;
+      [1.02,-1.02].forEach(function(z,zi){for(var x=-hw;x<=hw+.01;x+=.27){var k=Q.length;Q.push([c.x+x,y,c.z+z,.55+rnd(k*3.7+o2.tier)*.9])}})});if(!Q.length)return;
+    var m=new THREE.InstancedMesh(ICEG,ICEM,Q.length),d=new THREE.Object3D();Q.forEach(function(q,k){d.position.set(q[0],q[1],q[2]);d.scale.set(1,q[3],1);d.updateMatrix();m.setMatrixAt(k,d.matrix)});scene.add(m);offIceM=m}
   // 사무실 접속 불: 주차장 빈자리 표시등처럼 작은 기둥 위 공 하나 (주인 접속 중=초록, 아니면 빨강). 공·기둥 각각 한 번에 그림
   var dtBG=new THREE.SphereGeometry(.17,10,8),dtPG=new THREE.CylinderGeometry(.035,.035,1,6),dtBM=new THREE.MeshBasicMaterial({color:'#fff'}),dtPM=M('#6B7280'),dtL=null,DTON={},DTG=new THREE.Color('#22C55E'),DTR=new THREE.Color('#EF4444');
   function offDots(list){if(dtL){scene.remove(dtL.b);scene.remove(dtL.p);dtL.b.dispose();dtL.p.dispose();dtL=null}
@@ -690,12 +694,13 @@ window.DBWorld3D=function(THREE,o){
       [[-1.0,-.1],[1.05,0]].forEach(function(q,k){var hb=mesh(new THREE.BoxGeometry(.9,.5,.55),texMat('#E8C66A',WOOD),q[0],.25,q[1]);hb.rotation.y=k?.4:-.3;sp.add(hb)});sign(sp,'🍂 가을',null,2.0,0,.8,'#C9552A')}
     EXCL.push([p.x,p.z,1.9])})();
   // 계절 바닥: 겨울 눈 덮임, 봄 꽃잎, 가을 낙엽 (얇은 판 하나에 그림)
-  var ssC=null,ssT=null,ssM=null;if(SEASON==='sp'||SEASON==='au'){ssC=cvs(LITE?512:1024);ssT=new THREE.CanvasTexture(ssC);ssT.colorSpace=THREE.SRGBColorSpace;ssM=new THREE.Mesh(new THREE.PlaneGeometry(AOW,AOW),new THREE.MeshLambertMaterial({map:ssT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));ssM.rotation.x=-Math.PI/2;ssM.position.y=.106;ssM.renderOrder=1;ssM.receiveShadow=true;scene.add(ssM)}
+  var ssC=null,ssT=null,ssM=null;if(SEASON!=='su'){ssC=cvs(LITE?512:1024);ssT=new THREE.CanvasTexture(ssC);ssT.colorSpace=THREE.SRGBColorSpace;var ssO={map:ssT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3};ssM=new THREE.Mesh(new THREE.PlaneGeometry(AOW,AOW),SEASON==='w'?new THREE.MeshPhongMaterial(Object.assign(ssO,{shininess:140,specular:'#FFFFFF'})):new THREE.MeshLambertMaterial(ssO));ssM.rotation.x=-Math.PI/2;ssM.position.y=.106;ssM.renderOrder=1;ssM.receiveShadow=true;scene.add(ssM)}
   function seasonDraw(){if(!ssC)return;var x=ssC.getContext('2d'),N=ssC.width,k=N/AOW,i;x.clearRect(0,0,N,N);function cx(v){return (v+AOW/2)*k}
-    if(SEASON==='w'){(AOT||[]).concat(AOB||[]).forEach(function(q,j){var X=cx(q[0]),Y=cx(q[1]),R=(1.5+rnd(j)*.8)*q[2]*k,g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba(250,252,255,.95)');g.addColorStop(.7,'rgba(246,249,252,.85)');g.addColorStop(1,'rgba(244,248,252,0)');x.fillStyle=g;x.fillRect(X-R,Y-R,R*2,R*2)});
-      for(i=0;i<(LITE?90:160);i++){var X=rnd(i*1.7)*N,Y=rnd(i*2.3+.5)*N,R=(.6+rnd(i+.3)*1.6)*k,g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba(250,252,255,.95)');g.addColorStop(.72,'rgba(246,249,252,.88)');g.addColorStop(1,'rgba(240,245,250,0)');x.fillStyle=g;x.fillRect(X-R,Y-R,R*2,R*2)}
-      x.globalCompositeOperation='destination-out';var g2=x.createRadialGradient(cx(pc.x),cx(pc.z),4.2*k,cx(pc.x),cx(pc.z),5.2*k);g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g2;x.beginPath();x.arc(cx(pc.x),cx(pc.z),5.2*k,0,Math.PI*2);x.fill();
-      (AOF||[]).forEach(function(o2){if(o2.empty)return;var q=P(o2.x,o2.y);x.fillStyle='rgba(0,0,0,.6)';x.fillRect(cx(q.x-1.3),cx(q.z+.9),2.6*k,1.2*k)});x.globalCompositeOperation='source-over'}
+    if(SEASON==='w'){// 빙판길: 광장에서 네 방향으로 뻗은 얼어붙은 길 + 군데군데 얼어붙은 물웅덩이
+      function ice(X,Y,rx,ry,rot){x.save();x.translate(X,Y);x.rotate(rot);var g=x.createRadialGradient(0,0,0,0,0,1);x.scale(rx,ry);g.addColorStop(0,'rgba(222,242,255,.82)');g.addColorStop(.72,'rgba(200,230,250,.7)');g.addColorStop(1,'rgba(190,225,248,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,Math.PI*2);x.fill();x.restore()}
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(dv,di){var L=15+rnd(di)*4;for(var tt=0;tt<L;tt+=.45){var r=5.2+tt,w=.75+Math.sin(tt*.9+di)*.18,off=Math.sin(tt*.35+di*2)*.6,px=pc.x+dv[0]*r-dv[1]*off,pz=pc.z+dv[1]*r+dv[0]*off;ice(cx(px),cx(pz),w*k,.6*k,dv[0]?0:Math.PI/2)}});
+      for(i=0;i<(LITE?18:34);i++){var X=(rnd(i*5.1)-.5)*(AOW-6),Z=(rnd(i*7.3+.2)-.5)*(AOW-6);if(Math.hypot(X-pc.x,Z-pc.z)<6)continue;ice(cx(X),cx(Z),(.7+rnd(i+.4)*1.1)*k,(.45+rnd(i+.8)*.6)*k,rnd(i)*3)}
+      x.globalCompositeOperation='lighter';x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=Math.max(1,.05*k);for(i=0;i<(LITE?60:140);i++){var a=rnd(i*2.2)*6.283,r2=5.4+rnd(i*1.7)*16,dv2=[[1,0],[-1,0],[0,1],[0,-1]][i%4],sx=cx(pc.x+dv2[0]*r2),sz=cx(pc.z+dv2[1]*r2);x.beginPath();x.moveTo(sx,sz);x.lineTo(sx+Math.cos(a)*.5*k,sz+Math.sin(a)*.5*k);x.stroke()}x.globalCompositeOperation='source-over'}
     else{var C2=SEASON==='sp'?['#F7B6C8','#FAD2DE','#F39BB4','#FFFFFF']:['#E07A2C','#C9552A','#F2B84A','#A8432A','#E8A33A'];(AOT||[]).concat(AOB||[]).forEach(function(q,j){for(var n=0;n<(SEASON==='sp'?10:16);n++){var a=rnd(j*31+n)*6.28,r=rnd(j*17+n*3)*1.9*q[2];x.save();x.translate(cx(q[0]+Math.cos(a)*r),cx(q[1]+Math.sin(a)*r));x.rotate(a*3);x.fillStyle=C2[(j+n)%C2.length];x.globalAlpha=.85;x.beginPath();x.ellipse(0,0,.12*k,.07*k,0,0,Math.PI*2);x.fill();x.restore()}});
       for(i=0;i<70;i++){var a3=rnd(i*.71)*6.28,r3=3.8+rnd(i*1.3)*.7;x.fillStyle=C2[i%C2.length];x.beginPath();x.ellipse(cx(pc.x+Math.cos(a3)*r3),cx(pc.z+Math.sin(a3)*r3),.1*k,.06*k,a3,0,Math.PI*2);x.fill()}}
     ssT.needsUpdate=true}
