@@ -174,7 +174,7 @@ function detail(id){var p=list().filter(function(x){return x.id===id})[0];
   if(!p){X.vForm.innerHTML='<div class="mk"><a class="back" href="#/market">‹ 감귤마켓</a><div class="mk-empty">'+mascot(64,'wink')+'<b>지워졌거나 없는 매물이에요</b></div></div>';return}
   document.title=p.title+' · 감귤마켓';var o=info(p),s=st(p),me=meId(),own=p.uid===C().uid,adm=X.isAdmin(),cs=cmts(p),fv=favs(p),myF=mine(p,'[mkfav]').length,ws=wants(p),myW=mine(p,'[mkwant]').length,phs=(p.photos||[]).filter(function(k){return X.PH[k]});
   var sh=X.mkShares(p.uid),tl=X.mkTitle(p.uid),seller=X.nick(p.uid),done=s.c==='done';
-  var gal=phs.length?'<div class="mk-gal" id="mkGal">'+phs.map(function(k){return '<img src="'+esc(X.PH[k])+'" alt="매물 사진" loading="lazy">'}).join('')+'</div>'+(phs.length>1?'<div class="mk-gn"><span id="mkGn">1 / '+phs.length+'</span></div>':''):
+  var gal=phs.length?'<div class="mk-gal" id="mkGal">'+phs.map(function(k){return '<img src="'+esc(X.PH[k])+'" alt="'+(o.t==='buy'?'찾는 물건 사진':'매물 사진')+'" loading="lazy">'}).join('')+'</div>'+(phs.length>1?'<div class="mk-gn"><span id="mkGn">1 / '+phs.length+'</span></div>':''):
     '<div class="mk-gal"><span class="mk-ph none c-'+esc(o.c||'etc')+'">'+ico(o.c,64)+'</span></div>';
   var h='<div class="mk mk-dt"><a class="back" href="#/market">‹ 감귤마켓</a>'+gal+
     '<a class="mk-seller" href="#/rep/'+encodeURIComponent(p.uid)+'">'+who(p.uid)+'<span class="mk-nm"><b>'+esc(seller)+(tl?'<span class="mk-badge">🍊 '+esc(tl)+'</span>':'')+'</b><small>'+esc(rgName(X.regionOf(p.uid)||o.rg))+(sh?' · 나눔 '+sh+'번':'')+'</small></span><span class="mk-score"><b>'+fmtP(X.mkPts(p.uid))+'</b><small>감귤 점수</small></span></a>'+
@@ -216,7 +216,7 @@ function form(id){var p=id?list().filter(function(x){return x.id===id})[0]:null;
     '<h2 style="margin:8px 0 2px;display:flex;align-items:center;gap:8px">'+mascot(34)+(p?'매물 고치기':'감귤마켓에 올리기')+'</h2><p class="cnt">'+(p?'바뀐 내용만 고치면 돼요.':'올리면 감귤 점수 1점, 무료 나눔을 마치면 2점이 더 쌓여요.')+'</p>'+
     '<form class="form mk-form" id="mkF">'+
     '<label>어떤 글인가요</label><div class="mk-seg mk-tsel">'+['sell','buy','free'].map(function(k){return '<button type="button" data-mkft="'+k+'" class="'+(o.t===k?'on':'')+'">'+TYN[k]+'</button>'}).join('')+'</div><input type="hidden" name="t" value="'+o.t+'">'+
-    '<label>사진 (5장까지)</label><div class="mk-phs" id="mkPhs"></div>'+
+    '<label id="mkPhL">'+(o.t==='buy'?'찾는 물건 사진 (5장까지)':'사진 (5장까지)')+'</label><p class="mk-hint" id="mkPhH"'+(o.t==='buy'?'':' hidden')+'>쓰던 것·비슷한 제품 사진이나 캡처를 올리면 다른 대표님이 훨씬 빨리 알아봐요. 목록에도 이 사진이 보여요.</p><div class="mk-phs" id="mkPhs"></div>'+
     '<label>제목</label><input name="title" maxlength="60" required placeholder="예: 디월트 캔디형 청소기 배터리 2개 포함" value="'+esc(p?p.title:'')+'">'+
     '<label>분류</label><div class="mk-cats">'+CAT.map(function(c){return '<label><input type="radio" name="c" value="'+c[0]+'"'+(o.c===c[0]?' checked':'')+'>'+c[1]+'</label>'}).join('')+'</div>'+
     '<div id="mkPrW"><label id="mkPrL">'+(o.t==='buy'?'생각하는 가격 (비우면 가격 제안 받기)':'가격')+'</label><div class="prw"><input name="pr" inputmode="numeric" placeholder="'+(o.t==='buy'?'예: 50000':'예: 80000')+'" value="'+(o.pr>0?esc(String(o.pr)):'')+'"><span>원</span></div>'+
@@ -230,7 +230,7 @@ function form(id){var p=id?list().filter(function(x){return x.id===id})[0]:null;
     '<button class="mk-btn o" type="submit" style="padding:15px;font-size:16.5px">'+(p?'고친 내용 저장':'올리기')+'</button></form></div>';
   phDraw();ftSync()}
 function ftSync(){var f=document.getElementById('mkF');if(!f)return;var t=f.elements.t.value,pw=document.getElementById('mkPrW'),pl=document.getElementById('mkPrL'),ng=document.getElementById('mkNgL'),sp=document.getElementById('mkShipN'),plw=document.getElementById('mkPlW');
-  pw.hidden=t==='free';pl.textContent=t==='buy'?'생각하는 가격 (비우면 가격 제안 받기)':'가격';ng.style.display=t==='sell'?'flex':'none';
+  pw.hidden=t==='free';pl.textContent=t==='buy'?'생각하는 가격 (비우면 가격 제안 받기)':'가격';ng.style.display=t==='sell'?'flex':'none';var phl=document.getElementById('mkPhL'),phh=document.getElementById('mkPhH');if(phl)phl.textContent=t==='buy'?'찾는 물건 사진 (5장까지)':'사진 (5장까지)';if(phh)phh.hidden=t!=='buy';
   sp.hidden=!f.elements.ship.checked;plw.hidden=!f.elements.meet.checked;
   [].forEach.call(f.querySelectorAll('[data-mkft]'),function(b){b.classList.toggle('on',b.getAttribute('data-mkft')===t)})}
 function phDraw(){var el=document.getElementById('mkPhs');if(!el)return;var n=MK.keep.length+MK.files.length;
