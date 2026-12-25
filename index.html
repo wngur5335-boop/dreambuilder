@@ -537,7 +537,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261225200500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261225201300';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -2641,7 +2641,7 @@ var GIFTS={santa2026:{n:'산타 세트',tag:'🎄 크리스마스 선물',d:'12�
 function giftLook(g){var L=parseLook(myLook());if(g.o!=null)L.o=g.o;if(g.h!=null)L.h=g.h;if(g.v!=null){L.v=g.v;if(PRIDE[L.p])L.p=0}else if(L.v===13)L.v=0;return lookStr(L)}
 function giftPic(g,lk){return g.v?lkPic('veh|'+g.v+'|'+lk,'<span style="font-size:46px">'+VEHE[g.v]+'</span>'):lkPic('av|0|'+lk,avatarSVG(lk))}
 function drawItem(){var w=C.draws&&C.draws.sleigh2026;return w?{t:'🛷 숨은 황금 썰매를 '+(w.nick||'')+' 대표님이 찾았어요',s:'크리스마스 보물찾기 · 처음 찾은 한 분만 가져가요',b:'축하해요',bc:'#C99A06'}:null}
-function drawLoad(){if(!C.ready||!C.sb)return;C.sb.from('gift_draws').select('gid,uid,nick,drawn_at').then(function(r){if(r.error)return;C.draws={};(r.data||[]).forEach(function(x){C.draws[x.gid]=x});C.drawOk=1;plazaSync()},function(){})}
+function drawLoad(){if(!C.ready||!C.sb)return;C.sb.from('gift_draws').select('gid,uid,nick,drawn_at').then(function(r){C.draws={};if(r.error){C.drawOk=1;plazaSync();return}(r.data||[]).forEach(function(x){C.draws[x.gid]=x});C.drawOk=1;plazaSync()},function(){})}
 function treasureShow(){try{fwPlay();setTimeout(function(){fwPlay()},700);fwSnd()}catch(e){}var o=document.createElement('div');o.className='trs';o.innerHTML='<div class="trsb"><div class="trs1">🎉 보물 발견!</div><div class="trs2">하늘 나는 황금 썰매</div><div class="trs3">👑 단 1대 · 이제 대표님 거예요</div><div class="trs4">지금 바로 타고 있어요. ✨ 금빛 꼬리를 눌러 보세요<br>칭호 \'산타 썰매 주인\'도 달렸어요</div></div>';document.body.appendChild(o);var t=setTimeout(function(){o.classList.add('out');setTimeout(function(){o.remove()},600)},5200);o.onclick=function(){clearTimeout(t);o.remove()}}
 function huntTap(n){if(Date.now()<SL_START)return;var hb=HBX[n];if(!hb)return;var fake=function(k){var fm=HBM[k];sheet('<div class="sgift"><div class="sgt">꽝!</div><h2>'+fm[0]+'</h2><p class="wsub">'+fm[1]+'<br>진짜 선물 상자는 광장 어딘가에 하나뿐이에요. 계속 찾아보세요!</p><button class="btn s" data-close style="width:100%;margin-top:8px">다시 찾으러 가기</button></div>')};if(hb[2]!=='p'){fake(hb[2]);return}if(!C.ready||!C.sb){toast('입장한 뒤에 가져갈 수 있어요');return}
   C.sb.rpc('hunt_open',{gid_:'sleigh2026',box_:n}).then(function(r){if(r.error)throw r.error;var d=r.data||{};if(d.fake){fake('p');return}C.draws=C.draws||{};C.draws.sleigh2026={gid:'sleigh2026',uid:d.uid,nick:d.nick};plazaSync();
