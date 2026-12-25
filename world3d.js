@@ -176,7 +176,7 @@ window.DBWorld3D=function(THREE,o){
   var B={};
   (o.zones||[]).forEach(function(z){var g=new THREE.Group(),p=P(z.x,z.y);g.position.copy(p);scene.add(g);g.lookAt(pc.x,0,pc.z);B[z.id]=g;
     function tag(n){n.userData.zone=z.id;hit.push(n);return n}
-    if(z.id==='board'||z.id==='gear'||z.id==='hof'||z.id==='market'){extraZone(z,g,tag);return}
+    if(z.id==='board'||z.id==='gear'||z.id==='hof'||z.id==='market'||z.id==='gift'){extraZone(z,g,tag);return}
     if(z.id==='notice'){g.rotation.set(0,0,0);g.scale.setScalar(1.35);var nb=tag(mesh(new THREE.BoxGeometry(2.3,1.35,.16),M('#FFFFFF'),0,1.35,0));g.add(nb);
       g.add(tag(mesh(new THREE.BoxGeometry(2.5,.16,.3),M('#1E7BE6'),0,2.1,0)));[-1.05,1.05].forEach(function(x){g.add(mesh(new THREE.CylinderGeometry(.08,.08,1.5,6),M('#3D4E66'),x,.75,-.05))});
       [['#FFF3B0',-.6,1.55],['#DDEEFF',.15,1.6],['#FFE3EC',.7,1.3],['#E8F8EE',-.3,1.05]].forEach(function(q){var pp=mesh(new THREE.BoxGeometry(.55,.42,.02),M(q[0]),q[1],q[2],.09,0);pp.rotation.z=(q[1]*.2);g.add(pp)});
@@ -269,6 +269,7 @@ window.DBWorld3D=function(THREE,o){
       x.fillStyle='#8A6A50';x.font='600 21px '+F;x.fillText(String(it.s||''),96,Y+56);
       x.font='800 26px '+F;x.textAlign='right';x.fillStyle=it.ty==='free'?'#14A37F':it.ty==='buy'?'#1E7BE6':'#E86A00';x.fillText(pr,734,Y+37);x.textAlign='left'});
     MKB.t.needsUpdate=true;wake()}
+  var GFT;function gift(n){n=n||0;if(!GFT||GFT.n===n)return;GFT.n=n;var q=GFT.q,i=q&&q.d.lastChild;if(!i)return;i.textContent=n?'선물 도착! 눌러서 받기':'눌러서 열기';Array.prototype.forEach.call(q.d.childNodes,function(c){c.style.fontSize=''});q.h=0;wake()}
   function market(d){if(!MKB)return;var k=JSON.stringify(d||{});if(k===MKB.key)return;MKB.key=k;MKB.data=d||{};mkDraw()}
   function stripeTex(a,b,n){var c=cvs(256,64),x=c.getContext('2d');for(var i=0;i<n;i++){x.fillStyle=i%2?b:a;x.fillRect(i*256/n,0,256/n+1,64)}var g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(0,0,0,.12)');x.fillStyle=g;x.fillRect(0,0,256,64);return tex(c)}
   function extraZone(z,g,tag){
@@ -281,8 +282,15 @@ window.DBWorld3D=function(THREE,o){
       sign(g,'📋 광장 소식판','눌러서 질문·투표·최근 글 보기',3.05,0,.85,'#1E7BE6');
       var bc=cvs(LITE?768:1024,LITE?456:608),bt=new THREE.CanvasTexture(bc);bt.colorSpace=THREE.SRGBColorSpace;bt.anisotropy=ANISO;face.map=bt;face.needsUpdate=true;
       BRD={c:bc,t:bt,key:'',tab:0,data:null};boardDraw();return}
-    if(z.id!=='board')EXCL.push([g.position.x,g.position.z,z.id==='gear'?2.4:z.id==='market'?3.5:2.6]);
+    if(z.id!=='board')EXCL.push([g.position.x,g.position.z,z.id==='gear'?2.4:z.id==='market'?3.5:z.id==='gift'?1.5:2.6]);
     if(z.id==='market'){mkZone3(g,tag);return}
+    if(z.id==='gift'){var rd=new THREE.MeshPhongMaterial({color:'#D2262E',shininess:60,specular:'#552222'}),gd=new THREE.MeshPhongMaterial({color:'#F2C230',shininess:90,specular:'#FFF2B0'}),gn=new THREE.MeshPhongMaterial({color:'#1F8A4C',shininess:50}),wt=M('#FFFDF8'),bl=new THREE.MeshPhongMaterial({color:'#2F6FD8',shininess:50});
+      function box(x,z2,w,h,d,m,rb,ry){var b=new THREE.Group();b.position.set(x,0,z2);b.rotation.y=ry||0;g.add(b);b.add(tag(mesh(new THREE.BoxGeometry(w,h,d),m,0,h/2,0)));b.add(tag(mesh(new THREE.BoxGeometry(w*1.06,h*.18,d*1.06),m,0,h*.93,0)));
+        b.add(mesh(new THREE.BoxGeometry(w*1.075,h*1.01,d*.17),rb,0,h/2,0,0));b.add(mesh(new THREE.BoxGeometry(w*.17,h*1.01,d*1.075),rb,0,h/2,0,0));return b}
+      g.scale.setScalar(.82);var big=box(0,0,1.05,.9,1.05,rd,gd,.15);[-1,1].forEach(function(sd){var lp=mesh(new THREE.TorusGeometry(.2,.06,8,16),gd,sd*.17,1.05,0,0);lp.rotation.y=Math.PI/2;lp.rotation.x=sd*.5;lp.scale.set(1,.75,1);big.add(lp)});big.add(mesh(new THREE.SphereGeometry(.09,10,8),gd,0,.98,0,0));
+      box(-.95,.35,.55,.5,.55,gn,wt,-.35);box(.85,.45,.45,.42,.45,bl,wt,.5);box(.55,-.75,.4,.34,.4,wt,rd,.2);
+      
+      sign(g,'🎁 선물함','눌러서 열기',2.15,0,.8,'#C42029');GFT={q:SG[SG.length-1],n:-1};return}
     if(z.id==='gear'){var wall=WM('#E6ECF2'),fr=M('#2F3A45'),or=M('#F08C2B'),fl=texMat('#FFFFFF',TILE),W2=3.6,D2=2.6,H2=2.15;
       g.add(tag(mesh(new THREE.BoxGeometry(W2+.5,.12,D2+.9),fl,0,.06,.25,2)));
       g.add(tag(mesh(new THREE.BoxGeometry(W2,H2,.12),wall,0,H2/2+.12,-D2/2)));[-1,1].forEach(function(s){g.add(tag(mesh(new THREE.BoxGeometry(.12,H2,D2),wall,s*W2/2,H2/2+.12,0)))});
@@ -1007,6 +1015,6 @@ window.DBWorld3D=function(THREE,o){
       var box=new THREE.Box3().setFromObject(obj),cn=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3()),r=Math.max(sz.x,sz.y,sz.z*.9);
       wrap.position.set(-cn.x,-cn.y,-cn.z);var dd=r*2.75;TCam.position.set(0,r*.5,dd);TCam.lookAt(0,0,0);TR.render(TSc,TCam);var url=TR.domElement.toDataURL('image/png');TSc.remove(wrap);
       TCache[key]=url;return url}catch(e){return ''}}
-  return {board:board,hof:hof,market:market,camDir:function(){var v=new THREE.Vector3();cam.getWorldDirection(v);v.y=0;if(v.lengthSq()<1e-6)v.set(0,0,-1);v.normalize();return {fx:v.x,fz:v.z}},where:function(id){var a=A[id];return a?toPct(a.g.position):null},thumb:thumb,setEnv:setEnv,fx:fx,breath:breath,sit:sit,lamp:lamp,lampN:function(){return LAMPS.length},sync:sync,go:go,say:say,emo:emo,offices:offices,presence:presence,regions:regions,boats:boats,setView:setView,mode:'3d',destroy:function(){clearInterval(brdT);cancelAnimationFrame(raf);clearTimeout(idleT);if(io)io.disconnect();if(ro)ro.disconnect();document.removeEventListener('visibilitychange',onVis);
+  return {board:board,hof:hof,market:market,gift:gift,camDir:function(){var v=new THREE.Vector3();cam.getWorldDirection(v);v.y=0;if(v.lengthSq()<1e-6)v.set(0,0,-1);v.normalize();return {fx:v.x,fz:v.z}},where:function(id){var a=A[id];return a?toPct(a.g.position):null},thumb:thumb,setEnv:setEnv,fx:fx,breath:breath,sit:sit,lamp:lamp,lampN:function(){return LAMPS.length},sync:sync,go:go,say:say,emo:emo,offices:offices,presence:presence,regions:regions,boats:boats,setView:setView,mode:'3d',destroy:function(){clearInterval(brdT);cancelAnimationFrame(raf);clearTimeout(idleT);if(io)io.disconnect();if(ro)ro.disconnect();document.removeEventListener('visibilitychange',onVis);
     scene.traverse(function(n){if(n.geometry)n.geometry.dispose();if(n.material){(Array.isArray(n.material)?n.material:[n.material]).forEach(function(m){if(m.map)m.map.dispose();m.dispose()})}});renderer.dispose();try{renderer.forceContextLoss()}catch(e){}canvas.remove();lab.remove();sgl.remove();fx1.remove()}};
 };
