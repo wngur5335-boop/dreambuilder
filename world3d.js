@@ -210,7 +210,7 @@ window.DBWorld3D=function(THREE,o){
   var BRD,HOF;
   // ── 감귤 마을(광장 한가운데, 분수 자리): 빛나는 둥근 화단 + 큰 웃는 감귤 + '감귤마켓' 간판,
   //    뒤 양쪽 '판매중'(주황)·'구매중'(파랑) 가게와 말풍선, 왼쪽 인기 매물 TOP5 판, 오른쪽 거래 가이드 부스, 둘레 감귤 나무·꽃, 남쪽 입구 문 ──
-  var MKB,MKGL;
+  var MKB,MKGL,MKI;
   function mkF(){return '"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif'}
   function mkTex(c){var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANISO;return t}
   function mkFit(x,t,w,wt,fz,min){do{x.font=wt+' '+fz+'px '+mkF();fz-=2}while(fz>min&&x.measureText(t).width>w);return fz}
@@ -315,10 +315,10 @@ window.DBWorld3D=function(THREE,o){
       [[0,1.35,0,.62],[.32,1.18,.1,.42],[-.3,1.2,-.08,.44],[0,1.7,.05,.42]].forEach(function(q){var lb=mesh(bushG,leafM,q[0],q[1],q[2]);lb.scale.set(q[3],q[3]*.9,q[3]);tg.add(lb)});
       var L2=[];for(var o2=0;o2<9;o2++){var aa=o2/9*Math.PI*2,hh=1.15+rnd(o2+ti*9)*.6,rrr=.5+rnd(o2+ti)*.12;L2.push([Math.cos(aa)*rrr,hh,Math.sin(aa)*rrr])}oranges(tg,L2,1.35)});
     var ar=new THREE.Group();ar.position.set(0,0,5.55);g.add(ar);[-1.45,1.45].forEach(function(x){ar.add(mesh(new THREE.BoxGeometry(.18,2.5,.18),wdD,x,1.25,0))});
-    ar.add(mesh(new THREE.BoxGeometry(3.2,.16,.24),wdD,0,2.5,0,0));var at=mesh(new THREE.PlaneGeometry(2.0,.5),new THREE.MeshBasicMaterial({map:mkArchTex(),toneMapped:false,side:THREE.DoubleSide}),0,2.82,0,0);ar.add(at);
+    ar.add(mesh(new THREE.BoxGeometry(3.2,.16,.24),wdD,0,2.5,0,0));var atm=new THREE.MeshBasicMaterial({map:mkArchTex(),toneMapped:false}),at=mesh(new THREE.PlaneGeometry(2.0,.5),atm,0,2.82,.02,0);ar.add(at);var at2=mesh(new THREE.PlaneGeometry(2.0,.5),atm,0,2.82,-.02,0);at2.rotation.y=Math.PI;ar.add(at2);
     var am=mkOrange(.22);am.position.set(0,3.25,0);ar.add(am);
     if(CEN)EXCL.push([g.position.x,g.position.z,5.2])}
-  function mkDraw(){if(!MKB)return;var c=MKB.c,x=c.getContext('2d'),k=c.width/640,d=MKB.data||{},L=(d.top||[]).slice(0,5),F=mkF();x.setTransform(k,0,0,k,0,0);
+  function mkDraw(){if(!MKB)return;MKI=MKI||{};var c=MKB.c,x=c.getContext('2d'),k=c.width/640,d=MKB.data||{},L=(d.top||[]).slice(0,5),F=mkF();x.setTransform(k,0,0,k,0,0);
     x.fillStyle='#FFF6E8';x.fillRect(0,0,640,550);x.fillStyle='rgba(180,120,60,.06)';for(var i=0;i<12;i++)x.fillRect(0,i*46,640,2);
     rrect(x,0,0,640,96,0);x.fillStyle='#8A5A3B';x.fill();x.fillStyle='#FFF3DC';x.textAlign='left';x.textBaseline='middle';x.font='900 52px '+F;x.fillText('인기 매물 TOP5',30,50);
     x.font='700 24px '+F;x.textAlign='right';x.fillStyle='#FFD9A8';x.fillText(d.n?'거래 중 '+d.n+'개':'',612,52);x.textAlign='left';
@@ -326,9 +326,12 @@ window.DBWorld3D=function(THREE,o){
     L.forEach(function(it,i){var Y=108+i*86;rrect(x,14,Y,612,76,18);x.fillStyle=i===0?'rgba(242,122,18,.16)':'rgba(255,255,255,.85)';x.fill();
       if(i<3){x.save();x.translate(52,Y+38);x.fillStyle=['#F2B705','#B8C2CC','#D08A4E'][i];x.beginPath();x.moveTo(-22,12);x.lineTo(-24,-12);x.lineTo(-11,0);x.lineTo(0,-18);x.lineTo(11,0);x.lineTo(24,-12);x.lineTo(22,12);x.closePath();x.fill();x.restore()}
       else{x.fillStyle='#C9B49E';x.font='900 30px '+F;x.textAlign='center';x.fillText(String(i+1),52,Y+40);x.textAlign='left'}
+      var TX=92;if(it.k){TX=170;var im=MKI[it.k];if(!im&&it.u){im=MKI[it.k]=new Image();im.crossOrigin='anonymous';im.onload=function(){im.ok=1;mkDraw()};im.onerror=function(){im.bad=1};im.src=it.u}
+        x.save();rrect(x,90,Y+6,64,64,12);x.clip();if(im&&im.ok){var iw=im.naturalWidth||1,ih=im.naturalHeight||1,sc=Math.max(64/iw,64/ih);x.drawImage(im,90+(64-iw*sc)/2,Y+6+(64-ih*sc)/2,iw*sc,ih*sc)}else{x.fillStyle='#EADBC8';x.fillRect(90,Y+6,64,64)}x.restore()}
+      else{TX=170;rrect(x,90,Y+6,64,64,12);x.fillStyle='#F1E6D8';x.fill();x.fillStyle='#B39C84';x.font='700 15px '+F;x.textAlign='center';x.fillText('사진',122,Y+31);x.fillText('없음',122,Y+50);x.textAlign='left'}
       var pr=String(it.pr||''),t=String(it.t||'');x.font='800 26px '+F;var pw2=x.measureText(pr).width;
-      x.fillStyle='#14243B';x.font='800 29px '+F;while(t.length>1&&x.measureText(t).width>440-pw2)t=t.slice(0,-2)+'…';x.fillText(t,92,Y+28);
-      x.fillStyle='#8A6A50';x.font='600 20px '+F;var s3=String(it.s||'');while(s3.length>1&&x.measureText(s3).width>420)s3=s3.slice(0,-2)+'…';x.fillText(s3,92,Y+56);
+      x.fillStyle='#14243B';x.font='800 29px '+F;while(t.length>1&&x.measureText(t).width>425-(TX-92)-pw2)t=t.slice(0,-2)+'…';x.fillText(t,TX,Y+28);
+      x.fillStyle='#8A6A50';x.font='600 20px '+F;var s3=String(it.s||'');while(s3.length>1&&x.measureText(s3).width>420-(TX-92))s3=s3.slice(0,-2)+'…';x.fillText(s3,TX,Y+56);
       x.font='800 26px '+F;x.textAlign='right';x.fillStyle=it.ty==='free'?'#14A37F':it.ty==='buy'?'#1E7BE6':'#E86A00';x.fillText(pr,610,Y+40);x.textAlign='left'});
     MKB.t.needsUpdate=true;wake()}
   // 숨은 선물 상자 10개(진짜 1·가짜 9): 멀리선 비슷해 보이게. 찾을 때까지만 있어요
