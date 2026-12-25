@@ -537,7 +537,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261225195000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261225195100';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1695,7 +1695,6 @@ function slDraw(){var b=$('slBan');if(!b)return;var w=C.draws&&C.draws.sleigh202
   if(mode==='go'){b.innerHTML='<i>🛷</i><span><small>크리스마스 보물찾기</small><b>찾기 시작! 광장 어딘가에 황금 썰매가 숨어 있어요</b></span><i>✨</i>';W.slT=setTimeout(slDraw,60e3);return}
   var last='',tick=function(){var r=SL_START-Date.now();if(r<=0){clearInterval(W.slI);plazaSync();return}var m=Math.floor(r/60e3),sc=Math.floor(r/1e3)%60,t=m>=1?(m>=60?Math.floor(m/60)+'시간 '+(m%60)+'분':(m+1)+'분 전'):sc+'초 전';if(m>=1&&m<60)t=(sc?m+1:m)+'분 전';if(t===last)return;last=t;
     b.innerHTML='<i>🛷</i><span><small>크리스마스 보물찾기 · 오늘 밤 8시에 숨은 황금 썰매가 나타나요</small><b>찾기 시작까지 '+t+'</b></span><i>⏰</i>'};tick();W.slI=setInterval(tick,1000)}
-  b.innerHTML='<i>🛷</i><span><small>크리스마스 보물찾기 · 숨은 황금 썰매 주인</small><b>'+esc(w.nick||'대표님')+' 대표님</b></span><i>✨</i>';clearTimeout(W.slT);W.slT=setTimeout(slDraw,Math.min(SL_END-Date.now()+500,3600e3))}
 function hofSync(){if(!C.ready||!W.R||!W.R.hof)return;var L=[null,null],a=monthTop()[0],mo=new Date(Date.now()+9*36e5).getUTCMonth()+1;
   function lk(u){return u===meId()?myLook():((C.members[u]||{}).look||defLook(u))}function sub(u){var w=tossWho(u);return w.biz||w.reg||''}
   if(a)L[0]={look:lk(a.u),name:nick(a.u),sub:sub(a.u),label:mo+'월 참여왕'};
