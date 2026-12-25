@@ -537,7 +537,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261225200000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261225200100';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1653,7 +1653,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=77')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=78')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();joyOff();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1688,7 +1688,7 @@ function boardData(){if(!C.ready)return {q:[],p:[],r:[]};var lim=new Date(Date.n
     .map(function(o){return {id:o.x.id,t:o.x.q,s:plDue(o.I)+' · '+o.I.n+'명 참여',b:o.I.mine?'참여함':'투표하기',bc:o.I.mine?'#5A6B80':'#7A5AF0'}});
   var r=app.filter(function(x){return x.topic!=='poll'}).sort(byAt).slice(0,8).map(function(x){var n=(x._a||[]).length;return {id:x.id,t:x.q,s:((T[x.topic]||{}).name||'글')+' · '+ago(x.at)+' · '+x.asker,b:x.kind==='ask'?'답 '+n:'',bc:n?'#14A37F':'#E0527A'}});
   return {q:q,p:p,r:r}}
-function plazaSync(){if(!W.R)return;if(W.R.board){var d=boardData();var wi=drawItem(),pre=function(l){return (wi?[wi].concat(l):l).slice(0,4)};W.R.board({q:pre(d.q),p:pre(d.p),r:pre(d.r)})}if(W.R.hof)hofSync();if(W.R.market&&C.ready)W.R.market(mk3D());if(W.R.gift)W.R.gift(giftNew().length);if(W.R.hunt){var hOn=!!(C.ready&&C.drawOk&&!(C.draws&&C.draws.sleigh2026)&&Date.now()>=SL_START);W.R.hunt(hOn);if(!hOn&&Date.now()<SL_START){clearTimeout(W.hsT);W.hsT=setTimeout(plazaSync,Math.min(SL_START-Date.now()+800,600e3))}}slDraw()}
+function plazaSync(){if(!W.R)return;if(W.R.board){var d=boardData();var wi=drawItem(),pre=function(l){return (wi?[wi].concat(l):l).slice(0,4)};W.R.board({q:pre(d.q),p:pre(d.p),r:pre(d.r)})}if(W.R.hof)hofSync();if(W.R.market&&C.ready)W.R.market(mk3D());if(W.R.gift)W.R.gift(giftNew().length);if(W.R.hunt){var hOn=!!(C.ready&&C.drawOk&&!(C.draws&&C.draws.sleigh2026)&&Date.now()>=SL_START);if(!hOn&&isAdmin()&&C.ready&&Date.now()<SL_START){if(C.hReal==null){C.hReal=-1;C.sb.rpc('hunt_real').then(function(r){C.hReal=r.error?-1:+r.data;plazaSync()},function(){})}W.R.hunt('ghost',C.hReal)}else W.R.hunt(hOn);if(!hOn&&Date.now()<SL_START){clearTimeout(W.hsT);W.hsT=setTimeout(plazaSync,Math.min(SL_START-Date.now()+800,600e3))}}slDraw()}
 var SL_START=Date.parse('2026-12-25T20:00:00+09:00'),SL_END=Date.parse('2026-12-26T00:00:00+09:00');
 function slDraw(){var b=$('slBan');if(!b)return;var w=C.draws&&C.draws.sleigh2026,now=Date.now(),mode=w?(now<SL_END?'win':''):(now<SL_START?(SL_START-now<12*3600e3?'cd':''):(now<SL_END?'go':''));if(!C.ready||!C.drawOk)mode=mode==='win'?'win':(C.ready?mode:'');
   b.hidden=!mode;var mid=b.parentNode;if(mid)mid.classList.toggle('hassl',!!mode);clearInterval(W.slI);clearTimeout(W.slT);if(!mode)return;

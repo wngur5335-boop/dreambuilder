@@ -333,7 +333,8 @@ window.DBWorld3D=function(THREE,o){
     MKB.t.needsUpdate=true;wake()}
   // 숨은 선물 상자 10개(진짜 1·가짜 9): 멀리선 비슷해 보이게. 찾을 때까지만 있어요
   var HUNTP=[[-29,-30,'f0'],[27,-28,'p'],[-30,8,'f2'],[27,4,'p'],[-6,-31,'f3'],[8,24,'f0'],[-25,27,'f1'],[22,29,'f2'],[1,14,'p'],[14,-14,'f1']];
-  var HUNT=null;function hunt(on){if(on&&!HUNT){HUNT=new THREE.Group();scene.add(HUNT);
+  var HUNT=null;function hunt(on,rl){var md=on==='ghost'?'g'+rl:on?'on':'';if(HUNT&&HUNT.userData.md!==md){var k3=[];HUNT.traverse(function(n){k3.push(n)});hit=hit.filter(function(n){return k3.indexOf(n)<0});scene.remove(HUNT);HUNT=null}var gh=on==='ghost';
+    if(on&&!HUNT){HUNT=new THREE.Group();HUNT.userData.md=md;scene.add(HUNT);
       var rd=new THREE.MeshPhongMaterial({color:'#D2262E',shininess:60,specular:'#552222'}),gd=new THREE.MeshPhongMaterial({color:'#F2C230',shininess:90,specular:'#FFF2B0'}),dk=M('#3A1A1A'),cr=M('#2A2020');
       HUNTP.forEach(function(q,n){var g=new THREE.Group();g.position.set(q[0],0,q[1]);g.rotation.y=n*1.3;HUNT.add(g);var k=q[2];
         var bx=mesh(new THREE.BoxGeometry(.8,.62,.8),rd,0,.31,0);g.add(bx);var lid=new THREE.Group();lid.position.set(0,.62,0);g.add(lid);lid.add(mesh(new THREE.BoxGeometry(.86,.13,.86),rd,0,.065,0));
@@ -342,7 +343,8 @@ window.DBWorld3D=function(THREE,o){
         if(k==='f0'){lid.rotation.z=.5;lid.position.x=.15;lid.position.y=.66;g.add(mesh(new THREE.BoxGeometry(.02,.42,.5),cr,.405,.32,.05,0));[[.55,.04,.3],[.6,.03,-.2],[-.5,.03,.45]].forEach(function(c){var sh=mesh(new THREE.TetrahedronGeometry(.08,0),rd,c[0],c[1],c[2],0);sh.rotation.set(c[0],c[2],1);g.add(sh)})}
         if(k==='f2'){lid.rotation.x=-1.9;lid.position.z=-.44;lid.position.y=.6;g.add(mesh(new THREE.BoxGeometry(.7,.02,.7),dk,0,.6,0,0))}
         if(k==='f3'){g.scale.set(1.12,.6,1.05);g.rotation.z=.08}
-        g.traverse(function(m){if(m.isMesh){m.userData.zone='hunt'+n;hit.push(m)}})})}
+        if(gh&&n===rl){var mk=mesh(new THREE.TorusGeometry(.5,.06,8,24),new THREE.MeshBasicMaterial({color:'#FFD24A'}),0,1.5,0,0);mk.rotation.x=Math.PI/2;g.add(mk)}
+        g.traverse(function(m){if(!m.isMesh)return;if(gh){m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.42;m.material.depthWrite=false;return}m.userData.zone='hunt'+n;hit.push(m)})})}
     if(HUNT&&!on){var k2=[];HUNT.traverse(function(n){k2.push(n)});hit=hit.filter(function(n){return k2.indexOf(n)<0});scene.remove(HUNT);HUNT=null}wake()}
   var GFT;function gift(n){n=n||0;if(!GFT||GFT.n===n)return;GFT.n=n;var q=GFT.q,i=q&&q.d.lastChild;if(!i)return;i.textContent=n?'선물 도착! 눌러서 받기':'눌러서 열기';Array.prototype.forEach.call(q.d.childNodes,function(c){c.style.fontSize=''});q.h=0;wake()}
   function market(d){if(!MKB)return;var k=JSON.stringify(d||{});if(k===MKB.key)return;MKB.key=k;MKB.data=d||{};mkDraw()}
