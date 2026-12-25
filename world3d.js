@@ -344,7 +344,7 @@ window.DBWorld3D=function(THREE,o){
         if(k==='f2'){lid.rotation.x=-1.9;lid.position.z=-.44;lid.position.y=.6;g.add(mesh(new THREE.BoxGeometry(.7,.02,.7),dk,0,.6,0,0))}
         if(k==='f3'){g.scale.set(2.0,1.1,1.9);g.rotation.z=.08}
         if(gh&&n===rl){var mk=mesh(new THREE.TorusGeometry(.5,.06,8,24),new THREE.MeshBasicMaterial({color:'#FFD24A'}),0,1.5,0,0);mk.rotation.x=Math.PI/2;g.add(mk)}
-        g.traverse(function(m){if(!m.isMesh)return;if(gh){m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.42;m.material.depthWrite=false;return}m.userData.zone='hunt'+n;hit.push(m)})})}
+        g.traverse(function(m){if(!m.isMesh)return;if(gh){m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.42;m.material.depthWrite=false;return}m.userData.zone='hunt'+n;hit.push(m)});if(!gh){var bc=new THREE.Group();bc.position.set(q[0],0,q[1]);bc.add(mesh(new THREE.CylinderGeometry(.16,.3,9,10,1,true),new THREE.MeshBasicMaterial({color:'#FFE680',transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide}),0,4.5,0,0));var st=mesh(new THREE.OctahedronGeometry(.6,0),new THREE.MeshBasicMaterial({color:'#FFD24A'}),0,9.3,0,0);bc.add(st);HUNT.add(bc)}})}
     if(HUNT&&!on){var k2=[];HUNT.traverse(function(n){k2.push(n)});hit=hit.filter(function(n){return k2.indexOf(n)<0});scene.remove(HUNT);HUNT=null}wake()}
   var GFT;function gift(n){n=n||0;if(!GFT||GFT.n===n)return;GFT.n=n;var q=GFT.q,i=q&&q.d.lastChild;if(!i)return;i.textContent=n?'선물 도착! 눌러서 받기':'눌러서 열기';Array.prototype.forEach.call(q.d.childNodes,function(c){c.style.fontSize=''});q.h=0;wake()}
   function market(d){if(!MKB)return;var k=JSON.stringify(d||{});if(k===MKB.key)return;MKB.key=k;MKB.data=d||{};mkDraw()}
