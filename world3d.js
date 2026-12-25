@@ -336,13 +336,13 @@ window.DBWorld3D=function(THREE,o){
   var HUNT=null;function hunt(on,rl){var md=on==='ghost'?'g'+rl:on?'on':'';if(HUNT&&HUNT.userData.md!==md){var k3=[];HUNT.traverse(function(n){k3.push(n)});hit=hit.filter(function(n){return k3.indexOf(n)<0});scene.remove(HUNT);HUNT=null}var gh=on==='ghost';
     if(on&&!HUNT){HUNT=new THREE.Group();HUNT.userData.md=md;scene.add(HUNT);
       var rd=new THREE.MeshPhongMaterial({color:'#D2262E',shininess:60,specular:'#552222'}),gd=new THREE.MeshPhongMaterial({color:'#F2C230',shininess:90,specular:'#FFF2B0'}),dk=M('#3A1A1A'),cr=M('#2A2020');
-      HUNTP.forEach(function(q,n){var g=new THREE.Group();g.position.set(q[0],0,q[1]);g.rotation.y=n*1.3;HUNT.add(g);var k=q[2];
+      HUNTP.forEach(function(q,n){var g=new THREE.Group();g.position.set(q[0],0,q[1]);g.rotation.y=n*1.3;g.scale.setScalar(1.8);HUNT.add(g);var k=q[2];
         var bx=mesh(new THREE.BoxGeometry(.8,.62,.8),rd,0,.31,0);g.add(bx);var lid=new THREE.Group();lid.position.set(0,.62,0);g.add(lid);lid.add(mesh(new THREE.BoxGeometry(.86,.13,.86),rd,0,.065,0));
         if(k!=='f1'){g.add(mesh(new THREE.BoxGeometry(.82,.63,.13),gd,0,.31,0,0));g.add(mesh(new THREE.BoxGeometry(.13,.63,.82),gd,0,.31,0,0));lid.add(mesh(new THREE.BoxGeometry(.88,.14,.14),gd,0,.065,0,0));lid.add(mesh(new THREE.BoxGeometry(.14,.14,.88),gd,0,.065,0,0));
           if(k!=='f0'){[-1,1].forEach(function(sd){var lp=mesh(new THREE.TorusGeometry(.14,.04,8,14),gd,sd*.12,.24,0,0);lp.rotation.y=Math.PI/2;lp.rotation.x=sd*.5;lid.add(lp)})}}
         if(k==='f0'){lid.rotation.z=.5;lid.position.x=.15;lid.position.y=.66;g.add(mesh(new THREE.BoxGeometry(.02,.42,.5),cr,.405,.32,.05,0));[[.55,.04,.3],[.6,.03,-.2],[-.5,.03,.45]].forEach(function(c){var sh=mesh(new THREE.TetrahedronGeometry(.08,0),rd,c[0],c[1],c[2],0);sh.rotation.set(c[0],c[2],1);g.add(sh)})}
         if(k==='f2'){lid.rotation.x=-1.9;lid.position.z=-.44;lid.position.y=.6;g.add(mesh(new THREE.BoxGeometry(.7,.02,.7),dk,0,.6,0,0))}
-        if(k==='f3'){g.scale.set(1.12,.6,1.05);g.rotation.z=.08}
+        if(k==='f3'){g.scale.set(2.0,1.1,1.9);g.rotation.z=.08}
         if(gh&&n===rl){var mk=mesh(new THREE.TorusGeometry(.5,.06,8,24),new THREE.MeshBasicMaterial({color:'#FFD24A'}),0,1.5,0,0);mk.rotation.x=Math.PI/2;g.add(mk)}
         g.traverse(function(m){if(!m.isMesh)return;if(gh){m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.42;m.material.depthWrite=false;return}m.userData.zone='hunt'+n;hit.push(m)})})}
     if(HUNT&&!on){var k2=[];HUNT.traverse(function(n){k2.push(n)});hit=hit.filter(function(n){return k2.indexOf(n)<0});scene.remove(HUNT);HUNT=null}wake()}
