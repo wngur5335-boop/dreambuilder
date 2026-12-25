@@ -201,6 +201,14 @@ window.DBWorld3D=function(THREE,o){
       g.add(mesh(new THREE.SphereGeometry(.09,8,6),M('#FF5A5A'),.05,.22,.3,0));
       for(var rd=0;rd<6;rd++){var rdm=mesh(new THREE.ConeGeometry(.06,.7,4),M('#6E9E4E'),1.9+(rd%3)*.18,.4,-1.3+rd*.12,0);g.add(rdm)}
       fishJ=mesh(new THREE.BoxGeometry(.3,.14,.1),M('#FF9A3C'),.6,-1,-.4,0);g.add(fishJ);
+      if(LAND){g.scale.setScalar(1.75);EXCL.push([g.position.x,g.position.z,7.4]);
+        /* 호수공원: 호수 둘레 산책길·벤치·나무·가로등 */
+        var walk=new THREE.Mesh(new THREE.RingGeometry(3.2,3.75,40),texMat('#E6D9BE',texRep(TILE,2,2)));walk.rotation.x=-Math.PI/2;walk.position.y=.08;walk.scale.y=1/1.1;walk.scale.x=1.06;walk.receiveShadow=true;walk.userData.ground=1;hit.push(walk);g.add(walk);
+        var lawn=new THREE.Mesh(new THREE.RingGeometry(2.9,4.3,40),M('#7FBF62'));lawn.rotation.x=-Math.PI/2;lawn.position.y=.04;lawn.receiveShadow=true;lawn.userData.ground=1;hit.push(lawn);g.add(lawn);
+        var bw=M('#A86E42'),bl=M('#3D4E66');[[.6,1],[2.5,1],[4.1,1]].forEach(function(q){var a=q[0],bx=Math.cos(a)*4.0,bz=Math.sin(a)*3.7,bb=new THREE.Group();bb.position.set(bx,0,bz);bb.rotation.y=-a+Math.PI/2;g.add(bb);
+          bb.add(mesh(new THREE.BoxGeometry(.9,.06,.3),bw,0,.27,0));bb.add(mesh(new THREE.BoxGeometry(.9,.26,.05),bw,0,.45,.14));[-.36,.36].forEach(function(x){bb.add(mesh(new THREE.BoxGeometry(.05,.27,.28),bl,x,.13,0))})});
+        var tc=M('#5FA84E'),tk=M('#7A5537');[1.3,2,3.3,3.8,5,5.7].forEach(function(a,i){var tx=Math.cos(a)*4.7,tz=Math.sin(a)*4.4,s2=.75+(i%3)*.15;g.add(mesh(new THREE.CylinderGeometry(.07,.1,.6*s2,6),tk,tx,.3*s2,tz));g.add(mesh(new THREE.SphereGeometry(.45*s2,10,8),tc,tx,.8*s2,tz))});
+        sign(g,'🌊 호수공원','낚시 · 소원배 띄우기',2.25);return}
       sign(g,'🎣 낚시터',null,2.1);return}
     if(z.id==='fame'){g.add(tag(mesh(new THREE.CylinderGeometry(1.1,1.3,.45,12),M('#FFE7A0'),0,.22,0)));g.add(tag(mesh(new THREE.CylinderGeometry(.55,.7,.3,12),M('#FFF3CC'),0,.6,0)));
       var cup=tag(mesh(new THREE.CylinderGeometry(.5,.22,.7,14),M('#F4C22F',{emissive:'#E2A400',emissiveIntensity:.25}),0,1.15,0));g.add(cup);
@@ -446,7 +454,7 @@ window.DBWorld3D=function(THREE,o){
     if(boatG){pondG.remove(boatG);boatG.traverse(function(n){if(n.isSprite){n.material.map.dispose();n.material.dispose()}})}
     hit=hit.filter(function(m){return m.userData.boat==null});boatG=new THREE.Group();pondG.add(boatG);
     if(!hullG){hullG=new THREE.CylinderGeometry(.24,.13,.13,4);sailG=new THREE.ConeGeometry(.17,.38,3)}
-    var N=list.length,sc=N>30?.85:N>16?1.05:1.3,pp=pondG.position;
+    var N=list.length,sc=(N>30?.85:N>16?1.05:1.3)*(LAND?.62:1),pp=pondG.position;
     list.forEach(function(b,i){var bg=new THREE.Group(),x,z,a,r;
       if(day){a=i/Math.max(1,N)*Math.PI*2+.3;x=Math.cos(a)*2.95*1.1;z=Math.sin(a)*2.95}else{r=.5+1.45*Math.sqrt((i+.5)/Math.max(N,1));a=((i*2.39996)%Math.PI)-Math.PI/2;x=Math.cos(a)*r*1.08+.15;z=Math.sin(a)*r}
       bg.userData={by:day?.22:.2,ph:i*.9,tx:x,tz:z};bg.position.set(x,bg.userData.by,z);bg.rotation.y=i*1.37;bg.scale.setScalar(sc);
@@ -454,7 +462,7 @@ window.DBWorld3D=function(THREE,o){
       var hl=tg(mesh(hullG,M(b.mine?'#FFF4C7':'#FFFFFF'),0,0,0,1));hl.rotation.y=Math.PI/4;hl.scale.set(1.5,1,.7);bg.add(hl);
       var sl=tg(mesh(sailG,M(b.mine?'#F4C22F':'#F7FBFF'),0,.27,0,1));sl.scale.z=.22;bg.add(sl);
       if(b.mine||N<=8){var lb=spSign(bg,(b.mine?'⭐ ':'')+b.name,null,.62,b.mine,.36/sc);lb.userData.boat=b.id}
-      if(fresh&&b.id===fresh){bg.userData.fly=clock;bg.userData.z0=(fz==null?-11-0:Math.min(-2.6,fz-pondG.position.z))}boatG.add(bg)});
+      if(fresh&&b.id===fresh){bg.userData.fly=clock;bg.userData.z0=(fz==null?-11-0:Math.min(-2.6,(fz-pondG.position.z)/(pondG.scale.z||1)))}boatG.add(bg)});
     if(day)spSign(boatG,'🎁 타임캡슐 여는 날','종이배를 눌러 열어 보기',3.3,1);wake()}
   function boatTick(){if(!boatG)return;var awake=false;boatG.children.forEach(function(c){var u=c.userData;if(u.by==null)return;
       if(u.fly!=null){var z0=u.z0==null?-11:u.z0,z1=-2.2,dur=Math.max(3,(z1-z0)*.38+2),f=(clock-u.fly)/dur;if(f<1){awake=true;var zz;
@@ -649,7 +657,7 @@ window.DBWorld3D=function(THREE,o){
     var bm=new THREE.MeshLambertMaterial({color:'#FFF1C2',emissive:'#FFD66B',emissiveIntensity:.8}),bu=mesh(bulbG,bm,p.x,1.95,p.z,0);bu.userData.lamp=li;hit.push(bu);scene.add(bu);
     var pl=new THREE.PointLight('#FFD98A',0,9,1.6);pl.position.set(p.x,1.8,p.z);scene.add(pl);var gl=new THREE.Mesh(poolG,glowM('#FFD07A'));gl.scale.set(5.2,1,5.2);gl.position.set(p.x,.07,p.z);gl.renderOrder=1;scene.add(gl);
     LAMPS.push({on:true,bm:bm,pl:pl,gl:gl})});
-  var LXC=8+2+4*24,LX0=4,lxN=0,lxD=new THREE.Object3D();
+  var LXC=8+6+4*24,LX0=4,lxN=0,lxD=new THREE.Object3D();
   var lxPost=new THREE.InstancedMesh(postG,LPM,LXC),lxCap=new THREE.InstancedMesh(capG,LPM,LXC),lxBulb=new THREE.InstancedMesh(bulbG,new THREE.MeshBasicMaterial({color:'#FFFFFF'}),LXC),lxPool=new THREE.InstancedMesh(poolG,glowM('#FFD07A'),LXC);
   lxPost.userData.lampX=lxBulb.userData.lampX=lxCap.userData.lampX=1;[lxPost,lxCap,lxBulb,lxPool].forEach(function(m){m.count=0;m.frustumCulled=false;scene.add(m)});lxPool.renderOrder=1;hit.push(lxPost,lxBulb,lxCap);
   var hlP=new Float32Array((LX0+LXC)*3),hlC=new Float32Array((LX0+LXC)*3),hlG=new THREE.BufferGeometry();hlG.setAttribute('position',new THREE.BufferAttribute(hlP,3));hlG.setAttribute('color',new THREE.BufferAttribute(hlC,3));
@@ -661,7 +669,7 @@ window.DBWorld3D=function(THREE,o){
   function lxDone(n){lxN=Math.min(n,LXC);[lxPost,lxCap,lxBulb,lxPool].forEach(function(m){m.count=lxN;m.instanceMatrix.needsUpdate=true;m.boundingSphere=null});hlG.setDrawRange(0,LX0+lxN);hlG.attributes.position.needsUpdate=true;lightNight()}
   // 광장 둘레 8개 + 낚시터 2개 (고정), 지역 모서리는 regions()에서
   var lxFix=0;for(var la=0;la<8;la++){var lr=(22.5+la*45)*Math.PI/180;lxSet(lxFix++,pc.x+Math.cos(lr)*6.3,pc.z+Math.sin(lr)*6.3)}
-  if(pondG){lxSet(lxFix++,pondG.position.x-3.7,pondG.position.z-1.3);lxSet(lxFix++,pondG.position.x-1.6,pondG.position.z-3.4)}
+  if(pondG){if(LAND){for(var lq=0;lq<6;lq++){var la2=lq/6*Math.PI*2+.26;lxSet(lxFix++,pondG.position.x+Math.cos(la2)*7.4,pondG.position.z+Math.sin(la2)*6.9)}}else{lxSet(lxFix++,pondG.position.x-3.7,pondG.position.z-1.3);lxSet(lxFix++,pondG.position.x-1.6,pondG.position.z-3.4)}}
   lxDone(lxFix);
   // ── 바닥 그늘(구운 효과): 나무·건물·분수·의자 밑을 부드럽게 어둡게. 바닥 위에 얇은 반투명 판 하나 ──
   var AOW=S+1.6,aoN=LITE?512:1024,aoC=cvs(aoN),aoX=aoC.getContext('2d'),aoT=new THREE.CanvasTexture(aoC);aoT.colorSpace=THREE.SRGBColorSpace;
