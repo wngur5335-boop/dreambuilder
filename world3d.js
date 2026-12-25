@@ -331,19 +331,19 @@ window.DBWorld3D=function(THREE,o){
       x.fillStyle='#8A6A50';x.font='600 20px '+F;var s3=String(it.s||'');while(s3.length>1&&x.measureText(s3).width>420)s3=s3.slice(0,-2)+'…';x.fillText(s3,92,Y+56);
       x.font='800 26px '+F;x.textAlign='right';x.fillStyle=it.ty==='free'?'#14A37F':it.ty==='buy'?'#1E7BE6':'#E86A00';x.fillText(pr,610,Y+40);x.textAlign='left'});
     MKB.t.needsUpdate=true;wake()}
-  // 숨은 황금 썰매: 맵 북동쪽 끝 눈 동굴 안(입구는 동쪽). 동굴·눈 언덕·전나무는 찾을 때까지만 있는 임시 지형
-  var HUNT=null;function hunt(on){if(on&&!HUNT){HUNT=new THREE.Group();HUNT.position.set(23,0,-31);scene.add(HUNT);
-      var sl=vehicle(14,'#C8202B','#E2B23A');sl.visible=true;sl.position.set(-.3,0,0);sl.rotation.y=Math.PI/2;sl.scale.setScalar(.52);HUNT.add(sl);
-      [[.5,1.0,.2],[-.6,1.25,-.3]].forEach(function(q){sl.add(mesh(new THREE.OctahedronGeometry(.1,0),new THREE.MeshBasicMaterial({color:'#FFE680',transparent:true,opacity:.28}),q[0],q[1],q[2],0))});
-      sl.traverse(function(n){if(n.isMesh){n.userData.zone='hunt';hit.push(n)}});
-      var snow=new THREE.MeshLambertMaterial({color:'#F4F8FC',side:THREE.DoubleSide}),snow2=M('#E3EBF3'),rock=M('#8A93A0'),pine=M('#2E6B47'),trunk=M('#6B4A2E'),cover=[];
-      var dome=mesh(new THREE.SphereGeometry(2.3,26,14,Math.PI+.62,Math.PI*2-1.24,0,Math.PI/2),snow,0,0,0);dome.scale.set(1,.82,1);HUNT.add(dome);cover.push(dome);
-      var rim=mesh(new THREE.TorusGeometry(2.3,.22,8,30,Math.PI*2-1.24),snow2,0,.08,0);rim.rotation.x=Math.PI/2;rim.rotation.z=Math.PI+.62;HUNT.add(rim);
-      [[2.6,1.6,1.1],[2.4,-1.8,1.0],[-2.8,.4,1.4],[-1.2,2.7,1.0],[.9,-2.9,1.2],[3.6,.2,.8]].forEach(function(q){var hl=mesh(new THREE.SphereGeometry(q[2],14,10,0,Math.PI*2,0,Math.PI/2),snow,q[0],0,q[1]);hl.scale.y=.6;HUNT.add(hl);cover.push(hl)});
-      [[3.1,.9],[3.3,-1.0],[1.9,2.6],[-2.2,-2.6],[4.2,1.9],[4.0,-1.6]].forEach(function(q,k){var t=new THREE.Group();t.position.set(q[0],0,q[1]);HUNT.add(t);t.add(mesh(new THREE.CylinderGeometry(.12,.14,.6,6),trunk,0,.3,0));[0,1,2].forEach(function(l){var c=mesh(new THREE.ConeGeometry(1.0-l*.25,1.1,8),pine,0,.9+l*.6,0);t.add(c);cover.push(c);var cp=mesh(new THREE.ConeGeometry(.55-l*.15,.35,8),snow2,0,1.25+l*.6,0);t.add(cp)});t.scale.setScalar(.9+(k%3)*.18)});
-      [[2.7,.3,.45],[2.9,-.5,.35],[-1.6,-2.4,.5]].forEach(function(q){var r=mesh(new THREE.DodecahedronGeometry(q[2],0),rock,q[0],q[2]*.5,q[1]);HUNT.add(r);cover.push(r)});
-      cover.forEach(function(n){n.userData.cover=1;hit.push(n)});EXCL.push([23,-31,2.7])}
-    if(HUNT&&!on){var k2=[];HUNT.traverse(function(n){k2.push(n)});hit=hit.filter(function(n){return k2.indexOf(n)<0});scene.remove(HUNT);HUNT=null;EXCL=EXCL.filter(function(e){return !(e[0]===23&&e[1]===-31)})}wake()}
+  // 숨은 선물 상자 10개(진짜 1·가짜 9): 멀리선 비슷해 보이게. 찾을 때까지만 있어요
+  var HUNTP=[[-29,-30,'f0'],[27,-28,'f1'],[-30,8,'f2'],[27,4,'R'],[-6,-31,'f3'],[8,24,'f0'],[-25,27,'f1'],[22,29,'f2'],[1,14,'f3'],[14,-14,'f1']];
+  var HUNT=null;function hunt(on){if(on&&!HUNT){HUNT=new THREE.Group();scene.add(HUNT);
+      var rd=new THREE.MeshPhongMaterial({color:'#D2262E',shininess:60,specular:'#552222'}),gd=new THREE.MeshPhongMaterial({color:'#F2C230',shininess:90,specular:'#FFF2B0'}),dk=M('#3A1A1A'),cr=M('#2A2020');
+      HUNTP.forEach(function(q,n){var g=new THREE.Group();g.position.set(q[0],0,q[1]);g.rotation.y=n*1.3;HUNT.add(g);var k=q[2];
+        var bx=mesh(new THREE.BoxGeometry(.8,.62,.8),rd,0,.31,0);g.add(bx);var lid=new THREE.Group();lid.position.set(0,.62,0);g.add(lid);lid.add(mesh(new THREE.BoxGeometry(.86,.13,.86),rd,0,.065,0));
+        if(k!=='f1'){g.add(mesh(new THREE.BoxGeometry(.82,.63,.13),gd,0,.31,0,0));g.add(mesh(new THREE.BoxGeometry(.13,.63,.82),gd,0,.31,0,0));lid.add(mesh(new THREE.BoxGeometry(.88,.14,.14),gd,0,.065,0,0));lid.add(mesh(new THREE.BoxGeometry(.14,.14,.88),gd,0,.065,0,0));
+          if(k!=='f0'){[-1,1].forEach(function(sd){var lp=mesh(new THREE.TorusGeometry(.14,.04,8,14),gd,sd*.12,.24,0,0);lp.rotation.y=Math.PI/2;lp.rotation.x=sd*.5;lid.add(lp)})}}
+        if(k==='f0'){lid.rotation.z=.5;lid.position.x=.15;lid.position.y=.66;g.add(mesh(new THREE.BoxGeometry(.02,.42,.5),cr,.405,.32,.05,0));[[.55,.04,.3],[.6,.03,-.2],[-.5,.03,.45]].forEach(function(c){var sh=mesh(new THREE.TetrahedronGeometry(.08,0),rd,c[0],c[1],c[2],0);sh.rotation.set(c[0],c[2],1);g.add(sh)})}
+        if(k==='f2'){lid.rotation.x=-1.9;lid.position.z=-.44;lid.position.y=.6;g.add(mesh(new THREE.BoxGeometry(.7,.02,.7),dk,0,.6,0,0))}
+        if(k==='f3'){g.scale.set(1.12,.6,1.05);g.rotation.z=.08}
+        g.traverse(function(m){if(m.isMesh){m.userData.zone='hunt'+n;hit.push(m)}})})}
+    if(HUNT&&!on){var k2=[];HUNT.traverse(function(n){k2.push(n)});hit=hit.filter(function(n){return k2.indexOf(n)<0});scene.remove(HUNT);HUNT=null}wake()}
   var GFT;function gift(n){n=n||0;if(!GFT||GFT.n===n)return;GFT.n=n;var q=GFT.q,i=q&&q.d.lastChild;if(!i)return;i.textContent=n?'선물 도착! 눌러서 받기':'눌러서 열기';Array.prototype.forEach.call(q.d.childNodes,function(c){c.style.fontSize=''});q.h=0;wake()}
   function market(d){if(!MKB)return;var k=JSON.stringify(d||{});if(k===MKB.key)return;MKB.key=k;MKB.data=d||{};mkDraw()}
   function stripeTex(a,b,n){var c=cvs(256,64),x=c.getContext('2d');for(var i=0;i<n;i++){x.fillStyle=i%2?b:a;x.fillRect(i*256/n,0,256/n+1,64)}var g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(0,0,0,.12)');x.fillStyle=g;x.fillRect(0,0,256,64);return tex(c)}
