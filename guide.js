@@ -99,7 +99,7 @@ function sellsOf(name){var r=[];(X.C.sells||[]).forEach(function(a){var o=null;t
   r.push({id:a.id,uid:a.uid,nick:nick(a.uid),shop:s?s.name:(o.sn||''),url:u,memo:o.m||''})});
   var seen={};return r.filter(function(x){var k=x.uid;if(seen[k])return false;seen[k]=1;return true})}
 function isSeller(m,uid){return m.sells.some(function(s){return s.uid===uid})}
-function badgeOn(){return !!(X.C.settings&&X.C.settings.sell_badge==='1')}
+function badgeOn(){return !(X.C.settings&&X.C.settings.sell_badge==='0')}
 
 /* ---- A4 자료 HTML ---- */
 var CSS=
