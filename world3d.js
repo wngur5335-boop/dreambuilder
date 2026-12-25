@@ -331,10 +331,19 @@ window.DBWorld3D=function(THREE,o){
       x.fillStyle='#8A6A50';x.font='600 20px '+F;var s3=String(it.s||'');while(s3.length>1&&x.measureText(s3).width>420)s3=s3.slice(0,-2)+'…';x.fillText(s3,92,Y+56);
       x.font='800 26px '+F;x.textAlign='right';x.fillStyle=it.ty==='free'?'#14A37F':it.ty==='buy'?'#1E7BE6':'#E86A00';x.fillText(pr,610,Y+40);x.textAlign='left'});
     MKB.t.needsUpdate=true;wake()}
-  var HUNT=null;function hunt(on){if(on&&!HUNT){HUNT=vehicle(14,'#C8202B','#E2B23A');HUNT.visible=true;HUNT.position.set(-12.6,0,-4.6);HUNT.rotation.y=2.3;HUNT.scale.setScalar(.52);scene.add(HUNT);
-      [[.9,1.6,.4],[-.7,2.1,-.6],[.2,1.3,-1.4],[-.3,2.4,1.6]].forEach(function(q){var gl=mesh(new THREE.OctahedronGeometry(.13,0),new THREE.MeshBasicMaterial({color:'#FFE680',transparent:true,opacity:.75}),q[0],q[1],q[2],0);HUNT.add(gl)});
-      HUNT.traverse(function(n){if(n.isMesh){n.userData.zone='hunt';hit.push(n)}})}
-    if(HUNT){HUNT.visible=!!on;if(!on){var k2=[];HUNT.traverse(function(n){k2.push(n)});hit=hit.filter(function(n){return k2.indexOf(n)<0});scene.remove(HUNT);HUNT=null}}wake()}
+  // 숨은 황금 썰매: 맵 북동쪽 끝 눈 동굴 안(입구는 동쪽). 동굴·눈 언덕·전나무는 찾을 때까지만 있는 임시 지형
+  var HUNT=null;function hunt(on){if(on&&!HUNT){HUNT=new THREE.Group();HUNT.position.set(23,0,-31);scene.add(HUNT);
+      var sl=vehicle(14,'#C8202B','#E2B23A');sl.visible=true;sl.position.set(-.3,0,0);sl.rotation.y=Math.PI/2;sl.scale.setScalar(.52);HUNT.add(sl);
+      [[.5,1.0,.2],[-.6,1.25,-.3]].forEach(function(q){sl.add(mesh(new THREE.OctahedronGeometry(.1,0),new THREE.MeshBasicMaterial({color:'#FFE680',transparent:true,opacity:.28}),q[0],q[1],q[2],0))});
+      sl.traverse(function(n){if(n.isMesh){n.userData.zone='hunt';hit.push(n)}});
+      var snow=new THREE.MeshLambertMaterial({color:'#F4F8FC',side:THREE.DoubleSide}),snow2=M('#E3EBF3'),rock=M('#8A93A0'),pine=M('#2E6B47'),trunk=M('#6B4A2E'),cover=[];
+      var dome=mesh(new THREE.SphereGeometry(2.3,26,14,Math.PI+.62,Math.PI*2-1.24,0,Math.PI/2),snow,0,0,0);dome.scale.set(1,.82,1);HUNT.add(dome);cover.push(dome);
+      var rim=mesh(new THREE.TorusGeometry(2.3,.22,8,30,Math.PI*2-1.24),snow2,0,.08,0);rim.rotation.x=Math.PI/2;rim.rotation.z=Math.PI+.62;HUNT.add(rim);
+      [[2.6,1.6,1.1],[2.4,-1.8,1.0],[-2.8,.4,1.4],[-1.2,2.7,1.0],[.9,-2.9,1.2],[3.6,.2,.8]].forEach(function(q){var hl=mesh(new THREE.SphereGeometry(q[2],14,10,0,Math.PI*2,0,Math.PI/2),snow,q[0],0,q[1]);hl.scale.y=.6;HUNT.add(hl);cover.push(hl)});
+      [[3.1,.9],[3.3,-1.0],[1.9,2.6],[-2.2,-2.6],[4.2,1.9],[4.0,-1.6]].forEach(function(q,k){var t=new THREE.Group();t.position.set(q[0],0,q[1]);HUNT.add(t);t.add(mesh(new THREE.CylinderGeometry(.12,.14,.6,6),trunk,0,.3,0));[0,1,2].forEach(function(l){var c=mesh(new THREE.ConeGeometry(1.0-l*.25,1.1,8),pine,0,.9+l*.6,0);t.add(c);cover.push(c);var cp=mesh(new THREE.ConeGeometry(.55-l*.15,.35,8),snow2,0,1.25+l*.6,0);t.add(cp)});t.scale.setScalar(.9+(k%3)*.18)});
+      [[2.7,.3,.45],[2.9,-.5,.35],[-1.6,-2.4,.5]].forEach(function(q){var r=mesh(new THREE.DodecahedronGeometry(q[2],0),rock,q[0],q[2]*.5,q[1]);HUNT.add(r);cover.push(r)});
+      cover.forEach(function(n){n.userData.cover=1;hit.push(n)});EXCL.push([23,-31,2.7])}
+    if(HUNT&&!on){var k2=[];HUNT.traverse(function(n){k2.push(n)});hit=hit.filter(function(n){return k2.indexOf(n)<0});scene.remove(HUNT);HUNT=null;EXCL=EXCL.filter(function(e){return !(e[0]===23&&e[1]===-31)})}wake()}
   var GFT;function gift(n){n=n||0;if(!GFT||GFT.n===n)return;GFT.n=n;var q=GFT.q,i=q&&q.d.lastChild;if(!i)return;i.textContent=n?'선물 도착! 눌러서 받기':'눌러서 열기';Array.prototype.forEach.call(q.d.childNodes,function(c){c.style.fontSize=''});q.h=0;wake()}
   function market(d){if(!MKB)return;var k=JSON.stringify(d||{});if(k===MKB.key)return;MKB.key=k;MKB.data=d||{};mkDraw()}
   function stripeTex(a,b,n){var c=cvs(256,64),x=c.getContext('2d');for(var i=0;i<n;i++){x.fillStyle=i%2?b:a;x.fillRect(i*256/n,0,256/n+1,64)}var g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(0,0,0,.12)');x.fillStyle=g;x.fillRect(0,0,256,64);return tex(c)}
