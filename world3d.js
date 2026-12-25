@@ -728,6 +728,8 @@ window.DBWorld3D=function(THREE,o){
   var A={},speed=3.0;
   // 투명 망토(옷 7): 입은 사람의 캐릭터·탈것·펫을 거의 투명하게. 재질은 복사해서 바꿈(공유 재질은 그대로)
   function ghost(root,list,op){root.traverse(function(n){if(!n.isMesh)return;if(n.geometry===gBlob){n.visible=false;return}var m=n.material;if(!m||m.userData&&m.userData.ck)return;m=m.clone();m.transparent=true;m.opacity=op;m.depthWrite=false;m.userData={ck:1,b:op};n.material=m;n.castShadow=false;list.push(m)})}
+  // 이동 빠르기: 탈것 속도, 투명 망토는 가장 빠른 용(3.3)·로드스터(3.4)보다 빠른 CKSP. 둘 중 빠른 쪽
+  var CKSP=3.7;function spdOf(a,b){return a.ck?Math.max(CKSP,b):b}
   function ckTick(){for(var k in A){var a=A[k];if(!a.ck||!a.ckM||!a.ckM.length)continue;var ph=(a.ph||0)*.07,f=.62+.5*(.5+.5*Math.sin(clock*2.3+ph))+.18*Math.sin(clock*5.1+ph*3);for(var i=0;i<a.ckM.length;i++){var m=a.ckM[i];m.opacity=m.userData.b*f}}}
   function build(a){var L=o.parse(a.look),c=cols[L.c],c2=cols[(L.c+3)%8],g=a.g;while(g.children.length)g.remove(g.children[0]);
     var op=a.away?{transparent:true,opacity:.5}:null,mat=function(col){return op?new THREE.MeshLambertMaterial(Object.assign({color:col},op)):M(col)};
@@ -994,7 +996,7 @@ window.DBWorld3D=function(THREE,o){
       var nmE=a.lb.querySelector('.nm');if(nmE.textContent!==p.name){nmE.textContent=p.name;a.lw=0}var tt=a.lb.querySelector('.tt');if(tt.textContent!==(p.title||'')){tt.textContent=p.title||'';a.lw=0}tt.hidden=!p.title;
       a.lb.classList.toggle('me',!!p.me);a.lb.classList.toggle('away',!!p.away);a.lb.classList.toggle('ck',!!a.ck);var ss=!!SSSP[o.parse(p.look).p]&&!p.away;if(a.lb.classList.contains('sss')!==ss){a.lb.classList.toggle('sss',ss);a.lw=0}a.me=!!p.me});
     Object.keys(A).forEach(function(id){if(!seen[id]){scene.remove(A[id].g);if(A[id].pet)scene.remove(A[id].pet.g);A[id].lb.remove();delete A[id]}});wake()}
-  function go(id,x,y){var a=A[id];if(!a)return 0;if(a.sitB!=null){a.sitB=null;a.g.position.y=0}a.t.copy(P(x,y));var d=a.t.distanceTo(a.g.position);wake();return Math.round(d/(speed*(VSP[a.vk||0]||1))*1000)}
+  function go(id,x,y){var a=A[id];if(!a)return 0;if(a.sitB!=null){a.sitB=null;a.g.position.y=0}a.t.copy(P(x,y));var d=a.t.distanceTo(a.g.position);wake();return Math.round(d/(speed*spdOf(a,VSP[a.vk||0]||1))*1000)}
   function say(id,t){var a=A[id];if(!a)return;var o2=a.lb.querySelector('.say');if(o2)o2.remove();var b=document.createElement('div');b.className='say';b.textContent=t;a.lb.insertBefore(b,a.lb.firstChild);setTimeout(function(){b.remove()},6500);wake()}
   function emo(id,e){var a=A[id];if(!a)return;var b=document.createElement('div');b.className='emo';b.textContent=e;a.lb.appendChild(b);setTimeout(function(){b.remove()},1700);a.jump=1;wake()}
   // 입력
@@ -1030,7 +1032,7 @@ window.DBWorld3D=function(THREE,o){
     if(last&&now-last<(AMB?55:30)){raf=requestAnimationFrame(loop);return}last=now;clock+=dt;
     var any=false,meA=null,meMoving=false;
     ckTick();Object.keys(A).forEach(function(k){var a=A[k],g=a.g;if(a.me)meA=a;tmp.copy(a.t).sub(g.position);tmp.y=0;var d=tmp.length();
-      if(d>.05){any=true;if(a.me)meMoving=true;if(!a.riding&&a.vk)ride(a,true);var st=Math.min(d,speed*(a.riding?VSP[a.vk]:1)*dt);tmp.normalize();g.position.addScaledVector(tmp,st);var ry=Math.atan2(tmp.x,tmp.z),cur=g.rotation.y,df=((ry-cur+Math.PI*3)%(Math.PI*2))-Math.PI;g.rotation.y=cur+df*Math.min(1,dt*12);
+      if(d>.05){any=true;if(a.me)meMoving=true;if(!a.riding&&a.vk)ride(a,true);var st=Math.min(d,speed*spdOf(a,a.riding?VSP[a.vk]:1)*dt);tmp.normalize();g.position.addScaledVector(tmp,st);var ry=Math.atan2(tmp.x,tmp.z),cur=g.rotation.y,df=((ry-cur+Math.PI*3)%(Math.PI*2))-Math.PI;g.rotation.y=cur+df*Math.min(1,dt*12);
         a.ph+=dt*11;if(a.riding&&a.vk===13){suitFly(a,dt,1);return}if(a.riding&&a.vk===14){slFly(a,dt);return}if(a.riding&&PV(a.vk)){var ud=a.veh.userData,ty=ud.lift*.52+(VFLY[a.vk]?Math.sin(clock*2)*.08:Math.abs(Math.sin(a.ph*.6))*.03);a.ph+=dt*4;g.position.y+=(ty-g.position.y)*Math.min(1,dt*(VFLY[a.vk]?2.5:8));a.legs[0].rotation.x=a.legs[1].rotation.x=-1.4;a.arms[0].rotation.x=a.arms[1].rotation.x=-.5;ud.P.legs.forEach(function(l,i){l.rotation.x=Math.sin(a.ph*.8+(i%2)*Math.PI)*.7});ud.P.wings.forEach(function(w,i){w.rotation.z=(i?-1:1)*Math.sin(a.ph*1.1)*.8});return}
         if(a.riding&&a.vk>=2){a.ph+=dt*4;g.position.y=Math.abs(Math.sin(a.ph*.5))*.012;return}var s=Math.sin(a.ph)*.7;a.legs[0].rotation.x=s;a.legs[1].rotation.x=-s;a.arms[0].rotation.x=-s*.8;a.arms[1].rotation.x=s*.8;g.position.y=Math.abs(Math.sin(a.ph))*.03}
       else{if(a.sitB!=null&&!a.riding){var bg=BENCH[a.sitB];g.position.set(bg.position.x,.15,bg.position.z);g.rotation.y=bg.rotation.y;a.legs[0].rotation.x=a.legs[1].rotation.x=-1.5;a.arms[0].rotation.x=a.arms[1].rotation.x=-.3;a.t.set(bg.position.x,0,bg.position.z);return}
