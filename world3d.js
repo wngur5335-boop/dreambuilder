@@ -332,7 +332,7 @@ window.DBWorld3D=function(THREE,o){
       x.font='800 26px '+F;x.textAlign='right';x.fillStyle=it.ty==='free'?'#14A37F':it.ty==='buy'?'#1E7BE6':'#E86A00';x.fillText(pr,610,Y+40);x.textAlign='left'});
     MKB.t.needsUpdate=true;wake()}
   // 숨은 선물 상자 10개(진짜 1·가짜 9): 멀리선 비슷해 보이게. 찾을 때까지만 있어요
-  var HUNTP=[[-29,-30,'f0'],[27,-28,'f1'],[-30,8,'f2'],[27,4,'R'],[-6,-31,'f3'],[8,24,'f0'],[-25,27,'f1'],[22,29,'f2'],[1,14,'f3'],[14,-14,'f1']];
+  var HUNTP=[[-29,-30,'f0'],[27,-28,'p'],[-30,8,'f2'],[27,4,'p'],[-6,-31,'f3'],[8,24,'f0'],[-25,27,'f1'],[22,29,'f2'],[1,14,'p'],[14,-14,'f1']];
   var HUNT=null;function hunt(on){if(on&&!HUNT){HUNT=new THREE.Group();scene.add(HUNT);
       var rd=new THREE.MeshPhongMaterial({color:'#D2262E',shininess:60,specular:'#552222'}),gd=new THREE.MeshPhongMaterial({color:'#F2C230',shininess:90,specular:'#FFF2B0'}),dk=M('#3A1A1A'),cr=M('#2A2020');
       HUNTP.forEach(function(q,n){var g=new THREE.Group();g.position.set(q[0],0,q[1]);g.rotation.y=n*1.3;HUNT.add(g);var k=q[2];

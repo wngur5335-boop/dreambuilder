@@ -537,7 +537,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261225195800';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261225200000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1549,7 +1549,7 @@ function renderMe(){
 var WCOL=['#1E7BE6','#14A37F','#F08C2B','#E0527A','#7A5AF0','#2C3E5A','#D9A400','#0FA3B1'];
 var WHAT=['모자','두건','안전모','없음','밀짚모자','셰프 모자','왕관','산타 모자'],WITEM=['','🧽','🪣','🧹','🧴','🧤','✨','🎣','🏆','💎','🫧','🌀','💦'],ITEMN={10:'밀대',11:'진공청소기',12:'고압세척기'},TOOLS=[1,3,4,10,11,12];
 var ZONES=[],ZBY={};function setZones(){var S=W.S||36,pw=(S/2-3.8)/S*100+50;ZONES=[{id:'pond',x:pw,y:pw,em:'🎣',name:'낚시터'},{id:'notice',x:50,y:-6.4/S*100+50,em:'📢',name:'공지사항'},{id:'board',x:50+6.4/S*100,y:50+.3/S*100,em:'📋',name:'소식판'},{id:'gear',x:50+10.6/S*100,y:50-.6/S*100,em:'🔧',name:'장비 창고'},{id:'hof',x:50-9.6/S*100,y:50-1.3/S*100,em:'🏆',name:'명예의 전당'},{id:'market',x:50,y:50,em:'🍊',name:'감귤마을'}];ZBY={};ZONES.forEach(function(z){ZBY[z.id]=z});HBX.forEach(function(q,n){ZBY['hunt'+n]={id:'hunt'+n,x:50+q[0]/S*100,y:50+q[1]/S*100,em:'🎁',name:'선물 상자'}})}
-var HBX=[[-29,-30,'f0'],[27,-28,'f1'],[-30,8,'f2'],[27,4,'R'],[-6,-31,'f3'],[8,24,'f0'],[-25,27,'f1'],[22,29,'f2'],[1,14,'f3'],[14,-14,'f1']],HBM={f0:['💥 깨진 상자예요','누가 떨어뜨렸나 봐요. 안에 아무것도 없어요'],f1:['🎀 리본이 없는 상자예요','산타가 포장하다 말았나 봐요. 꽝!'],f2:['🦝 도둑맞은 상자예요','누가 먼저 열어 가져갔어요. 텅 비었어요'],f3:['📦 찌그러진 상자예요','순록이 밟고 지나갔나 봐요. 꽝!']};
+var HBX=[[-29,-30,'f0'],[27,-28,'p'],[-30,8,'f2'],[27,4,'p'],[-6,-31,'f3'],[8,24,'f0'],[-25,27,'f1'],[22,29,'f2'],[1,14,'p'],[14,-14,'f1']],HBM={f0:['💥 깨진 상자예요','누가 떨어뜨렸나 봐요. 안에 아무것도 없어요'],f1:['🎀 리본이 없는 상자예요','산타가 포장하다 말았나 봐요. 꽝!'],f2:['🦝 도둑맞은 상자예요','누가 먼저 열어 가져갔어요. 텅 비었어요'],f3:['📦 찌그러진 상자예요','순록이 밟고 지나갔나 봐요. 꽝!'],p:['🎁 겉은 멀쩡한데 텅 빈 상자예요','속았지요? 꽝!']};
 var TT={toilet:['화장실 해결사','화장실의 달인'],floor:['바닥 관리인','바닥의 달인'],sten:['스텐 관리인','스텐 장인'],glass:['유리 관리인','유리창 장인'],fabric:['패브릭 관리인','소파 클리닝 장인'],chem:['약품 연구가','약품 박사'],tool:['장비 탐구가','장비 박사'],biz:['운영 설계자','시스템 설계자'],etc:['만능 일꾼','만능 해결사']};
 var W={on:false,me:{x:50,y:61},people:{},log:[],last:0};
 function meId(){return C.uid||'me'}
@@ -1653,7 +1653,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=76')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=77')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();joyOff();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -2643,8 +2643,8 @@ function giftPic(g,lk){return g.v?lkPic('veh|'+g.v+'|'+lk,'<span style="font-siz
 function drawItem(){var w=C.draws&&C.draws.sleigh2026;return w?{t:'🛷 숨은 황금 썰매를 '+(w.nick||'')+' 대표님이 찾았어요',s:'크리스마스 보물찾기 · 처음 찾은 한 분만 가져가요',b:'축하해요',bc:'#C99A06'}:null}
 function drawLoad(){if(!C.ready||!C.sb)return;C.sb.from('gift_draws').select('gid,uid,nick,drawn_at').then(function(r){if(r.error)return;C.draws={};(r.data||[]).forEach(function(x){C.draws[x.gid]=x});C.drawOk=1;plazaSync()},function(){})}
 function treasureShow(){try{fwPlay();setTimeout(function(){fwPlay()},700);fwSnd()}catch(e){}var o=document.createElement('div');o.className='trs';o.innerHTML='<div class="trsb"><div class="trs1">🎉 보물 발견!</div><div class="trs2">하늘 나는 황금 썰매</div><div class="trs3">👑 단 1대 · 이제 대표님 거예요</div><div class="trs4">지금 바로 타고 있어요. ✨ 금빛 꼬리를 눌러 보세요<br>칭호 \'산타 썰매 주인\'도 달렸어요</div></div>';document.body.appendChild(o);var t=setTimeout(function(){o.classList.add('out');setTimeout(function(){o.remove()},600)},5200);o.onclick=function(){clearTimeout(t);o.remove()}}
-function huntTap(n){if(Date.now()<SL_START)return;var hb=HBX[n];if(!hb)return;if(hb[2]!=='R'){var fm=HBM[hb[2]];sheet('<div class="sgift"><div class="sgt">꽝!</div><h2>'+fm[0]+'</h2><p class="wsub">'+fm[1]+'<br>진짜 선물 상자는 광장 어딘가에 하나뿐이에요. 계속 찾아보세요!</p><button class="btn s" data-close style="width:100%;margin-top:8px">다시 찾으러 가기</button></div>');return}if(!C.ready||!C.sb){toast('입장한 뒤에 가져갈 수 있어요');return}
-  C.sb.rpc('hunt_claim',{gid_:'sleigh2026'}).then(function(r){if(r.error)throw r.error;var d=r.data||{};C.draws=C.draws||{};C.draws.sleigh2026={gid:'sleigh2026',uid:d.uid,nick:d.nick};plazaSync();
+function huntTap(n){if(Date.now()<SL_START)return;var hb=HBX[n];if(!hb)return;var fake=function(k){var fm=HBM[k];sheet('<div class="sgift"><div class="sgt">꽝!</div><h2>'+fm[0]+'</h2><p class="wsub">'+fm[1]+'<br>진짜 선물 상자는 광장 어딘가에 하나뿐이에요. 계속 찾아보세요!</p><button class="btn s" data-close style="width:100%;margin-top:8px">다시 찾으러 가기</button></div>')};if(hb[2]!=='p'){fake(hb[2]);return}if(!C.ready||!C.sb){toast('입장한 뒤에 가져갈 수 있어요');return}
+  C.sb.rpc('hunt_open',{gid_:'sleigh2026',box_:n}).then(function(r){if(r.error)throw r.error;var d=r.data||{};if(d.fake){fake('p');return}C.draws=C.draws||{};C.draws.sleigh2026={gid:'sleigh2026',uid:d.uid,nick:d.nick};plazaSync();
     if(!d.ok){toast('아쉬워요! '+(d.nick||'다른')+' 대표님이 먼저 찾아갔어요');return}
     C.inv=C.inv||{};C.inv.v14=1;var me=meId();C.grants=C.grants||{};(C.grants[me]=C.grants[me]||[]).indexOf('산타 썰매 주인')<0&&C.grants[me].push('산타 썰매 주인');try{if(ON&&ON.ch)ON.ch.send({type:'broadcast',event:'hunt',payload:{}})}catch(er){}
     closeSheet();saveLook(giftLook({v:14}),'산타 썰매 주인');treasureShow()})
