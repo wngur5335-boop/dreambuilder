@@ -337,6 +337,9 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .rpl{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .rpc{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:9px 11px;background:#fff;color:var(--t);text-align:left}
 .rpc.me{border-color:#9CC3F2;background:#F6FAFF}
+.rpc.kkred{border-color:#F3A3A3;background:#FFF5F5}.rpc .kkl{color:#6B7A90}.rpc .kkl.r{color:#D33;font-weight:700}
+.rpN{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#E0527A;border-radius:6px;padding:0 5px;margin-left:3px;line-height:16px;vertical-align:2px}
+.kkbox{margin-top:10px;border:1px dashed #C9D6E8}.kkbox small{font-weight:500;color:var(--t2);font-size:12px}.kkbox.r{border-color:#F3A3A3;background:#FFF5F5}.kkbox details summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--bd)}.kkbox select{border:1.5px solid #DDE6F2;border-radius:12px;padding:8px 6px;font:inherit;font-size:13.5px;background:#fff}
 .rpc .rav{flex:0 0 60px;height:66px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,#EAF3FF,#fff 85%);border-radius:14px;overflow:hidden}
 .rpc .rav img.av3{width:68px;height:68px;margin-bottom:-3px}.rpc .rav .av3w{display:block;line-height:0;margin-bottom:5px}.rpc .rav svg{width:46px!important;height:54px!important}
 .rpc .rin{flex:1;min-width:0}
@@ -543,7 +546,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261226091000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261227085500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -2764,7 +2767,7 @@ function dash(go){go=go||'';if(!C.ready)return go;var nt0=1;
   return (n.length&&!nt0?'<a class="xnb" href="#/notice"><em>공지</em><span>'+n.map(function(x){return '<b>'+esc(x.title)+'</b>'}).join('')+'</span><i>›</i></a>':'')+go+
     '<div class="xst xsa"><a href="#/x/wk"><span>이번 주 글</span><b>'+wk+'</b></a><a href="#/x/wait"><span>답 기다림</span><b'+(wait?' class="o"':'')+'>'+wait+'</b></a><a href="#/x/wa"><span>이번 주 답</span><b>'+wa+'</b></a><a href="#/reps"><span>회원</span><b>'+mem.length+'</b>'+(newM.length?'<small>이번 주 +'+newM.length+'</small>':'')+'</a></div>'+
     
-    (newM.length?'<h2>새로 들어온 대표님</h2><div class="xnew">'+newM.slice(0,8).map(function(m){return '<a href="#/w">'+avatarHTML(m.look||defLook(m.uid))+'<b>'+esc(m.nick||'이름 없는 대표님')+'</b>'+tierB(m.uid)+'<small>'+ago(m.joined_at)+'</small></a>'}).join('')+'</div>':'');
+    '';
 }
 
 /* 공지 */
@@ -2846,10 +2849,56 @@ function rpAct(u){var ps=C.posts.filter(function(p){return p.uid===u}),as=C.answ
 function rpRow(u){var m=C.members[u]||{},A=rpAct(u),t=tierOf(A.p);return {u:u,m:m,A:A,t:t,nm:nick(u),reg:regionOf(u),bd:boardOf(u),j:m.joined_at||m.created_at||''}}
 function rpBdg(u){var m=C.members[u]||{};return tierB(u)+(m.is_admin?' <em class="tb" style="background:#14243B">관리자</em>':'')}
 function rpOn(u){return ON.ids.indexOf(u)>-1}
-function rpCard(r){var t=r.t,A=r.A,nx=t<4?OFFP[t+1]:0,pct=t<4?Math.round((A.p-OFFP[t])/(nx-OFFP[t])*100):100,me=r.u===meId();
-  return '<a class="rpc'+(me?' me':'')+'" href="#/rep/'+encodeURIComponent(r.u)+'"><span class="rav">'+avatarHTML(rpLook(r.u))+'</span>'+
-    '<span class="rin"><span class="rnm">'+(rpOn(r.u)?'<i class="rpo" title="광장에 있어요"></i>':'')+esc(me?r.nm+' (나)':r.nm)+' '+rpBdg(r.u)+'</span>'+
-    '<span class="rsb">'+(REGBY[r.reg]&&r.reg!=='etc'?'📍 '+esc(REGBY[r.reg][1])+' · ':'')+'글 '+A.ps.length+' · 답 '+A.as.length+' · 도움돼요 '+A.l+' · 접속 '+A.hrs+'시간</span>'+
+/* 카카오톡 기여도 (관리자만): 수파베이스 kakao_stats 표는 is_admin만 읽혀요. 단톡방 닉네임과 회원 이름을 맞춰 보고, 안 맞으면 관리자가 직접 이어 줘요 */
+var KK={on:false,L:[],err:'',p:null,at:''};
+function kkLoad(){if(!C.ready||!isAdmin())return Promise.resolve();if(KK.p)return KK.p;
+  KK.p=C.sb.from('kakao_stats').select('*').then(function(r){if(r.error){KK.err=r.error.message||'err';KK.on=false;return}KK.L=r.data||[];KK.on=true;KK.err='';KK.at=KK.L.reduce(function(a,x){return x.as_of&&x.as_of>a?x.as_of:a},'')},function(){KK.err='net';KK.on=false});return KK.p}
+function kkKey(s){return String(s||'').toLowerCase().split(/[\/|,·()\[\]]/)[0].replace(/[^0-9a-z가-힣]/g,'')}
+function kkOf(u){if(!KK.on)return null;var i,x,hit=null;for(i=0;i<KK.L.length;i++){if(KK.L[i].uid===u)return KK.L[i]}
+  var k=kkKey(nick(u));if(k.length<2)return null;var ex=[],pt=[];
+  KK.L.forEach(function(x){if(x.uid)return;var kk=kkKey(x.nick);if(!kk)return;if(kk===k)ex.push(x);else if(kk.length>=2&&(kk.indexOf(k)>-1||k.indexOf(kk)>-1))pt.push(x)});
+  var c=ex.length?ex:pt;if(c.length>1){var st=c.filter(function(x){return !x.left_room});if(st.length===1)c=st}
+  if(c.length===1)return c[0];if(c.length>1)return {many:c.length};return null}
+function kkIdle(u,A){var k=kkOf(u);if(A.ps.length+A.as.length>0)return false;return !k||k.many||!k.m30}
+function kkScore(r){var k=kkOf(r.u);return (r.A.ps.length+r.A.as.length)*3+(k&&!k.many?k.m30:0)}
+function kkLine(u,k,red){var h;if(!k)h='💬 카톡: 이름을 못 찾았어요 (눌러서 이어 주기)';else if(k.many)h='💬 카톡: 비슷한 이름이 '+k.many+'개예요 (눌러서 골라 주기)';
+  else h='💬 카톡 30일 '+k.m30+'번 · 전체 '+k.msgs+'번'+(k.last_at?' · 마지막 '+ago(k.last_at):'')+(k.left_room?' · 방 나감':'');
+  return '<span class="rsb kkl'+(red?' r':'')+'">'+esc(h)+(red?' · 참여 없음':'')+'</span>'}
+function kkPanel(){var b=$('kkBox');if(!b)return;
+  if(!KK.on){b.innerHTML='<div class="me-box kkbox"><b>🔒 카카오톡 기여도 (관리자만)</b><p class="cnt" style="margin:4px 0 0">'+(KK.err?'아직 서버에 카톡 표가 없어요. kakao_stats.sql을 수파베이스에서 한 번 Run하면 여기 보여요.':'불러오는 중이에요…')+'</p></div>';return}
+  var us=Object.keys(C.members),idle=0,miss=0,used={};us.forEach(function(u){var A=rpAct(u),k=kkOf(u);if(k&&!k.many)used[k.nick]=1;else miss++;if(kkIdle(u,A))idle++});
+  var out=KK.L.filter(function(x){return !x.left_room&&!used[x.nick]}).sort(function(a,b){return b.msgs-a.msgs});
+  b.innerHTML='<div class="me-box kkbox"><b>🔒 카카오톡 기여도 <small>관리자만 보여요'+(KK.at?' · '+esc(KK.at.slice(5).replace('-','월 '))+'일 대화 기준':'')+'</small></b>'+
+    '<p class="cnt" style="margin:4px 0 6px">참여 없는 회원 <b style="color:#D33">'+idle+'명</b>(빨간색: 앱 글·답 0개이고 카톡 30일 0번) · 카톡 이름을 못 찾은 회원 <b>'+miss+'명</b></p>'+
+    (out.length?'<details><summary>단톡방에는 있는데 앱에서 못 찾은 대표 '+out.length+'명</summary><p class="cnt">'+out.map(function(x){return esc(x.nick)+' ('+x.m30+'/'+x.msgs+')'}).join(', ')+'</p><p class="cnt">괄호는 30일/전체 말한 수예요. 앱 이름이 달라서 못 찾은 분은 그 대표님 화면에서 이어 주세요.</p></details>':'')+
+    '<label class="btn s" style="display:block;text-align:center;margin-top:8px">📂 새로 내보낸 카톡 대화 파일로 다시 계산<input type="file" id="kkFile" accept=".txt,text/plain,message/rfc822,.eml" hidden></label></div>'}
+function kkParse(t){var re=/^(\d{4})년 (\d{1,2})월 (\d{1,2})일 (오전|오후) (\d{1,2}):(\d{2}), (.+)$/gm,m,S={},asOf='',sv=/저장한 날짜 : (\d{4})년 (\d{1,2})월 (\d{1,2})일/.exec(t);
+  var p2=function(n){return (n<10?'0':'')+n};
+  if(sv)asOf=sv[1]+'-'+p2(+sv[2])+'-'+p2(+sv[3]);
+  var get=function(n){return S[n]||(S[n]={nick:n,msgs:0,m30:0,last_at:null,first_at:null,left_room:false})};var rows=[];
+  while((m=re.exec(t))){var h=+m[5];if(m[4]==='오후'&&h!==12)h+=12;if(m[4]==='오전'&&h===12)h=0;var ts=m[1]+'-'+p2(+m[2])+'-'+p2(+m[3])+'T'+p2(h)+':'+m[6]+':00+09:00',rest=m[7],j;
+    if((j=/^(.+?) : /.exec(rest))){var s=get(j[1].trim());s.msgs++;s.last_at=ts;if(!s.first_at)s.first_at=ts;s.left_room=false;rows.push([s,ts]);continue}
+    if((j=/^(.+?)님이 들어왔습니다/.exec(rest))){var a=get(j[1].trim());a.left_room=false;if(!a.first_at)a.first_at=ts;continue}
+    if((j=/^(.+?)(님이 나갔습니다|님을 내보냈습니다)/.exec(rest))){get(j[1].trim()).left_room=true}}
+  if(!asOf){var mx='';rows.forEach(function(r){if(r[1]>mx)mx=r[1]});asOf=mx.slice(0,10)}
+  var cut=new Date(new Date(asOf+'T00:00:00+09:00').getTime()-30*864e5).toISOString();
+  rows.forEach(function(r){if(new Date(r[1]).toISOString()>=cut)r[0].m30++});
+  return {asOf:asOf,L:Object.keys(S).map(function(k){var x=S[k];x.as_of=asOf;x.updated_at=new Date().toISOString();return x})}}
+document.addEventListener('change',function(e){if(!e.target||e.target.id!=='kkFile'||!isAdmin())return;var f=e.target.files&&e.target.files[0];if(!f)return;
+  var rd=new FileReader();rd.onload=function(){var R=kkParse(String(rd.result||''));if(!R.L.length){toast('카톡 대화 내용을 찾지 못했어요. 카톡에서 "대화 내용 내보내기"로 받은 파일을 넣어 주세요');return}
+    toast('카톡 '+R.L.length+'명 계산 중…');C.sb.from('kakao_stats').upsert(R.L,{onConflict:'nick'}).then(function(r){if(r.error){toast('저장하지 못했어요: '+r.error.message);return}KK.p=null;kkLoad().then(function(){toast('카톡 기여도를 '+R.asOf+' 기준으로 새로 계산했어요');kkPanel();rpDraw()})})};rd.readAsText(f)});
+function kkRepFill(u){var b=$('kkRep');if(!b||b.getAttribute('data-u')!==u)return;if(!KK.on){b.innerHTML='';return}var k=kkOf(u),A=rpAct(u),red=kkIdle(u,A);
+  var opts=KK.L.slice().sort(function(a,b){return (a.left_room-b.left_room)||a.nick.localeCompare(b.nick,'ko')}).map(function(x){return '<option value="'+esc(x.nick)+'"'+(k&&k.nick===x.nick?' selected':'')+'>'+esc(x.nick)+(x.left_room?' (나감)':'')+' · '+x.msgs+'번</option>'}).join('');
+  b.innerHTML='<div class="me-box kkbox'+(red?' r':'')+'"><b>🔒 카카오톡 기여도 <small>관리자만 보여요</small></b>'+
+    (k&&!k.many?'<p class="cnt" style="margin:4px 0">카톡 이름 <b>'+esc(k.nick)+'</b><br>30일 <b>'+k.m30+'번</b> · 전체 <b>'+k.msgs+'번</b>'+(k.last_at?' · 마지막 '+ago(k.last_at):'')+(k.left_room?' · 방을 나갔어요':'')+(k.uid?' · 직접 이어 둠':' · 이름으로 자동 맞춤')+'</p>':'<p class="cnt" style="margin:4px 0">'+(k&&k.many?'비슷한 카톡 이름이 여러 개예요.':'카톡 이름을 못 찾았어요.')+' 아래에서 골라 이어 주세요.</p>')+
+    (red?'<p class="cnt" style="margin:0 0 4px;color:#D33;font-weight:700">참여 없음: 앱 글·답 0개, 카톡 30일 0번</p>':'')+
+    '<div style="display:flex;gap:6px"><select id="kkSel" style="flex:1;min-width:0"><option value="">카톡 이름 고르기</option>'+opts+'</select><button type="button" class="btn s" data-kklink="'+esc(u)+'" style="flex:0 0 auto;padding:8px 10px">이어 주기</button></div></div>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kklink]');if(!b||!C.ready||!isAdmin())return;var u=b.getAttribute('data-kklink'),s=$('kkSel'),n=s&&s.value;if(!n){toast('카톡 이름을 먼저 골라 주세요');return}
+  C.sb.from('kakao_stats').update({uid:null}).eq('uid',u).then(function(){return C.sb.from('kakao_stats').update({uid:u}).eq('nick',n)}).then(function(r){if(r&&r.error){toast('저장하지 못했어요: '+r.error.message);return}KK.p=null;kkLoad().then(function(){toast('이어 줬어요');kkRepFill(u)})})});
+function rpCard(r){var t=r.t,A=r.A,nx=t<4?OFFP[t+1]:0,pct=t<4?Math.round((A.p-OFFP[t])/(nx-OFFP[t])*100):100,me=r.u===meId(),kk=KK.on?kkOf(r.u):null,red=KK.on&&kkIdle(r.u,A);
+  return '<a class="rpc'+(me?' me':'')+(red?' kkred':'')+'" href="#/rep/'+encodeURIComponent(r.u)+'"><span class="rav">'+avatarHTML(rpLook(r.u))+'</span>'+
+    '<span class="rin"><span class="rnm">'+(rpOn(r.u)?'<i class="rpo" title="광장에 있어요"></i>':'')+esc(me?r.nm+' (나)':r.nm)+(r.j&&weekAgo(r.j)?' <em class="rpN" title="이번 주 새로 온 대표님">N</em>':'')+' '+rpBdg(r.u)+'</span>'+
+    '<span class="rsb">'+(REGBY[r.reg]&&r.reg!=='etc'?'📍 '+esc(REGBY[r.reg][1])+' · ':'')+'글 '+A.ps.length+' · 답 '+A.as.length+' · 도움돼요 '+A.l+' · 접속 '+A.hrs+'시간</span>'+(KK.on?kkLine(r.u,kk,red):'')+
     (r.bd?'<span class="rbd">🪧 '+esc(r.bd)+'</span>':'')+'<span class="tbar"><i style="width:'+Math.max(4,pct)+'%"></i></span></span>'+
     '<span class="rof"><i>'+['🏚️','🏠','🏪','🏢','🏙️'][t]+'</i>'+OFFN[t]+'<b>'+A.p+'점</b></span></a>'}
 function renderReps(){var back='<a class="back" href="#/">‹ 처음으로</a>';
@@ -2859,13 +2908,13 @@ function renderReps(){var back='<a class="back" href="#/">‹ 처음으로</a>';
   vForm.innerHTML=back+'<h2 style="margin-top:8px">👥 대표님들</h2><p class="wsub">회원 대표님 <b>'+us.length+'명</b>'+(on?' · 지금 광장에 <b>'+on+'명</b>':'')+'. 누르면 캐릭터·사무실·활동도를 자세히 볼 수 있어요.</p>'+
     '<div class="rpbar"><input id="rpQ" class="bzq" placeholder="이름으로 찾기" autocomplete="off" value="'+esc(RP.q)+'"><select id="rpReg"><option value="">전체 지역</option>'+
     REG.filter(function(r){return rs[r[0]]}).map(function(r){return '<option value="'+r[0]+'"'+(RP.reg===r[0]?' selected':'')+'>'+esc(r[1])+' ('+rs[r[0]]+')</option>'}).join('')+'</select></div>'+
-    '<div class="rpsrt" id="rpSrt"></div><div class="rpl" id="rpList"></div>'+
+    (isAdmin()?'<div id="kkBox"></div>':'')+'<div class="rpsrt" id="rpSrt"></div><div class="rpl" id="rpList"></div>'+
     '<p class="wsub" style="margin-top:12px">사무실은 활동 점수로 커져요: 글·답 1개 1점, 받은 도움돼요 1개 2점, 접속 1시간 1점. 창고 → 작은 사무실(20점) → 2층 상가(60점) → 빌딩(150점) → 고층 빌딩(400점).</p>';
-  rpDraw()}
+  rpDraw();if(isAdmin())kkLoad().then(function(){if(location.hash==='#/reps'){kkPanel();rpDraw()}})}
 function rpDraw(){var el=$('rpList'),sb=$('rpSrt');if(!el)return;var me=meId();
-  if(sb)sb.innerHTML=[['off','🏢 사무실 큰 순'],['new','🆕 새로 온 순'],['name','가나다 순']].map(function(x){return '<button type="button" data-rps="'+x[0]+'" class="'+(RP.sort===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
+  if(sb)sb.innerHTML=[['off','🏢 사무실 큰 순'],['new','🆕 새로 온 순'],['name','가나다 순']].concat(KK.on?[['kk','💬 참여 적은 순']]:[]).map(function(x){return '<button type="button" data-rps="'+x[0]+'" class="'+(RP.sort===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
   var q=RP.q.replace(/\s+/g,'').toLowerCase(),L=Object.keys(C.members).map(rpRow).filter(function(r){return (!RP.reg||r.reg===RP.reg)&&(!q||r.nm.replace(/\s+/g,'').toLowerCase().indexOf(q)>-1)});
-  L.sort(RP.sort==='new'?function(a,b){return a.j<b.j?1:a.j>b.j?-1:0}:RP.sort==='name'?function(a,b){return a.nm.localeCompare(b.nm,'ko')}:function(a,b){return b.A.p-a.A.p||a.nm.localeCompare(b.nm,'ko')});
+  L.sort(RP.sort==='kk'&&KK.on?function(a,b){return kkScore(a)-kkScore(b)||a.nm.localeCompare(b.nm,'ko')}:RP.sort==='new'?function(a,b){return a.j<b.j?1:a.j>b.j?-1:0}:RP.sort==='name'?function(a,b){return a.nm.localeCompare(b.nm,'ko')}:function(a,b){return b.A.p-a.A.p||a.nm.localeCompare(b.nm,'ko')});
   if(!q&&!RP.reg){var mi=L.map(function(r){return r.u}).indexOf(me);if(mi>0)L.unshift(L.splice(mi,1)[0])}
   el.innerHTML=L.length?L.slice(0,RP.n).map(rpCard).join('')+(L.length>RP.n?'<button type="button" class="btn s" data-rpmore style="width:100%">더 보기 ('+(L.length-RP.n)+'명 더)</button>':''):'<div class="empty"><b>찾는 대표님이 없어요</b>이름이나 지역을 바꿔 보세요.</div>'}
 function rpGear(lk){var L=parseLook(lk),g=['👕 '+OUTF[L.o]];if(WHAT[L.h]&&WHAT[L.h]!=='없음')g.push('🧢 '+WHAT[L.h]);if(L.i&&WITEM[L.i])g.push('손에 '+WITEM[L.i]+(ITEMN[L.i]?' '+ITEMN[L.i]:''));if(L.v)g.push(VEHE[L.v]+' '+VEHN[L.v]);if(L.p)g.push(PETE[L.p]+' '+PETN[L.p]+(PETR[L.p]?' · '+PETR[L.p]:''));
@@ -2882,7 +2931,7 @@ function renderRep(u){var back='<a class="back" href="#/reps">‹ 대표님들</
     '<p class="wsub">'+(REGBY[r.reg]&&r.reg!=='etc'?'📍 '+esc(REGBY[r.reg][1])+' · ':'')+(days?'가입 '+days+'일째':'')+(rpOn(u)?' · 지금 광장에 있어요':A.last?' · 마지막 글·답 '+ago(A.last):'')+'</p>'+
     (me||isAdmin()?'<button type="button" class="btn s" data-regpick="'+(me?'':esc(u))+'" style="padding:4px 10px;font-size:13px;margin:-2px 0 8px">📍 '+(me?'내 지역 바꾸기':'지역 바꾸기 (관리자)')+'</button>':'')+
     (r.bd?'<div class="bdview">🪧 '+esc(r.bd)+'</div>':(me?'<p class="wsub">입간판이 비어 있어요. 광장에서 내 사무실을 누르면 한마디를 세울 수 있어요.</p>':''))+
-    rpGear(lk)+
+    rpGear(lk)+(isAdmin()?'<div id="kkRep" data-u="'+esc(u)+'"></div>':'')+
     '<h2>활동도</h2><div class="rpbig"><b>'+A.p+'점</b><span>'+['🏚️','🏠','🏪','🏢','🏙️'][t]+' '+OFFN[t]+'</span></div>'+
     '<div class="tbar"><i style="width:'+Math.max(4,pct)+'%"></i></div><p class="wsub">'+(t<4?'다음 단계 <b>'+OFFN[t+1]+'</b>까지 '+(nx-A.p)+'점 남았어요.':'가장 높은 단계예요.')+'</p>'+
     offLadder(A.p,t,JSON.stringify({c:col,b:r.bd||'',n:r.nm}),me)+
@@ -2892,7 +2941,7 @@ function renderRep(u){var back='<a class="back" href="#/reps">‹ 대표님들</
     '<button type="button" class="btn p" style="width:100%;margin-top:14px" data-rpgo="'+esc(u)+'">🏘️ 광장에서 '+(me?'내 사무실':'이 사무실')+' 보기</button>'+
     '<button type="button" class="btn s" style="width:100%;margin-top:8px" data-gbopen="'+esc(u)+'">📖 '+(me?'내 사무실 방명록 보기':'방명록 남기기')+'</button>'+
     (me?'<a class="btn s" style="display:block;text-align:center;margin-top:8px" href="#/tip">✍️ 노하우 올리고 사무실 키우기</a>':'');
-  offThFill();olFill()}
+  offThFill();olFill();if(isAdmin())kkLoad().then(function(){kkRepFill(u)})}
 function r3Get(){if(W.R&&W.R.thumb)return Promise.resolve(W.R);if(AV3.R)return Promise.resolve(AV3.R);if(AV3.p)return AV3.p;if(AV3.busy||!hasGL()||(navigator.connection&&navigator.connection.saveData))return Promise.reject(new Error('no3d'));
   AV3.busy=1;AV3.p=load3D().then(function(mod){var d=document.createElement('div');d.style.cssText='position:fixed;left:-60px;top:0;width:40px;height:40px;overflow:hidden;opacity:0;pointer-events:none';document.body.appendChild(d);
     try{AV3.R=window.DBWorld3D(mod,{el:d,S:67.5,cols:WCOL,parse:parseLook,lite:true,zones:[]});AV3.d=d}catch(e){d.remove()}AV3.busy=0;AV3.p=null;if(!AV3.R)throw new Error('no3d');av3Fill();return AV3.R},function(e){AV3.busy=0;AV3.p=null;throw e});return AV3.p}
