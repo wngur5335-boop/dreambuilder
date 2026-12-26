@@ -138,6 +138,6 @@ function click(e){var t=e.target.closest('[data-fs],[data-fstk],[data-frod],[dat
 function hear(p){var W=X.W();if(!p||!p.u||p.u===X.meId()||!W.on||!W.R||!W.R.fishing)return;var s=p.s,o={};if(p.x!=null){o.x=+p.x;o.y=+p.y}if(p.r!=null)o.rod=Math.max(0,Math.min(4,+p.r|0));
   if(s==='catch'){o.fish=String(p.f||'붕어').slice(0,10);o.cm=+p.cm||0;o.gr=['일반','희귀','영웅','전설'].indexOf(p.g)>-1?p.g:''}
   if(['aim','cast','bite','reel','catch','off'].indexOf(s)<0)return;W.R.fishing(p.u,s,o)}
-window.DBFish={start:function(){if(!F)open()},init:function(api){X=api;css();clearInterval(CHK);CHK=setInterval(check,700);check()},stop:function(){if(F)close()},click:click,hear:hear,on:function(){return !!F},rods:RODS,dex:function(){dexSheet()},
+window.DBFish={near:function(){return !!spot()},start:function(){if(!F)open()},init:function(api){X=api;css();clearInterval(CHK);CHK=setInterval(check,700);check()},stop:function(){if(F)close()},click:click,hear:hear,on:function(){return !!F},rods:RODS,dex:function(){dexSheet()},
   leave:function(){clearInterval(CHK);CHK=0;if(F){bc('off');F=null}stopLoop();if(EL){EL.remove();EL=null}BTN=null;document.body.classList.remove('fishing')}};
 })();
