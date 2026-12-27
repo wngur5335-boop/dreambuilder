@@ -947,6 +947,12 @@ window.DBWorld3D=function(THREE,o){
       var cn=new THREE.Group();cn.position.set(-.1,-.3,-.75);cn.add(mesh(new THREE.CylinderGeometry(.22,.24,.36,14),mat('#E53935'),0,0,0,0));cn.add(mesh(new THREE.CylinderGeometry(.16,.16,.06,12),mat('#2E3138'),0,.2,0,0));it.add(cn);it.position.set(0,-.62,.05)}
     else if(L.i===12){it=new THREE.Group();var gun=mesh(new THREE.BoxGeometry(.12,.2,.28),mat('#FFC928'),0,-.05,.05,0);it.add(gun);var lc=mesh(new THREE.CylinderGeometry(.025,.025,1.0,6),mat('#9AA6B2'),0,-.02,.6,0);lc.rotation.x=Math.PI/2;it.add(lc);it.add(mesh(new THREE.CylinderGeometry(.04,.03,.1,8),mat('#2E3138'),0,-.02,1.1,0));
       var hs=mesh(new THREE.CylinderGeometry(.025,.025,.9,6),mat('#2E3138'),0,-.4,-.2,0);hs.rotation.x=-.5;it.add(hs);var pk=new THREE.Group();pk.position.set(0,-.2,-.9);pk.add(mesh(new THREE.BoxGeometry(.4,.36,.3),mat('#FFC928'),0,0,0,0));pk.add(mesh(new THREE.BoxGeometry(.42,.06,.32),mat('#2E3138'),0,-.19,0,0));it.add(pk);it.position.set(0,-.62,.05)}
+    else if(L.i===13){it=new THREE.Group();var njB=new THREE.MeshPhongMaterial({color:'#22262D',shininess:40,specular:'#555B66'}),njS=mat('#3E444E'),njG=new THREE.MeshPhongMaterial({color:'#7AC143',shininess:60,specular:'#D8F5B8'}),njA=new THREE.MeshPhongMaterial({color:'#D6DDE6',shininess:120,specular:'#FFFFFF'}),njD=mat('#9AA4B2'),njR=mat('#121418');
+      it.add(mesh(new THREE.CylinderGeometry(.05,.058,.36,14),njB,0,.02,0,0));it.add(mesh(new THREE.CylinderGeometry(.062,.062,.15,14),njS,0,.04,0,0));[-.02,.1].forEach(function(y){it.add(mesh(new THREE.TorusGeometry(.062,.008,6,16),njB,0,y,0,0)).rotation.x=Math.PI/2});
+      var njT=mesh(new THREE.TorusGeometry(.03,.012,6,14),njB,0,.225,0,0);it.add(njT);it.add(mesh(new THREE.BoxGeometry(.03,.13,.034),njG,0,.03,.06,0));it.add(mesh(new THREE.CylinderGeometry(.058,.05,.025,14),njG,0,.195,0,0));
+      it.add(mesh(new THREE.CylinderGeometry(.045,.07,.07,4),njB,0,-.19,0,0));it.add(mesh(new THREE.BoxGeometry(.16,.06,.075),njB,0,-.24,0,0));it.add(mesh(new THREE.BoxGeometry(.05,.03,.08),njG,0,-.225,.005,0));
+      it.add(mesh(new THREE.BoxGeometry(.86,.06,.05),njA,0,-.29,0,0));it.add(mesh(new THREE.BoxGeometry(.84,.008,.052),njD,0,-.272,0,0));it.add(mesh(new THREE.BoxGeometry(.88,.032,.022),njR,0,-.334,0,0));
+      [-1,1].forEach(function(sd){it.add(mesh(new THREE.BoxGeometry(.045,.095,.07),njB,sd*.435,-.3,0,0))});it.scale.setScalar(1.5);it.position.set(0,-.62,.2);it.rotation.x=.85}
     else if(L.i===9){it=mesh(new THREE.OctahedronGeometry(.17,0),new THREE.MeshPhongMaterial({color:'#4FC3F7',shininess:120,specular:'#FFFFFF',emissive:'#1E88E5',emissiveIntensity:.35,transparent:true,opacity:.92}),0,-.72,.1,0)}
     if(it){hand.add(it);it.userData.item=1}a.itemG=it||null;
     a.spark=null;if(L.i===6){a.spark=mesh(new THREE.OctahedronGeometry(.14,0),M('#FFD43B',{emissive:'#FFB800',emissiveIntensity:.6}),.5,2.45,0,0);g.add(a.spark)}
@@ -1268,7 +1274,7 @@ window.DBWorld3D=function(THREE,o){
   // 청소도구 쓰기 효과
   var FX=[],fxG=new THREE.SphereGeometry(.11,6,4);
   function fx(id){var a=A[id];if(!a)return;var L=o.parse(a.look),it=L.i,g=a.g,ry=g.rotation.y,fwd=new THREE.Vector3(Math.sin(ry),0,Math.cos(ry)),base=g.position.clone().addScaledVector(fwd,.35);base.y+=.45;
-    var kind=it===12?'jet':it===11?'vac':it===10||it===1?'mop':it===4?'spray':'dust',n=kind==='jet'?46:kind==='spray'?22:18,col=kind==='jet'||kind==='spray'?'#7CC8FF':kind==='mop'?'#BFEAFF':kind==='vac'?'#C9C2B8':'#C8B49A';
+    var kind=it===12?'jet':it===11?'vac':it===10||it===1||it===13?'mop':it===4?'spray':'dust',n=kind==='jet'?46:kind==='spray'?22:18,col=kind==='jet'||kind==='spray'?'#7CC8FF':kind==='mop'?'#BFEAFF':kind==='vac'?'#C9C2B8':'#C8B49A';
     for(var k=0;k<n;k++){var m2=new THREE.Mesh(fxG,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9}));var v;
       if(kind==='jet'){m2.position.copy(base);v=fwd.clone().multiplyScalar(9+Math.random()*3);v.y=1.2+Math.random()*1.2;v.x+=(Math.random()-.5)*1.2;v.z+=(Math.random()-.5)*1.2;m2.userData.del=k*.02}
       else if(kind==='vac'){var an=Math.random()*6.28,rr=1.2+Math.random();m2.position.set(base.x+fwd.x*1.2+Math.cos(an)*rr*.5,.1+Math.random()*.3,base.z+fwd.z*1.2+Math.sin(an)*rr*.5);v=base.clone().sub(m2.position).multiplyScalar(2.2);m2.userData.del=k*.03}

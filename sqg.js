@@ -82,7 +82,7 @@ function render(){css();var C=X.C,vF=X.vForm,d=data(),me=d.me,on=X.on();
   var showForm=on&&(!me||!me.c[1]||ST.edit);
   h+='<div class="sqsec"><h2>'+(showForm?(me?'내 조합 고치기':'내 조합 적기'):'내 조합')+'</h2><small>'+(on?'한 사람 2개까지':'마감됐어요')+'</small></div>';
   if(showForm)h+='<p class="sqnote" style="margin:-4px 2px 12px">아래 칸을 눌러 고르거나 직접 적어 주세요. 🔥 표시는 다른 대표님들이 많이 적은 거예요.</p><form id="sqFm" novalidate>'+comboForm(1,me&&me.c[1])+comboForm(2,me&&me.c[2])+'<button class="sqsub" type="submit">'+(me?'고친 조합 올리기':'내 조합 올리기')+'</button>'+(me?'<button type="button" class="sqshare" data-sqcancel>그대로 두기</button>':'')+
-    '<p class="sqnote">조합 1은 꼭, 조합 2는 있으면 적어 주세요. 12월 30일(수) 밤 12시까지 언제든 고칠 수 있어요.</p></form>';
+    '<p class="sqnote">🎁 조합을 올리면 광장에서 손에 드는 <b>웅거 닌자 스퀴지</b>를 바로 받아요. 조합 1은 꼭, 조합 2는 있으면 적어 주세요. 12월 30일(수) 밤 12시까지 언제든 고칠 수 있어요.</p></form>';
   else if(me&&me.c[1])h+=mineBox(me);
   else h+='<div class="sqcd sqempty"><b>이벤트가 끝났어요</b>대표님들이 올린 조합은 아래에서 볼 수 있어요.</div>';
   h+='<div class="sqsec" id="sqRes"><h2>대표님들 추천</h2><small>참여 '+d.n+'명 · 조합 '+d.k+'개</small></div>'+
@@ -99,7 +99,7 @@ function save(f){var C=X.C,E=f.elements,rows=[],bad=0;if(!X.on()){X.toast('이�
   var me=data().me,old=me?me.ids.slice():[];X.busy(f,true);
   X.askNick().then(function(ok){if(!ok)return;
     return C.sb.from('answers').insert(rows.map(function(o){return {target:X.T,body:'[sqg]'+JSON.stringify(o)}})).then(function(r){if(r.error)throw r.error;return old.length?C.sb.from('answers').delete().in('id',old).then(function(){},function(){}):null})
-    .then(function(){return X.cLoad()}).then(function(){ST.edit=0;ST.tab='rank';X.toast(old.length?'조합을 고쳤어요':'올렸어요! 대표님들 순위를 확인해 보세요');if(location.hash==='#/sqg'){render();var r=document.getElementById('sqRes');if(r)setTimeout(function(){r.scrollIntoView({behavior:'smooth'})},120)}X.after()})})
+    .then(function(){return X.cLoad()}).then(function(){ST.edit=0;ST.tab='rank';X.toast(old.length?'조합을 고쳤어요':'올렸어요! 대표님들 순위를 확인해 보세요');if(location.hash==='#/sqg'){render();var r=document.getElementById('sqRes');if(r)setTimeout(function(){r.scrollIntoView({behavior:'smooth'})},120)}X.after(!old.length)})})
   .catch(function(){X.toast('올리지 못했어요. 다시 해 주세요.')}).finally(function(){X.busy(f,false)})}
 function del(uid){var u=data().L.filter(function(x){return x.uid===uid})[0];if(!u||!confirm(X.nick(uid)+' 대표님 조합을 지울까요?'))return;
   X.C.sb.from('answers').delete().in('id',u.ids).then(function(r){if(r.error)throw r.error;return X.cLoad()}).then(function(){X.toast('지웠어요');render();X.after()}).catch(function(){X.toast('지우지 못했어요')})}
