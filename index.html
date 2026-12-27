@@ -502,7 +502,7 @@ body.wfull .nqban{top:calc(62px + env(safe-area-inset-top))}body.wfull .wmid .nt
 .itm.sqim{right:-12px;bottom:0;line-height:0}.itm.sqim svg{width:24px;height:24px}
 .wmid .sqban{pointer-events:auto;border:0;font:inherit;text-align:left;cursor:pointer;background:linear-gradient(90deg,#0A3A80,#1E7BE6 35%,#8ED8FF 50%,#1E7BE6 65%,#0A3A80);background-size:200% 100%;color:#fff;box-shadow:0 4px 16px rgba(14,60,150,.42)}
 .wmid .sqban small{color:#E1EEFF;opacity:1}.sqban.cmban{background:linear-gradient(90deg,#8E1840,#E0457B 35%,#FFB3CB 50%,#E0457B 65%,#8E1840);background-size:200% 100%;box-shadow:0 4px 16px rgba(160,20,70,.42)}.sqban.cmban small{color:#FFE3EC}.sqban.cmban em{background:#FFF0F5;color:#B0204F}
-.camb{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:6;border:0;border-radius:999px;padding:9px 13px 9px 11px;font:inherit;font-size:14px;max-width:calc(100% - 244px);min-width:0;font-weight:800;color:#fff;background:linear-gradient(135deg,#F0628F,#C2245A);box-shadow:0 8px 22px rgba(194,36,90,.42),inset 0 1px 0 rgba(255,255,255,.35);display:flex;align-items:center;gap:7px;white-space:nowrap}.camb i{font-style:normal;font-size:17px}.camb small{font-size:11.5px;font-weight:800;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 8px}.camb.mk{background:linear-gradient(135deg,#F2C23A,#D8901A);color:#3A2600}
+.snp.rgp{color:#D83A6A;font-size:16px;text-shadow:0 1px 0 #fff,0 0 8px #FFE3EC}.camb{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:6;border:0;border-radius:999px;padding:9px 13px 9px 11px;font:inherit;font-size:14px;max-width:calc(100% - 244px);min-width:0;font-weight:800;color:#fff;background:linear-gradient(135deg,#F0628F,#C2245A);box-shadow:0 8px 22px rgba(194,36,90,.42),inset 0 1px 0 rgba(255,255,255,.35);display:flex;align-items:center;gap:7px;white-space:nowrap}.camb i{font-style:normal;font-size:17px}.camb small{font-size:11.5px;font-weight:800;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 8px}.camb.mk{background:linear-gradient(135deg,#F2C23A,#D8901A);color:#3A2600}
 .cmpop{text-align:center}.cmpop .cmph{font-size:54px;line-height:1.15}.cmpop h2{margin:4px 0 6px}.cmbar{height:12px;border-radius:999px;background:#FDE3EC;overflow:hidden;margin:10px 0 4px}.cmbar i{display:block;height:100%;background:linear-gradient(90deg,#F0628F,#C2245A);border-radius:999px}.cmcnt{font-size:22px;font-weight:900;color:#C2245A}.cmrule{text-align:left;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#FFF2F6;color:#6A2840;font-size:13.5px;line-height:1.55}
 .cam2{position:absolute;left:44%;top:93%;transform:translate(-50%,-50%);z-index:4;border:2px solid #fff;border-radius:999px;background:#E0457B;color:#fff;font:inherit;font-size:10px;font-weight:800;padding:2px 9px;box-shadow:0 2px 6px rgba(160,20,70,.3)}.wmid .sqban b{font-size:17px}
 .wmid .sqban em{flex:0 0 auto;font-style:normal;font-weight:900;font-size:13px;background:#FFD43B;color:#3A2600;border-radius:999px;padding:6px 11px}
@@ -574,7 +574,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261228080500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261228081500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1608,7 +1608,7 @@ function renderMe(){
 
 /* ---------- 광장 ---------- */
 var WCOL=['#1E7BE6','#14A37F','#F08C2B','#E0527A','#7A5AF0','#2C3E5A','#D9A400','#0FA3B1'];
-var WHAT=['모자','두건','안전모','없음','밀짚모자','셰프 모자','왕관','산타 모자','상어 모자','문어 모자'],SHOE=['기본 신발','상어 신발','꽃게 신발'],FWEAR={h8:1,h9:1,o8:1,o9:1,s1:1,s2:1},WITEM=['','🧽','🪣','🧹','🧴','🧤','✨','🎣','🏆','💎','🫧','🌀','💦','🪟','💍'],ITEMN={10:'밀대',11:'진공청소기',12:'고압세척기',13:'웅거 닌자 스퀴지',14:'동백 반지'},TOOLS=[1,3,4,10,11,12,13];
+var WHAT=['모자','두건','안전모','없음','밀짚모자','셰프 모자','왕관','산타 모자','상어 모자','문어 모자'],SHOE=['기본 신발','상어 신발','꽃게 신발'],FWEAR={h8:1,h9:1,o8:1,o9:1,s1:1,s2:1},WITEM=['','🧽','🪣','🧹','🧴','🧤','✨','🎣','🏆','💎','🫧','🌀','💦','🪟','💍'],ITEMN={10:'밀대',11:'진공청소기',12:'고압세척기',13:'웅거 닌자 스퀴지',14:'동백 반지'},TOOLS=[1,3,4,10,11,12,13,14];
 var ZONES=[],ZBY={};function setZones(){var S=W.S||36,pw=(S/2-3.8)/S*100+50;ZONES=[{id:'pond',x:S===WS?(POND[0]/S+.5)*100:pw,y:S===WS?(POND[1]/S+.5)*100:pw,em:'🎣',name:S===WS?'호수공원':'낚시터'},{id:'notice',x:50,y:-6.4/S*100+50,em:'📢',name:'공지사항'},{id:'board',x:50+6.4/S*100,y:50+.3/S*100,em:'📋',name:'소식판'},{id:'gear',x:50+10.6/S*100,y:50-.6/S*100,em:'🔧',name:'장비 창고'},{id:'hof',x:50-9.6/S*100,y:50-1.3/S*100,em:'🏆',name:'명예의 전당'},{id:'market',x:50,y:50,em:'🍊',name:'감귤마을'}];ZBY={};ZONES.forEach(function(z){ZBY[z.id]=z});HBX.forEach(function(q,n){ZBY['hunt'+n]={id:'hunt'+n,x:50+q[0]/S*100,y:50+q[1]/S*100,em:'🎁',name:'선물 상자'}})}
 var HBX=[[-29,-30,'f0'],[27,-28,'p'],[-30,8,'f2'],[27,4,'p'],[-6,-31,'f3'],[8,24,'f0'],[-25,27,'f1'],[22,29,'f2'],[1,14,'p'],[14,-14,'f1']],HBM={f0:['💥 깨진 상자예요','누가 떨어뜨렸나 봐요. 안에 아무것도 없어요'],f1:['🎀 리본이 없는 상자예요','산타가 포장하다 말았나 봐요. 꽝!'],f2:['🦝 도둑맞은 상자예요','누가 먼저 열어 가져갔어요. 텅 비었어요'],f3:['📦 찌그러진 상자예요','순록이 밟고 지나갔나 봐요. 꽝!'],p:['🎁 겉은 멀쩡한데 텅 빈 상자예요','속았지요? 꽝!']};
 var TT={toilet:['화장실 해결사','화장실의 달인'],floor:['바닥 관리인','바닥의 달인'],sten:['스텐 관리인','스텐 장인'],glass:['유리 관리인','유리창 장인'],fabric:['패브릭 관리인','소파 클리닝 장인'],chem:['약품 연구가','약품 박사'],tool:['장비 탐구가','장비 박사'],biz:['운영 설계자','시스템 설계자'],etc:['만능 일꾼','만능 해결사']};
@@ -1723,7 +1723,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=100')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=101')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();joyOff();if(window.DBFish)DBFish.leave();if(window.DBSnow)DBSnow.leave();snowLoad();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1816,7 +1816,7 @@ function wTapZone(id){var z=ZBY[id];if(!z)return;fishStop();var s=standAt(z);W.m
 function wTapPerson(u){wProfile(u)}
 function wBench(i){if(!W.R||!W.R.sit)return;var r=W.R.sit(meId(),i);if(r&&r.x!=null){W.me.x=r.x;W.me.y=r.y;track();setTimeout(function(){if(W.on)wEmoSend('😌')},(r.ms||0)+300)}}
 function wLamp(i,on){toast(on?'💡 가로등을 켰어요':'가로등을 껐어요');if(C.ready&&ON.ch)ON.ch.send({type:'broadcast',event:'lamp',payload:{i:i,on:on}})}
-function toolBtn(){var b=$('useTool');if(!b)return;var L9=parseLook(myLook()),i=L9.i,bb=$('petBr'),su=L9.o===5,sl=L9.v===14;if(bb){bb.hidden=!(su||sl||PBR[L9.p])||!(W.R&&W.R.breath);bb.textContent=sl?'✨ 금빛 꼬리':su?'⚡ 빔 쏘기':(PBR[L9.p]||'')}b.hidden=TOOLS.indexOf(i)<0;b.textContent=WITEM[i]+' 쓰기'}
+function toolBtn(){var b=$('useTool');if(!b)return;var L9=parseLook(myLook()),i=L9.i,bb=$('petBr'),su=L9.o===5,sl=L9.v===14;if(bb){bb.hidden=!(su||sl||PBR[L9.p])||!(W.R&&W.R.breath);bb.textContent=sl?'✨ 금빛 꼬리':su?'⚡ 빔 쏘기':(PBR[L9.p]||'')}b.hidden=TOOLS.indexOf(i)<0;b.textContent=i===14?'💍 자랑하기':WITEM[i]+' 쓰기'}
 function petBreath(){if(!W.R||!W.R.breath)return;if(Date.now()-(W.brT||0)<1600)return;W.brT=Date.now();if(!W.R.breath(meId())){toast(parseLook(myLook()).v===14?'썰매를 타고 있을 때 쓸 수 있어요':'펫이 옆에 있을 때 뿜을 수 있어요');return}if(C.ready&&ON.ch)ON.ch.send({type:'broadcast',event:'br',payload:{u:C.uid}})}
 /* 폭죽: 한 사람 하루 3번 (서버 firework_fire가 있으면 서버가 세고, 없으면 이 브라우저가 셈) */
 var FW={max:3,left:null,srv:null,busy:0,seen:{},list:[],cv:null,raf:0};

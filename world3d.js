@@ -1252,7 +1252,7 @@ window.DBWorld3D=function(THREE,o){
         if(a.vk&&!a.riding)ride(a,true);if(a.riding&&a.vk===13){suitFly(a,dt,0);any=true;return}if(a.riding&&a.vk===14){slFly(a,dt);any=true;return}if(a.riding){if(PV(a.vk)){var ud2=a.veh.userData,ty2=ud2.lift*.52+(VFLY[a.vk]?Math.sin(clock*1.5)*.1:0);g.position.y+=(ty2-g.position.y)*Math.min(1,dt*3);a.legs[0].rotation.x=a.legs[1].rotation.x=-1.4;a.arms[0].rotation.x*=.8;a.arms[1].rotation.x*=.8;ud2.P.wings.forEach(function(w,i){w.rotation.z=(i?-1:1)*Math.sin(clock*3)*.5});ud2.P.legs.forEach(function(l){l.rotation.x*=.8});any=true}else{a.legs[0].rotation.x*=.8;a.legs[1].rotation.x*=.8;g.position.y=0}return}a.legs[0].rotation.x*=.8;a.legs[1].rotation.x*=.8;a.arms[0].rotation.x*=.8;a.arms[1].rotation.x*=.8;g.position.y=Math.sin(clock*2+a.ph)*.015}
       if(a.jump){a.jump+=dt*4;g.position.y+=Math.sin(Math.min(Math.PI,a.jump-1)*1)*.18;if(a.jump>1+Math.PI/1){a.jump=0}any=true}
       if(a.spark){a.spark.rotation.y+=dt*3;a.spark.position.y=2.45+Math.sin(clock*3)*.06}});
-    var wtk=weatherTick(dt);AMB=wtk&&!any&&awake<=0;if(wtk)any=true;if(evTick(dt))any=true;if(fxTick(dt))any=true;if(camTick(dt))any=true;if(snowTick(dt))any=true;if(trailTick(dt))any=true;petFollow(dt);if(Object.keys(A).some(function(k){return A[k].pet}))any=true;
+    var wtk=weatherTick(dt);AMB=wtk&&!any&&awake<=0;if(wtk)any=true;if(evTick(dt))any=true;if(fxTick(dt))any=true;if(camTick(dt))any=true;if(ringTick(dt))any=true;if(snowTick(dt))any=true;if(trailTick(dt))any=true;petFollow(dt);if(Object.keys(A).some(function(k){return A[k].pet}))any=true;
     spout.scale.setScalar(1+Math.sin(clock*4)*.08);if(streamM)streamM.emissiveIntensity=.18+Math.sin(clock*2.4)*.06;if(boatTick())wake();fishTick();if(fshTick(dt))any=true;petTick(dt);if(pondW){pondW.material.emissiveIntensity=.2+Math.sin(clock*1.7)*.05;var fp=(clock%7)/1.1;if(fp<1){fishJ.position.y=.2+Math.sin(fp*Math.PI)*.9;fishJ.rotation.z=(fp-.5)*2.4}else fishJ.position.y=-1}water.material.emissiveIntensity=.16+Math.sin(clock*2)*.04;FALL.offset.y=-(clock*.9%1);if(MKGL)MKGL.opacity=.62+Math.sin(clock*2.4)*.22;RIP.offset.set(Math.sin(clock*.3)*.05,clock*.02%1);
     if(markT>0){markT-=dt*1.6;mark.material.opacity=Math.max(0,markT)*.8;mark.scale.setScalar(1+(1-markT)*.8);any=true}
     var fzT=meA&&meA.fish&&view==='near'?.58:1;FZM+=(fzT-FZM)*Math.min(1,dt*2.2);if(Math.abs(fzT-FZM)>.01)any=true;var mF=meA&&FSH[meA.id];var tl=(view==='near'&&meA)?(mF&&mF.st!=='catch'&&mF.st!=='idle'&&mF.st!=='aim'?tmp.set(meA.g.position.x*.62+mF.bp.x*.38,0,meA.g.position.z*.62+mF.bp.z*.38):tmp.set(meA.g.position.x,0,meA.g.position.z)):(LBX?tmp.set(LBX.cx,0,LBX.cz+9):tmp.set(0,0,meA&&meA.g.position.z>H?6:0));look.lerp(tl,Math.min(1,dt*(view==='near'?3:2)));
@@ -1310,7 +1310,16 @@ window.DBWorld3D=function(THREE,o){
   function setEnv(e){ENV.night=Math.max(0,Math.min(1,+e.night||0));ENV.rain=!!e.rain;ENV.snow=!!e.snow;envApply()}
   // 청소도구 쓰기 효과
   var FX=[],fxG=new THREE.SphereGeometry(.11,6,4);
-  function fx(id){var a=A[id];if(!a)return;var L=o.parse(a.look),it=L.i,g=a.g,ry=g.rotation.y,fwd=new THREE.Vector3(Math.sin(ry),0,Math.cos(ry)),base=g.position.clone().addScaledVector(fwd,.35);base.y+=.45;
+  // 동백 반지 자랑: 반지 낀 손을 머리 위로 치켜들고 반지가 커지며 반짝, 꽃잎·금빛 가루가 손에서 흩날림
+  var RGP=null;function ringShow(a){a.rgT=2.4;a.rgK=0;snPop(a,'💍 동백 반지!','rgp');wake()}
+  function ringTick(dt){var any=false;Object.keys(A).forEach(function(k){var a=A[k];if(!(a.rgT>0))return;any=true;a.rgT-=dt;var T=2.4-a.rgT,up=Math.min(1,T/.28)*(a.rgT<.3?Math.max(0,a.rgT/.3):1),arm=a.arms[1];
+      var sd=arm.position.x<0?-1:1;arm.rotation.x=-.35*up;arm.rotation.z=sd*(2.6+Math.sin(T*9)*.1)*up;if(a.arms[0])a.arms[0].rotation.x=.25*up;
+      if(a.itemG){var sc=1+.9*up+Math.sin(T*10)*.08*up;a.itemG.scale.setScalar(1.5*sc);a.itemG.rotation.y=T*3*up}
+      a.rgK-=dt;if(a.rgK<=0&&a.rgT>.35){a.rgK=.07;var hp=new THREE.Vector3();(a.itemG||arm).getWorldPosition(hp);
+        for(var n=0;n<3;n++){var pk=Math.random()<.6,m2=new THREE.Mesh(fxG,new THREE.MeshBasicMaterial({color:pk?(Math.random()<.5?'#E9507F':'#FF9DBB'):'#FFE07A',transparent:true,opacity:.9}));m2.scale.setScalar(pk?.55:.32);m2.position.copy(hp);var an=Math.random()*6.28,sp=.9+Math.random()*1.2;
+          m2.userData={v:new THREE.Vector3(Math.cos(an)*sp,1.2+Math.random()*1.4,Math.sin(an)*sp),life:1+Math.random()*.5,g:-1.6,del:0};scene.add(m2);FX.push(m2)}}
+      if(a.rgT<=0){a.rgT=0;arm.rotation.z=0;if(a.itemG){a.itemG.scale.setScalar(1.5);a.itemG.rotation.y=0}}});return any}
+  function fx(id){var a=A[id];if(!a)return;if(o.parse(a.look).i===14){ringShow(a);return}var L=o.parse(a.look),it=L.i,g=a.g,ry=g.rotation.y,fwd=new THREE.Vector3(Math.sin(ry),0,Math.cos(ry)),base=g.position.clone().addScaledVector(fwd,.35);base.y+=.45;
     var kind=it===12?'jet':it===11?'vac':it===10||it===1||it===13?'mop':it===4?'spray':'dust',n=kind==='jet'?46:kind==='spray'?22:18,col=kind==='jet'||kind==='spray'?'#7CC8FF':kind==='mop'?'#BFEAFF':kind==='vac'?'#C9C2B8':'#C8B49A';
     for(var k=0;k<n;k++){var m2=new THREE.Mesh(fxG,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9}));var v;
       if(kind==='jet'){m2.position.copy(base);v=fwd.clone().multiplyScalar(9+Math.random()*3);v.y=1.2+Math.random()*1.2;v.x+=(Math.random()-.5)*1.2;v.z+=(Math.random()-.5)*1.2;m2.userData.del=k*.02}
