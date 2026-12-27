@@ -479,6 +479,27 @@ body.wfull .nqban{top:calc(62px + env(safe-area-inset-top))}body.wfull .wmid .nt
 .mnc{background:#fff;border:1px solid #DCE3EC;border-radius:16px;overflow:hidden}.mnc a{display:flex;align-items:center;gap:12px;min-height:54px;padding:7px 14px;color:#0E2547;border-bottom:1px solid #E8EDF3}.mnc a:last-child{border-bottom:0}.mnc .ic{width:36px;height:36px;border-radius:10px;background:#EEF2F7;color:#17386B;display:grid;place-items:center;flex:none}.mnc .tx{flex:1;min-width:0}.mnc b{display:block;font-size:15.5px;font-weight:700;line-height:1.3}.mnc small{display:block;font-size:12.5px;color:#5A6575;line-height:1.4}.mnc em{font-style:normal;font-size:12.5px;font-weight:700;color:#0B7F8F;white-space:nowrap}.mnc em.g{color:#5A6575}.mnc .cv{color:#9AA5B4;flex:none;display:flex}
 .mn5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.mn5 a,.mn5 button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;background:none;border:0;font:inherit;color:#0E2547;position:relative;cursor:pointer}.mn5 .ic{width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid #E3E8EF;color:#17386B;display:grid;place-items:center}.mn5 b{font-size:12px;font-weight:600;white-space:nowrap;letter-spacing:-.3px}
 .tabbar i{filter:none!important}.tabbar i svg{display:block;width:23px;height:23px;margin:1px auto 0}.wbtn svg{display:block}
+.sqh{position:relative;display:flex;align-items:center;gap:4px;overflow:hidden;margin:6px 0 12px;padding:18px 12px 18px 18px;border-radius:22px;color:#fff;text-decoration:none;background:linear-gradient(140deg,#0A2F66 0%,#1259BD 52%,#2A8BF2 100%);box-shadow:0 12px 28px rgba(14,70,160,.32)}
+.sqh::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.2) 46%,transparent 60%);background-size:260% 100%;animation:sqShine 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes sqShine{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+@keyframes sqPulse{50%{transform:scale(1.08)}}
+.sqh .sqtx{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
+.sqey{font-style:normal;display:flex;align-items:center;flex-wrap:wrap;gap:6px 7px;font-size:12.5px;font-weight:700;color:#CFE3FF}
+.sqey i{font-style:normal;background:#FFD43B;color:#3A2600;font-weight:900;font-size:12px;border-radius:999px;padding:2px 9px;animation:sqPulse 1.6s ease-in-out infinite}
+.sqh .sqtx>b{font-size:21px;font-weight:900;line-height:1.3;letter-spacing:-.5px;margin:9px 0 4px}
+.sqh.big .sqtx>b{font-size:23px}
+.sqh .sqtx>small{font-size:13px;color:#D9E8FF;font-weight:600}
+.sqst{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sqst span{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 10px;font-size:12.5px;color:#E4EEFF}.sqst b{color:#fff;font-weight:900}
+.sqgo{align-self:flex-start;margin-top:13px;background:#fff;color:#0B3A7A;font-weight:900;font-size:14.5px;border-radius:999px;padding:10px 16px;box-shadow:0 4px 12px rgba(0,0,0,.15)}.sqgo.dn{background:#E3F6EF;color:#0E7A5E}
+.sqil{position:relative;flex:0 0 108px;width:108px;height:108px;margin-right:-6px}
+@media(max-width:370px){.sqil{flex-basis:84px;width:84px;height:84px}.sqh .sqtx>b{font-size:19px}}
+.sqpop{text-align:center}.sqph{position:relative;margin:6px auto 14px;width:132px;height:132px;border-radius:30px;background:linear-gradient(140deg,#0A2F66,#1259BD 55%,#2A8BF2);display:grid;place-items:center;box-shadow:0 10px 24px rgba(14,70,160,.3)}.sqph .sqil{width:114px;height:114px;margin:0;flex:none}
+.sqph em{position:absolute;top:-8px;right:-16px;font-style:normal;background:#FFD43B;color:#3A2600;font-weight:900;font-size:13px;border-radius:999px;padding:4px 10px;box-shadow:0 3px 8px rgba(0,0,0,.15);white-space:nowrap}
+.sqpe{margin:0;font-size:13px;font-weight:800;color:var(--b)}.sqpop h2{text-align:center;margin:4px 0 8px;font-size:22px;line-height:1.35;letter-spacing:-.5px}.sqpn{margin:10px 0 0;font-size:14px;color:var(--t2)}.sqpn b{color:var(--b)}
+.sqsub2{display:block;margin-top:16px;border-radius:15px;padding:15px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1E7BE6,#0F5AC0);box-shadow:0 8px 20px rgba(15,90,192,.28);text-decoration:none}.sqlater{display:block;width:100%;margin-top:6px;border:0;background:none;color:var(--t3);font:inherit;font-size:14px;padding:10px}
+.wmid .sqban{pointer-events:auto;border:0;font:inherit;text-align:left;cursor:pointer;background:linear-gradient(90deg,#0A3A80,#1E7BE6 35%,#8ED8FF 50%,#1E7BE6 65%,#0A3A80);background-size:200% 100%;color:#fff;box-shadow:0 4px 16px rgba(14,60,150,.42)}
+.wmid .sqban small{color:#E1EEFF;opacity:1}.wmid .sqban b{font-size:17px}
+.wmid .sqban em{flex:0 0 auto;font-style:normal;font-weight:900;font-size:13px;background:#FFD43B;color:#3A2600;border-radius:999px;padding:6px 11px}
 </style>
 </head>
 <body>
@@ -547,7 +568,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261227201500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261227203000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -731,7 +752,7 @@ function cLoad(){
   return Promise.all([sb.from('members').select('uid,nick,is_admin,vip,look,title'),sb.from('posts').select('*').order('id'),sb.from('answers').select('*').order('id'),sb.from('likes').select('answer_id,uid'),sb.from('prices').select('*').order('id',{ascending:false})]).then(function(rs){
     rs.forEach(function(r){if(r.error)throw r.error});
     C.members={};rs[0].data.forEach(function(m){C.members[m.uid]=m});
-    C.me=C.members[C.uid]||null;C.guides=rs[1].data.filter(isGd);C.mk=rs[1].data.filter(isMk);var mkT={};C.mk.forEach(function(p){mkT['p'+p.id]=1});C.posts=rs[1].data.filter(function(p){return !isGd(p)&&!isMk(p)});C.votes=rs[2].data.filter(isVote);C.sells=rs[2].data.filter(isSell);C.brands=rs[2].data.filter(isBrand);C.mkA=rs[2].data.filter(function(r){return mkT[r.target]||/^\[mk/.test(r.body||'')});C.answers=rs[2].data.filter(function(r){return !isVote(r)&&!isGb(r)&&!isSell(r)&&!isBrand(r)&&!mkT[r.target]&&!/^\[mk/.test(r.body||'')});C.gbA=rs[2].data.filter(isGb);C.likes=rs[3].data;C.prices=rs[4].data||[];C.ready=true;mkIdx();
+    C.me=C.members[C.uid]||null;C.guides=rs[1].data.filter(isGd);C.mk=rs[1].data.filter(isMk);var mkT={};C.mk.forEach(function(p){mkT['p'+p.id]=1});C.posts=rs[1].data.filter(function(p){return !isGd(p)&&!isMk(p)});C.votes=rs[2].data.filter(isVote);C.sqg=rs[2].data.filter(isSqg);C.sells=rs[2].data.filter(isSell);C.brands=rs[2].data.filter(isBrand);C.mkA=rs[2].data.filter(function(r){return mkT[r.target]||/^\[mk/.test(r.body||'')});C.answers=rs[2].data.filter(function(r){return !isVote(r)&&!isSqg(r)&&!isGb(r)&&!isSell(r)&&!isBrand(r)&&!mkT[r.target]&&!/^\[mk/.test(r.body||'')});C.gbA=rs[2].data.filter(isGb);C.likes=rs[3].data;C.prices=rs[4].data||[];C.ready=true;mkIdx();
     $('meBtn').hidden=false;$('fab').hidden=false;
     QS=D.qs.slice();QS.forEach(function(x){x.src='chat'});
     C.posts.forEach(function(p){if(p.topic==='soap')return;QS.push(qsOf(p))});
@@ -1275,7 +1296,7 @@ function renderHome(){var n=hCnt(),many=QS.slice().sort(function(a,b){return b._
   var nNew=feed.filter(function(o){return hNew(o.a)}).length;
   var recent='<div class="hmhd"><h2>최근 올라온 글'+(nNew?' <small class="hmnc">새 글 '+nNew+'</small>':'')+'</h2>'+(C.ready?'<a href="#/x/wk">더 보기</a>':'')+'</div><div class="hmc">'+feed.map(function(o){
       if(o.x)return hQrow(o.x);var p=o.p;return hRow({h:'#/soap/'+p.id,k:HTG.soap,t:p.title,n:hNew(p.created_at),m:[p.site,nick(p.uid),ago(p.created_at)].filter(Boolean).map(esc).join(' · ')})}).join('')+'</div>';
-  vMain.innerHTML=(nt.length?'<a class="xnb" href="#/notice"><em>공지</em><span>'+nt.map(function(x){return '<b>'+esc(x.title)+'</b>'}).join('')+'</span><i>›</i></a>':'')+
+  vMain.innerHTML=sqHome()+(nt.length?'<a class="xnb" href="#/notice"><em>공지</em><span>'+nt.map(function(x){return '<b>'+esc(x.title)+'</b>'}).join('')+'</span><i>›</i></a>':'')+
     hHero(n)+'<div class="hmt">'+tile('#/ask','ask','질문하기','')+tile('#/polls','vote','투표',n.po?String(n.po):'')+tile('#/defects','alert','하자 사례','')+tile('#/recs','thumb','추천 업체','')+'</div>'+
     (ptState().on?'<a class="hpt" href="#/w">🔔 지금 광장 타임이에요<b>광장 가기 ›</b></a>':'')+
     need+recent+dash('')+
@@ -1284,7 +1305,7 @@ function renderHome(){var n=hCnt(),many=QS.slice().sort(function(a,b){return b._
 function menuSheet(){var adm=isAdmin(),nw=SZ.L.filter(function(x){return x.status==='wait'}).length,n=hCnt();
   var row=function(h,ic,t,sub,c,g){return '<a href="'+h+'" data-close><span class="ic">'+svi(ic,20)+'</span><span class="tx"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(c?'<em'+(g?' class="g"':'')+'>'+c+'</em>':'')+'<span class="cv">'+svi('chev',18)+'</span></a>'};
   var tl=function(h,ic,t,d,id){return (id?'<a role="button" tabindex="0" id="'+id+'">':'<a href="'+h+'" data-close>')+'<span class="ic">'+svi(ic,22)+'</span><b>'+t+'</b>'+(d?'<i>'+d+'</i>':'')+'</a>'};
-  sheet('<div class="mnu2"><h2 class="mnt">전체 메뉴</h2>'+hHero(n)+
+  sheet('<div class="mnu2"><h2 class="mnt">전체 메뉴</h2>'+sqHome()+hHero(n)+
     '<h3>노하우</h3><div class="mnc">'+row('#/reviews','star','제품 후기','대표님들이 써 본 제품',n.nRv?'새 글 '+n.nRv:'')+row('#/soaps','photo','세제 사진','쓰는 세제 모아 보기',n.sp?n.sp+'장':'',1)+row('#/defects','alert','하자 사례','이렇게 하면 망가져요',n.df?n.df+'건':'',1)+
       (C.ready?row('#/x/wait','ask','답 기다리는 질문','아는 대표님이 먼저 답해 주세요',n.wq.length?n.wq.length+'개':''):'')+row('#/polls','vote','투표','선택지로 의견 모으기',n.po?'진행 '+n.po:'')+row('#/','search','노하우 찾기','검색 · 작업 부위별','')+'</div>'+
     '<h3>글 올리기</h3><div class="mn5">'+tl('#/ask','ask','질문하기')+tl('#/tip','pen','청소법')+tl('#/poll/new','vote','투표')+tl('#/defect/new','alert','하자 사례')+tl('#/soap/new','photo','세제 사진')+'</div>'+
@@ -1735,7 +1756,7 @@ function boardData(){if(!C.ready)return {q:[],p:[],r:[]};var lim=new Date(Date.n
 function plazaSync(){if(!W.R)return;if(W.R.board){var d=boardData();var wi=drawItem(),pre=function(l){return (wi?[wi].concat(l):l).slice(0,4)};W.R.board({q:pre(d.q),p:pre(d.p),r:pre(d.r)})}if(W.R.hof)hofSync();if(W.R.market&&C.ready)W.R.market(mk3D());if(W.R.gift)W.R.gift(giftNew().length);if(W.R.hunt){var hOn=!!(C.ready&&C.drawOk&&!(C.draws&&C.draws.sleigh2026)&&Date.now()>=SL_START);if(!hOn&&isAdmin()&&C.ready&&Date.now()<SL_START){if(C.hReal==null){C.hReal=-1;C.sb.rpc('hunt_real').then(function(r){C.hReal=r.error?-1:+r.data;plazaSync()},function(){})}W.R.hunt('ghost',C.hReal);clearTimeout(W.hsT);W.hsT=setTimeout(plazaSync,Math.min(SL_START-Date.now()+800,600e3))}else W.R.hunt(hOn);if(!hOn&&C.ready&&!C.drawOk&&Date.now()>=SL_START&&!W.drRetry){W.drRetry=1;drawLoad()}if(!hOn&&Date.now()<SL_START){clearTimeout(W.hsT);W.hsT=setTimeout(plazaSync,Math.min(SL_START-Date.now()+800,600e3))}}slDraw()}
 var SL_START=Date.parse('2026-12-25T20:00:00+09:00'),SL_END=Date.parse('2026-12-26T00:00:00+09:00');
 function slDraw(){var b=$('slBan');if(!b)return;var w=C.draws&&C.draws.sleigh2026,now=Date.now(),mode=w?(now<SL_END?'win':''):(now<SL_START?(SL_START-now<12*3600e3?'cd':''):(now<SL_END?'go':''));if(!C.ready||!C.drawOk)mode=mode==='win'?'win':(C.ready?mode:'');
-  b.hidden=!mode;var mid=b.parentNode;if(mid)mid.classList.toggle('hassl',!!mode);clearInterval(W.slI);clearTimeout(W.slT);if(!mode)return;
+  b.hidden=!mode;var mid=b.parentNode;if(mid)mid.classList.toggle('hassl',!!mode);sqDraw();clearInterval(W.slI);clearTimeout(W.slT);if(!mode)return;
   if(mode==='win'){b.innerHTML='<i>🛷</i><span><small>크리스마스 보물찾기 · 숨은 황금 썰매 주인</small><b>'+esc(w.nick||'대표님')+' 대표님</b></span><i>✨</i>';W.slT=setTimeout(slDraw,Math.min(SL_END-now+500,3600e3));return}
   if(mode==='go'){b.innerHTML='<i>🛷</i><span><small>크리스마스 보물찾기</small><b>찾기 시작! 황금 썰매가 숨어 있어요</b></span><i>✨</i>';W.slT=setTimeout(slDraw,60e3);return}
   var last='',tick=function(){var r=SL_START-Date.now();if(r<=0){clearInterval(W.slI);plazaSync();return}var m=Math.floor(r/60e3),sc=Math.floor(r/1e3)%60,t=m>=1?(m>=60?Math.floor(m/60)+'시간 '+(m%60)+'분 전':(m+1)+'분 전'):sc+'초 전';if(m>=1&&m<60)t=(sc?m+1:m)+'분 전';if(t===last)return;last=t;
@@ -1872,7 +1893,7 @@ function tossClose(){if(TG){try{TG.close()}catch(e){}TG=null}}
 function wLeave(){joyOff();wishClose();tossClose();if(window.DBFish)DBFish.leave();bgmStop();if(!W.on&&!W.R)return;if(G&&G.host===meId()&&C.ready)cgSend({op:'close',id:G.id});G=null;W.on=false;clearInterval(W.pt);clearInterval(W.npcT);clearTimeout(W.zt);if(W.R){try{W.R.destroy()}catch(e){}W.R=null}}
 function renderWorld(){
   vWorld.innerHTML='<div class="wtop"><a class="wback" href="#/" aria-label="처음으로">‹</a><b>🏘️ 드림빌더 광장</b><span class="online"><i></i><span id="wCnt"></span></span><button id="wSnd" class="wsnd"></button><button id="wView" class="wview" hidden></button><button id="wMode"></button></div>'+
-    '<div class="wmid"><div class="wstage" id="wStage"></div><div class="wxchip" id="wxChip" hidden></div><button class="gbnew" id="gbNew" hidden></button><button class="ntban" id="ntBan" hidden></button><button class="ntban mkban" id="mkBan" hidden></button><button class="ntban fsban" id="fsBan" hidden></button><div class="slban" id="slBan" hidden></div><button class="nqban" id="nqBan" hidden></button><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
+    '<div class="wmid"><div class="wstage" id="wStage"></div><div class="wxchip" id="wxChip" hidden></div><button class="gbnew" id="gbNew" hidden></button><button class="ntban" id="ntBan" hidden></button><button class="ntban mkban" id="mkBan" hidden></button><button class="ntban fsban" id="fsBan" hidden></button><div class="slban" id="slBan" hidden></div><button class="slban sqban" id="sqBan" hidden></button><button class="nqban" id="nqBan" hidden></button><div class="ptban" id="ptBan"></div><div class="wlog" id="wLog"></div></div>'+
     '<div class="wbot"><div class="emrow"><div class="emopop" id="emoPop" hidden>'+WEMO.map(function(e){return '<button data-emo="'+e+'">'+e+'</button>'}).join('')+'</div><div class="emos"><button class="emot" id="emoT" aria-label="감정 표현">😊</button><button class="shopb" id="wShop">🛍️ 상점</button><button class="toolb fwb" id="fwBtn">🎆 폭죽</button><button class="toolb" id="useTool" hidden></button><button class="toolb brb" id="petBr" hidden></button></div><button class="look wlook">👕 꾸미기</button></div>'+
     '<div class="wrow"><form class="wbar" id="wSayF" autocomplete="off"><input name="t" maxlength="40" enterkeyhint="send" placeholder="'+(C.ready?'광장에 한마디 (40자)':'한마디 (미리보기라 나만 보여요)')+'"><button class="btn p" type="submit">말하기</button></form><button class="cgbtn" id="cgBtn">🎮 게임</button></div></div>';
   W.S=KOREA?WS:67.5;setZones();officeList();
@@ -2119,9 +2140,33 @@ function setHide(on){var lk=mkLook(myLook(),myRegion(),on);localStorage.setItem(
 function rankBox(){var T=monthTop(),d=new Date(Date.now()+9*36e5),me=lookHide(myLook());
   return '<b class="lbl2">🏆 '+(d.getUTCMonth()+1)+'월의 참여왕</b>'+(T.length?T.map(function(o,i){return '<div class="frow">'+['🥇','🥈','🥉','4','5'][i]+' '+av(nick(o.u))+'<span><b>'+esc(nick(o.u))+'</b> '+badges(o.u)+'</span><em>'+o.p+'점</em></div>'}).join(''):'<p class="wsub">이번 달 첫 참여왕이 되어 보세요.</p>')+
     '<p class="wsub" style="margin-top:6px">이번 달에 올린 글·답 1개 1점, 받은 도움돼요 1개 2점. 매달 1일에 새로 시작해요.</p><label class="hidechk"><input type="checkbox" id="rankHide"'+(me?' checked':'')+'> 나는 순위에서 숨기기</label>'}
+/* ---------- 스퀴지 조합 추천 3일 이벤트 (2026-12-27 ~ 12-30 밤 12시, 화면은 sqg.js) ----------
+   answers 표 target 'sqg2612', body '[sqg]{"n":1|2,"ch","hd","bl","len","cm"}'. C.sqg로 따로 빼서 C.answers·점수에 안 섞여요. SQ_END 지나면 홈 카드·광장 띠·알림 창이 저절로 사라져요. */
+var SQ_T='sqg2612',SQ_END=Date.parse('2026-12-31T00:00:00+09:00'),SQPN=0;
+var SQ_SVG='<svg class="sqil" viewBox="0 0 140 140" aria-hidden="true"><defs><linearGradient id="sqgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#B7C5D8"/><stop offset="1" stop-color="#E6ECF4"/></linearGradient><linearGradient id="sqgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC233"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs><rect x="12" y="8" width="116" height="124" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.28)" stroke-width="2"/><path d="M70 8v124M12 70h116" stroke="rgba(255,255,255,.16)" stroke-width="2"/><path d="M24 104L118 58" stroke="rgba(255,255,255,.2)" stroke-width="26" stroke-linecap="round"/><g fill="rgba(255,255,255,.75)"><circle cx="30" cy="34" r="3.2"/><circle cx="44" cy="26" r="2.2"/><circle cx="104" cy="28" r="2.6"/><circle cx="114" cy="104" r="2.4"/><circle cx="36" cy="120" r="2"/></g><g transform="rotate(-26 70 74)"><rect x="61" y="14" width="18" height="34" rx="8.5" fill="url(#sqgG)"/><rect x="64.5" y="19" width="3.2" height="24" rx="1.6" fill="rgba(255,255,255,.5)"/><path d="M62 62L65.5 46h9L78 62z" fill="#8E9CB0"/><rect x="16" y="60" width="108" height="10" rx="2.5" fill="url(#sqgM)"/><rect x="14" y="69" width="112" height="4.5" rx="2" fill="#18212C"/></g></svg>';
+function isSqg(r){return /^\[sqg\]/.test(r&&r.body||'')}
+function sqOn(){return Date.now()<SQ_END}
+function sqData(){var by={};(C.sqg||[]).forEach(function(r){if(r.target!==SQ_T||(r.created_at&&Date.parse(r.created_at)>SQ_END))return;var o;try{o=JSON.parse(String(r.body).slice(5))}catch(e){return}
+  if(!o||(o.n!==1&&o.n!==2)||!o.ch||!o.hd||!o.bl)return;var u=by[r.uid]||(by[r.uid]={uid:r.uid,c:{},ids:[],at:''});u.ids.push(r.id);var p=u.c[o.n];
+  if(!p||r.id>p.id)u.c[o.n]={id:r.id,ch:String(o.ch).slice(0,40),hd:String(o.hd).slice(0,40),bl:String(o.bl).slice(0,40),len:Math.max(0,Math.min(99,Math.round(+o.len||0))),cm:String(o.cm||'').slice(0,60)};if(String(r.created_at||'')>u.at)u.at=String(r.created_at||'')});
+  var L=Object.keys(by).map(function(k){return by[k]});return {L:L,n:L.length,k:L.reduce(function(s,u){return s+(u.c[1]?1:0)+(u.c[2]?1:0)},0),me:(C.uid&&by[C.uid])||null}}
+function sqLeft(){var ms=SQ_END-Date.now();if(ms<=0)return '마감';var d=Math.round((Date.parse('2026-12-30')-Date.parse(kstDay(0)))/864e5);if(d>=1)return 'D-'+d;var h=Math.ceil(ms/36e5);return h<=1?'곧 마감':'오늘 마감 · '+h+'시간 남음'}
+function sqHero(pg){var d=sqData(),on=sqOn(),mine=d.me&&d.me.c[1],tg=pg?'div':'a';
+  return '<'+tg+' class="sqh'+(pg?' big':'')+'"'+(pg?'':' href="#/sqg"')+'><span class="sqtx"><em class="sqey"><i>'+sqLeft()+'</i>'+(on?'3일 이벤트 · 12월 30일(수) 밤 12시까지':'이벤트가 끝났어요 · 최종 결과')+'</em><b>대표님의 스퀴지 조합<br>2개를 알려 주세요</b><small>채널 + 핸들 + 날 · 모이면 순위로 같이 봐요</small>'+
+    (C.ready?'<span class="sqst"><span>참여 <b>'+d.n+'</b>명</span><span>조합 <b>'+d.k+'</b>개</span></span>':'')+(pg?'':'<span class="sqgo'+(mine?' dn':'')+'">'+(mine?'✓ 참여했어요 · 순위 보기':'내 조합 적으러 가기')+' ›</span>')+'</span>'+SQ_SVG+'</'+tg+'>'}
+function sqHome(){return sqOn()?sqHero(0):''}
+function sqDraw(){var b=$('sqBan');if(!b)return;var sl=$('slBan'),slOn=!!(sl&&!sl.hidden),on=sqOn()&&!slOn;b.hidden=!on;var mid=b.parentNode;if(mid)mid.classList.toggle('hassl',on||slOn);clearTimeout(W.sqT);if(!on)return;var d=sqData(),mine=d.me&&d.me.c[1];
+  b.innerHTML='<i>🪟</i><span><small>스퀴지 3일 이벤트 · '+sqLeft()+(C.ready?' · 참여 '+d.n+'명':'')+'</small><b>'+(mine?'✓ 참여 완료 · 지금 순위 보기':'내 스퀴지 조합 2개 알려 주세요')+'</b></span><em>'+(mine?'순위':'적기')+' ›</em>';W.sqT=setTimeout(function(){if(W.on)sqDraw()},Math.min(SQ_END-Date.now()+500,600e3))}
+function sqPop(){if(!C.ready||!sqOn()||location.hash==='#/sqg')return;var d=sqData();if(d.me&&d.me.c[1])return;var k='db-sqpop-'+kstDay(0);try{if(localStorage.getItem(k))return}catch(e){}
+  if(!$('sheet').hidden||(typeof OB!=='undefined'&&OB.pend)){if(++SQPN<8)setTimeout(sqPop,5000);return}
+  try{localStorage.setItem(k,'1')}catch(e){}
+  sheet('<div class="sqpop"><div class="sqph">'+SQ_SVG+'<em>'+sqLeft()+'</em></div><p class="sqpe">3일 이벤트 · 12월 30일(수) 밤 12시까지</p><h2>대표님의 스퀴지 조합,<br>2개만 알려 주세요</h2><p class="wsub">채널 + 핸들 + 날을 적으면 대표님들 답을 모아 많이 쓰는 순서대로 보여 드려요. 1분이면 끝나요.</p>'+
+    (d.n?'<p class="sqpn">벌써 <b>'+d.n+'명</b>이 알려 줬어요</p>':'')+'<a class="sqsub2" href="#/sqg" data-close>지금 적으러 가기</a><button class="sqlater" data-close>나중에 할게요</button></div>')}
+function sqCtx(){return {C:C,T:SQ_T,esc:esc,nick:nick,av:av,ago:ago,toast:toast,cLoad:cLoad,askNick:askNick,busy:busy,isAdmin:isAdmin,share:share,base:base,vForm:vForm,sqData:sqData,on:sqOn,hero:sqHero,after:function(){if(W.on)sqDraw()}}}
+function sqGo(){var want=location.hash;(window.DBS?Promise.resolve():loadScript('sqg.js?v='+(window.DB_BUILD||Date.now()))).then(function(){if(location.hash!==want||!window.DBS)return;DBS.render(sqCtx())}).catch(function(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
 function ntDraw(){var b=$('ntBan');if(!b)return;var n=(C.notices||[])[0];b.hidden=!n;if(n)b.innerHTML='📢 <b>공지</b> '+esc(n.title||String(n.body||'').slice(0,40))+'<i>›</i>';
   var lim=Date.now()<Date.parse('2027-01-16T00:00:00+09:00'),f=$('fsBan'),fon=!n&&lim&&!localStorage.getItem('db-fsban');if(f){f.hidden=!fon;if(fon)f.innerHTML='🎣 <b>낚시 업그레이드!</b> 낚싯대 지급 · 물가 어디서나<i>›</i><span class="fsx" data-fsx aria-label="닫기">✕</span>'}
-  var m=$('mkBan');if(m){var on=!n&&!fon&&lim&&!localStorage.getItem('db-mkban');m.hidden=!on;if(on)m.innerHTML='📣 <b>감귤마켓 오픈!</b> 대표님끼리 직거래·나눔 해 보세요<i>›</i>'}}
+  var m=$('mkBan');if(m){var on=!n&&!fon&&lim&&!localStorage.getItem('db-mkban');m.hidden=!on;if(on)m.innerHTML='📣 <b>감귤마켓 오픈!</b> 대표님끼리 직거래·나눔 해 보세요<i>›</i>'}sqDraw()}
 function fsNews(){sheet('<div style="text-align:center"><div style="font-size:52px;line-height:1.2">🎣</div><h2 style="margin:4px 0">낚시가 새로워졌어요</h2></div>'+
   '<p class="wsub">🎁 <b>모든 대표님께 기본 낚싯대를 드렸어요.</b></p><p class="wsub">🌊 '+(KOREA?'호수공원이나 바닷가':'섬 바닷가나 낚시터 연못')+' 어디서든, 물가에 서면 <b>🎣 낚시하기</b> 버튼이 떠요.</p><p class="wsub">⚡ 꾹 눌러 던지고, 찌가 쑥 들어가면 챔질! 초록 칸에 맞춰 감아 올려요.</p><p class="wsub">🛍️ 상점에 카본·프로 릴·황금·용왕의 낚싯대가 새로 나왔어요. 좋을수록 입질이 빨리 오고 덜 놓쳐요.</p><p class="wsub">📖 호수·바다 물고기 27종을 도감에 모아 보세요.</p>'+
   '<button class="btn p" style="width:100%;margin-top:8px" id="fishIn">'+(KOREA?'🏞️ 호수공원 가서 낚시하기':'🎣 낚시터 가서 낚시하기')+'</button>')}
@@ -2531,6 +2576,7 @@ document.addEventListener('click',function(e){var b;
   if(e.target.id==='wSnd'){BGM.on=!BGM.on;localStorage.setItem('db-bgm',BGM.on?'1':'0');bgmBtn();if(BGM.on)bgmStart();else bgmStop();toast(BGM.on?'음악을 켰어요':'음악을 껐어요');return}
   if(e.target.id==='rankHide'){setHide(e.target.checked);return}
   if(e.target.closest('#ntBan')){noticeSheet();return}
+  if(e.target.closest('#sqBan')){location.hash='#/sqg';return}
   if(e.target.closest('#fsBan')){try{localStorage.setItem('db-fsban','1')}catch(_){}ntDraw();if(!e.target.closest('[data-fsx]'))fsNews();return}
   if(e.target.closest('#mkBan')){try{localStorage.setItem('db-mkban','1')}catch(_){}location.hash='#/market';return}
   if(e.target.closest('#phBtn')){phPick();return}
@@ -3137,6 +3183,7 @@ function route(){ymStop();if(typeof OB!=='undefined'&&OB.pend&&location.hash!=='
   if(h==='#/guides'||h==='#/gears'||/^#\/guide\//.test(h)){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='교육 자료 · 청소업 드림빌더';var gn=h==='#/gears'?'#gears':'';if(h!=='#/guides'&&h!=='#/gears'){try{gn=decodeURIComponent(h.slice(8))}catch(e){gn=h.slice(8)}}if(!gn&&h!=='#/guides'&&h!=='#/gears'){location.replace('#/guides');return}vForm.innerHTML='<div class="empty" style="margin-top:12px"><b>불러오는 중이에요…</b></div>';gdGo(gn);window.scrollTo(0,0);return}
   if(h==='#/gifts'){location.replace('#/w');return}
   if(h==='#/market'||/^#\/market\//.test(h)){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='감귤마켓 · 청소업 드림빌더';vForm.innerHTML='<div class="empty" style="margin-top:12px"><b>감귤마켓을 여는 중이에요…</b></div>';var mkp=h.slice(9);try{mkp=decodeURIComponent(mkp)}catch(e){}mkGo(mkp);window.scrollTo(0,0);return}
+  if(h==='#/sqg'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='스퀴지 조합 추천 · 청소업 드림빌더';vForm.innerHTML='<div class="empty" style="margin-top:12px"><b>여는 중이에요…</b></div>';sqGo();window.scrollTo(0,0);return}
   if(h==='#/polls'||h==='#/poll/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='투표 · 청소업 드림빌더';if(h==='#/polls'){lastList='#/polls';renderPolls()}else renderPollForm();window.scrollTo(0,0);return}
   if(h==='#/soaps'||h==='#/soap/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='세제 사진 · 청소업 드림빌더';if(h==='#/soaps'){lastList='#/soaps';renderSoaps()}else renderSoapNew();window.scrollTo(0,0);return}
   if((m=h.match(/^#\/soap\/(\d+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vDet.hidden=false;renderSoap(+m[1]);window.scrollTo(0,0);return}
@@ -3173,7 +3220,7 @@ document.addEventListener('click',function(e){var b;if((b=e.target.closest('[dat
 document.addEventListener('input',function(e){if(e.target.id==='rpQ'){RP.q=e.target.value;RP.n=20;rpDraw()}});
 document.addEventListener('change',function(e){if(e.target.id==='rpReg'){RP.reg=e.target.value;RP.n=20;rpDraw()}});
 route();
-cInit().then(function(){if(C.ready)route()});
+cInit().then(function(){if(C.ready)route();setTimeout(sqPop,2200)});
 window.__C=C;
 }
 </script>
