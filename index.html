@@ -342,7 +342,7 @@ body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .rpl{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .rpc{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:9px 11px;background:#fff;color:var(--t);text-align:left}
 .rpc.me{border-color:#9CC3F2;background:#F6FAFF}
-.rpc.kkred{border-color:#F3A3A3;background:#FFF5F5}.rpc .kkl{color:#6B7A90}.rpc .kkl.r{color:#D33;font-weight:700}
+.rpc.kkred{border-color:#F3A3A3;background:#FFF5F5}.rpc.idle,.qc.idle{border-color:#C9B3F5;background:#F4EEFF}.idl{color:#7A6A99}.idl.on{color:#6D3FD6;font-weight:700}.rpsrt2{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:2px}.rpsrt2 button{flex:1 1 auto;padding:8px 8px;border-radius:999px;border:1px solid #C9B3F5;background:#F4EEFF;font:inherit;font-size:13px;font-weight:700;color:#5B21B6}.rpsrt2 button.on{background:#7B3FE4;border-color:#7B3FE4;color:#fff}.rpsrt{flex-wrap:wrap}.rpc .kkl{color:#6B7A90}.rpc .kkl.r{color:#D33;font-weight:700}
 .rpN{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#E0527A;border-radius:6px;padding:0 5px;margin-left:3px;line-height:16px;vertical-align:2px}
 .kkbox{margin-top:10px;border:1px dashed #C9D6E8}.kkbox small{font-weight:500;color:var(--t2);font-size:12px}.kkbox.r{border-color:#F3A3A3;background:#FFF5F5}.kkbox details summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--bd)}.kkbox select{border:1.5px solid #DDE6F2;border-radius:12px;padding:8px 6px;font:inherit;font-size:13.5px;background:#fff}
 .rpc .rav{flex:0 0 60px;height:66px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,#EAF3FF,#fff 85%);border-radius:14px;overflow:hidden}
@@ -578,7 +578,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261228100000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261228103000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -728,10 +728,13 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   C.sb.rpc('unban',{target:u}).then(function(r){if(r.error)throw r.error;toast('방출을 풀었어요');banFill()}).catch(function(x){b.disabled=false;var t=String(x&&x.message||'');toast(/unban|PGRST202/.test(t)?'방출 풀기는 아직 서버에 안 열렸어요':'풀지 못했어요. 잠시 뒤 다시 해 주세요')})});
 function kTime(t){if(!t)return '가입 시각 모름';var d=new Date(new Date(t).getTime()+9*36e5),z=function(n){return (n<10?'0':'')+n};return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+z(d.getUTCHours())+':'+z(d.getUTCMinutes())+' 가입'}
 function kickRows(){var today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
-  return Object.keys(C.members).map(function(k){return C.members[k]}).filter(function(m){return m.uid!==C.uid}).sort(function(a,b){return String(b.joined_at||b.created_at||'').localeCompare(String(a.joined_at||a.created_at||''))}).map(function(m){
+  var KI=window.__kkIdle;return Object.keys(C.members).map(function(k){return C.members[k]}).filter(function(m){return m.uid!==C.uid&&(!KI||!KK.on||actOf(m.uid).idle)}).sort(KI&&KK.on?function(a,b){return actOf(a.uid).s-actOf(b.uid).s}:function(a,b){return String(b.joined_at||b.created_at||'').localeCompare(String(a.joined_at||a.created_at||''))}).map(function(m){
     var j=m.joined_at||m.created_at||'',td=j&&new Date(new Date(j).getTime()+9*36e5).toISOString().slice(0,10)===today,np=(C.posts||[]).filter(function(p){return p.uid===m.uid}).length,na=(C.answers||[]).filter(function(a){return a.uid===m.uid}).length;
-    return '<div class="qc" style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b style="margin:0">'+esc(m.nick||'이름 없음')+(td?' <em class="tb" style="background:#E0527A">오늘</em>':'')+(m.is_admin?' <em class="tb" style="background:#14243B">관리자</em>':'')+'</b><small style="display:block;color:var(--t2)">'+kTime(j)+' · 글 '+np+' · 답 '+na+'</small></div>'+
+    var io=KK.on?actOf(m.uid):null;
+    return '<div class="qc'+(io&&io.idle?' idle':'')+'" style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b style="margin:0">'+esc(m.nick||'이름 없음')+(td?' <em class="tb" style="background:#E0527A">오늘</em>':'')+(m.is_admin?' <em class="tb" style="background:#14243B">관리자</em>':'')+'</b><small style="display:block;color:var(--t2)">'+kTime(j)+' · 글 '+np+' · 답 '+na+'</small>'+(io?idleLine(io):'')+'</div>'+
       '<button class="btn s adm" style="flex:0 0 auto;padding:7px 10px" data-amopen="'+m.uid+'">⚙️ 관리</button>'+(m.is_admin?'':'<button class="btn s adm" style="flex:0 0 auto;padding:7px 10px" data-kick="'+m.uid+'" data-ban="0">지우기</button><button class="btn s adm" style="flex:0 0 auto;padding:7px 10px;background:#5B21B6!important" data-kick="'+m.uid+'" data-ban="1">방출</button><button class="btn s adm" style="flex:0 0 auto;padding:7px 8px" data-lgpw="'+m.uid+'" title="비밀번호 바꿔 주기">🔐</button>')+'</div>'}).join('')||'<p class="cnt">다른 회원이 없어요.</p>'}
+function kickKK(){if(!isAdmin())return;kkLoad().then(function(){var l=$('kickL'),f=$('kickF');if(!l)return;if(f)f.innerHTML=KK.on?'<button type="button" data-kkidle class="'+(window.__kkIdle?'on':'')+'">'+(window.__kkIdle?'✓ ':'')+'🟣 미활동만 보기 ('+Object.keys(C.members).filter(function(u){return actOf(u).idle}).length+'명, 기여도 낮은 순)</button>':'';l.innerHTML=kickRows()})}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-kkidle]')&&isAdmin()){window.__kkIdle=!window.__kkIdle;kickKK()}});
 function kickDo(uid,ban){var m=C.members[uid];if(!m)return;var nm=(m.nick||'이름 없음')+' ('+kTime(m.joined_at||m.created_at)+')';
   if(!confirm(nm+'\n\n'+(ban?'방출할까요? 글·답·코인·사무실이 모두 지워지고, 이 계정은 다시 못 들어와요.':'지울까요? 글·답·코인·사무실이 모두 지워져요.')+' 되돌릴 수 없어요.'))return;
   C.sb.rpc('kick_member',{target:uid,ban_:!!ban}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast(ban?'방출했어요':'지웠어요');route()})
@@ -1679,7 +1682,7 @@ function renderMe(){
     '<form class="form" id="nickF"><label>닉네임 바꾸기 (처음엔 단톡방 카톡 이름 그대로)</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="단톡방 카톡 이름"><button class="btn s" type="submit">저장</button><p class="cnt" style="margin:6px 0 0">닉네임을 바꿔도 계정·글·코인·사무실은 그대로예요. 다른 폰·PC 로그인은 아래 🔐 로그인에 적힌 로그인 아이디로 해요.</p></form>'+
     '<ul class="lvls"><li>새싹 → 일꾼 → 고수 → 달인 순서로 올라가요.</li><li>질문·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점, 접속 30분마다 1점(하루 최대 2점)이에요. 8점 일꾼, 25점 고수, 60점 달인.</li><li>등급이 오르면 내 사무실이 커지고, 꾸미기 소품·상점 물건이 풀리고, 코인을 더 받아요(일꾼 +10% · 고수 +20% · 달인 +30% · VIP +50%).</li><li>내 코인 <b>'+myCoins()+'</b> · <a href="#/house/'+C.uid+'" style="color:var(--b)">내 사무실 가기 ›</a></li><li>VIP는 운영진이 정해요.</li></ul></div>'+
     lgBox()+(setTimeout(lgBoxFill,0),'')+mgBox()+
-    (isAdmin()?amTools()+'<h2>관리자: 방문자</h2><div class="me-box" id="visitBox"><p>불러오는 중이에요…</p></div><h2>관리자: 회원 지우기·방출</h2><div class="me-box"><p class="cnt" style="margin:0 0 8px">새로 들어온 순이에요. <b>지우기</b>는 기록만 없애고(내 중복 캐릭터 정리용), <b>방출</b>은 지우고 그 계정이 다시 못 들어오게 막아요.</p><div class="list" id="kickL">'+kickRows()+'</div></div><h2>관리자: 방출된 계정</h2><div class="me-box" id="banBox"><p class="cnt">불러오는 중이에요…</p></div>'+(setTimeout(banFill,0),'')+'<h2>관리자: VIP 정하기</h2><div class="list">'+list.map(function(m){return '<div class="qc" style="display:flex;align-items:center;gap:10px">'+av(m.nick)+'<b style="flex:1;margin:0">'+esc(m.nick)+'</b><button class="btn s adm" style="flex:0 0 auto;padding:8px 12px" data-vip="'+m.uid+'" data-on="'+(m.vip?0:1)+'">'+(m.vip?'VIP 빼기':'VIP 주기')+'</button></div>'}).join('')+'</div>':'');
+    (isAdmin()?amTools()+'<h2>관리자: 방문자</h2><div class="me-box" id="visitBox"><p>불러오는 중이에요…</p></div><h2>관리자: 회원 지우기·방출</h2><div class="me-box"><p class="cnt" style="margin:0 0 8px">새로 들어온 순이에요. <b>지우기</b>는 기록만 없애고(내 중복 캐릭터 정리용), <b>방출</b>은 지우고 그 계정이 다시 못 들어오게 막아요.</p><div class="rpsrt2" id="kickF" style="margin:0 0 8px"></div><div class="list" id="kickL">'+kickRows()+'</div></div>'+(setTimeout(kickKK,0),'')+'<h2>관리자: 방출된 계정</h2><div class="me-box" id="banBox"><p class="cnt">불러오는 중이에요…</p></div>'+(setTimeout(banFill,0),'')+'<h2>관리자: VIP 정하기</h2><div class="list">'+list.map(function(m){return '<div class="qc" style="display:flex;align-items:center;gap:10px">'+av(m.nick)+'<b style="flex:1;margin:0">'+esc(m.nick)+'</b><button class="btn s adm" style="flex:0 0 auto;padding:8px 12px" data-vip="'+m.uid+'" data-on="'+(m.vip?0:1)+'">'+(m.vip?'VIP 빼기':'VIP 주기')+'</button></div>'}).join('')+'</div>':'');
 }
 
 /* ---------- 광장 ---------- */
@@ -3049,7 +3052,7 @@ function renderHouse(uid){if(!C.ready||!C.members[uid]){vForm.innerHTML='<a clas
     (ps.length?'<h2>'+esc(m.nick||'이 대표님')+'이 올린 글</h2><div class="list">'+ps.map(function(p){return '<a class="qc" href="#/q/p'+p.id+'"><span class="tp">'+(p.kind==='tip'?'청소법':'질문')+'</span><b>'+esc(p.title)+'</b></a>'}).join('')+'</div>':'')}
 
 /* 대표님들 — 캐릭터·사무실·활동도 */
-var RP={sort:'off',reg:'',q:'',n:20},OTH={};
+var RP={sort:'off',reg:'',q:'',n:20,idle:false},OTH={};
 function rpLook(u){return u===meId()?myLook():((ON.meta[u]||{}).lk||(C.members[u]||{}).look||defLook(u))}
 function rpHide(u){return lookHide(u===meId()?myLook():(C.members[u]||{}).look)}
 function rpAct(u){var ps=C.posts.filter(function(p){return p.uid===u}),as=C.answers.filter(function(a){return a.uid===u}),aid={},mk=monthKey(Date.now()),mon=0,last='';
@@ -3072,7 +3075,16 @@ function kkOf(u){if(!KK.on)return null;var i,x,hit=null;for(i=0;i<KK.L.length;i+
   var c=ex.length?ex:pt;if(c.length>1){var st=c.filter(function(x){return !x.left_room});if(st.length===1)c=st}
   if(c.length===1)return c[0];if(c.length>1)return {many:c.length};return null}
 function kkIdle(u,A){var k=kkOf(u);if(A.ps.length+A.as.length>0)return false;return !k||k.many||!k.m30}
-function kkScore(r){var k=kkOf(r.u);return (r.A.ps.length+r.A.as.length)*3+(k&&!k.many?k.m30:0)}
+function kkScore(r){return actOf(r.u,r.A).s}
+/* 미활동 회원 (관리자만): 카톡 단톡방 30일 말한 수 + 드림빌더 30일 글·답×3 = 합친 기여도. 3점 밑이고 30일 넘게 활동 없으면 미활동(연보라). 새로 온 지 14일 안·관리자는 빼요. 정리는 대표님이 직접 골라서 */
+var IDLE={min:3,days:30,newd:14};
+var ACTC={t:0,m:{}};function actOf(u,A){if(Date.now()-ACTC.t>400)ACTC={t:Date.now(),m:{}};if(ACTC.m[u])return ACTC.m[u];A=A||rpAct(u);var k=KK.on?kkOf(u):null,kk=k&&!k.many?k:null,since=Date.now()-30*864e5,m=C.members[u]||{};
+  var rc=A.ps.concat(A.as).filter(function(x){return x.created_at&&new Date(x.created_at).getTime()>since}).length,sc=(kk?kk.m30:0)+rc*3;
+  var last=A.last||'';if(kk&&kk.last_at&&kk.last_at>last)last=kk.last_at;var days=last?Math.floor((Date.now()-new Date(last).getTime())/864e5):null;
+  var j=m.joined_at||m.created_at||'',fresh=j&&Date.now()-new Date(j).getTime()<IDLE.newd*864e5;
+  var idle=KK.on&&!m.is_admin&&u!==C.uid&&!fresh&&sc<IDLE.min&&(days==null||days>=IDLE.days);
+  return ACTC.m[u]={s:sc,rc:rc,kk:kk,km:k&&k.many?k.many:0,days:days,last:last,idle:idle,left:!!(kk&&kk.left_room)}}
+function idleLine(o){return '<span class="rsb idl'+(o.idle?' on':'')+'">'+(o.idle?'🟣 미활동 · ':'')+'합친 기여도 '+o.s+'점 (카톡 30일 '+(o.kk?o.kk.m30:'?')+' + 앱 글·답 '+o.rc+'개×3) · '+(o.days==null?'활동 기록 없음':'마지막 활동 '+(o.days<1?'오늘':o.days+'일 전'))+(o.left?' · 방 나감':'')+(!o.kk?' · 카톡 이름 못 맞춤':'')+'</span>'}
 function kkLine(u,k,red){var h;if(!k)h='💬 카톡: 이름을 못 찾았어요 (눌러서 이어 주기)';else if(k.many)h='💬 카톡: 비슷한 이름이 '+k.many+'개예요 (눌러서 골라 주기)';
   else h='💬 카톡 30일 '+k.m30+'번 · 전체 '+k.msgs+'번'+(k.last_at?' · 마지막 '+ago(k.last_at):'')+(k.left_room?' · 방 나감':'');
   return '<span class="rsb kkl'+(red?' r':'')+'">'+esc(h)+(red?' · 참여 없음':'')+'</span>'}
@@ -3107,10 +3119,10 @@ function kkRepFill(u){var b=$('kkRep');if(!b||b.getAttribute('data-u')!==u)retur
     '<div style="display:flex;gap:6px"><select id="kkSel" style="flex:1;min-width:0"><option value="">카톡 이름 고르기</option>'+opts+'</select><button type="button" class="btn s" data-kklink="'+esc(u)+'" style="flex:0 0 auto;padding:8px 10px">이어 주기</button></div></div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kklink]');if(!b||!C.ready||!isAdmin())return;var u=b.getAttribute('data-kklink'),s=$('kkSel'),n=s&&s.value;if(!n){toast('카톡 이름을 먼저 골라 주세요');return}
   C.sb.from('kakao_stats').update({uid:null}).eq('uid',u).then(function(){return C.sb.from('kakao_stats').update({uid:u}).eq('nick',n)}).then(function(r){if(r&&r.error){toast('저장하지 못했어요: '+r.error.message);return}KK.p=null;kkLoad().then(function(){toast('이어 줬어요');kkRepFill(u)})})});
-function rpCard(r){var t=r.t,A=r.A,nx=t<4?OFFP[t+1]:0,pct=t<4?Math.round((A.p-OFFP[t])/(nx-OFFP[t])*100):100,me=r.u===meId(),kk=KK.on?kkOf(r.u):null,red=KK.on&&kkIdle(r.u,A);
-  return '<a class="rpc'+(me?' me':'')+(red?' kkred':'')+'" href="#/rep/'+encodeURIComponent(r.u)+'"><span class="rav">'+avatarHTML(rpLook(r.u))+'</span>'+
+function rpCard(r){var t=r.t,A=r.A,nx=t<4?OFFP[t+1]:0,pct=t<4?Math.round((A.p-OFFP[t])/(nx-OFFP[t])*100):100,me=r.u===meId(),kk=KK.on?kkOf(r.u):null,io=KK.on?actOf(r.u,A):null,red=false;
+  return '<a class="rpc'+(me?' me':'')+(io&&io.idle?' idle':'')+'" href="#/rep/'+encodeURIComponent(r.u)+'"><span class="rav">'+avatarHTML(rpLook(r.u))+'</span>'+
     '<span class="rin"><span class="rnm">'+(rpOn(r.u)?'<i class="rpo" title="광장에 있어요"></i>':'')+esc(me?r.nm+' (나)':r.nm)+(r.j&&weekAgo(r.j)?' <em class="rpN" title="이번 주 새로 온 대표님">N</em>':'')+' '+rpBdg(r.u)+'</span>'+
-    '<span class="rsb">'+(REGBY[r.reg]&&r.reg!=='etc'?'📍 '+esc(REGBY[r.reg][1])+' · ':'')+'글 '+A.ps.length+' · 답 '+A.as.length+' · 도움돼요 '+A.l+' · 접속 '+A.hrs+'시간</span>'+(KK.on?kkLine(r.u,kk,red):'')+
+    '<span class="rsb">'+(REGBY[r.reg]&&r.reg!=='etc'?'📍 '+esc(REGBY[r.reg][1])+' · ':'')+'글 '+A.ps.length+' · 답 '+A.as.length+' · 도움돼요 '+A.l+' · 접속 '+A.hrs+'시간</span>'+(KK.on?kkLine(r.u,kk,red)+idleLine(io):'')+
     (r.bd?'<span class="rbd">🪧 '+esc(r.bd)+'</span>':'')+'<span class="tbar"><i style="width:'+Math.max(4,pct)+'%"></i></span></span>'+
     '<span class="rof"><i>'+['🏚️','🏠','🏪','🏢','🏙️'][t]+'</i>'+OFFN[t]+'<b>'+A.p+'점</b></span></a>'}
 function renderReps(){var back='<a class="back" href="#/">‹ 처음으로</a>';
@@ -3124,10 +3136,11 @@ function renderReps(){var back='<a class="back" href="#/">‹ 처음으로</a>';
     '<p class="wsub" style="margin-top:12px">사무실은 활동 점수로 커져요: 글·답 1개 1점, 받은 도움돼요 1개 2점, 접속 1시간 1점. 창고 → 작은 사무실(20점) → 2층 상가(60점) → 빌딩(150점) → 고층 빌딩(400점).</p>';
   rpDraw();if(isAdmin())kkLoad().then(function(){if(location.hash==='#/reps'){kkPanel();rpDraw()}})}
 function rpDraw(){var el=$('rpList'),sb=$('rpSrt');if(!el)return;var me=meId();
-  if(sb)sb.innerHTML=[['off','🏢 사무실 큰 순'],['new','🆕 새로 온 순'],['name','가나다 순']].concat(KK.on?[['kk','💬 참여 적은 순']]:[]).map(function(x){return '<button type="button" data-rps="'+x[0]+'" class="'+(RP.sort===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('');
-  var q=RP.q.replace(/\s+/g,'').toLowerCase(),L=Object.keys(C.members).map(rpRow).filter(function(r){return (!RP.reg||r.reg===RP.reg)&&(!q||r.nm.replace(/\s+/g,'').toLowerCase().indexOf(q)>-1)});
-  L.sort(RP.sort==='kk'&&KK.on?function(a,b){return kkScore(a)-kkScore(b)||a.nm.localeCompare(b.nm,'ko')}:RP.sort==='new'?function(a,b){return a.j<b.j?1:a.j>b.j?-1:0}:RP.sort==='name'?function(a,b){return a.nm.localeCompare(b.nm,'ko')}:function(a,b){return b.A.p-a.A.p||a.nm.localeCompare(b.nm,'ko')});
-  if(!q&&!RP.reg){var mi=L.map(function(r){return r.u}).indexOf(me);if(mi>0)L.unshift(L.splice(mi,1)[0])}
+  if(sb)sb.innerHTML=[['off','🏢 사무실 큰 순'],['new','🆕 새로 온 순'],['name','가나다 순']].map(function(x){return '<button type="button" data-rps="'+x[0]+'" class="'+(RP.sort===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+
+    (KK.on&&isAdmin()?'<div class="rpsrt2">'+[['kk','🟣 기여도 낮은 순'],['last','⏳ 오래 쉰 순']].map(function(x){return '<button type="button" data-rps="'+x[0]+'" class="'+(RP.sort===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'<button type="button" data-rpidle class="'+(RP.idle?'on':'')+'">'+(RP.idle?'✓ ':'')+'미활동만 보기 ('+Object.keys(C.members).filter(function(u){return actOf(u).idle}).length+'명)</button></div>':'');
+  var q=RP.q.replace(/\s+/g,'').toLowerCase(),L=Object.keys(C.members).map(rpRow).filter(function(r){return (!RP.reg||r.reg===RP.reg)&&(!q||r.nm.replace(/\s+/g,'').toLowerCase().indexOf(q)>-1)&&(!RP.idle||!KK.on||actOf(r.u,r.A).idle)});
+  L.sort(RP.sort==='last'&&KK.on?function(a,b){var x=actOf(a.u,a.A).days,y=actOf(b.u,b.A).days;x=x==null?1e9:x;y=y==null?1e9:y;return y-x||a.nm.localeCompare(b.nm,'ko')}:RP.sort==='kk'&&KK.on?function(a,b){return kkScore(a)-kkScore(b)||a.nm.localeCompare(b.nm,'ko')}:RP.sort==='new'?function(a,b){return a.j<b.j?1:a.j>b.j?-1:0}:RP.sort==='name'?function(a,b){return a.nm.localeCompare(b.nm,'ko')}:function(a,b){return b.A.p-a.A.p||a.nm.localeCompare(b.nm,'ko')});
+  if(!q&&!RP.reg&&!RP.idle&&RP.sort!=='kk'&&RP.sort!=='last'){var mi=L.map(function(r){return r.u}).indexOf(me);if(mi>0)L.unshift(L.splice(mi,1)[0])}
   el.innerHTML=L.length?L.slice(0,RP.n).map(rpCard).join('')+(L.length>RP.n?'<button type="button" class="btn s" data-rpmore style="width:100%">더 보기 ('+(L.length-RP.n)+'명 더)</button>':''):'<div class="empty"><b>찾는 대표님이 없어요</b>이름이나 지역을 바꿔 보세요.</div>'}
 function rpGear(lk){var L=parseLook(lk),g=['👕 '+OUTF[L.o]];if(WHAT[L.h]&&WHAT[L.h]!=='없음')g.push('🧢 '+WHAT[L.h]);if(L.i&&WITEM[L.i])g.push('손에 '+WITEM[L.i]+(ITEMN[L.i]?' '+ITEMN[L.i]:''));if(L.v)g.push(VEHE[L.v]+' '+VEHN[L.v]);if(L.p)g.push(PETE[L.p]+' '+PETN[L.p]+(PETR[L.p]?' · '+PETR[L.p]:''));
   return '<div class="rpgear">'+g.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'}
@@ -3335,7 +3348,7 @@ var base=location.href.split('#')[0];
 $('shareTop').onclick=function(){share('청소업 드림빌더',base)};
 document.addEventListener('click',function(e){if(e.target.closest('#menuBtn')){menuSheet();return}if(e.target.closest('#mPhoto')){closeSheet();if(location.hash!=='#/'&&location.hash!=='')location.hash='#/';setTimeout(phPick,300);return}if(e.target.closest('#mShare')){closeSheet();share('청소업 드림빌더',base);return}
   var a=e.target.closest('.mnu a[data-close]');if(a&&a.getAttribute('href')===location.hash){closeSheet()}});
-document.addEventListener('click',function(e){var b;if((b=e.target.closest('[data-rps]'))){RP.sort=b.getAttribute('data-rps');RP.n=20;rpDraw();return}if(e.target.closest('[data-rpmore]')){RP.n+=20;rpDraw();return}if((b=e.target.closest('[data-rpgo]'))){W.goOff=b.getAttribute('data-rpgo');location.hash='#/w';return}});
+document.addEventListener('click',function(e){var b;if((b=e.target.closest('[data-rps]'))){RP.sort=b.getAttribute('data-rps');RP.n=20;rpDraw();return}if(e.target.closest('[data-rpmore]')){RP.n+=20;rpDraw();return}if(e.target.closest('[data-rpidle]')){RP.idle=!RP.idle;RP.n=20;if(RP.idle&&RP.sort!=='last')RP.sort='kk';rpDraw();return}if((b=e.target.closest('[data-rpgo]'))){W.goOff=b.getAttribute('data-rpgo');location.hash='#/w';return}});
 document.addEventListener('input',function(e){if(e.target.id==='rpQ'){RP.q=e.target.value;RP.n=20;rpDraw()}});
 document.addEventListener('change',function(e){if(e.target.id==='rpReg'){RP.reg=e.target.value;RP.n=20;rpDraw()}});
 route();
