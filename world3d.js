@@ -487,9 +487,13 @@ window.DBWorld3D=function(THREE,o){
     var NP=LITE?18:36,pt=new THREE.InstancedMesh(new THREE.PlaneGeometry(.16,.11),new THREE.MeshLambertMaterial({color:'#F68AAE',side:THREE.DoubleSide,emissive:'#6A1636',emissiveIntensity:.2}),NP),PS=[];
     for(var n=0;n<NP;n++){PS.push({x:bx+(rnd(n*1.9)-.5)*3.4,y:.3+rnd(n*2.7)*2,z:zs+rnd(n*4.3)*PL,v:.25+rnd(n*5.1)*.25,ph:n,s:.8+rnd(n)*.5})}pt.frustumCulled=false;scene.add(pt);
     var g2=new THREE.Group();g2.position.set(bx,0,zs+.2);scene.add(g2);var wm=M('#8A5A3B');[-1,1].forEach(function(s3){g2.add(mesh(new THREE.BoxGeometry(.14,2.3,.14),wm,s3*1.25,1.15,0))});g2.add(mesh(new THREE.BoxGeometry(2.8,.16,.18),wm,0,2.32,0));
-    sign(g2,'🌺 동백꽃길','제주 가는 길 · 동백꽃 따기',2.7,0,1,'#D83A6A');
+    sign(g2,'🌺 동백꽃길','제주 가는 길 · 제주 근처 동백나무에서 꽃 따기',2.7,0,1,'#D83A6A');
     for(var e=zs;e<ze;e+=1.4)EXCL.push([bx,e,2.4]);
-    CAM={bx:bx,zs:zs,ze:ze,pt:pt,PS:PS,PL:PL,burst:[]};camTick(.016,true)}
+    // 제주 동백나무: 다리 끝 제주 쪽에만 (여기 근처에서만 동백꽃을 딸 수 있어요)
+    var JT=[[-2.6,.8],[2.6,.8]].map(function(q){return [bx+q[0],ze+q[1]]}),tk=M('#6B4A32'),cl2=texMat('#2E6A39',null,{flatShading:true}),fm3=new THREE.MeshLambertMaterial({color:'#E4467A',emissive:'#5A1030',emissiveIntensity:.25});
+    JT.forEach(function(q,i){var g3=new THREE.Group();g3.position.set(q[0],0,q[1]);scene.add(g3);g3.add(mesh(new THREE.CylinderGeometry(.09,.13,.9,7),tk,0,.45,0));var cr=mesh(new THREE.IcosahedronGeometry(.75,1),cl2,0,1.35,0);cr.scale.set(1,1.15,1);cr.userData.camellia=1;hit.push(cr);g3.add(cr);
+      for(var f=0;f<11;f++){var a=f*2.399+i,yy=-.5+((f*37+i*7)%9)/9*1.1,rr=Math.sqrt(Math.max(.05,1-yy*yy*.8))*.74,fm=mesh(new THREE.IcosahedronGeometry(.1,0),f%3?fm3:M('#FF9DBA'),Math.cos(a)*rr,1.35+yy*.8,Math.sin(a)*rr,0);fm.scale.set(1.2,.7,1.2);g3.add(fm)}EXCL.push([q[0],q[1],1.3])});
+    var zp=z0+(z1-z0)*.45;CAM={bx:bx,zs:zs,ze:ze,zp:zp,jt:JT,pt:pt,PS:PS,PL:PL,burst:[]};camTick(.016,true)}
   function camTick(dt,force){if(!CAM)return false;var near=force||(view!=='top'&&Math.abs(look.x-CAM.bx)<22&&look.z>CAM.zs-24&&look.z<CAM.ze+18);if(!near&&!CAM.burst.length)return false;var dm=tmpO||(tmpO=new THREE.Object3D()),t=clock||0;
     CAM.PS.forEach(function(p,i){p.y-=p.v*dt;p.x+=Math.sin(t*1.3+p.ph)*dt*.25;p.z+=Math.cos(t*.9+p.ph)*dt*.12;if(p.y<.06){p.y=1.8+rnd(i+t)*.8;p.x=CAM.bx+(rnd(i*7+t)-.5)*3.4;p.z=CAM.zs+rnd(i*3+t)*CAM.PL}
       dm.position.set(p.x,p.y,p.z);dm.rotation.set(t*1.7+p.ph,t*1.1+p.ph*2,t*.6);dm.scale.setScalar(p.s);dm.updateMatrix();CAM.pt.setMatrixAt(i,dm.matrix)});
@@ -509,7 +513,7 @@ window.DBWorld3D=function(THREE,o){
     [[4.5,.6],[-4.5,-.4],[1.2,4.4],[-2.6,3.8],[3.3,-3.3],[-3.6,-2.9]].forEach(function(q,i){var g=new THREE.Group();g.position.set(JX+q[0]*JK,0,JZ+q[1]*JK);scene.add(g);g.add(mesh(new THREE.CylinderGeometry(.08,.14,1.4,6),M('#8A6A48'),0,.7,0));var lf=mesh(new THREE.ConeGeometry(.9,.35,6),M(i%2?'#5FB565':'#74C26A',{flatShading:true}),.1,1.45,0);lf.rotation.z=.2;g.add(lf)});
     var hr=mesh(new THREE.ConeGeometry(.9,1.2,7),M('#7FA36B',{flatShading:true}),JX+3.3*JK,.35,JZ+3.4*JK);scene.add(hr)})();
   // 제주 귤나무 (나무 5그루 + 귤, 인스턴스 3개라 가벼움)
-  (function(){var TQ=[[4.4,-1.7,1],[-4.4,1.5,.92],[-.5,4.6,1.05],[2.1,-4.3,.9],[-2.1,-4.4,.95]],n=TQ.length,dm=new THREE.Object3D(),
+  (function(){var TQ=[[4.4,-1.7,1],[-4.4,1.5,.92],[-.5,4.6,1.05],[3.9,2.2,.9],[-3.2,-1.8,.95]],n=TQ.length,dm=new THREE.Object3D(),
       tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.08,.12,.7,6),M('#7A5434'),n),cr=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.62,1),M('#3E8E46',{flatShading:true}),n),
       per=8,fr=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.1,1),M('#FF9418',{emissive:'#FF7A00',emissiveIntensity:.18}),n*per);
     TQ.forEach(function(q,k){var x=JX+q[0]*JK,z=JZ+q[1]*JK,s=q[2];dm.rotation.set(0,k*1.3,0);dm.scale.setScalar(s);dm.position.set(x,.35*s,z);dm.updateMatrix();tr.setMatrixAt(k,dm.matrix);
@@ -1393,6 +1397,6 @@ window.DBWorld3D=function(THREE,o){
     var cl=new THREE.Mesh(new THREE.PlaneGeometry(W2,H2),new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide}));cl.position.set(0,4.1,0);cl.rotation.x=-.3;g.add(cl);
     var pm=M('#E9EEF4'),gm=M('#F2C94C');[-1,1].forEach(function(sd){var px=sd*(W2/2+.12);g.add(mesh(new THREE.CylinderGeometry(.08,.1,5.2,8),pm,px,2.6,0));g.add(mesh(new THREE.SphereGeometry(.16,10,8),gm,px,5.26,0,0));g.add(mesh(new THREE.CylinderGeometry(.22,.26,.14,12),M('#3A3F47'),px,.07,0))});
     EXCL.push([-(W2/2+.12),-10.4,.9],[W2/2+.12,-10.4,.9])})();
-  return {camZone:function(){return CAM?{x:CAM.bx,z0:CAM.zs,z1:CAM.ze}:null},camPick:camPick,snow:snow,snowHit:snowHit,snowAim:snowAim,fishing:fishing,board:board,hof:hof,market:market,gift:gift,hunt:hunt,camDir:function(){var v=new THREE.Vector3();cam.getWorldDirection(v);v.y=0;if(v.lengthSq()<1e-6)v.set(0,0,-1);v.normalize();return {fx:v.x,fz:v.z}},where:function(id){var a=A[id];return a?toPct(a.g.position):null},thumb:thumb,setEnv:setEnv,fx:fx,breath:breath,sit:sit,lamp:lamp,lampN:function(){return LAMPS.length},sync:sync,go:go,say:say,emo:emo,offices:offices,presence:presence,regions:regions,boats:boats,setView:setView,mode:'3d',destroy:function(){clearInterval(brdT);cancelAnimationFrame(raf);clearTimeout(idleT);if(io)io.disconnect();if(ro)ro.disconnect();document.removeEventListener('visibilitychange',onVis);
+  return {camZone:function(){return CAM?{x:CAM.bx,z0:CAM.zs,z1:CAM.ze,p0:CAM.zp,trees:CAM.jt}:null},camPick:camPick,snow:snow,snowHit:snowHit,snowAim:snowAim,fishing:fishing,board:board,hof:hof,market:market,gift:gift,hunt:hunt,camDir:function(){var v=new THREE.Vector3();cam.getWorldDirection(v);v.y=0;if(v.lengthSq()<1e-6)v.set(0,0,-1);v.normalize();return {fx:v.x,fz:v.z}},where:function(id){var a=A[id];return a?toPct(a.g.position):null},thumb:thumb,setEnv:setEnv,fx:fx,breath:breath,sit:sit,lamp:lamp,lampN:function(){return LAMPS.length},sync:sync,go:go,say:say,emo:emo,offices:offices,presence:presence,regions:regions,boats:boats,setView:setView,mode:'3d',destroy:function(){clearInterval(brdT);cancelAnimationFrame(raf);clearTimeout(idleT);if(io)io.disconnect();if(ro)ro.disconnect();document.removeEventListener('visibilitychange',onVis);
     scene.traverse(function(n){if(n.geometry)n.geometry.dispose();if(n.material){(Array.isArray(n.material)?n.material:[n.material]).forEach(function(m){if(m.map)m.map.dispose();m.dispose()})}});renderer.dispose();try{renderer.forceContextLoss()}catch(e){}canvas.remove();lab.remove();sgl.remove();fx1.remove()}};
 };

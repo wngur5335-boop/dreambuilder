@@ -574,7 +574,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261228074000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261228075000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1723,7 +1723,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=98')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=99')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();joyOff();if(window.DBFish)DBFish.leave();if(window.DBSnow)DBSnow.leave();snowLoad();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1889,12 +1889,12 @@ var CM_END=Date.parse('2027-01-11T00:00:00+09:00'),CM_DAY=10;
 function camOn(){return !KOREA&&Date.now()<CM_END}
 function camSt(){return C.cam||(C.cam={f:0,t:0,ring:false,ok:false})}
 function camLoad(){if(!camOn())return;clearInterval(W.camI);W.camI=setInterval(camBtn,700);if(!C.ready||!C.sb){camBtn();return}C.sb.rpc('camellia_me').then(function(r){var c=camSt();if(r.error){c.ok=false;return}var d=r.data||{};c.f=+d.flowers||0;c.t=+d.today||0;c.ring=!!d.ring||!!(C.inv&&C.inv.i14);c.ok=true;if(W.on){sqDraw();camBtn()}},function(){})}
-function camNear(){if(!W.on||!W.R||!W.R.camZone||W.R.mode!=='3d')return false;var z=W.R.camZone();if(!z)return false;var p=(W.R.where&&W.R.where(meId()))||W.me,S=W.S||67.5,x=(p.x/100-.5)*S,y=(p.y/100-.5)*S;return Math.abs(x-z.x)<3.2&&y>z.z0-1.5&&y<z.z1+.5}
-function camBand(){var c=camSt(),f=Math.min(c.f,99);return '<i>🌺</i><span><small>동백꽃 이벤트 · 1월 10일까지 · 제주 가는 동백꽃길</small><b>'+(c.ring?'💍 동백 반지 완성! 끼고 다녀 보세요':c.f>=10?'💍 동백꽃 10송이! 반지를 만들어 보세요':'동백꽃 10송이 모으면 동백 반지 · 🌺 '+f+'/10')+'</b></span><em>'+(c.f>=10&&!c.ring?'만들기':'가기')+' ›</em>'}
+function camNear(){if(!W.on||!W.R||!W.R.camZone||W.R.mode!=='3d')return false;var z=W.R.camZone();if(!z)return false;var p=(W.R.where&&W.R.where(meId()))||W.me,S=W.S||67.5,x=(p.x/100-.5)*S,y=(p.y/100-.5)*S;if(Math.abs(x-z.x)<3.2&&y>(z.p0!=null?z.p0:z.z0-1.5)&&y<z.z1+.5)return true;return (z.trees||[]).some(function(t){return Math.hypot(x-t[0],y-t[1])<2.4})}
+function camBand(){var c=camSt(),f=Math.min(c.f,99);return '<i>🌺</i><span><small>동백꽃 이벤트 · 1월 10일까지 · 제주 근처 동백나무에서만</small><b>'+(c.ring?'💍 동백 반지 완성! 끼고 다녀 보세요':c.f>=10?'💍 동백꽃 10송이! 반지를 만들어 보세요':'동백꽃 10송이 모으면 동백 반지 · 🌺 '+f+'/10')+'</b></span><em>'+(c.f>=10&&!c.ring?'만들기':'가기')+' ›</em>'}
 function camBtn(){var mid=document.querySelector('.wmid');if(!mid||!W.on){clearInterval(W.camI);return}var b=$('camB'),near=camOn()&&camNear()&&!document.body.classList.contains('fishing');if(!near){if(b)b.remove();return}var c=camSt(),mk=c.f>=10&&!c.ring,h=mk?'<i>💍</i>동백 반지 만들기<small>🌺 '+c.f+'/10</small>':'<i>🌺</i>동백꽃 따기<small>'+(c.ring?'💍 완성':'🌺 '+Math.min(c.f,10)+'/10')+'</small>';if(!b){b=document.createElement('button');b.id='camB';b.className='camb';mid.appendChild(b)}b.classList.toggle('mk',mk);if(b._h!==h){b.innerHTML=h;b._h=h}}
 function camBtnTap(){var c=camSt();if(c.f>=10&&!c.ring)camCraft();else camPick()}
 function camTap(){if(camNear())camBtnTap();else camGo()}
-function camGo(){closeSheet();var z=W.R&&W.R.camZone&&W.R.camZone();if(!z){toast('🌺 광장 남쪽, 제주 가는 길목에 동백꽃길이 있어요');return}var S=W.S||67.5,x=((z.x+.2)/S+.5)*100,y=((z.z0+1.6)/S+.5)*100;W.me.x=x;W.me.y=y;var ms=W.R.go(meId(),x,y);track();toast('🌺 동백꽃길로 가요. 도착하면 동백꽃 따기를 눌러요');setTimeout(camBtn,Math.min(6000,ms||0)+300)}
+function camGo(){closeSheet();var z=W.R&&W.R.camZone&&W.R.camZone();if(!z){toast('🌺 광장 남쪽, 제주 가는 길목에 동백꽃길이 있어요');return}var S=W.S||67.5,x=((z.x+.2)/S+.5)*100,y=(((z.p0!=null?z.p0+1.2:z.z0+1.6))/S+.5)*100;W.me.x=x;W.me.y=y;var ms=W.R.go(meId(),x,y);track();toast('🌺 제주 쪽 동백나무로 가요. 도착하면 동백꽃 따기를 눌러요');setTimeout(camBtn,Math.min(6000,ms||0)+300)}
 function camErr(e){var m=String((e&&e.message)||e||'');if(/function|schema|camellia_/.test(m)&&!/오늘|이미|모자|끝|조금/.test(m))return '동백꽃 이벤트를 준비하고 있어요. 조금만 기다려 주세요';return m.replace(/^.*?:\s*/,'')||'잠시 뒤에 다시 해 주세요'}
 function camPick(){if(!camOn())return;if(!C.ready||!C.sb){toast('입장한 회원만 동백꽃을 딸 수 있어요');return}if(W.camBusy)return;W.camBusy=1;
   C.sb.rpc('camellia_pick').then(function(r){if(r.error)throw r.error;var d=r.data||{},c=camSt();c.f=+d.flowers||0;c.t=+d.today||0;c.ok=true;if(W.R&&W.R.camPick)W.R.camPick(meId());wEmoSend('🌺');
@@ -1906,9 +1906,9 @@ function camWear(){closeSheet();var L=parseLook(myLook());L.i=14;lkOpen(lookStr(
 function camSheet(){var c=camSt(),f=Math.min(c.f,10),is2=!(W.R&&W.R.mode==='3d'),mk=c.f>=10&&!c.ring;
   sheet('<div class="cmpop"><div class="cmph">🌺</div><p class="sqpe" style="color:#C2245A">동백꽃 이벤트 · 1월 10일까지</p><h2>동백꽃 10송이 모아<br>동백 반지 만들기</h2>'+
     '<div class="cmcnt">🌺 '+Math.min(c.f,99)+' / 10'+(c.ring?' · 💍 완성':'')+'</div><div class="cmbar"><i style="width:'+Math.round(f*10)+'%"></i></div>'+
-    '<p class="cmrule">📍 광장 남쪽, 제주 가는 길목의 <b>동백꽃길</b>에서 동백 울타리 옆에 서면 <b>🌺 동백꽃 따기</b>가 떠요.<br>🌺 하루 '+CM_DAY+'송이까지 딸 수 있어요'+(C.ready&&c.ok?' (오늘 '+c.t+'/'+CM_DAY+')':'')+'.<br>💍 10송이가 모이면 <b>동백 반지 만들기</b>로 꽃 10송이를 써서 반지를 만들어요. 꾸미기 손 칸에서 끼고 빼요.</p>'+
+    '<p class="cmrule">📍 광장 남쪽 <b>동백꽃길</b>을 따라 제주로 가요. 동백꽃은 <b>제주 근처 동백나무</b>(길의 제주 쪽 절반과 제주 입구 동백나무)에서만 나와요. 가까이 서면 <b>🌺 동백꽃 따기</b>가 떠요.<br>🌺 하루 '+CM_DAY+'송이까지 딸 수 있어요'+(C.ready&&c.ok?' (오늘 '+c.t+'/'+CM_DAY+')':'')+'.<br>💍 10송이가 모이면 <b>동백 반지 만들기</b>로 꽃 10송이를 써서 반지를 만들어요. 꾸미기 손 칸에서 끼고 빼요.</p>'+
     (mk?'<button class="btn p" style="width:100%;margin-top:10px;background:#C2245A;border-color:#C2245A" id="cmMake">💍 동백 반지 만들기</button>':c.ring?'<button class="btn p" style="width:100%;margin-top:10px;background:#C2245A;border-color:#C2245A" id="cmWear">💍 반지 끼기</button>':'')+
-    (is2?'<button class="btn s" style="width:100%;margin-top:8px" id="cmPick">🌺 동백꽃 따기</button>':'<button class="btn s" style="width:100%;margin-top:8px" id="cmGo">🌺 동백꽃길로 가기</button>')+'</div>')}
+    (is2?'<button class="btn s" style="width:100%;margin-top:8px" id="cmPick">🌺 동백꽃 따기</button>':'<button class="btn s" style="width:100%;margin-top:8px" id="cmGo">🌺 제주 동백나무로 가기</button>')+'</div>')}
 function yeBanner(){return Date.now()<Date.parse('2027-01-11T00:00:00+09:00')?{t1:'🎉 한 해 동안 고생 많으셨습니다',t2:'2027년에도 함께 성장해요 · 드림빌더'}:null}
 function pondW(){var S=W.S||67.5;return KOREA?POND:[S/2-3.8,S/2-3.8]}
 /* 광장 눈싸움 (snow.js) — 조준해서 던지고, 맞은 사람 화면이 판정해 서버 snow_got으로 알림. 코인 이동은 서버 snowball.sql */
