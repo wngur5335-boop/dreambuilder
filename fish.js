@@ -3,9 +3,9 @@
    코인을 건 결과(꽝·작은·큰·대어·전설)는 지금처럼 서버(pond_cast·pond_pull)가 정해요. 낚싯대는 입질 속도와 감기 쉬움만 바꿔요. */
 (function(){
 var X=null,F=null,EL=null,BTN=null,T0=0,RAF=0,CHK=0;
-var LAKE={1:[['붕어',15,32],['피라미',8,15],['금붕어',6,14],['미꾸라지',10,20],['빙어',8,14]],2:[['잉어',35,62],['송어',30,52],['블루길',15,26]],3:[['메기',45,75],['쏘가리',38,56],['향어',50,72],['가물치',50,82]],4:[['황금잉어',60,100],['철갑상어',90,160],['무지개송어',50,80]]};
-var SEA={1:[['전어',15,25],['고등어',25,42],['망둥어',10,20],['쥐치',15,26]],2:[['우럭',25,45],['광어',35,65],['갈치',60,110]],3:[['참돔',40,72],['방어',60,95],['농어',50,85]],4:[['참다랑어',120,250],['돛새치',150,280]]};
-var JUNK=['낡은 장화','빈 깡통','걸레 한 장','스펀지 하나'],GR=['꽝','일반','희귀','영웅','전설'],MUL=[0,1,1.5,2.5,7];
+var LAKE={1:[['붕어',15,32],['피라미',8,15],['금붕어',6,14],['미꾸라지',10,20],['빙어',8,14]],2:[['잉어',35,62],['송어',30,52],['블루길',15,26]],3:[['메기',45,75],['쏘가리',38,56],['향어',50,72],['가물치',50,82]],4:[['황금잉어',60,100],['철갑상어',90,160],['무지개송어',50,80]],5:[['용왕잉어',90,150]]};
+var SEA={1:[['전어',15,25],['고등어',25,42],['망둥어',10,20],['쥐치',15,26]],2:[['우럭',25,45],['광어',35,65],['갈치',60,110]],3:[['참돔',40,72],['방어',60,95],['농어',50,85]],4:[['참다랑어',120,250],['돛새치',150,280]],5:[['황금 참다랑어',200,320],['상어',250,450]]};
+var JUNK=['낡은 장화','빈 깡통','걸레 한 장','스펀지 하나'],GR=['꽝','일반','희귀','영웅','전설','S급'],MUL=[0,1,1.5,2.5,7,10],GCOL={'일반':'#14A37F','희귀':'#1E7BE6','영웅':'#7A5AF0','전설':'#F08C2B','S급':'#C99A06'};
 var RODS=[{id:'r0',n:'기본 낚싯대',p:0,bite:[3,7],win:1.05,zone:.3,spd:1,d:'모두에게 있는 대나무 낚싯대'},
   {id:'r1',n:'카본 낚싯대',p:250,bite:[2.5,6],win:1.25,zone:.36,spd:1.15,d:'입질이 조금 빨리 오고, 감기 쉬워요'},
   {id:'r2',n:'프로 릴낚싯대',p:600,bite:[2,5],win:1.45,zone:.42,spd:1.3,d:'챔질 시간이 넉넉하고, 줄이 잘 안 끊어져요'},
@@ -74,15 +74,15 @@ function hdr(){var R=RODS[F.rod],left=X.ready()?'<span class="pl cn">🪙 '+X.co
   return '<div class="hd"><b>'+(F.sp.k==='lake'?'🏞️ 호수':'🌊 바다')+'</b><span class="sp"></span>'+left+'<button class="pl rd" data-fs="rod">🎣 '+esc(R.n)+'</button><button class="pl" data-fs="dex" aria-label="물고기 도감">📖</button><button class="x" data-fs="x" aria-label="낚시 그만하기">✕</button></div>'}
 function draw(){if(!EL||!F)return;var h=hdr(),st=F.st;
   if(st==='ready'){h+=(X.ready()?'<div class="stk">'+STK.map(function(v){return '<button data-fstk="'+v+'" class="'+(v===F.stake?'on':'')+'">'+(v?v+'코인':'연습')+'</button>'}).join('')+'</div>':'')+
-    '<div class="msg">'+(F.note||'꾹 누르고 있다가 손을 떼면 던져요')+'<div class="sub">'+(F.stake?'꽝이면 건 코인을 잃고, 잡으면 크기에 따라 1~7배':'연습은 코인 없이 해 봐요')+'</div></div><button class="big" id="fsBig" data-fs="cast"><i class="pw" id="fsPw"></i><span>🎣 꾹 눌러서 던지기</span></button>'}
+    '<div class="msg">'+(F.note||'꾹 누르고 있다가 손을 떼면 던져요')+'<div class="sub">'+(F.stake?'꽝이면 건 코인을 잃고, 잡으면 1~7배, S급은 10배 (S급 셋 중 하나는 탈 수 있는 상어)':'연습은 코인 없이 해 봐요. 상어 펫은 코인을 걸어야 나와요')+'</div></div><button class="big" id="fsBig" data-fs="cast"><i class="pw" id="fsPw"></i><span>🎣 꾹 눌러서 던지기</span></button>'}
   else if(st==='wait')h+='<div class="msg">찌를 지켜보세요…<div class="sub">톡톡 건드리는 건 아직이에요. 찌가 쑥 들어가면 챔질!</div></div><button class="big" id="fsBig" data-fs="hook"><span>챔질</span></button>';
   else if(st==='bite')h+='<div class="msg hot">입질! 지금 챔질!</div><button class="big red" id="fsBig" data-fs="hook"><span>⚡ 챔질!</span></button>';
   else if(st==='reel'){var R=RODS[F.rod],lo=.55-R.zone/2,hi=.55+R.zone/2;h+='<div class="msg" id="fsMsg">'+(F.rm||'초록 칸 안에 하얀 줄을 두고 감아요')+'</div>'+
     '<div class="ten"><i class="z" style="left:'+(lo*100/1.2).toFixed(1)+'%;width:'+((hi-lo)*100/1.2).toFixed(1)+'%"></i><i class="n" id="fsN"></i></div><div class="rl"><span>느슨하면 빠져요</span><span id="fsD"></span><span>세면 끊어져요</span></div><div class="pg"><i id="fsPg"></i></div>'+
     '<button class="big gr" id="fsBig" data-fs="reel"><span>꾹 눌러서 감기</span></button>'}
   else if(st==='busy')h+='<div class="msg">'+(F.note||'잠깐만요…')+'</div><button class="big" disabled><span>…</span></button>';
-  else if(st==='res'){var r=F.res,gc=X.PETRC()[r.gr]||'#5A6B80';h+='<div class="res"><div class="im"><img id="fsImg" alt=""></div><div>'+(r.junk?'<span class="gt" style="background:#5A6B80">꽝</span>':'<span class="gt" style="background:'+gc+'">'+r.gr+'</span>')+(r.nw?'<span class="nw">도감 NEW</span>':r.best?'<span class="nw">최고 기록</span>':'')+
-    '<h3>'+esc(r.n)+(r.junk?'':' '+r.cm+'cm')+'</h3><p>'+(r.stake?(r.pay?'+'+r.pay+'코인 (건 '+r.stake+'코인 ×'+MUL[r.k]+')':'건 '+r.stake+'코인을 잃었어요'):'연습')+'</p></div></div><div class="row2"><button data-fs="x">그만하기</button><button class="p" data-fs="again">🎣 다시 던지기</button></div>'}
+  else if(st==='res'){var r=F.res,gc=GCOL[r.gr]||'#5A6B80';h+='<div class="res"><div class="im"><img id="fsImg" alt=""></div><div>'+(r.junk?'<span class="gt" style="background:#5A6B80">꽝</span>':'<span class="gt" style="background:'+gc+'">'+r.gr+'</span>')+(r.nw?'<span class="nw">도감 NEW</span>':r.best?'<span class="nw">최고 기록</span>':'')+
+    '<h3>'+esc(r.n)+(r.junk?'':' '+r.cm+'cm')+'</h3><p>'+(r.stake?(r.pay?'+'+r.pay+'코인 (건 '+r.stake+'코인 ×'+MUL[r.k]+')':'건 '+r.stake+'코인을 잃었어요'):'연습')+'</p></div></div>'+(r.pet?'<div class="msg ok">'+(r.dup?'🦈 이미 상어 펫이 있어서 코인만 받았어요':'🦈 탈 수 있는 SSS 펫 <b>상어</b>를 얻었어요!')+'</div>':'')+'<div class="row2"><button data-fs="x">그만하기</button>'+(r.pet?'<button class="p" data-ride="26">🦈 상어 타기</button>':'<button class="p" data-fs="again">🎣 다시 던지기</button>')+'</div>'}
   EL.innerHTML=h;if(st==='res'){var im=$('fsImg'),R0=X.W().R;if(im&&R0&&R0.thumb){var u=R0.thumb('fish',0,F.res.n);if(u)im.src=u}}bindBig()}
 function bindBig(){var b=$('fsBig');if(!b||b.disabled)return;var act=b.getAttribute('data-fs');
   if(act==='cast'){b.addEventListener('pointerdown',function(e){e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}F.charging=1;F.ct0=performance.now();loop()});
@@ -113,25 +113,25 @@ function reelStep(dt){var R=RODS[F.rod];F.rt+=dt;if(F.burst>0)F.burst-=dt;else i
   R3('reel',{p:Math.min(1,F.P)*.92,ten:Math.min(1,F.T)});
   if(F.hi>.9){fail('줄이 끊어졌어요! 세게 당길 땐 손을 놓아요');return}if(F.lo>1.7&&F.rt>1.2){fail('바늘이 빠졌어요. 느슨하면 도망가요');return}
   if(F.P>=1)land()}
-function pick(k){var L=(F.sp.k==='lake'?LAKE:SEA)[k],f=L[Math.floor(Math.random()*L.length)],cm=f[1]+Math.floor(Math.random()*(f[2]-f[1]+1));return {n:f[0],cm:cm}}
+function pick(k,pet){if(pet)return {n:'상어',cm:250+Math.floor(Math.random()*201)};var L=((F.sp.k==='lake'?LAKE:SEA)[k]||[]).filter(function(x){return x[0]!=='상어'}),f=L[Math.floor(Math.random()*L.length)],cm=f[1]+Math.floor(Math.random()*(f[2]-f[1]+1));return {n:f[0],cm:cm}}
 function land(){stopLoop();F.st='busy';F.note='끌어올리는 중…';draw();
-  var done=function(k,pay,stake){if(!F)return;var junk=!k,r=junk?{n:JUNK[Math.floor(Math.random()*JUNK.length)],cm:0}:pick(k);r.k=k;r.gr=GR[k];r.junk=junk;r.pay=pay;r.stake=stake;
+  var done=function(k,pay,stake,pet,dup){if(!F)return;k=Math.max(0,Math.min(5,k|0));var junk=!k,r=junk?{n:JUNK[Math.floor(Math.random()*JUNK.length)],cm:0}:pick(k,pet);r.k=k;r.pet=!!pet;r.dup=!!dup;r.gr=GR[k];r.junk=junk;r.pay=pay;r.stake=stake;
     if(!junk){var D=dex(),o=D[r.n]||{c:0,b:0};r.nw=!o.c;r.best=!r.nw&&r.cm>o.b;o.c++;o.b=Math.max(o.b,r.cm);D[r.n]=o;try{localStorage.setItem(dexKey(),JSON.stringify(D))}catch(e){}}
     F.res=r;F.st='res';F.cur=0;draw();R3('catch',{fish:r.n,cm:r.cm,gr:junk?'':r.gr});bc('catch',{f:r.n,cm:r.cm,g:junk?'':r.gr});
-    X.emo(k>=3?'🎉':junk?'😅':'🐟');X.say(junk?'🎣 '+r.n+' 낚았어요 ㅋㅋ':'🎣 '+r.n+' '+r.cm+'cm 잡았어요!'+(pay>stake&&stake?' +'+pay+'코인':'')+(r.nw?' 📖NEW':''))};
-  if(X.ready())X.rpc('pond_pull').then(function(r){if(r.error)throw r.error;var d=r.data||{};X.setCoins(X.coins()+(+d.pay||0));done(+d.k||0,+d.pay||0,+d.stake||0)}).catch(function(e){if(!F)return;fail((e&&e.message)||'놓쳤어요')});
-  else{var r=Math.random()*100;done(r<35?0:r<72?1:r<91?2:r<98?3:4,0,0)}}
+    X.emo(k>=3?'🎉':junk?'😅':'🐟');X.say(junk?'🎣 '+r.n+' 낚았어요 ㅋㅋ':(k===5?'👑 S급 ':'')+'🎣 '+r.n+' '+r.cm+'cm 잡았어요!'+(pay>stake&&stake?' +'+pay+'코인':'')+(r.pet&&!r.dup?' 🦈 상어 펫 GET':r.nw?' 📖NEW':''));if(r.pet&&X.reload)X.reload()};
+  if(X.ready())X.rpc('pond_pull').then(function(r){if(r.error)throw r.error;var d=r.data||{};X.setCoins(X.coins()+(+d.pay||0));done(+d.k||0,+d.pay||0,+d.stake||0,!!d.pet,!!d.dup)}).catch(function(e){if(!F)return;fail((e&&e.message)||'놓쳤어요')});
+  else{var r=Math.random()*100;done(r<20?0:r<60?1:r<80?2:r<91?3:r<95?4:5,0,0)}}
 function again(){if(!F)return;R3('off');F.st='ready';F.note='';F.res=null;var sp=spot();if(sp)F.sp=sp;var t=target(F.sp,.45);R3('aim',{x:t.x,y:t.y,rod:F.rod});bc('aim',{x:+t.x.toFixed(2),y:+t.y.toFixed(2),r:F.rod});draw()}
 function rodSheet(){var cur=F?F.rod:rodK();X.sheet('<div class="frd"><h2 style="margin:0 0 4px">🎣 내 낚싯대</h2><p class="wsub" style="margin:0 0 10px">좋은 낚싯대일수록 입질이 빨리 오고, 챔질 시간이 넉넉하고, 감기가 쉬워요. 상점에서 살 수 있어요.</p>'+
   RODS.map(function(R,i){var have=haveRod(i),gr=i?X.gradeOf(R.p):'일반';return '<div class="it'+(i===cur?' on':'')+'"><img alt="" data-th="rod|'+i+'|"><div><b>'+esc(R.n)+' <em class="tb" style="background:'+X.PETRC()[gr]+'">'+gr+'</em></b><span>'+esc(R.d)+'</span></div>'+
     (i===cur?'<em class="tb" style="background:#14A37F">쓰는 중</em>':have?'<button class="btn s" data-frod="'+i+'">쓰기</button>':'<button class="btn s" data-fgo="shop">'+R.p+'코인</button>')+'</div>'}).join('')+'</div>');X.thFill()}
-function dexSheet(tab){tab=tab||'lake';var D=dex(),L=tab==='lake'?LAKE:SEA,all=[];[1,2,3,4].forEach(function(k){L[k].forEach(function(f){all.push({n:f[0],k:k})})});
-  var tot=0,got=0;[LAKE,SEA].forEach(function(T){[1,2,3,4].forEach(function(k){T[k].forEach(function(f){tot++;if(D[f[0]])got++})})});
+function dexSheet(tab){tab=tab||'lake';var D=dex(),L=tab==='lake'?LAKE:SEA,all=[];[1,2,3,4,5].forEach(function(k){(L[k]||[]).forEach(function(f){all.push({n:f[0],k:k})})});
+  var tot=0,got=0;[LAKE,SEA].forEach(function(T){[1,2,3,4,5].forEach(function(k){(T[k]||[]).forEach(function(f){tot++;if(D[f[0]])got++})})});
   X.sheet('<div class="fdx"><h2>📖 물고기 도감</h2><p class="wsub" style="margin:0">'+got+' / '+tot+'종 잡았어요 · 이 폰에 저장돼요</p><div class="bar"><i style="width:'+(got/tot*100).toFixed(1)+'%"></i></div>'+
     '<div class="tabs"><button data-fdx="lake" class="'+(tab==='lake'?'on':'')+'">🏞️ 호수</button><button data-fdx="sea" class="'+(tab==='sea'?'on':'')+'">🌊 바다</button></div><div class="gd">'+
-    all.map(function(o){var d=D[o.n],gc=X.PETRC()[GR[o.k]];return d?'<div class="it" style="border-color:'+gc+'"><div class="pic"><img alt="" data-th="fish|0|'+esc(o.n)+'"></div><b>'+esc(o.n)+'</b><span>최고 '+d.b+'cm · '+d.c+'마리</span><em class="tb" style="background:'+gc+'">'+GR[o.k]+'</em></div>':
+    all.map(function(o){var d=D[o.n],gc=GCOL[GR[o.k]];return d?'<div class="it" style="border-color:'+gc+'"><div class="pic"><img alt="" data-th="fish|0|'+esc(o.n)+'"></div><b>'+esc(o.n)+'</b><span>최고 '+d.b+'cm · '+d.c+'마리</span><em class="tb" style="background:'+gc+'">'+GR[o.k]+'</em></div>':
       '<div class="it no"><div class="pic">?</div><b>???</b><span>&nbsp;</span><em class="tb" style="background:'+gc+';opacity:.55">'+GR[o.k]+'</em></div>'}).join('')+'</div></div>');X.thFill()}
-function click(e){var t=e.target.closest('[data-fs],[data-fstk],[data-frod],[data-fdx],[data-fgo]');if(!t)return false;
+function click(e){if(e.target.closest('.fsh [data-ride]')){setTimeout(close,0);return false}var t=e.target.closest('[data-fs],[data-fstk],[data-frod],[data-fdx],[data-fgo]');if(!t)return false;
   if(t.hasAttribute('data-fstk')){if(!F||F.st!=='ready')return true;F.stake=+t.getAttribute('data-fstk');if(F.stake>X.coins()){X.toast('코인이 부족해요');F.stake=0}draw();return true}
   if(t.hasAttribute('data-frod')){var k=+t.getAttribute('data-frod');localStorage.setItem('db-rod',String(k));if(F){F.rod=k;if(F.st==='ready'||F.st==='res'){var tg=target(F.sp,.45);R3('aim',{x:tg.x,y:tg.y,rod:k});bc('aim',{x:+tg.x.toFixed(2),y:+tg.y.toFixed(2),r:k})}draw()}X.closeSheet();X.toast('🎣 '+RODS[k].n+'로 바꿨어요');return true}
   if(t.hasAttribute('data-fdx')){dexSheet(t.getAttribute('data-fdx'));return true}
@@ -139,7 +139,7 @@ function click(e){var t=e.target.closest('[data-fs],[data-fstk],[data-frod],[dat
   var a=t.getAttribute('data-fs');if(a==='x'){close();return true}if(a==='rod'){rodSheet();return true}if(a==='dex'){dexSheet();return true}if(a==='again'){again();return true}return false}
 // 다른 회원 낚시 보여 주기
 function hear(p){var W=X.W();if(!p||!p.u||p.u===X.meId()||!W.on||!W.R||!W.R.fishing)return;var s=p.s,o={};if(p.x!=null){o.x=+p.x;o.y=+p.y}if(p.r!=null)o.rod=Math.max(0,Math.min(4,+p.r|0));
-  if(s==='catch'){o.fish=String(p.f||'붕어').slice(0,10);o.cm=+p.cm||0;o.gr=['일반','희귀','영웅','전설'].indexOf(p.g)>-1?p.g:''}
+  if(s==='catch'){o.fish=String(p.f||'붕어').slice(0,10);o.cm=+p.cm||0;o.gr=['일반','희귀','영웅','전설','S급'].indexOf(p.g)>-1?p.g:''}
   if(['aim','cast','bite','reel','catch','off'].indexOf(s)<0)return;W.R.fishing(p.u,s,o)}
 window.DBFish={near:function(){return !!spot()},start:function(){if(!F)open()},init:function(api){X=api;css();clearInterval(CHK);CHK=setInterval(check,700);check()},stop:function(){if(F)close()},click:click,hear:hear,on:function(){return !!F},rods:RODS,dex:function(){dexSheet()},
   leave:function(){clearInterval(CHK);CHK=0;if(F){bc('off');F=null}stopLoop();if(EL){EL.remove();EL=null}BTN=null;document.body.classList.remove('fishing')}};

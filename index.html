@@ -547,7 +547,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261227184000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261227190000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1591,8 +1591,8 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function defLook(u){var h=hash(u);return (h%8)+','+((h>>3)%3)+','+(1+(h>>5)%6)}
 function myLook(){return (C.me&&C.me.look)||localStorage.getItem('db-look')||defLook(meId())}
 function myTitleRaw(){return (C.me&&C.me.title!=null)?C.me.title:(localStorage.getItem('db-title')||'')}
-var PETN=['없음','고양이','강아지','토끼','병아리','여우','펭귄','판다','부엉이','파랑새','용','말','햄스터','거북이','오리','너구리','수달','북극곰','유니콘','로봇청소기','물 뿜는 용','불사조','황금 용','우주 고래','불 뿜는 용','얼음 뿜는 용'],PETE=['','🐱','🐶','🐰','🐥','🦊','🐧','🐼','🦉','🐦','🐉','🐴','🐹','🐢','🦆','🦝','🦦','🐻‍❄️','🦄','🤖','🐲','🐦‍🔥','🐉','🐋','🐉','🐲'],PETR=['','일반','일반','일반','일반','희귀','희귀','희귀','영웅','영웅','전설','영웅','일반','일반','일반','희귀','희귀','희귀','영웅','영웅','전설','전설','SSS','SSS','전설','전설'],PRIDE={10:5,11:4,18:7,20:8,22:9,24:10,25:11},PETRC={'일반':'#14A37F','희귀':'#1E7BE6','영웅':'#7A5AF0','전설':'#F08C2B','SSS':'#C99A06'},FLYP={8:1,9:1,10:1,20:1,21:1,22:1,23:1,24:1,25:1},PBR={24:'🔥 불 뿜기',25:'❄️ 얼음 뿜기',20:'💧 물 뿜기',21:'🔥 불꽃 뿜기',22:'✨ 황금 불 뿜기',23:'⛲ 물 뿜기'},PBRT={24:'불을 뿜어요',25:'얼음을 뿜어요',20:'물을 뿜어요',21:'불꽃을 뿜어요',22:'황금 불을 뿜어요',23:'물을 뿜어 올려요'};
-var OUTF=['기본 앞치마','형광 작업조끼','정장','후드티','방역복','파워 슈트','산타 옷','투명 망토'],VEHN=['걸어 다니기','자전거','경차','승합차','말 타기','용 타고 날기','전기 밴','유니콘 타기','물 뿜는 용 타고 날기','황금 용 타고 날기','불 뿜는 용 타고 날기','얼음 뿜는 용 타고 날기','로드스터 GT','파워 슈트로 날기','황금 썰매 타고 날기'],VEHE=['🚶','🚲','🚗','🚐','🐴','🐉','⚡','🦄','🐲','🐉','🐉','🐲','🏎️','🚀','🛷'],VPETI={4:11,5:10,7:18,8:20,9:22,10:24,11:25};function vehOf(lk){var L=parseLook(lk);return L.v||PRIDE[L.p]||0}
+var PETN=['없음','고양이','강아지','토끼','병아리','여우','펭귄','판다','부엉이','파랑새','용','말','햄스터','거북이','오리','너구리','수달','북극곰','유니콘','로봇청소기','물 뿜는 용','불사조','황금 용','우주 고래','불 뿜는 용','얼음 뿜는 용','상어'],PETE=['','🐱','🐶','🐰','🐥','🦊','🐧','🐼','🦉','🐦','🐉','🐴','🐹','🐢','🦆','🦝','🦦','🐻‍❄️','🦄','🤖','🐲','🐦‍🔥','🐉','🐋','🐉','🐲','🦈'],PETR=['','일반','일반','일반','일반','희귀','희귀','희귀','영웅','영웅','전설','영웅','일반','일반','일반','희귀','희귀','희귀','영웅','영웅','전설','전설','SSS','SSS','전설','전설','SSS'],PRIDE={10:5,11:4,18:7,20:8,22:9,24:10,25:11,26:15},PETRC={'일반':'#14A37F','희귀':'#1E7BE6','영웅':'#7A5AF0','전설':'#F08C2B','SSS':'#C99A06'},FLYP={8:1,9:1,10:1,20:1,21:1,22:1,23:1,24:1,25:1,26:1},PBR={24:'🔥 불 뿜기',25:'❄️ 얼음 뿜기',20:'💧 물 뿜기',21:'🔥 불꽃 뿜기',22:'✨ 황금 불 뿜기',23:'⛲ 물 뿜기'},PBRT={24:'불을 뿜어요',25:'얼음을 뿜어요',20:'물을 뿜어요',21:'불꽃을 뿜어요',22:'황금 불을 뿜어요',23:'물을 뿜어 올려요'};
+var OUTF=['기본 앞치마','형광 작업조끼','정장','후드티','방역복','파워 슈트','산타 옷','투명 망토'],VEHN=['걸어 다니기','자전거','경차','승합차','말 타기','용 타고 날기','전기 밴','유니콘 타기','물 뿜는 용 타고 날기','황금 용 타고 날기','불 뿜는 용 타고 날기','얼음 뿜는 용 타고 날기','로드스터 GT','파워 슈트로 날기','황금 썰매 타고 날기','상어 타고 하늘 헤엄치기'],VEHE=['🚶','🚲','🚗','🚐','🐴','🐉','⚡','🦄','🐲','🐉','🐉','🐲','🏎️','🚀','🛷','🦈'],VPETI={4:11,5:10,7:18,8:20,9:22,10:24,11:25,15:26};function vehOf(lk){var L=parseLook(lk);return L.v||PRIDE[L.p]||0}
 function vehOwn(i){return i===13?owns('o5'):VPETI[i]?owns('p'+VPETI[i]):(!i||owns('v'+i))}
 function hasEV(u){if(u===meId())return owns('v6')||parseLook(myLook()).v===6;var m=C.members&&C.members[u];return !!(m&&parseLook(m.look).v===6)}
 function parseLook(s){var a=String(s||'').split(',').map(function(n){return parseInt(n,10)||0});return suitFix(a)}
@@ -1690,7 +1690,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=89')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=90')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();joyOff();if(window.DBFish)DBFish.leave();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1853,7 +1853,7 @@ function fishGoStart(n){if(!W.on||!window.DBFish)return;if(DBFish.near())DBFish.
 function fishStop(){if(window.DBFish&&DBFish.on())DBFish.stop()}
 function pondW(){var S=W.S||67.5;return KOREA?POND:[S/2-3.8,S/2-3.8]}
 function fishLoad(){(window.DBFish?Promise.resolve():loadScript('fish.js?v='+(window.DB_BUILD||Date.now()))).then(function(){if(!W.on||!W.R||!W.R.fishing)return;DBFish.init({W:function(){return W},meId:meId,uid:function(){return C.uid},POND:pondW,PONDR:function(){return KOREA?[5,4.46]:[3.15,2.85]},STREAM:function(){return KOREA?null:{H:(W.S||67.5)/2}},LANDP:function(){return W.S===WS?LANDP:null},JEJU:function(){return W.S===WS?JEJU:null},landIn:landIn,esc:esc,owns:owns,toast:toast,
-  ready:function(){return !!C.ready},ch:function(){return ON.ch},coins:myCoins,setCoins:function(n){C.wallet=n},rpc:function(f,a){return C.sb.rpc(f,a)},PETRC:function(){return PETRC},gradeOf:gradeOf,sheet:sheet,closeSheet:closeSheet,thFill:thFill,openShop:renderShop,
+  ready:function(){return !!C.ready},ch:function(){return ON.ch},coins:myCoins,setCoins:function(n){C.wallet=n},rpc:function(f,a){return C.sb.rpc(f,a)},PETRC:function(){return PETRC},gradeOf:gradeOf,sheet:sheet,closeSheet:closeSheet,thFill:thFill,openShop:renderShop,reload:function(){return xLoad()},
   emo:function(e){wEmo(meId(),e)},say:function(t){wSend(t,true)},busy:function(){return !$('sheet').hidden||!!TG||!!WP||!!G}})}).catch(function(){})}
 /* 쓰레기통 던지기 (toss.js) — 여는 동안 광장 화면은 숨겨서 쉬게 함 */
 var TG=null;
@@ -3003,7 +3003,7 @@ function renderShop(){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">�
     '<p class="glg">'+['일반','희귀','영웅','전설','SSS'].map(function(g){return '<em class="tb'+(g==='SSS'?' sssb':'')+'" style="background:'+PETRC[g]+'">'+(g==='SSS'?'👑 SSS':g)+'</em>'}).join(' ')+' <span class="wsub">값에 따라 등급이 나뉘어요</span></p><p class="wsub">코인 모으는 법: 하루 첫 접속 10 · 글이나 답 1개 10 · 내 답에 도움돼요 5 (하루 최대 100). 광장 물가(호수공원·바닷가)에서 코인을 걸고 낚시로 불릴 수도 있어요. 코인은 돈으로 살 수 없고, 사무실 크기와는 상관없어요.</p></div>'+
     '<h2>🥚 펫 뽑기</h2><div class="me-box"><p class="wsub">100코인으로 하나 뽑아요. 이미 있는 펫이 나오면 30코인을 돌려받아요.</p>'+petOdds()+
     '<button class="btn p" id="petDraw" style="width:100%"'+(c<100?' disabled':'')+'>🥚 100코인으로 뽑기</button>'+
-    '</div>'+(C.pdv>=2?petGrid('👑 SSS급','100번에 한 번 나올까 말까 해요. 광장에서 황금빛으로 빛나고, 이름 옆에 왕관이 붙어요.',[22,23],'sssg'):'')+petGrid('🏇 탈 수 있는 펫','용은 하늘을 날고, 말·유니콘은 달려요. 타면 걷는 것보다 훨씬 빨라요. 불·얼음·물 뿜는 용은 광장에서 버튼으로 뿜어요.',C.pdv>=2?[10,24,25,20,11,18]:[10,11])+petGrid('🐾 데리고 다니는 펫','광장에서 졸졸 따라다녀요. 새들은 날아다니고, 불사조는 불꽃을 뿜어요.',C.pdv>=2?[21,8,9,19,5,6,7,15,16,17,1,2,3,4,12,13,14]:[1,2,3,4,5,6,7,8,9])+
+    '</div>'+(C.pdv>=2?petGrid('👑 SSS급','100번에 한 번 나올까 말까 해요. 광장에서 황금빛으로 빛나고, 이름 옆에 왕관이 붙어요. 상어 🦈는 뽑기에 없고, 코인을 걸고 낚시하다 S급이 걸리면 얻을 수 있어요. 타고 하늘을 헤엄쳐요.',[22,23,26],'sssg'):'')+petGrid('🏇 탈 수 있는 펫','용은 하늘을 날고, 말·유니콘은 달려요. 타면 걷는 것보다 훨씬 빨라요. 불·얼음·물 뿜는 용은 광장에서 버튼으로 뿜어요.',C.pdv>=2?[10,24,25,20,11,18]:[10,11])+petGrid('🐾 데리고 다니는 펫','광장에서 졸졸 따라다녀요. 새들은 날아다니고, 불사조는 불꽃을 뿜어요.',C.pdv>=2?[21,8,9,19,5,6,7,15,16,17,1,2,3,4,12,13,14]:[1,2,3,4,5,6,7,8,9])+
     sec('🚗 탈것','veh')+sec('🧹 청소도구 (빗자루는 기본, 광장에서 \'쓰기\'로 써 봐요)','tool')+sec('👕 옷 (파워 슈트는 꾸미기 탈것 칸에서 날기도 되고, 광장에서 빔을 쏴요. 투명 망토를 입으면 광장에서 거의 안 보이고, 용보다 빨리 다녀요)','cloth')+sec('🎣 낚싯대 (기본 낚싯대는 모두에게 있어요. 좋을수록 입질이 빨리 오고 덜 놓쳐요. 물가에서 \'낚시하기\'를 눌러 써 봐요)','rod')+sec('🧢 모자·손에 드는 것','wear')+'<button class="btn s" data-golook="" style="width:100%;margin-top:12px">👕 산 물건 입히러 꾸미기로 가기</button>';
   if(W.on){var sy=$('shopS')?$('sheet').scrollTop:0;sheet('<div id="shopS">'+html+'</div>');$('sheet').scrollTop=sy}else vForm.innerHTML='<a class="back" href="#/w">‹ 광장으로</a>'+html;thFill()}
 function petOdds(){if(C.pdv==null&&C.ready&&!C.pdvAsk){C.pdvAsk=1;C.sb.rpc('pet_draw_ver').then(function(r){C.pdv=r.error?1:(+r.data||1);if(C.pdv>=2&&($('shopS')||location.hash==='#/shop'))renderShop()},function(){C.pdv=1})}
