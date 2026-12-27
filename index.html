@@ -297,7 +297,7 @@ body.wfull .sheet{z-index:41}body.wfull .shade{z-index:40}body.wfull .toast{z-in
 #fMsg{font-weight:800;margin:8px 0 0;min-height:22px}#fMsg.hit{color:#D23B3B;font-size:18px}
 body.wfull .wstage.d2 .world{aspect-ratio:5/7}
 .world{aspect-ratio:1/1!important;background:#DDEFD3}body.wfull .wstage.d2 .world{aspect-ratio:1/1}
-.world.kland{background:#A9D6F0!important}.land2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.land2 polygon,.land2 ellipse{fill:#DDEFD3;stroke:#F1E3C0;stroke-width:.7}.kland .plz2{width:21%}.kland .off{width:5.6%;font-size:6.5px}
+.world.kland,.world.isle{background:#A9D6F0!important}.yeb2{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;text-align:center;background:linear-gradient(180deg,#D7263D,#B51D30);color:#fff;border:2px solid #FFD66B;border-radius:12px;padding:4px 12px 5px;box-shadow:0 3px 10px rgba(120,20,30,.3);white-space:nowrap}.yeb2 b{display:block;font-size:12px;font-weight:900}.yeb2 i{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:#FFE7A8}.land2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.land2 polygon,.land2 ellipse{fill:#DDEFD3;stroke:#F1E3C0;stroke-width:.7}.kland .plz2{width:21%}.kland .off{width:5.6%;font-size:6.5px}
 .plz2{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:2px dashed #BBD7F5;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--b);pointer-events:none}.plz2 b{font-size:24px}
 .strm{position:absolute;right:2.5%;top:0;width:4%;height:84%;background:#7CC1F2;border-radius:8px;pointer-events:none}
 .offs .off{width:9%;padding:1px;font-size:8px}.offs .off i{font-size:15px}.offs .off small{display:none}.offs .off.te{opacity:.35}
@@ -547,7 +547,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261227193000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261227193500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1667,8 +1667,8 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
   var P2D=KOREA?{market:[50,51],hof:[39,50.5],gear:[61,50.5],board:[50,56.5],gift:[50,61]}:{market:[50,51.5],hof:[27.5,50.5],gear:[72.5,50.5],board:[50,63],gift:[50,74]};
   var b=ZONES.map(function(z){var n=T[z.id]?QS.filter(function(x){return x.topic===z.id}).length:0;return '<button class="bld'+(z.id==='fame'?' fame':z.id==='pond'?' pond':'')+'" data-z="'+z.id+'" style="left:'+(P2D[z.id]?P2D[z.id][0]:z.x)+'%;top:'+Y(P2D[z.id]?P2D[z.id][1]:z.y)+'%'+(z.id==='market'?';border-color:#FFC58A;box-shadow:0 2px 0 #FFD9B0':'')+'"><i>'+z.em+'</i>'+esc(z.name)+(n?'<small>질문 '+n+'</small>':'')+'</button>'}).join('');
   var pz=ZONES[0]||{x:89,y:89};
-  var KL=W.S===WS,S0=W.S||45,lp=KL?'<svg class="land2" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="'+LANDP.map(function(q){return ((q[0]/S0+.5)*100).toFixed(1)+','+((q[1]/S0+.5)*100).toFixed(1)}).join(' ')+'"/><ellipse cx="'+((JEJU[0]/S0+.5)*100).toFixed(1)+'" cy="'+((JEJU[1]/S0+.5)*100).toFixed(1)+'" rx="'+(JEJU[2]/S0*100).toFixed(1)+'" ry="'+(JEJU[2]/S0*100).toFixed(1)+'"/></svg>':'';
-  st.innerHTML='<div class="world'+(KL?' kland':'')+'" id="wMap">'+lp+'<div class="plz2" style="border-color:#FFC58A;background:#FFF6EC"></div>'+(KL?'':'<div class="strm"></div>')+'<div class="offs"></div>'+b+'<div class="wl2"></div></div>';
+  var KL=true,KJ=KOREA?JEJU:OJEJU,S0=W.S||45,lp=KL?'<svg class="land2" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="'+LPOLY().map(function(q){return ((q[0]/S0+.5)*100).toFixed(1)+','+((q[1]/S0+.5)*100).toFixed(1)}).join(' ')+'"/><ellipse cx="'+((KJ[0]/S0+.5)*100).toFixed(1)+'" cy="'+((KJ[1]/S0+.5)*100).toFixed(1)+'" rx="'+(KJ[2]/S0*100).toFixed(1)+'" ry="'+(KJ[2]/S0*100).toFixed(1)+'"/></svg>':'';
+  var yb=yeBanner();st.innerHTML='<div class="world'+(KOREA?' kland':' isle')+'" id="wMap">'+lp+'<div class="plz2" style="border-color:#FFC58A;background:#FFF6EC"></div>'+(yb?'<div class="yeb2"><b>'+esc(yb.t1)+'</b><i>'+esc(yb.t2)+'</i></div>':'')+'<div class="offs"></div>'+b+'<div class="wl2"></div></div>';
   var map=st.querySelector('.world'),layer=st.querySelector('.wl2'),offs=st.querySelector('.offs'),P={},offK='';
   map.onclick=function(e){var pp=e.target.closest('.pp');if(pp){wTapPerson(pp.getAttribute('data-who'));return}var of=e.target.closest('.off');if(of){wTapOffice(of.getAttribute('data-o'));return}var bd=e.target.closest('.bld');if(bd){wTapZone(bd.getAttribute('data-z'));return}
     var r=map.getBoundingClientRect();if(!r.width)return;wTapGround((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)};
@@ -1696,7 +1696,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=91')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=92')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();joyOff();if(window.DBFish)DBFish.leave();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1705,7 +1705,7 @@ function wStart(st){av3Free();joyOff();if(window.DBFish)DBFish.leave();if(W.R){W
   load3D().then(function(mod){if(!W.on||$('wStage')!==st)return;st.innerHTML='';
     W.R=window.DBWorld3D(mod,{el:st,S:W.S,cols:WCOL,parse:parseLook,lite:(navigator.hardwareConcurrency||4)<=4,season:(location.search.match(/[?&]season=(w|sp|su|au)\b/)||[])[1],
       zones:ZONES.map(function(z){return {id:z.id,x:z.x,y:z.y,em:z.em,name:z.name,sub:z.id==='price'?(D.prices||[]).length+'건':(T[z.id]?'질문 '+QS.filter(function(x){return x.topic===z.id}).length:'')}}),
-      land:W.S===WS?LANDP:null,jeju:W.S===WS?JEJU:null,huntP:HBX,onRegion:wTapRegion,
+      land:LPOLY(),jeju:KOREA?JEJU:OJEJU,lake:KOREA,banner:yeBanner(),huntP:HBX,onRegion:wTapRegion,
       onGround:wTapGround,onZone:wTapZone,onPerson:wTapPerson,onOffice:wTapOffice,onBoat:boatSheet,onBench:wBench,onLamp:wLamp,
       onSlow:function(){W.slow2d=1;toast('이 폰에서는 가벼운 화면으로 보여 드릴게요');wStart(st);modeBtn()}});
     wDraw();joyOn();fishLoad()}).catch(function(e){console.warn('3d',e);if(!W.on||$('wStage')!==st)return;if(W.R){try{W.R.destroy()}catch(_){}W.R=null}st.innerHTML='';W.R=R2D(st);wDraw();var tl=document.querySelector('.wtool span');if(tl)tl.textContent='이 기기에서는 3D를 띄우지 못해 가벼운 화면으로 보여요'+(/dbg/.test(location.search)?' ('+(e&&e.message||e)+')':'')})}
@@ -1780,11 +1780,11 @@ function wSay(u,t){W.log.push({n:wName(u),t:t});if(W.log.length>6)W.log.shift();
 function wEmo(u,e){if(W.R)W.R.emo(u,e)}
 function wLog(){var l=$('wLog');if(l)l.innerHTML=W.log.map(function(m){return '<div><b>'+esc(m.n)+'</b> '+esc(m.t)+'</div>'}).join('')}
 var WEMO=['👋','👍','🙏','😂','🔥','💪','🎉'];
-function onJeju(x,y){var S=W.S||45,wx=(x/100-.5)*S,wz=(y/100-.5)*S;if(!KOREA){var JZ=S/2+8.3;return Math.hypot(wx+4,wz-JZ)<4.9||(Math.abs(wx+4)<.6&&wz>S/2-1&&wz<JZ)}return Math.hypot(wx-JEJU[0],wz-JEJU[1])<JEJU[2]-.6||(Math.abs(wx-JEJU[0])<.6&&wz<JEJU[1]&&wz>JEJU[1]-JEJU[2]-30)}
-function onGround(x,y){var S=W.S||45;if(!KOREA)return onJeju(x,y)||(x>=4&&x<=96&&y>=4&&y<=96);return onJeju(x,y)||landOk((x/100-.5)*S,(y/100-.5)*S,.9)}
+function onJeju(x,y){var S=W.S||45,wx=(x/100-.5)*S,wz=(y/100-.5)*S;if(!KOREA){var J=OJEJU;return Math.hypot(wx-J[0],wz-J[1])<J[2]-.4||(Math.abs(wx-J[0])<.6&&wz>J[1]-J[2]-9&&wz<J[1])}return Math.hypot(wx-JEJU[0],wz-JEJU[1])<JEJU[2]-.6||(Math.abs(wx-JEJU[0])<.6&&wz<JEJU[1]&&wz>JEJU[1]-JEJU[2]-30)}
+function onGround(x,y){var S=W.S||45;return onJeju(x,y)||landOk((x/100-.5)*S,(y/100-.5)*S,.9)}
 function wTapRegion(id){var r=REGBY[id];if(!r||!W.on)return;fishStop();var S=W.S||45,x=(r[2]/S+.5)*100,y=((r[3]+(r.h||10)/2+1.3)/S+.5)*100;if(!onGround(x,y))y=(r[3]/S+.5)*100;
   if(wViewOf()==='top'){localStorage.setItem('db-view','near');if(W.R&&W.R.setView)W.R.setView('near');viewBtn()}W.me.x=x;W.me.y=y;if(W.R)W.R.go(meId(),x,y,1);track();toast('📍 '+r[1]+' 지역으로 가요 · 대표 '+(r.cnt||0)+'명')}
-function wTapGround(x,y){fishStop();if(!KOREA){if(!onJeju(x,y)){x=clamp(x,4,96);y=clamp(y,4,96)}}else if(!onGround(x,y)){var bx=W.me.x,by=W.me.y,ok=0;for(var f=.9;f>=0;f-=.1){var tx=bx+(x-bx)*f,ty=by+(y-by)*f;if(onGround(tx,ty)){x=tx;y=ty;ok=1;break}}if(!ok)return}W.me.x=x;W.me.y=y;if(W.R)W.R.go(meId(),W.me.x,W.me.y);track();clearTimeout(W.zt)}
+function wTapGround(x,y){fishStop();if(!onGround(x,y)){var bx=W.me.x,by=W.me.y,ok=0;for(var f=.9;f>=0;f-=.1){var tx=bx+(x-bx)*f,ty=by+(y-by)*f;if(onGround(tx,ty)){x=tx;y=ty;ok=1;break}}if(!ok)return}W.me.x=x;W.me.y=y;if(W.R)W.R.go(meId(),W.me.x,W.me.y);track();clearTimeout(W.zt)}
 function wTapZone(id){var z=ZBY[id];if(!z)return;fishStop();var s=standAt(z);W.me.x=s.x;W.me.y=s.y;var ms=W.R?W.R.go(meId(),s.x,s.y):0;track();clearTimeout(W.zt);W.zt=setTimeout(function(){if(W.on)wZone(z)},Math.min(2600,ms)+120)}
 function wTapPerson(u){wProfile(u)}
 function wBench(i){if(!W.R||!W.R.sit)return;var r=W.R.sit(meId(),i);if(r&&r.x!=null){W.me.x=r.x;W.me.y=r.y;track();setTimeout(function(){if(W.on)wEmoSend('😌')},(r.ms||0)+300)}}
@@ -1857,8 +1857,9 @@ function wishClose(){if(WP){try{WP.close()}catch(e){}WP=null}}
 /* 낚시 (fish.js): 물가 어디서나. 결과는 서버 pond_cast·pond_pull이 정해요 */
 function fishGoStart(n){if(!W.on||!window.DBFish)return;if(DBFish.near())DBFish.start();else if(n<30)setTimeout(function(){fishGoStart(n+1)},400)}
 function fishStop(){if(window.DBFish&&DBFish.on())DBFish.stop()}
+function yeBanner(){return Date.now()<Date.parse('2027-01-11T00:00:00+09:00')?{t1:'🎉 한 해 동안 고생 많으셨습니다',t2:'2027년에도 함께 성장해요 · 드림빌더'}:null}
 function pondW(){var S=W.S||67.5;return KOREA?POND:[S/2-3.8,S/2-3.8]}
-function fishLoad(){(window.DBFish?Promise.resolve():loadScript('fish.js?v='+(window.DB_BUILD||Date.now()))).then(function(){if(!W.on||!W.R||!W.R.fishing)return;DBFish.init({W:function(){return W},meId:meId,uid:function(){return C.uid},POND:pondW,PONDR:function(){return KOREA?[5,4.46]:[3.15,2.85]},STREAM:function(){return KOREA?null:{H:(W.S||67.5)/2}},LANDP:function(){return W.S===WS?LANDP:null},JEJU:function(){return W.S===WS?JEJU:null},landIn:landIn,esc:esc,owns:owns,toast:toast,
+function fishLoad(){(window.DBFish?Promise.resolve():loadScript('fish.js?v='+(window.DB_BUILD||Date.now()))).then(function(){if(!W.on||!W.R||!W.R.fishing)return;DBFish.init({W:function(){return W},meId:meId,uid:function(){return C.uid},POND:pondW,PONDR:function(){return KOREA?[5,4.46]:[3.15,2.85]},STREAM:function(){return null},LANDP:LPOLY,JEJU:function(){return KOREA?JEJU:OJEJU},landIn:landIn,esc:esc,owns:owns,toast:toast,
   ready:function(){return !!C.ready},ch:function(){return ON.ch},coins:myCoins,setCoins:function(n){C.wallet=n},rpc:function(f,a){return C.sb.rpc(f,a)},PETRC:function(){return PETRC},gradeOf:gradeOf,sheet:sheet,closeSheet:closeSheet,thFill:thFill,openShop:renderShop,reload:function(){return xLoad()},wearLook:function(id){var L=parseLook(myLook());L[id.charAt(0)]=+id.slice(1);return lookStr(L)},wear:function(id){var L=parseLook(myLook());L[id.charAt(0)]=+id.slice(1);lkOpen(lookStr(L))},
   emo:function(e){wEmo(meId(),e)},say:function(t){wSend(t,true)},busy:function(){return !$('sheet').hidden||!!TG||!!WP||!!G}})}).catch(function(){})}
 /* 쓰레기통 던지기 (toss.js) — 여는 동안 광장 화면은 숨겨서 쉬게 함 */
@@ -1888,11 +1889,14 @@ var REG=[['gimpo','김포',-41.3,-45.5],['goyang','고양·파주',-28.9,-45.5],
   ['jeonbuk','전북',-23.7,25.8],['gyeongnam','경남·울산',8.2,28.9],['jeonnam','광주·전남',-28.9,38.2],['jeju','제주',-31.0,64.0],['busan','부산',21.7,21.7]],REGBY={};
 /* KOREA: 한반도 지도 광장(12-26) 켜기/끄기. 대표님 요청(12-27)으로 예전 광장 배치로 되돌림 */
 var KOREA=false,OREG={gimpo:[-15.0,-18.0],goyang:[-8.0,-19.0],uijeongbu:[0.0,-18.0],gangwon:[13.0,-15.0],incheon:[-18.0,-11.0],seoul:[-9.0,-12.0],seongnam:[-2.0,-10.0],chungbuk:[10.0,-6.0],bucheon:[-16.0,-4.0],anyang:[-9.0,-5.0],suwon:[-8.0,3.0],daegu:[14.0,1.0],chungnam:[-16.0,5.0],pyeongtaek:[-3.0,8.0],etc:[6.0,6.0],jeonbuk:[-12.0,12.0],gyeongnam:[5.0,13.0],jeonnam:[-14.0,19.0],jeju:[-4.0,30.8],busan:[12.0,19.0]};
-REG.forEach(function(r){REGBY[r[0]]=r;if(!KOREA){var q=OREG[r[0]];r[2]=q[0];r[3]=q[1];if(r[0]==='jeju')r[3]=67.5/2+8.3;else{r[2]*=1.5;r[3]*=1.5}}r.ax=r[2];r.az=r[3]});
+/* 예전 광장(KOREA=false)은 섬: 둘레가 바다, 바닷가 어디서나 낚시 (S=67.5 기준 좌표). 제주는 남쪽 작은 섬 */
+var ISLE=[[37.5,0.0],[37.4,3.7],[37.0,7.4],[36.8,11.2],[36.9,15.3],[37.3,19.9],[37.6,25.2],[37.4,30.7],[35.2,35.2],[29.9,36.4],[24.3,36.4],[19.6,36.6],[15.4,37.2],[11.5,37.8],[7.5,37.9],[3.7,37.5],[0.0,36.8],[-3.6,36.1],[-7.1,35.9],[-10.9,35.9],[-14.9,36.1],[-19.3,36.1],[-24.0,35.9],[-29.0,35.4],[-33.7,33.7],[-36.0,29.5],[-37.0,24.8],[-37.7,20.2],[-37.9,15.7],[-37.3,11.3],[-36.5,7.3],[-35.7,3.5],[-35.3,0.0],[-35.5,-3.5],[-35.9,-7.1],[-36.3,-11.0],[-36.3,-15.1],[-36.3,-19.4],[-36.3,-24.2],[-36.3,-29.8],[-35.1,-35.1],[-30.6,-37.3],[-25.1,-37.5],[-19.8,-37.0],[-14.9,-36.0],[-10.7,-35.2],[-7.0,-35.0],[-3.5,-35.3],[-0.0,-36.0],[3.6,-36.7],[7.3,-36.9],[11.2,-36.9],[15.2,-36.7],[19.6,-36.7],[24.7,-36.9],[30.3,-36.9],[35.0,-35.0],[36.3,-29.8],[35.7,-23.9],[35.1,-18.7],[34.9,-14.5],[35.5,-10.8],[36.3,-7.2],[37.2,-3.7]],OJEJU=[-4,67.5/2+11,5.3];
+function LPOLY(){return KOREA?LANDP:ISLE}
+REG.forEach(function(r){REGBY[r[0]]=r;if(!KOREA){var q=OREG[r[0]];r[2]=q[0];r[3]=q[1];if(r[0]==='jeju')r[3]=OJEJU[1];else{r[2]*=1.5;r[3]*=1.5}}r.ax=r[2];r.az=r[3]});
 /* 광장 땅: 한반도 모양 (가로 x 동쪽, 세로 z 남쪽, 광장 가운데 0,0). 나머지는 바다. 제주는 섬 [x,z,반지름] */
 var LANDP=[[-48.6,-49.6],[-39.3,-51.6],[-28.9,-52.7],[-16.5,-53.7],[-4.1,-54.2],[6.2,-54.7],[10.3,-53.7],[14.4,-45.8],[21.9,-34.7],[26.8,-28.5],[29.3,-23.6],[34.2,-13.6],[34.8,-1.3],[38.5,6.8],[33.6,8.7],[36.1,13.6],[34.2,21.1],[29.3,29.8],[23.1,32.2],[16.9,38.4],[10.0,37.9],[4.1,41.3],[-1.6,39.6],[-7.9,42.1],[-12.4,40.3],[-17.8,45.8],[-24.7,45.5],[-28.9,46.5],[-32.6,50.8],[-37.6,50.8],[-42.5,47.1],[-41.3,38.4],[-43.4,35.2],[-40.1,32.2],[-40.1,24.7],[-42.4,20.6],[-37.6,17.3],[-33.9,9.2],[-36.3,0.0],[-42.4,-4.1],[-46.7,-10.0],[-39.3,-12.4],[-45.5,-17.5],[-49.6,-22.7],[-47.5,-27.8],[-50.6,-34.1],[-48.6,-41.3]],JEJU=[-31.0,64.0,7.5],POND=[0,23],WS=112;
-function landIn(x,z){var c=false,P=LANDP;for(var i=0,j=P.length-1;i<P.length;j=i++){var a=P[i],b=P[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
-function landEdge(x,z){var m=1e9,P=LANDP;for(var i=0,j=P.length-1;i<P.length;j=i++){var a=P[i],b=P[j],vx=b[0]-a[0],vz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/(vx*vx+vz*vz)));m=Math.min(m,Math.hypot(x-a[0]-t*vx,z-a[1]-t*vz))}return m}
+function landIn(x,z){var c=false,P=LPOLY();for(var i=0,j=P.length-1;i<P.length;j=i++){var a=P[i],b=P[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function landEdge(x,z){var m=1e9,P=LPOLY();for(var i=0,j=P.length-1;i<P.length;j=i++){var a=P[i],b=P[j],vx=b[0]-a[0],vz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/(vx*vx+vz*vz)));m=Math.min(m,Math.hypot(x-a[0]-t*vx,z-a[1]-t*vz))}return m}
 function landOk(x,z,mg){return landIn(x,z)&&landEdge(x,z)>=(mg||0)}
 /* 지역 칸 크기: 사무실 수에 맞춰 2·3·4줄 */
 function regGrid(n){var c=n<=4?2:n<=9?3:4;return {c:c,r:Math.ceil(n/c)}}
@@ -2119,7 +2123,7 @@ function ntDraw(){var b=$('ntBan');if(!b)return;var n=(C.notices||[])[0];b.hidde
   var lim=Date.now()<Date.parse('2027-01-16T00:00:00+09:00'),f=$('fsBan'),fon=!n&&lim&&!localStorage.getItem('db-fsban');if(f){f.hidden=!fon;if(fon)f.innerHTML='🎣 <b>낚시 업그레이드!</b> 낚싯대 지급 · 물가 어디서나<i>›</i><span class="fsx" data-fsx aria-label="닫기">✕</span>'}
   var m=$('mkBan');if(m){var on=!n&&!fon&&lim&&!localStorage.getItem('db-mkban');m.hidden=!on;if(on)m.innerHTML='📣 <b>감귤마켓 오픈!</b> 대표님끼리 직거래·나눔 해 보세요<i>›</i>'}}
 function fsNews(){sheet('<div style="text-align:center"><div style="font-size:52px;line-height:1.2">🎣</div><h2 style="margin:4px 0">낚시가 새로워졌어요</h2></div>'+
-  '<p class="wsub">🎁 <b>모든 대표님께 기본 낚싯대를 드렸어요.</b></p><p class="wsub">🌊 '+(KOREA?'호수공원이나 바닷가':'낚시터 연못이나 옆 개울가')+' 어디서든, 물가에 서면 <b>🎣 낚시하기</b> 버튼이 떠요.</p><p class="wsub">⚡ 꾹 눌러 던지고, 찌가 쑥 들어가면 챔질! 초록 칸에 맞춰 감아 올려요.</p><p class="wsub">🛍️ 상점에 카본·프로 릴·황금·용왕의 낚싯대가 새로 나왔어요. 좋을수록 입질이 빨리 오고 덜 놓쳐요.</p><p class="wsub">📖 호수·바다 물고기 27종을 도감에 모아 보세요.</p>'+
+  '<p class="wsub">🎁 <b>모든 대표님께 기본 낚싯대를 드렸어요.</b></p><p class="wsub">🌊 '+(KOREA?'호수공원이나 바닷가':'섬 바닷가나 낚시터 연못')+' 어디서든, 물가에 서면 <b>🎣 낚시하기</b> 버튼이 떠요.</p><p class="wsub">⚡ 꾹 눌러 던지고, 찌가 쑥 들어가면 챔질! 초록 칸에 맞춰 감아 올려요.</p><p class="wsub">🛍️ 상점에 카본·프로 릴·황금·용왕의 낚싯대가 새로 나왔어요. 좋을수록 입질이 빨리 오고 덜 놓쳐요.</p><p class="wsub">📖 호수·바다 물고기 27종을 도감에 모아 보세요.</p>'+
   '<button class="btn p" style="width:100%;margin-top:8px" id="fishIn">'+(KOREA?'🏞️ 호수공원 가서 낚시하기':'🎣 낚시터 가서 낚시하기')+'</button>')}
 function noticeSheet(){var L=(C.notices||[]).slice(0,3);
   sheet('<h2 style="margin:0 0 6px">📢 공지사항</h2>'+(C.ready?(L.length?L.map(function(n){return '<div class="frow" style="display:block"><b>'+esc(n.title||'')+'</b><small>'+esc(String(n.body||'').slice(0,80))+'</small></div>'}).join(''):'<p class="wsub">아직 공지가 없어요.</p>')+
@@ -2307,8 +2311,8 @@ function capWrite(){var y=capYear();sheet('<h2 style="margin:0 0 4px">⛵ '+y+' 
   '<p class="wsub">띄우고 나면 열리는 날까지 고칠 수 없어요. 내 캡슐은 언제든 내 사무실에서 볼 수 있어요.</p><button class="btn p" style="width:100%" id="capB">⛵ 띄우기</button>')}
 function capFly(u,z){W.capFresh=u;W.capFreshT=Date.now();W.capZ=z==null?null:+z;W.log.push({n:'⛵',t:u===meId()?'내 타임캡슐 종이배를 띄웠어요':wName(u)+'님이 타임캡슐을 띄웠어요'});if(W.log.length>6)W.log.shift();wLog();wDraw()}
 function capBury(){var t=($('capT').value||'').trim(),pub=!!document.querySelector('input[name=capP][value="1"]:checked'),y=capYear();if(!t){toast('목표를 적어 주세요');return}
-  function ok(){closeSheet();var S=W.S||45,H=S/2,wz=Math.max(-H+3,Math.min(H-7,(W.me.y/100-.5)*S)),bx=((H-4.3)/S+.5)*100,by=(wz/S+.5)*100;if(S===WS){wz=POND[1]-6.4;bx=(POND[0]/S+.5)*100;by=(wz/S+.5)*100}
-    W.capHold=meId();toast(W.S===WS?'⛵ 연못가로 가서 종이배를 띄울게요':'⛵ 개울가로 가서 종이배를 띄울게요');W.me.x=bx;W.me.y=by;var ms=W.R?W.R.go(meId(),bx,by):0;track();wDraw();
+  function ok(){closeSheet();var S=W.S||45,H=S/2,wz=Math.max(-H+3,Math.min(H-7,(W.me.y/100-.5)*S)),bx=((H-4.3)/S+.5)*100,by=(wz/S+.5)*100;var pq=pondW();wz=pq[1]-(KOREA?6.4:4.2);bx=(pq[0]/S+.5)*100;by=(wz/S+.5)*100;
+    W.capHold=meId();toast('⛵ 연못가로 가서 종이배를 띄울게요');W.me.x=bx;W.me.y=by;var ms=W.R?W.R.go(meId(),bx,by):0;track();wDraw();
     setTimeout(function(){W.capHold=null;if(W.on)wEmo(meId(),'⛵');capFly(meId(),wz);toast('⛵ 종이배를 띄웠어요. '+y+'년 12월 31일에 열려요');if(C.ready&&ON.ch)ON.ch.send({type:'broadcast',event:'cap',payload:{u:C.uid,z:wz}})},Math.min(6000,ms||0)+350)}
   if(!C.ready){var L=capLocal().filter(function(c){return c.yr!==y});L.push({yr:y,body:t,pub:pub,done:false});localStorage.setItem('db-cap-'+meId(),JSON.stringify(L));capLoad().then(ok);return}
   C.sb.rpc('capsule_bury',{y:y,body_:t,pub_:pub}).then(function(r){if(r.error)throw r.error;return capLoad()}).then(ok).catch(function(){toast('띄우지 못했어요. 이미 띄웠는지 확인해 주세요')})}
@@ -2609,7 +2613,7 @@ function wgCards(){var has=!!lookReg(C.me&&C.me.look);return [
  ['🎥','시점 바꾸기','<p>위쪽 <em>시점 버튼</em>을 누를 때마다 <em>내 주변 크게 → 내 시점(캐릭터 바로 뒤) → 마을 전체</em> 순서로 바뀌어요. 버튼 글자는 다음에 바뀔 시점이에요.</p><p>한 손가락으로 <em>좌우로 끌면</em> 화면이 돌아가고, <em>두 손가락</em>으로 벌리거나 오므리면 확대·축소돼요. 폰이 버벅이면 오른쪽 위 <em>가볍게 2D로</em>를 눌러요.</p>',[]],
  ['🛍️','상점과 꾸미기','<p>코인은 하루 첫 접속, 글·답, 도움돼요를 받을 때 쌓여요(현금 가치는 없어요).</p><p><em>🛍️ 상점</em>에서 옷·모자·도구·탈것을 사고 펫을 뽑아요. 산 물건은 <em>꾸미기</em>에서 입히고 칭호도 골라요.</p>',[['','🛍️ 상점 열기','#wShop'],['','👕 꾸미기','.wbot .look',1]]],
  ['🐉','펫·탈것·도구','<p>탈것이나 <em>용·말·유니콘</em> 같은 펫을 꾸미기에서 고르면 바로 타고 다녀요.</p><p>불·물·얼음을 뿜는 펫이면 아래 <em>뿜기 버튼</em>이, 빗자루 같은 도구를 들면 <em>쓰기 버튼</em>이 생겨요.</p>',[]],
- ['🎣','낚시와 소원배','<p>낚시터(🎣)를 누르면 <em>소원의 물가</em>에 들어가 종이배로 소원·응원을 띄울 수 있어요.</p><p><em>낚시</em>는 낚시터 연못이나 옆 개울가 어디서든 해요. 물가에 서면 <em>🎣 낚시하기</em>가 떠요. 꾹 눌러 던지고, 찌가 쑥 들어가면 챔질, 초록 칸에 맞춰 감아 올려요. 기본 낚싯대는 모두에게 있고, 좋은 낚싯대는 상점에 있어요. 잡은 물고기는 도감에 모여요.</p>',[]],
+ ['🎣','낚시와 소원배','<p>낚시터(🎣)를 누르면 <em>소원의 물가</em>에 들어가 종이배로 소원·응원을 띄울 수 있어요.</p><p><em>낚시</em>는 섬 바닷가나 낚시터 연못 어디서든 해요. 바다에서는 바다 물고기가, 연못에서는 민물고기가 나와요. 물가에 서면 <em>🎣 낚시하기</em>가 떠요. 꾹 눌러 던지고, 찌가 쑥 들어가면 챔질, 초록 칸에 맞춰 감아 올려요. 기본 낚싯대는 모두에게 있고, 좋은 낚싯대는 상점에 있어요. 잡은 물고기는 도감에 모여요.</p>',[]],
  ['🎮','같이 놀기','<p><em>🎮 게임</em>을 누르면 <em>🗑️ 쓰레기통 던지기</em>(오늘·이번 주 등수)와 커피내기 판(사다리·돌림판)이 있어요.</p><p><em>🎆 폭죽</em>은 하루 3번, 다른 대표님 화면에도 터져요. <em>가로등</em>을 누르면 켜고 끄고, <em>벤치</em>를 누르면 앉아요.</p>',[]],
  ['📢','공지·날씨·음악','<p>광장 가운데 <em>📢 공지 게시판</em>을 누르면 운영진 공지를 볼 수 있어요.</p><p>광장의 날씨와 밤낮은 내 지역의 실제 날씨·시간을 따라가요. 위쪽 <em>🔊</em>로 음악을 켜고 꺼요.</p>',[]]]}
 var OB={pend:0};
@@ -3007,7 +3011,7 @@ function renderShop(){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">�
         (have?'<em class="tb" style="background:#14A37F">'+(rv&&vehOf(myLook())===rv?'타는 중':L.p===i?'데리고 다니는 중':'뽑았어요')+'</em>':'')+'</div>'}).join('')+'</div>'};
   var sec=function(t,k){return '<h2>'+t+'</h2><div class="xshop">'+SHOP.filter(function(x){return x.k===k}).sort(function(a,b){return a.p-b.p}).map(card).join('')+'</div>'};
   var html='<h2 style="margin:0 0 6px">🛍️ 상점</h2><p class="wsub" style="margin:-2px 0 8px">코인으로 사고 뽑는 곳이에요. 가진 것을 입히고 타는 건 \'꾸미기\'에서 해요.</p><div class="me-box"><p>내 코인 <b style="font-size:22px;color:var(--b)">'+c+'</b>'+(isAdmin()?' · <em class="tb" style="background:#14243B">관리자: 전부 열림</em>':'')+'</p>'+
-    '<p class="glg">'+['일반','희귀','영웅','전설','SSS'].map(function(g){return '<em class="tb'+(g==='SSS'?' sssb':'')+'" style="background:'+PETRC[g]+'">'+(g==='SSS'?'👑 SSS':g)+'</em>'}).join(' ')+' <span class="wsub">값에 따라 등급이 나뉘어요</span></p><p class="wsub">코인 모으는 법: 하루 첫 접속 10 · 글이나 답 1개 10 · 내 답에 도움돼요 5 (하루 최대 100). 광장 물가(호수공원·바닷가)에서 코인을 걸고 낚시로 불릴 수도 있어요. 코인은 돈으로 살 수 없고, 사무실 크기와는 상관없어요.</p></div>'+
+    '<p class="glg">'+['일반','희귀','영웅','전설','SSS'].map(function(g){return '<em class="tb'+(g==='SSS'?' sssb':'')+'" style="background:'+PETRC[g]+'">'+(g==='SSS'?'👑 SSS':g)+'</em>'}).join(' ')+' <span class="wsub">값에 따라 등급이 나뉘어요</span></p><p class="wsub">코인 모으는 법: 하루 첫 접속 10 · 글이나 답 1개 10 · 내 답에 도움돼요 5 (하루 최대 100). 광장 물가(섬 바닷가·낚시터 연못)에서 코인을 걸고 낚시로 불릴 수도 있어요. 코인은 돈으로 살 수 없고, 사무실 크기와는 상관없어요.</p></div>'+
     '<h2>🥚 펫 뽑기</h2><div class="me-box"><p class="wsub">100코인으로 하나 뽑아요. 이미 있는 펫이 나오면 30코인을 돌려받아요.</p>'+petOdds()+
     '<button class="btn p" id="petDraw" style="width:100%"'+(c<100?' disabled':'')+'>🥚 100코인으로 뽑기</button>'+
     '</div>'+(C.pdv>=2?petGrid('👑 SSS급','100번에 한 번 나올까 말까 해요. 광장에서 황금빛으로 빛나고, 이름 옆에 왕관이 붙어요. 상어 🦈는 뽑기에 없고, 코인을 걸고 낚시하다 S급이 걸리면 얻을 수 있어요. 타고 하늘을 헤엄쳐요.',[22,23,26],'sssg'):'')+petGrid('🏇 탈 수 있는 펫','용은 하늘을 날고, 말·유니콘은 달려요. 타면 걷는 것보다 훨씬 빨라요. 불·얼음·물 뿜는 용은 광장에서 버튼으로 뿜어요.',C.pdv>=2?[10,24,25,20,11,18]:[10,11])+petGrid('🐾 데리고 다니는 펫','광장에서 졸졸 따라다녀요. 새들은 날아다니고, 불사조는 불꽃을 뿜어요.',C.pdv>=2?[21,8,9,19,5,6,7,15,16,17,1,2,3,4,12,13,14]:[1,2,3,4,5,6,7,8,9])+

@@ -123,7 +123,7 @@ window.DBWorld3D=function(THREE,o){
   var hit=[];
   // 땅
   // 땅: o.land(한반도 모양 꼭짓점 [x,z] 목록)이 있으면 그 모양으로, 없으면 네모
-  var LAND=o.land&&o.land.length>2?o.land:null,LP=null;
+  var LAND=o.land&&o.land.length>2?o.land:null,LP=null,LAKE=!!LAND&&o.lake!==false;
   function inPoly(x,z){var c=false;for(var i=0,j=LP.length-1;i<LP.length;j=i++){var a=LP[i],b=LP[j];if(((a[1]>z)!==(b[1]>z))&&(x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]))c=!c}return c}
   function onLand(x,z,m){m=m||0;if(!LAND)return Math.abs(x)<H-m&&Math.abs(z)<H-m;if(!inPoly(x,z))return false;if(m)for(var a=0;a<8;a++)if(!inPoly(x+Math.cos(a*.785)*m,z+Math.sin(a*.785)*m))return false;return true}
   var ground;
@@ -199,7 +199,7 @@ window.DBWorld3D=function(THREE,o){
       var dock=tag(mesh(new THREE.BoxGeometry(2.2,.14,.9),M('#B07B4F'),-2.1,.32,.3));g.add(dock);[-2.9,-1.4].forEach(function(x){g.add(mesh(new THREE.CylinderGeometry(.07,.07,.5,6),M('#8A5A3B'),x,.1,.75))});
       for(var rd=0;rd<6;rd++){var rdm=mesh(new THREE.ConeGeometry(.06,.7,4),M('#6E9E4E'),1.9+(rd%3)*.18,.4,-1.3+rd*.12,0);g.add(rdm)}
       fishJ=fishMesh('붕어');fishJ.scale.setScalar(.34);fishJ.position.set(.6,-1,-.4);g.add(fishJ);
-      if(LAND){g.scale.setScalar(1.75);EXCL.push([g.position.x,g.position.z,7.4]);
+      if(LAKE){g.scale.setScalar(1.75);EXCL.push([g.position.x,g.position.z,7.4]);
         /* 호수공원: 호수 둘레 산책길·벤치·나무·가로등 */
         var walk=new THREE.Mesh(new THREE.RingGeometry(3.2,3.75,40),texMat('#E6D9BE',texRep(TILE,2,2)));walk.rotation.x=-Math.PI/2;walk.position.y=.08;walk.scale.y=1/1.1;walk.scale.x=1.06;walk.receiveShadow=true;walk.userData.ground=1;hit.push(walk);g.add(walk);
         var lawn=new THREE.Mesh(new THREE.RingGeometry(2.9,4.3,40),M('#7FBF62'));lawn.rotation.x=-Math.PI/2;lawn.position.y=.04;lawn.receiveShadow=true;lawn.userData.ground=1;hit.push(lawn);g.add(lawn);
@@ -452,7 +452,7 @@ window.DBWorld3D=function(THREE,o){
     if(boatG){pondG.remove(boatG);boatG.traverse(function(n){if(n.isSprite){n.material.map.dispose();n.material.dispose()}})}
     hit=hit.filter(function(m){return m.userData.boat==null});boatG=new THREE.Group();pondG.add(boatG);
     if(!hullG){hullG=new THREE.CylinderGeometry(.24,.13,.13,4);sailG=new THREE.ConeGeometry(.17,.38,3)}
-    var N=list.length,sc=(N>30?.85:N>16?1.05:1.3)*(LAND?.62:1),pp=pondG.position;
+    var N=list.length,sc=(N>30?.85:N>16?1.05:1.3)*(LAKE?.62:1),pp=pondG.position;
     list.forEach(function(b,i){var bg=new THREE.Group(),x,z,a,r;
       if(day){a=i/Math.max(1,N)*Math.PI*2+.3;x=Math.cos(a)*2.95*1.1;z=Math.sin(a)*2.95}else{r=.5+1.45*Math.sqrt((i+.5)/Math.max(N,1));a=((i*2.39996)%Math.PI)-Math.PI/2;x=Math.cos(a)*r*1.08+.15;z=Math.sin(a)*r}
       bg.userData={by:day?.22:.2,ph:i*.9,tx:x,tz:z};bg.position.set(x,bg.userData.by,z);bg.rotation.y=i*1.37;bg.scale.setScalar(sc);
@@ -791,7 +791,7 @@ window.DBWorld3D=function(THREE,o){
   function lxDone(n){lxN=Math.min(n,LXC);[lxPost,lxCap,lxBulb,lxPool].forEach(function(m){m.count=lxN;m.instanceMatrix.needsUpdate=true;m.boundingSphere=null});hlG.setDrawRange(0,LX0+lxN);hlG.attributes.position.needsUpdate=true;lightNight()}
   // 광장 둘레 8개 + 낚시터 2개 (고정), 지역 모서리는 regions()에서
   var lxFix=0;for(var la=0;la<8;la++){var lr=(22.5+la*45)*Math.PI/180;lxSet(lxFix++,pc.x+Math.cos(lr)*6.3,pc.z+Math.sin(lr)*6.3)}
-  if(pondG){if(LAND){for(var lq=0;lq<6;lq++){var la2=lq/6*Math.PI*2+.26;lxSet(lxFix++,pondG.position.x+Math.cos(la2)*7.4,pondG.position.z+Math.sin(la2)*6.9)}}else{lxSet(lxFix++,pondG.position.x-3.7,pondG.position.z-1.3);lxSet(lxFix++,pondG.position.x-1.6,pondG.position.z-3.4)}}
+  if(pondG){if(LAKE){for(var lq=0;lq<6;lq++){var la2=lq/6*Math.PI*2+.26;lxSet(lxFix++,pondG.position.x+Math.cos(la2)*7.4,pondG.position.z+Math.sin(la2)*6.9)}}else{lxSet(lxFix++,pondG.position.x-3.7,pondG.position.z-1.3);lxSet(lxFix++,pondG.position.x-1.6,pondG.position.z-3.4)}}
   lxDone(lxFix);
   // ── 바닥 그늘(구운 효과): 나무·건물·분수·의자 밑을 부드럽게 어둡게. 바닥 위에 얇은 반투명 판 하나 ──
   var AOW=S+1.6,aoN=LITE?512:1024,aoC=cvs(aoN),aoX=aoC.getContext('2d'),aoT=new THREE.CanvasTexture(aoC);aoT.colorSpace=THREE.SRGBColorSpace;
@@ -1311,6 +1311,16 @@ window.DBWorld3D=function(THREE,o){
       var box=new THREE.Box3().setFromObject(obj),cn=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3()),r=Math.max(sz.x,sz.y,sz.z*.9);
       wrap.position.set(-cn.x,-cn.y,-cn.z);var dd=r*2.75;TCam.position.set(0,r*.5,dd);TCam.lookAt(0,0,0);TR.render(TSc,TCam);var url=TR.domElement.toDataURL('image/png');TSc.remove(wrap);
       TCache[key]=url;return url}catch(e){return ''}}
+  // 연말 현수막: 광장 북쪽 길 위에 늘 보이게 (o.banner={t1,t2})
+  (function(){var bn=o.banner;if(!bn||!bn.t1)return;var cv=document.createElement('canvas');cv.width=1024;cv.height=232;var x=cv.getContext('2d');if(!x)return;
+    var ff=(getComputedStyle(document.body).fontFamily||'sans-serif');var gr=x.createLinearGradient(0,0,0,232);gr.addColorStop(0,'#E0313F');gr.addColorStop(1,'#A8172A');x.fillStyle=gr;x.fillRect(0,0,1024,232);
+    x.strokeStyle='#FFD66B';x.lineWidth=10;x.strokeRect(12,12,1000,208);x.fillStyle='#FFFFFF';x.textAlign='center';x.textBaseline='middle';x.font='900 74px '+ff;x.fillText(bn.t1,512,96,960);
+    if(bn.t2){x.fillStyle='#FFE7A8';x.font='800 38px '+ff;x.fillText(bn.t2,512,172,940)}
+    var tx=new THREE.CanvasTexture(cv);if(THREE.SRGBColorSpace)tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=ANISO;
+    var g=new THREE.Group();g.position.set(0,0,-10.4);scene.add(g);var W2=11,H2=W2*232/1024;
+    var cl=new THREE.Mesh(new THREE.PlaneGeometry(W2,H2),new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide}));cl.position.set(0,4.1,0);cl.rotation.x=-.3;g.add(cl);
+    var pm=M('#E9EEF4'),gm=M('#F2C94C');[-1,1].forEach(function(sd){var px=sd*(W2/2+.12);g.add(mesh(new THREE.CylinderGeometry(.08,.1,5.2,8),pm,px,2.6,0));g.add(mesh(new THREE.SphereGeometry(.16,10,8),gm,px,5.26,0,0));g.add(mesh(new THREE.CylinderGeometry(.22,.26,.14,12),M('#3A3F47'),px,.07,0))});
+    EXCL.push([-(W2/2+.12),-10.4,.9],[W2/2+.12,-10.4,.9])})();
   return {fishing:fishing,board:board,hof:hof,market:market,gift:gift,hunt:hunt,camDir:function(){var v=new THREE.Vector3();cam.getWorldDirection(v);v.y=0;if(v.lengthSq()<1e-6)v.set(0,0,-1);v.normalize();return {fx:v.x,fz:v.z}},where:function(id){var a=A[id];return a?toPct(a.g.position):null},thumb:thumb,setEnv:setEnv,fx:fx,breath:breath,sit:sit,lamp:lamp,lampN:function(){return LAMPS.length},sync:sync,go:go,say:say,emo:emo,offices:offices,presence:presence,regions:regions,boats:boats,setView:setView,mode:'3d',destroy:function(){clearInterval(brdT);cancelAnimationFrame(raf);clearTimeout(idleT);if(io)io.disconnect();if(ro)ro.disconnect();document.removeEventListener('visibilitychange',onVis);
     scene.traverse(function(n){if(n.geometry)n.geometry.dispose();if(n.material){(Array.isArray(n.material)?n.material:[n.material]).forEach(function(m){if(m.map)m.map.dispose();m.dispose()})}});renderer.dispose();try{renderer.forceContextLoss()}catch(e){}canvas.remove();lab.remove();sgl.remove();fx1.remove()}};
 };
