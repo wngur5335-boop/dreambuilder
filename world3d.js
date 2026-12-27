@@ -487,7 +487,8 @@ window.DBWorld3D=function(THREE,o){
     var NP=LITE?18:36,pt=new THREE.InstancedMesh(new THREE.PlaneGeometry(.16,.11),new THREE.MeshLambertMaterial({color:'#F68AAE',side:THREE.DoubleSide,emissive:'#6A1636',emissiveIntensity:.2}),NP),PS=[];
     for(var n=0;n<NP;n++){PS.push({x:bx+(rnd(n*1.9)-.5)*3.4,y:.3+rnd(n*2.7)*2,z:zs+rnd(n*4.3)*PL,v:.25+rnd(n*5.1)*.25,ph:n,s:.8+rnd(n)*.5})}pt.frustumCulled=false;scene.add(pt);
     var g2=new THREE.Group();g2.position.set(bx,0,zs+.2);scene.add(g2);var wm=M('#8A5A3B');[-1,1].forEach(function(s3){g2.add(mesh(new THREE.BoxGeometry(.14,2.3,.14),wm,s3*1.25,1.15,0))});g2.add(mesh(new THREE.BoxGeometry(2.8,.16,.18),wm,0,2.32,0));
-    sign(g2,'🌺 동백꽃길','제주 가는 길 · 제주 근처 동백나무에서 꽃 따기',2.7,0,1,'#D83A6A');
+    (function(){var c=cvs(512,128),x=c.getContext('2d');if(!x)return;var ff=(getComputedStyle(document.body).fontFamily||'sans-serif');x.fillStyle='#7A4A2C';x.fillRect(0,0,512,128);x.strokeStyle='#F6C2D3';x.lineWidth=8;x.strokeRect(8,8,496,112);x.fillStyle='#FFFFFF';x.textAlign='center';x.textBaseline='middle';x.font='900 56px '+ff;x.fillText('🌺 동백꽃길',256,52,470);x.fillStyle='#FFD6E3';x.font='800 24px '+ff;x.fillText('제주 근처 동백나무에서 꽃 따기',256,100,470);
+      var t=new THREE.CanvasTexture(c);if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANISO;var bd=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.6),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));bd.position.set(0,2.0,.1);g2.add(bd)})();
     for(var e=zs;e<ze;e+=1.4)EXCL.push([bx,e,2.4]);
     // 제주 동백나무: 다리 끝 제주 쪽에만 (여기 근처에서만 동백꽃을 딸 수 있어요)
     var JT=[[-2.6,.8],[2.6,.8]].map(function(q){return [bx+q[0],ze+q[1]]}),tk=M('#6B4A32'),cl2=texMat('#2E6A39',null,{flatShading:true}),fm3=new THREE.MeshLambertMaterial({color:'#E4467A',emissive:'#5A1030',emissiveIntensity:.25});
