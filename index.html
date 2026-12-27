@@ -547,7 +547,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261227193500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261227201500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1696,7 +1696,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=92')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=93')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();joyOff();if(window.DBFish)DBFish.leave();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1861,7 +1861,7 @@ function yeBanner(){return Date.now()<Date.parse('2027-01-11T00:00:00+09:00')?{t
 function pondW(){var S=W.S||67.5;return KOREA?POND:[S/2-3.8,S/2-3.8]}
 function fishLoad(){(window.DBFish?Promise.resolve():loadScript('fish.js?v='+(window.DB_BUILD||Date.now()))).then(function(){if(!W.on||!W.R||!W.R.fishing)return;DBFish.init({W:function(){return W},meId:meId,uid:function(){return C.uid},POND:pondW,PONDR:function(){return KOREA?[5,4.46]:[3.15,2.85]},STREAM:function(){return null},LANDP:LPOLY,JEJU:function(){return KOREA?JEJU:OJEJU},landIn:landIn,esc:esc,owns:owns,toast:toast,
   ready:function(){return !!C.ready},ch:function(){return ON.ch},coins:myCoins,setCoins:function(n){C.wallet=n},rpc:function(f,a){return C.sb.rpc(f,a)},PETRC:function(){return PETRC},gradeOf:gradeOf,sheet:sheet,closeSheet:closeSheet,thFill:thFill,openShop:renderShop,reload:function(){return xLoad()},wearLook:function(id){var L=parseLook(myLook());L[id.charAt(0)]=+id.slice(1);return lookStr(L)},wear:function(id){var L=parseLook(myLook());L[id.charAt(0)]=+id.slice(1);lkOpen(lookStr(L))},
-  emo:function(e){wEmo(meId(),e)},say:function(t){wSend(t,true)},busy:function(){return !$('sheet').hidden||!!TG||!!WP||!!G}})}).catch(function(){})}
+  sndOn:function(){return BGM.on},bgmPause:function(){BGM.fmu=1;bgmStop()},bgmResume:function(){BGM.fmu=0;if(W.on&&BGM.on&&BGM.ctx)bgmStart()},emo:function(e){wEmo(meId(),e)},say:function(t){wSend(t,true)},busy:function(){return !$('sheet').hidden||!!TG||!!WP||!!G}})}).catch(function(){})}
 /* 쓰레기통 던지기 (toss.js) — 여는 동안 광장 화면은 숨겨서 쉬게 함 */
 var TG=null;
 function tossOpen(){closeSheet();if(TG||!W.on)return;(window.TossGame?Promise.resolve():loadScript('toss.js?v='+(window.DB_BUILD||Date.now()))).then(function(){if(!W.on||TG)return;var st=$('wStage');if(st)st.style.display='none';
@@ -2377,8 +2377,8 @@ function bgmStart(){if(!BGM.on||!W.on)return;try{if(!BGM.ctx){var AC=window.Audi
   if(BGM.ctx.state==='suspended')BGM.ctx.resume();if(!BGM.tm){BGM.next=BGM.ctx.currentTime+.08;BGM.tm=setInterval(bgmTick,60)}}catch(e){}}
 function bgmStop(){clearInterval(BGM.tm);BGM.tm=0;if(BGM.ctx&&BGM.ctx.state==='running')BGM.ctx.suspend()}
 function bgmBtn(){var b=$('wSnd');if(b){b.textContent=BGM.on?'🔊':'🔇';b.setAttribute('aria-label',BGM.on?'음악 끄기':'음악 켜기')}}
-document.addEventListener('visibilitychange',function(){if(document.hidden)bgmStop();else if(W.on&&BGM.on&&BGM.ctx)bgmStart()});
-document.addEventListener('pointerdown',function(e){if(W.on&&BGM.on&&!BGM.tm&&e.target.id!=='wSnd')bgmStart()},true);
+document.addEventListener('visibilitychange',function(){if(document.hidden)bgmStop();else if(W.on&&BGM.on&&BGM.ctx&&!BGM.fmu)bgmStart()});
+document.addEventListener('pointerdown',function(e){if(W.on&&BGM.on&&!BGM.tm&&!BGM.fmu&&e.target.id!=='wSnd')bgmStart()},true);
 /* 광장 타임 */
 function ptCfg(){var s=C.settings||{},t=/^\d{1,2}:\d{2}$/.test(s.pt_time||'')?s.pt_time:'21:00';return {t:t,m:clamp(parseInt(s.pt_min,10)||60,10,240)}}
 function ptState(){return {on:false,until:1440};var c=ptCfg(),n=new Date(Date.now()+9*36e5),now=n.getUTCHours()*60+n.getUTCMinutes()+n.getUTCSeconds()/60,p=c.t.split(':'),d=now-((+p[0])*60+(+p[1]));if(d<0)d+=1440;
