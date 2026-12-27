@@ -1,4 +1,4 @@
-/* 청소업 드림빌더 · 광장 낚시 (호수공원·바닷가 어디서나)
+/* 청소업 드림빌더 · 광장 낚시 (물가 어디서나: 낚시터 연못·개울가, 한반도 지도일 땐 호수공원·바닷가)
    물가에 서면 '🎣 낚시하기'가 떠요. 꾹 눌러 힘을 모아 던지고, 입질이 오면 챔질, 줄이 끊어지지 않게 감아 올려요.
    코인을 건 결과(꽝·작은·큰·대어·전설)는 지금처럼 서버(pond_cast·pond_pull)가 정해요. 낚싯대는 입질 속도와 감기 쉬움만 바꿔요. */
 (function(){
@@ -18,17 +18,20 @@ function haveRod(i){if(!i)return true;var id='r'+i;return X.owns(id)||(i===1&&X.
 function rodK(){var k=+(localStorage.getItem('db-rod')||-1);if(k>=0&&haveRod(k))return k;for(var i=4;i>=0;i--)if(haveRod(i))return i;return 0}
 function dexKey(){return 'db-fdex-'+(X.uid()||'guest')}
 function dex(){try{return JSON.parse(localStorage.getItem(dexKey())||'{}')||{}}catch(e){return {}}}
-function S(){return X.W().S||112}
+function S(){return X.W().S||67.5}
 function w2p(x,z){var s=S();return {x:(x/s+.5)*100,y:(z/s+.5)*100}}
 function p2w(p){var s=S();return {x:(p.x/100-.5)*s,z:(p.y/100-.5)*s}}
 // 물가 찾기: 호수공원 둘레 또는 한반도·제주 해안
 function spot(){var W=X.W();if(!W.on||!W.R||W.R.mode!=='3d'||!W.R.fishing)return null;var me=(W.R.where&&W.R.where(X.meId()))||W.me;if(!me)return null;var w=p2w(me),P=X.POND(),L=X.LANDP(),J=X.JEJU();
-  if(P){var dx=w.x-P[0],dz=w.z-P[1],e=Math.sqrt(Math.pow(dx/5,2)+Math.pow(dz/4.46,2));if(e<1.5){var l=Math.hypot(dx,dz)||1;return {k:'lake',x:w.x,z:w.z,fx:-dx/l,fz:-dz/l,cx:P[0],cz:P[1],e:e}}}
+  var PR=(X.PONDR&&X.PONDR())||[5,4.46],ST=X.STREAM&&X.STREAM();
+  if(P){var dx=w.x-P[0],dz=w.z-P[1],e=Math.sqrt(Math.pow(dx/PR[0],2)+Math.pow(dz/PR[1],2));if(e<1.5){var l=Math.hypot(dx,dz)||1;return {k:'lake',x:w.x,z:w.z,fx:-dx/l,fz:-dz/l,cx:P[0],cz:P[1],e:e}}}
+  // 예전 광장: 동쪽 개울가(서쪽 둑에서 개울 쪽으로 던짐)
+  if(ST){var H=ST.H;if(w.z>-H&&w.z<H-5.5){var sx=H-2.2+Math.sin(w.z*.32)*.55,ds=sx-w.x;if(ds>.9&&ds<3.6)return {k:'lake',x:w.x,z:w.z,fx:1,fz:0,cx:sx,cz:w.z,e:1,max:ds+.35}}}
   if(J){var jd=Math.hypot(w.x-J[0],w.z-J[1]);if(jd<J[2]+.4&&jd>J[2]-2.3){return {k:'sea',x:w.x,z:w.z,fx:(w.x-J[0])/jd,fz:(w.z-J[1])/jd,d:J[2]-jd}}}
   if(L&&X.landIn(w.x,w.z)){var best=1e9,bx=0,bz=0;for(var i=0,j=L.length-1;i<L.length;j=i++){var a=L[i],b=L[j],vx=b[0]-a[0],vz=b[1]-a[1],t=Math.max(0,Math.min(1,((w.x-a[0])*vx+(w.z-a[1])*vz)/(vx*vx+vz*vz))),px=a[0]+t*vx,pz=a[1]+t*vz,d=Math.hypot(w.x-px,w.z-pz);if(d<best){best=d;bx=px;bz=pz}}
     if(best<2.3){var l2=best||1;return {k:'sea',x:w.x,z:w.z,fx:(bx-w.x)/l2,fz:(bz-w.z)/l2,d:best}}}
   return null}
-function target(sp,pow){var d;if(sp.k==='lake'){var toC=Math.hypot(sp.cx-sp.x,sp.cz-sp.z);d=Math.max(.9,Math.min(toC+2.2,1+pow*(toC+1.6)))}else d=(sp.d||0)+.9+pow*3.1;var x=sp.x+sp.fx*d,z=sp.z+sp.fz*d;return w2p(x,z)}
+function target(sp,pow){var d;if(sp.k==='lake'){var toC=Math.hypot(sp.cx-sp.x,sp.cz-sp.z);d=Math.max(.9,Math.min(toC+2.2,1+pow*(toC+1.6)));if(sp.max)d=Math.min(d,sp.max)}else d=(sp.d||0)+.9+pow*3.1;var x=sp.x+sp.fx*d,z=sp.z+sp.fz*d;return w2p(x,z)}
 function bc(s,o){var ch=X.ch();if(!X.ready()||!ch)return;var p={u:X.meId(),s:s};if(o)for(var k in o)p[k]=o[k];try{ch.send({type:'broadcast',event:'fsh',payload:p})}catch(e){}}
 function R3(s,o){var R=X.W().R;if(R&&R.fishing)R.fishing(X.meId(),s,o)}
 

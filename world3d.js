@@ -547,7 +547,7 @@ window.DBWorld3D=function(THREE,o){
     DROPS.forEach(function(d){if(d.t<=0)return;on=true;d.t-=dt;d.v.y-=7*dt;d.m.position.addScaledVector(d.v,dt);if(d.m.position.y<d.y0||d.t<=0){d.t=0;d.m.visible=false}});return on}
   // 물 높이: 호수 안이면 호수 물, 땅 밖이면 바다
   function inPond(x,z){if(!pondG)return false;var p=pondG.position,s=pondG.scale.x||1;return Math.pow((x-p.x)/(2.55*1.12*s),2)+Math.pow((z-p.z)/(2.55*s),2)<1}
-  function waterY(x,z){if(inPond(x,z))return pondG.position.y+.17*(pondG.scale.y||1);return LAND?-.55:-.55}
+  function waterY(x,z){if(inPond(x,z))return pondG.position.y+.17*(pondG.scale.y||1);if(!LAND&&z>-H-.4&&z<H-5.5&&Math.abs(x-(H-2.2+Math.sin(z*.32)*.55))<1.5)return .11;return -.55}
   // 서 있는 땅 높이(호수 나무 데크 위)
   function standY(x,z){if(!pondG)return 0;var p=pondG.position,s=pondG.scale.x||1,lx=(x-p.x)/s,lz=(z-p.z)/s;return Math.abs(lx+2.1)<1.12&&Math.abs(lz-.3)<.48?(.39)*s:0}
   var LNG=null;
