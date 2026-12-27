@@ -546,7 +546,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261227085500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261227103500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1495,7 +1495,7 @@ function renderTip(){
   if(RVNEW&&C.ready){renderRvForm();return}
   if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+seg('tip')+'<div class="empty" style="margin-top:12px"><b>내 청소법 올리기는 곧 열려요</b>지금은 단톡방에 올려 주시면 여기에 모아 둘게요.</div>';return}
   TIPF=[];
-  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+seg('tip')+'<p class="cnt">현장에서 쓰는 방법이나 제품 후기(예: 파워픽스젤 써 본 후기)를 올리면 다른 대표님들이 아래에 댓글을 달아요.</p>'+
+  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+seg('tip')+'<p class="cnt">현장에서 쓰는 방법이나 제품 후기(예: 파워픽스젤 써 본 후기)를 올리면 다른 대표님들이 아래에 댓글을 달아요.</p>'+'<a class="pced" href="#/share" style="display:inline-block;margin:0 0 6px">📥 카톡 사진·글 그대로 가져오는 법</a>'+
     '<form class="form" id="tipF"><label>주제</label><select name="topic">'+D.topics.map(function(t){return '<option value="'+t.id+'"'+(t.id===curTopic?' selected':'')+'>'+(EM[t.id]||'')+' '+esc(t.name)+'</option>'}).join('')+'</select>'+
     '<label>어떤 상황에 쓰는 방법인가요?</label><input name="title" maxlength="120" placeholder="예: 소변기 요석, 이렇게 벗겨요">'+
     '<label>방법</label><textarea name="body" maxlength="2000" placeholder="순서, 희석비, 반응시간, 주의할 점"></textarea>'+
@@ -1529,6 +1529,30 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-pcq]
 });
 document.addEventListener('change',function(e){if(e.target.name==='pph'){var f0=(e.target.files||[])[0]||null;PC.file=f0;var t0=$('pphThumb');if(t0)t0.innerHTML=f0?'<img src="'+URL.createObjectURL(f0)+'" alt="">':'';return}if(e.target.name!=='ph'||!e.target.closest('#tipF,#rvF,#dfF,#rcF,#askF'))return;var rm=edRoom(),fs=[].slice.call(e.target.files||[]).slice(0,rm);
   if((e.target.files||[]).length>rm)toast(ED?'사진은 모두 3장까지예요. '+rm+'장만 넣었어요':'사진은 3장까지예요');TIPF=fs;$('tipThumbs').innerHTML=fs.map(function(f){return '<img src="'+URL.createObjectURL(f)+'" alt="">'}).join('')});
+/* 카톡에서 공유로 받기: 휴대폰 카톡에서 사진·글을 길게 눌러 '공유 → 드림빌더'를 고르면 sw.js가 받아 db-share 저장소에 넣고 #/share로 열어요 */
+var SHR={files:[],text:'',who:'',go:''};
+function shLoad(){if(!('caches' in window))return Promise.resolve(null);return caches.open('db-share').then(function(c){return c.match(new URL('share-in/meta',location.href).href).then(function(r){if(!r)return null;return r.json().then(function(m){var ps=[];for(var i=0;i<(m.n||0);i++)ps.push(c.match(new URL('share-in/f'+i,location.href).href).then(function(x){return x?x.blob():null}));
+  return Promise.all(ps).then(function(bs){m.files=bs.filter(Boolean).map(function(b,i){return new File([b],'kakao'+i+'.jpg',{type:b.type||'image/jpeg'})});return m})})})})}
+function shClear(){if('caches' in window)caches.delete('db-share')}
+function renderShare(){var back='<a class="back" href="#/">‹ 처음으로</a>';vForm.innerHTML=back+'<div class="empty" style="margin-top:12px"><b>카톡에서 보낸 내용을 여는 중이에요…</b></div>';
+  shLoad().then(function(m){if(location.hash!=='#/share')return;
+    if(!m||(!m.files.length&&!(m.text||m.title))){vForm.innerHTML=back+'<h2 style="margin-top:8px">📥 카톡에서 가져오기</h2><div class="empty"><b>받은 내용이 없어요</b>카톡에서 사진이나 글을 길게 눌러 <b>공유</b> → <b>드림빌더</b>를 고르면 여기로 들어와요.</div>'+shHow();return}
+    SHR.files=m.files.slice(0,3);SHR.text=[m.title,m.text,m.url].filter(Boolean).join('\n').trim();
+    if(!C.ready){vForm.innerHTML=back+'<div class="empty" style="margin-top:12px"><b>입장한 뒤에 올릴 수 있어요</b>입장하고 다시 공유해 주세요.</div>';return}
+    vForm.innerHTML=back+'<h2 style="margin:8px 0 2px">📥 카톡에서 가져온 내용</h2><p class="cnt">어디에 올릴지 고르면 글쓰기 칸에 사진과 글이 들어가요. 올리기 전에 고칠 수 있어요.</p>'+
+      (SHR.files.length?'<div class="thumbs">'+SHR.files.map(function(f){return '<img src="'+URL.createObjectURL(f)+'" alt="">'}).join('')+'</div>':'')+
+      '<form class="form" id="shF"><label>글</label><textarea name="t" rows="6" maxlength="2000">'+esc(SHR.text)+'</textarea>'+
+      '<label>원래 쓴 대표님 (다른 분 후기를 옮길 때, 카톡 닉네임)</label><input name="who" maxlength="40" placeholder="예: 깔꼬미 / 상업시설">'+
+      '<p class="cnt" style="margin:0">다른 분 글을 옮길 땐 그분께 먼저 물어봐 주세요. 간판, 고객사 이름, 사람 얼굴이 나온 사진은 빼 주세요.</p>'+
+      '<label>어디에 올릴까요?</label><div style="display:grid;gap:8px"><button class="btn p" type="button" data-shgo="rv">⭐ 제품 후기로</button><button class="btn s" type="button" data-shgo="tip">✍️ 청소법·노하우로</button><button class="btn s" type="button" data-shgo="df">⚠️ 하자 사례로</button></div></form>'})}
+function shHow(){return '<div class="me-box" style="margin-top:10px"><b>카톡에서 보내는 법</b><p class="cnt" style="margin:4px 0 0">1. 드림빌더를 휴대폰 홈 화면에 앱으로 추가해 두세요.<br>2. 카톡 단톡방에서 사진이나 글(댓글)을 길게 누르고 <b>공유</b>를 눌러요.<br>3. 앱 목록에서 <b>드림빌더</b>를 고르면 이 화면이 열려요.<br>목록에 안 보이면 홈 화면 아이콘을 지우고 다시 추가해 주세요.</p></div>'}
+function shFill(){var f=document.querySelector('#rvF,#tipF,#dfF');if(!f){return false}var ta=f.querySelector('textarea[name=body],textarea[name=what]'),t=SHR.text;
+  if(SHR.who)t=t+(t?'\n\n':'')+'(카톡에서 '+SHR.who+' 대표님이 남긴 글을 옮겼어요)';if(ta&&t)ta.value=t;
+  if(SHR.files.length){TIPF=SHR.files.slice(0,3);var th=$('tipThumbs');if(th)th.innerHTML=TIPF.map(function(x){return '<img src="'+URL.createObjectURL(x)+'" alt="">'}).join('')}
+  SHR.go='';toast('카톡 내용을 넣었어요. 확인하고 올려 주세요');return true}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-shgo]');if(!b)return;var F=$('shF');if(F){SHR.text=F.t.value.trim();SHR.who=F.who.value.trim()}var g=b.getAttribute('data-shgo');SHR.go=g;shClear();
+  if(g==='rv'){RVNEW=1;location.hash='#/tip'}else if(g==='tip'){RVNEW=0;location.hash='#/tip'}else location.hash='#/defect/new';
+  var n=0,tk=function(){if(shFill()||++n>20)return;setTimeout(tk,150)};setTimeout(tk,120)});
 function renderAsk(){
   if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+seg('ask')+'<div class="empty" style="margin-top:12px"><b>질문 올리기는 곧 열려요</b>지금은 단톡방에 물어봐 주세요.</div>';return}
   vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+seg('ask')+'<p class="cnt">상황을 한 줄로 적으면 다른 대표님들이 답을 달아 줘요.</p>'+
@@ -3093,6 +3117,7 @@ function route(){ymStop();if(typeof OB!=='undefined'&&OB.pend&&location.hash!=='
   if(h==='#/polls'||h==='#/poll/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='투표 · 청소업 드림빌더';if(h==='#/polls'){lastList='#/polls';renderPolls()}else renderPollForm();window.scrollTo(0,0);return}
   if(h==='#/soaps'||h==='#/soap/new'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='세제 사진 · 청소업 드림빌더';if(h==='#/soaps'){lastList='#/soaps';renderSoaps()}else renderSoapNew();window.scrollTo(0,0);return}
   if((m=h.match(/^#\/soap\/(\d+)$/))){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vDet.hidden=false;renderSoap(+m[1]);window.scrollTo(0,0);return}
+  if(h==='#/share'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='카톡에서 가져오기 · 청소업 드림빌더';renderShare();window.scrollTo(0,0);return}
   if(h==='#/reviews'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='제품 후기 · 청소업 드림빌더';renderReviews();window.scrollTo(0,0);return}
   if(h==='#/ymap'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title='영맵 체험 · 청소업 드림빌더';renderYmap();window.scrollTo(0,0);return}
   if(h==='#/biz'||h==='#/jobs'||h==='#/sites'){vMain.hidden=true;$('searchWrap').hidden=true;$('info').hidden=true;$('fab').hidden=true;vForm.hidden=false;document.title=(h==='#/sites'?'회원 가게':'업체·일감')+' · 청소업 드림빌더';if(h==='#/biz')renderBiz();else if(h==='#/sites')renderSites();else renderJobs();window.scrollTo(0,0);return}
