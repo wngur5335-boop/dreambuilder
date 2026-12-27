@@ -190,7 +190,7 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
 .gate button:disabled{opacity:.6}
 .gate .err{color:#D23B3B;font-size:14px;margin-top:8px;min-height:20px}
 .warn{margin:16px 2px 0;font-size:12px;line-height:1.5;color:var(--t3)}
-.dlrow{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}.dlb{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--b)}.dlb:disabled{opacity:.6}
+.dlrow{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}.dlb{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--b)}.dlb:disabled{opacity:.6}.dlrule{font-size:12px;color:var(--t3);margin:-6px 2px 10px}
 .whead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .wsub{font-size:13px;color:var(--t2);margin:4px 0 8px}
 .world{position:relative;width:100%;aspect-ratio:5/7;max-height:72vh;margin:0 auto;background:#EAF3FC;border:1px solid var(--line);border-radius:18px;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
@@ -574,7 +574,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261228081500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261228090000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1360,6 +1360,28 @@ function dlHtml(tid,urls){
     (ts.length>1?'<nav class="toc">'+toc+'</nav>':'')+(body||'<p>아직 글이 없어요.</p>')+
     '<p class="nt"><b style="color:#B3261E">이 자료는 청소업 드림빌더 회원분들이 나눠 주신 귀중한 자료입니다. 외부 공유·유출을 금합니다.</b><br>사진 링크는 내려받은 날부터 30일 동안 열려요. '+e(NOTE_TXT)+'</p></main></body></html>';
 }
+/* 내려받기 제한(2026-12-27 대표님): 회원당 하루 한 번(같은 자료는 그날 다시 받기 가능), 전체 내려받기는 활동 점수 DLMIN점부터. 관리자는 제한 없음. 서버 확인은 supabase/dl_limit.sql */
+var DLMIN=100;
+function dlDay(){var d=new Date(Date.now()+9*3600000);return d.toISOString().slice(0,10)}
+function dlLocal(){try{var o=JSON.parse(localStorage.getItem('db-dl-'+C.uid)||'null');return o&&o.d===dlDay()?o:null}catch(e){return null}}
+function dlMark(ref,lb){try{localStorage.setItem('db-dl-'+C.uid,JSON.stringify({d:dlDay(),r:ref,l:lb}))}catch(e){}}
+function dlRuleTxt(){return '자료 내려받기는 <b>하루 한 번</b>이에요. 전체 내려받기는 활동 점수 <b>'+DLMIN+'점</b>부터예요.'}
+function dlUsedSheet(lb){sheet('<h2 style="margin:0 0 6px">⏳ 오늘은 이미 받았어요</h2><p class="wsub">자료 내려받기는 회원마다 <b>하루 한 번</b>이에요.'+(lb?'<br>오늘 받은 자료: <b>'+esc(lb)+'</b> (이건 오늘 다시 받을 수 있어요)':'')+'<br>내일 다시 받을 수 있어요.</p><button class="btn p" style="width:100%;margin-top:10px" data-close>확인</button>')}
+function dlAsk(kind,ref,lb,go){
+  if(!C.ready){toast('입장한 회원만 내려받을 수 있어요');return}
+  if(/KAKAOTALK/i.test(navigator.userAgent||'')){sheet('<h2 style="margin:0 0 6px">카톡 안에서는 저장이 안 돼요</h2><p class="wsub">크롬으로 열어서 한 번 더 눌러 주세요.</p><button class="btn p" style="width:100%;margin-top:10px" id="dlExt">크롬으로 열기</button>');
+    $('dlExt').onclick=function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)};return}
+  if(isAdmin()){go();return}
+  if(kind==='all'){var p=Math.floor(ptsOf(C.uid));if(p<DLMIN){sheet('<h2 style="margin:0 0 6px">🔒 전체 내려받기는 '+DLMIN+'점부터예요</h2><p class="wsub">지금 내 활동 점수는 <b>'+p+'점</b>이에요. <b>'+Math.max(1,Math.ceil(DLMIN-ptsOf(C.uid)))+'점</b>만 더 모으면 받을 수 있어요.<br>글·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점, 광장 1시간은 1점이에요.<br>주제 하나씩 받기는 지금도 하루 한 번 할 수 있어요.</p><button class="btn p" style="width:100%;margin-top:10px" data-close>확인</button>');return}}
+  var L=dlLocal();if(L&&L.r===ref){go();return}
+  if(L){dlUsedSheet(L.l);return}
+  sheet('<h2 style="margin:0 0 6px">⬇ 오늘 이 자료를 받을까요?</h2><p class="wsub"><b>'+esc(lb)+'</b><br>자료 내려받기는 회원마다 <b>하루 한 번</b>이에요. 받으면 오늘은 다른 자료를 받을 수 없어요(이 자료는 오늘 다시 받을 수 있어요).</p><button class="btn p" style="width:100%;margin-top:10px" id="dlYes">받기</button><button class="btn s" style="width:100%;margin-top:6px" data-close>다음에</button>');
+  $('dlYes').onclick=function(){var b=$('dlYes');b.disabled=true;b.textContent='확인하는 중…';
+    C.sb.rpc('dl_take',{kind_:kind,ref_:ref,label_:lb}).then(function(r){
+      if(r.error){var m=r.error.message||'',miss=r.error.code==='PGRST202'||r.error.code==='42883'||/could not find|does not exist|schema cache/i.test(m);
+        if(!miss){closeSheet();if(/이미/.test(m)){var mm=m.match(/받은 자료: (.+)$/);setTimeout(function(){dlUsedSheet(mm?mm[1]:'')},200)}else toast(/점수|100점/.test(m)?'전체 내려받기는 활동 점수 '+DLMIN+'점부터예요':'확인하지 못했어요. 잠시 뒤 다시 눌러 주세요');return}}
+      dlMark(ref,lb);closeSheet();setTimeout(go,200)},function(){closeSheet();toast('확인하지 못했어요. 인터넷 연결을 보고 다시 눌러 주세요')})};
+}
 function dlGo(tid,btn){if(!C.ready){toast('입장한 회원만 내려받을 수 있어요');return}
   if(/KAKAOTALK/i.test(navigator.userAgent||'')){sheet('<h2 style="margin:0 0 6px">카톡 안에서는 저장이 안 돼요</h2><p class="wsub">크롬으로 열어서 한 번 더 눌러 주세요.</p><button class="btn p" style="width:100%;margin-top:10px" id="dlExt">크롬으로 열기</button>');
     $('dlExt').onclick=function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)};return}
@@ -1375,12 +1397,13 @@ function dlGo(tid,btn){if(!C.ready){toast('입장한 회원만 내려받을 수 
     if(cs)$('dlShare').onclick=function(){navigator.share({files:[f],title:nm}).catch(function(){})};
   }).catch(function(){toast('만들지 못했어요. 잠시 뒤 다시 눌러 주세요')}).then(function(){if(btn){btn.disabled=false;btn.textContent='⬇ '+(tid?'이 주제 내려받기':'전체 내려받기')}});
 }
-document.addEventListener('click',function(e){var b=e.target.closest('[data-dl]');if(!b)return;e.preventDefault();dlGo(b.getAttribute('data-dl'),b.tagName==='BUTTON'?b:null)});
+function dlStart(tid,btn){var t=tid&&T[tid];dlAsk(tid?'topic':'all',tid?'topic:'+tid:'all',t?(EM[tid]||'')+' '+t.name+' 모음':'드림빌더 전체 모음',function(){dlGo(tid,btn)})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-dl]');if(!b)return;e.preventDefault();dlStart(b.getAttribute('data-dl'),b.tagName==='BUTTON'?b:null)});
 function renderList(){
   var str=q.value.trim(),words=str?str.split(/\s+/):[];
   var res=str?search(str):QS.filter(function(x){return !curTopic||x.topic===curTopic}).sort(function(a,b){return b._a.length-a._a.length});
   var t=T[curTopic];
-  var head=t?'<h2>'+(EM[t.id]||'')+' '+esc(t.name)+' <small>'+esc(t.sub||'')+'</small></h2>'+(C.ready&&!str?'<div class="dlrow">'+dlBtn(t.id)+dlBtn('')+'</div>':''):'';
+  var head=t?'<h2>'+(EM[t.id]||'')+' '+esc(t.name)+' <small>'+esc(t.sub||'')+'</small></h2>'+(C.ready&&!str?'<div class="dlrow">'+dlBtn(t.id)+dlBtn('')+'</div><p class="dlrule">'+dlRuleTxt()+'</p>':''):'';
   var body;
   var near=(res.near||[]).slice(0,6);
   if(res.length&&str){var top=res[0];body=concl(top,str)}else body='';
@@ -2118,7 +2141,7 @@ function brSave(n,v){n=String(n||'').trim();if(!n||!C.ready||(v!=='kiehl'&&v!=='
   return (old.length?C.sb.from('answers').delete().in('id',old.map(function(a){return a.id})):Promise.resolve({})).then(function(){return C.sb.from('answers').insert({target:k,body:'[brand]'+v})}).then(function(r){if(r.error)throw r.error;return 1}).catch(function(){return 0})}
 function brPick(){return '<label>브랜드</label><div class="bzchk"><label><input type="radio" name="brand" value="kiehl"> 키엘(KIEHL)</label><label><input type="radio" name="brand" value="etc"> 다른 회사</label><label><input type="radio" name="brand" value="" checked> 잘 모름</label></div>'}
 function slN(p){var k=norm(p),u={};(C.sells||[]).forEach(function(a){try{var o=JSON.parse(String(a.body).slice(6));if(o&&norm(o.n)===k)u[a.uid]=1}catch(e){}});return Object.keys(u).length}
-function gdGo(name){var want=location.hash;if(!window.DBX)window.DBX={get C(){return C},get QS(){return QS},get PH(){return PH},get SZ(){return SZ},get vForm(){return vForm},esc:esc,nick:nick,norm:norm,pcImg:pcImg,isAdmin:isAdmin,szLoad:szLoad,szUrl:szUrl,bzLink:bzLink,toast:toast,sheet:sheet,closeSheet:closeSheet,cLoad:cLoad,brSave:brSave,brKey:brKey,ptsOf:ptsOf,SZMIN:SZMIN,szGate:szGate};Promise.all([window.DBG?0:loadScript('guide.js?v=20261227104500'),C.ready&&!SZ.loaded?szLoad():0]).then(function(){if(location.hash!==want||!window.DBG)return;if(name==='#gears')DBG.gears();else if(name)DBG.show(name);else DBG.list()}).catch(function(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
+function gdGo(name){var want=location.hash;if(!window.DBX)window.DBX={get C(){return C},get QS(){return QS},get PH(){return PH},get SZ(){return SZ},get vForm(){return vForm},esc:esc,nick:nick,norm:norm,pcImg:pcImg,isAdmin:isAdmin,szLoad:szLoad,szUrl:szUrl,bzLink:bzLink,toast:toast,sheet:sheet,closeSheet:closeSheet,cLoad:cLoad,brSave:brSave,brKey:brKey,ptsOf:ptsOf,SZMIN:SZMIN,szGate:szGate,dlAsk:dlAsk,dlRuleTxt:dlRuleTxt};Promise.all([window.DBG?0:loadScript('guide.js?v=20261228090000'),C.ready&&!SZ.loaded?szLoad():0]).then(function(){if(location.hash!==want||!window.DBG)return;if(name==='#gears')DBG.gears();else if(name)DBG.show(name);else DBG.list()}).catch(function(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
 function gbD0(){var d=new Date(Date.now()+9*36e5);return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-9*36e5)}
 function gbMiss(e){var t=String((e&&((e.code||'')+' '+(e.message||'')))||'');return /PGRST205|PGRST200|42P01|guestbook/.test(t)&&!/permission|42501|row-level/i.test(t)}
 function gbRowsA(u){return (C.gbA||[]).filter(function(r){return r.target==='g'+u}).map(function(r){return {id:r.id,owner:u,uid:r.uid,body:String(r.body||'').slice(4),created_at:r.created_at,a:1}}).reverse()}
@@ -2725,7 +2748,7 @@ document.addEventListener('click',function(e){var b;
   if(e.target.closest('#obN')){var T=$('obT');if(!T)return;if(OB.i>=OB.L.length-1){closeSheet();return}OB.i++;T.scrollTo({left:OB.i*T.clientWidth,behavior:'smooth'});OB.dot&&OB.dot();return}
   if(e.target.closest('#obK')){closeSheet();return}
   if(e.target.closest('#mGuide')){closeSheet();setTimeout(obShow,200);return}
-  if(e.target.closest('#mDl')){closeSheet();setTimeout(function(){dlGo('')},200);return}
+  if(e.target.closest('#mDl')){closeSheet();setTimeout(function(){dlStart('')},200);return}
   if(e.target.closest('#mWGuide')){closeSheet();if(location.hash==='#/w')setTimeout(wgShow,200);else{W.wgNow=1;location.hash='#/w'}return}
   if(e.target.closest('#offAskGo')){closeSheet();OBF.reg();return}
   if((b=e.target.closest('[data-obgo]'))){e.preventDefault();var h=b.getAttribute('data-obgo'),op=b.getAttribute('data-obop'),fn=b.getAttribute('data-obfn');closeSheet();

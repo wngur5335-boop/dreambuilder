@@ -193,6 +193,7 @@ function show(name){injectCss();
   var adm=X.C.ready&&isAdmin(),saved=!!m.sv;
   var h=back()+'<h2 style="margin:8px 0 2px">📄 '+E(m.name)+' 교육 자료</h2><p class="cnt">A4 한 장(후기가 많으면 여러 장)으로 나와요. 직원 교육용으로 바로 인쇄하거나 PDF로 저장하세요.</p>'+
     '<div class="gdbar"><button class="btn p" id="gdPrintB">📄 PDF로 저장 · 인쇄</button><button class="btn s" id="gdFileB">⬇ 파일로 받기</button></div>'+
+    (X.dlRuleTxt?'<p class="gdsm">'+X.dlRuleTxt()+' 같은 자료는 그날 PDF·파일 둘 다 받을 수 있어요.</p>':'')+
     '<p class="gdsm">'+(saved?day(m.sv.at)+'에 저장한 자료예요.'+(m.newN?' 그 뒤로 새 후기 '+m.newN+'개가 올라왔어요.':''):'아직 저장 전이라 지금 있는 후기로 묶어서 보여 드려요.')+'</p>';
   if(X.C.ready&&m.k!=='tool'){var bi=brandInfo(m.name);h+='<div class="gdbr"><span>브랜드</span><button class="gcp'+(bi.b==='kiehl'?' on':'')+'" data-gdbrand="kiehl">키엘</button><button class="gcp'+(bi.b==='etc'?' on':'')+'" data-gdbrand="etc">다른 회사</button><small>'+(bi.by==='admin'?'관리자가 정했어요':bi.by==='member'?'회원이 골랐어요'+(isAdmin()?' · 누르면 관리자 선택으로 바뀌어요':''):'이름으로 자동 분류했어요')+'</small></div>'}
   if(X.C.ready)h+='<div class="gdbar"><a class="btn s" href="#/tip" data-rvnew data-spnm="'+E(m.name)+'">⭐ 이 제품 후기 쓰기</a><button class="btn s" id="gdSell">🛒 이 제품 팔고 있어요</button></div>';
@@ -356,9 +357,9 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
   if((b=t.closest('[data-gdbrand]'))){if(!X.C.ready)return;var v=b.getAttribute('data-gdbrand'),nm=b.getAttribute('data-gdnm')||(G.m&&G.m.name);if(!nm)return;b.disabled=true;
     X.brSave(nm,v).then(function(ok){if(!ok){toast('바꾸지 못했어요. 다시 해 주세요');b.disabled=false;return}return cLoad().then(function(){toast(v==='kiehl'?'키엘 세제로 옮겼어요':'기타 세제로 옮겼어요');if(G.bk)list();else if(G.m)show(G.m.ask)})});return}
   if(t.closest('#gdBk')){G.bk=!G.bk;list();return}
-  if(t.closest('#gdPrintB')){printNow();return}
+  if(t.closest('#gdPrintB')){if(X.dlAsk&&G.m)X.dlAsk('guide','guide:'+G.m.name,G.m.name+' 교육 자료',function(){printNow()});else printNow();return}
   if(t.closest('#gdPrGo')){var x=document.getElementById('gdPrX');if(x&&x.checked){try{localStorage.setItem('db-gdpr-x','1')}catch(er){}}closeSheet();setTimeout(function(){printNow(1)},250);return}
-  if((b=t.closest('#gdFileB'))){fileNow(b);return}
+  if((b=t.closest('#gdFileB'))){if(X.dlAsk&&G.m){var fb=b;X.dlAsk('guide','guide:'+G.m.name,G.m.name+' 교육 자료',function(){fileNow(fb)})}else fileNow(b);return}
   if(t.closest('#gdExt')){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}
   if((b=t.closest('#gdSave'))){if(G.m&&G.m.sv&&!confirm('지금 있는 후기로 자료를 다시 만들까요?'))return;saveNow(b);return}
   if(t.closest('#gdEdit')){editSheet();return}
