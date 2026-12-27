@@ -163,6 +163,10 @@ h2 small{font-size:13px;color:var(--t3);font-weight:600}
 .btn{flex:1;padding:13px;border-radius:12px;font-weight:700;text-align:center}
 .btn.p{background:var(--b);color:#fff}
 .btn.s{background:var(--bl);color:var(--bd)}
+/* 관리자 전용 버튼은 모두 보라색 */
+.adm,.gdadm .btn,.gdadm button,.tgbox .btn,.tgbox .tgl button,#kkBox .btn,#kkRep .btn,.amsh .btn{background:#7B3FE4!important;color:#fff!important;border-color:#7B3FE4!important}
+.adm:not(.btn):not(.gcp){padding:4px 9px!important;border-radius:8px}.gcp.adm{background:#F1EAFE!important;color:#5B21B6!important;border:1px solid #C9B3F5!important}.gcp.adm.on{background:#7B3FE4!important;color:#fff!important}
+.amg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.amg .btn{flex:1 1 auto;min-width:120px;padding:10px 12px;font-size:14px}.amsel{flex:1 1 160px;min-width:0;border:1.5px solid #C9B3F5;border-radius:12px;padding:9px 10px;font-size:14px;background:#fff}.amchips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px}.amchips span{display:inline-flex;align-items:center;gap:4px;background:#F1EAFE;color:#5B21B6;font-weight:700;font-size:13px;border-radius:999px;padding:3px 4px 3px 10px}.amchips button{width:22px;height:22px;border-radius:50%;padding:0!important;font-size:11px}.amsh .lbl2{display:block;margin-top:4px}
 .back{display:inline-flex;align-items:center;gap:4px;margin-top:12px;color:var(--bd);font-weight:700;padding:6px 0}
 .fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:7;background:var(--b);color:#fff;font-weight:800;padding:13px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(30,123,230,.35)}
 .form{display:flex;flex-direction:column;gap:10px;margin-top:12px}
@@ -574,7 +578,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261228090000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261228100000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -717,7 +721,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('#bnOut'))ret
 function banFill(){var b=$('banBox');if(!b||!C.ready||!isAdmin())return;C.sb.rpc('banned_list').then(function(r){if(!$('banBox'))return;
   if(r.error){$('banBox').innerHTML='<p class="cnt">'+(/banned_list|PGRST202|42883/.test(String((r.error.code||'')+' '+(r.error.message||'')))?'방출 목록은 아직 서버에 안 열렸어요(unban.sql을 Run하면 보여요).':'불러오지 못했어요. 잠시 뒤 다시 열어 주세요.')+'</p>';return}
   var L=r.data||[];$('banBox').innerHTML=L.length?'<p class="cnt" style="margin:0 0 8px">방출을 풀면 그 계정이 다시 들어올 수 있어요. 방출할 때 지워진 글·코인은 돌아오지 않아요.</p><div class="list">'+L.map(function(x){
-    return '<div class="qc" style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b style="margin:0">'+esc(String(x.uid).slice(0,8))+'…</b><span class="cnt" style="display:block">'+kTime(x.banned_at).replace(' 가입',' 방출')+(x.by_nick?' · '+esc(x.by_nick):'')+' · '+kTime(x.created_at)+(x.last_sign_in_at?' · 마지막 접속 '+kTime(x.last_sign_in_at).replace(' 가입',''):'')+(x.has_login?' · 아이디 있음':'')+'</span></div><button class="btn s" style="flex:0 0 auto;padding:7px 10px" data-unban="'+esc(x.uid)+'">방출 풀기</button></div>'}).join('')+'</div>':'<p class="cnt" style="margin:0">방출된 계정이 없어요.</p>'})
+    return '<div class="qc" style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b style="margin:0">'+esc(String(x.uid).slice(0,8))+'…</b><span class="cnt" style="display:block">'+kTime(x.banned_at).replace(' 가입',' 방출')+(x.by_nick?' · '+esc(x.by_nick):'')+' · '+kTime(x.created_at)+(x.last_sign_in_at?' · 마지막 접속 '+kTime(x.last_sign_in_at).replace(' 가입',''):'')+(x.has_login?' · 아이디 있음':'')+'</span></div><button class="btn s adm" style="flex:0 0 auto;padding:7px 10px" data-unban="'+esc(x.uid)+'">방출 풀기</button></div>'}).join('')+'</div>':'<p class="cnt" style="margin:0">방출된 계정이 없어요.</p>'})
   .catch(function(){})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-unban]');if(!b||!C.ready||!isAdmin())return;var u=b.getAttribute('data-unban');
   if(!confirm('이 계정('+u.slice(0,8)+'…)의 방출을 풀까요?\n\n다시 들어올 수 있게 돼요. 지워진 글·코인은 돌아오지 않아요.'))return;b.disabled=true;
@@ -727,7 +731,7 @@ function kickRows(){var today=new Date(Date.now()+9*36e5).toISOString().slice(0,
   return Object.keys(C.members).map(function(k){return C.members[k]}).filter(function(m){return m.uid!==C.uid}).sort(function(a,b){return String(b.joined_at||b.created_at||'').localeCompare(String(a.joined_at||a.created_at||''))}).map(function(m){
     var j=m.joined_at||m.created_at||'',td=j&&new Date(new Date(j).getTime()+9*36e5).toISOString().slice(0,10)===today,np=(C.posts||[]).filter(function(p){return p.uid===m.uid}).length,na=(C.answers||[]).filter(function(a){return a.uid===m.uid}).length;
     return '<div class="qc" style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><b style="margin:0">'+esc(m.nick||'이름 없음')+(td?' <em class="tb" style="background:#E0527A">오늘</em>':'')+(m.is_admin?' <em class="tb" style="background:#14243B">관리자</em>':'')+'</b><small style="display:block;color:var(--t2)">'+kTime(j)+' · 글 '+np+' · 답 '+na+'</small></div>'+
-      (m.is_admin?'':'<button class="btn s" style="flex:0 0 auto;padding:7px 10px" data-kick="'+m.uid+'" data-ban="0">지우기</button><button class="btn s" style="flex:0 0 auto;padding:7px 10px;color:#D33" data-kick="'+m.uid+'" data-ban="1">방출</button><button class="btn s" style="flex:0 0 auto;padding:7px 8px" data-lgpw="'+m.uid+'" title="비밀번호 바꿔 주기">🔐</button>')+'</div>'}).join('')||'<p class="cnt">다른 회원이 없어요.</p>'}
+      '<button class="btn s adm" style="flex:0 0 auto;padding:7px 10px" data-amopen="'+m.uid+'">⚙️ 관리</button>'+(m.is_admin?'':'<button class="btn s adm" style="flex:0 0 auto;padding:7px 10px" data-kick="'+m.uid+'" data-ban="0">지우기</button><button class="btn s adm" style="flex:0 0 auto;padding:7px 10px;background:#5B21B6!important" data-kick="'+m.uid+'" data-ban="1">방출</button><button class="btn s adm" style="flex:0 0 auto;padding:7px 8px" data-lgpw="'+m.uid+'" title="비밀번호 바꿔 주기">🔐</button>')+'</div>'}).join('')||'<p class="cnt">다른 회원이 없어요.</p>'}
 function kickDo(uid,ban){var m=C.members[uid];if(!m)return;var nm=(m.nick||'이름 없음')+' ('+kTime(m.joined_at||m.created_at)+')';
   if(!confirm(nm+'\n\n'+(ban?'방출할까요? 글·답·코인·사무실이 모두 지워지고, 이 계정은 다시 못 들어와요.':'지울까요? 글·답·코인·사무실이 모두 지워져요.')+' 되돌릴 수 없어요.'))return;
   C.sb.rpc('kick_member',{target:uid,ban_:!!ban}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){toast(ban?'방출했어요':'지웠어요');route()})
@@ -735,6 +739,55 @@ function kickDo(uid,ban){var m=C.members[uid];if(!m)return;var nm=(m.nick||'이�
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-lgpw]');if(c&&C.ready&&isAdmin()){var u=c.getAttribute('data-lgpw'),m=C.members[u]||{},np=prompt((m.nick||'이름 없음')+' 님의 새 비밀번호 (4자 이상). 정해서 본인에게 알려 주세요.');if(!np)return;
   C.sb.rpc('admin_set_pw',{target:u,pw:np}).then(function(r){if(r.error)throw r.error;toast('비밀번호를 바꿨어요. 본인에게 알려 주세요')}).catch(function(x){var t=String(x&&x.message||'');toast(/no login/.test(t)?'이 회원은 아직 로그인을 안 정했어요':/admin_set_pw|PGRST202/.test(t)?'아직 서버에 안 열렸어요':lgErr(x))});return}
   var b=e.target.closest&&e.target.closest('[data-kick]');if(b&&C.ready&&isAdmin())kickDo(b.getAttribute('data-kick'),b.getAttribute('data-ban')==='1')});
+/* ---------- 관리자 도구 (2026-12-28 대표님 "관리자는 많은 권한을 만들어 다 부여해, 버튼은 보라색"): 서버 admin_power.sql ---------- */
+var AM={uid:null,d:null};
+function amNoFn(e){var t=String((e&&(e.message||e.code))||'')+' '+String(e&&e.code||'');return /PGRST202|42883|Could not find the function|does not exist|admin_/.test(t)&&!/not admin|없는|이상|뺄 수|막을 수|코인은/.test(t)}
+function amErr(e,s){if(amNoFn(e))return '이 관리자 기능은 아직 서버에 안 열렸어요(admin_power.sql을 Run하면 열려요)';var m=String((e&&e.message)||'');return /[가-힣]/.test(m)?m.replace(/^.*?:\s*/,''):(s||'하지 못했어요. 잠시 뒤 다시 해 주세요')}
+function amItems(){var L=SHOP.map(function(x){return [x.id,x.n]});PETN.forEach(function(n,i){if(i>0&&n)L.push(['p'+i,'펫 · '+n])});[['i13','웅거 닌자 스퀴지'],['i14','동백 반지']].forEach(function(x){if(!L.some(function(y){return y[0]===x[0]}))L.push(x)});return L}
+function amName(it){var x=amItems().filter(function(y){return y[0]===it})[0];return x?x[1]:it}
+function amOpen(u){if(!C.ready||!isAdmin()||!u)return;AM.uid=u;AM.d=null;amDraw();
+  C.sb.rpc('admin_member',{target:u}).then(function(r){if(r.error)throw r.error;var d=r.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){}}AM.d=d||{};AM.err=null;if(AM.uid===u)amDraw()}).catch(function(e){AM.err=amErr(e);if(AM.uid===u)amDraw()})}
+function amDraw(){var u=AM.uid,m=C.members[u]||{},d=AM.d,me=u===C.uid,ad=d?d.is_admin:m.is_admin,mu=d&&d.muted_until?new Date(d.muted_until):null,its=d&&d.items||[];
+  var B=function(a,t,x){return '<button class="btn s adm" data-am="'+a+'"'+(x||'')+'>'+t+'</button>'};
+  sheet('<div class="amsh"><h2 style="margin:0 0 2px">⚙️ '+esc(m.nick||(d&&d.nick)||'이름 없음')+(me?' (나)':'')+' 관리</h2>'+
+    '<p class="wsub" style="margin:0 0 10px">'+(AM.err?esc(AM.err):!d?'불러오는 중이에요…':'코인 <b>'+(+d.coins||0)+'</b> · 가진 물건 '+its.length+'개'+(ad?' · 관리자':'')+(d.vip?' · VIP':'')+(mu?' · <b style="color:#C0392B">글쓰기 막힘 ('+(mu.getMonth()+1)+'/'+mu.getDate()+' '+String(mu.getHours()).padStart(2,'0')+':'+String(mu.getMinutes()).padStart(2,'0')+'까지)</b>':'')+(d.login?' · 아이디 '+esc(d.login):''))+'</p>'+
+    '<b class="lbl2">🪙 코인</b><div class="amg">'+B('coin+','코인 주기')+B('coin-','코인 빼기')+'</div>'+
+    '<b class="lbl2">🎁 물건</b><div class="amg"><select id="amIt" class="amsel">'+amItems().map(function(x){return '<option value="'+esc(x[0])+'">'+esc(x[1])+(its.indexOf(x[0])>=0?' ✓':'')+'</option>'}).join('')+'</select>'+B('item+','주기')+'</div>'+
+    (its.length?'<div class="amchips">'+its.map(function(it){return '<span>'+esc(amName(it))+'<button class="adm" data-am="item-" data-it="'+esc(it)+'" aria-label="거두기">✕</button></span>'}).join('')+'</div>':'')+
+    (me?'':'<b class="lbl2">✍️ 글쓰기</b><div class="amg">'+(mu?B('unmute','막기 풀기'):B('mute','하루 막기',' data-h="24"')+B('mute','일주일 막기',' data-h="168"')+B('mute','계속 막기',' data-h="87600"'))+'</div>')+
+    '<b class="lbl2">🔓 제한·등급</b><div class="amg">'+B('reset','오늘 하루 제한 풀어 주기')+(me?'':B('vip',(d?d.vip:m.vip)?'VIP 빼기':'VIP 주기')+B('admin',ad?'관리자 빼기':'관리자로 정하기'))+'</div>'+
+    '<div class="amg">'+B('region','📍 지역 바꾸기')+'<a class="btn s adm" href="#/rep/'+encodeURIComponent(u)+'" data-close>🏷️ 칭호 주기·프로필</a>'+(me?'':B('pw','🔐 비밀번호 바꿔 주기'))+'</div>'+
+    (me||ad?'':'<b class="lbl2">🗑️ 지우기</b><div class="amg">'+B('kick','회원 지우기')+B('ban','방출','  style="background:#5B21B6!important"')+'</div><p class="cnt" style="margin:4px 0 0">지우기·방출은 누르면 한 번 더 확인해요. 글·답·코인·사무실이 모두 지워지고 되돌릴 수 없어요.</p>')+
+    '</div>')}
+function amDo(a,b){var u=AM.uid,m=C.members[u]||{},nm=m.nick||'이 대표님',sb=C.sb,done=function(t){toast(t);amOpen(u)},fail=function(e){toast(amErr(e))};
+  if(a==='coin+'||a==='coin-'){var v=prompt(nm+' 님에게 '+(a==='coin+'?'줄':'뺄')+' 코인 수를 적어 주세요');if(v==null)return;var n=Math.floor(+String(v).replace(/[^0-9]/g,''));if(!(n>0)){toast('숫자를 적어 주세요');return}
+    if(a==='coin-'&&!confirm(nm+' 님 코인에서 '+n+'코인을 뺄까요?\n\n0 밑으로는 안 내려가요.'))return;
+    sb.rpc('admin_coin',{target:u,delta:a==='coin+'?n:-n}).then(function(r){if(r.error)throw r.error;if(u===C.uid)C.wallet=+r.data||0;done('코인이 '+(+r.data||0)+'개가 됐어요')}).catch(fail);return}
+  if(a==='item+'||a==='item-'){var it=a==='item+'?($('amIt')&&$('amIt').value):b.getAttribute('data-it');if(!it)return;
+    if(a==='item-'&&!confirm(nm+' 님의 \''+amName(it)+'\'을(를) 거둘까요?'))return;
+    sb.rpc('admin_item',{target:u,item_:it,on_:a==='item+'}).then(function(r){if(r.error)throw r.error;if(u===C.uid){C.inv=C.inv||{};if(a==='item+')C.inv[it]=1;else delete C.inv[it]}done(a==='item+'?'\''+amName(it)+'\'을(를) 줬어요':'거뒀어요')}).catch(fail);return}
+  if(a==='mute'){var h=+b.getAttribute('data-h');if(!confirm(nm+' 님의 글쓰기를 '+(h>=87600?'풀 때까지':h>=168?'일주일 동안':'하루 동안')+' 막을까요?\n\n글·답·댓글·방명록을 못 남겨요. 읽기와 광장은 그대로예요.'))return;
+    sb.rpc('admin_mute',{target:u,hours:h}).then(function(r){if(r.error)throw r.error;done('글쓰기를 막았어요')}).catch(fail);return}
+  if(a==='unmute'){sb.rpc('admin_mute',{target:u,hours:0}).then(function(r){if(r.error)throw r.error;done('글쓰기 막기를 풀었어요')}).catch(fail);return}
+  if(a==='reset'){if(!confirm(nm+' 님의 오늘 내려받기·폭죽·동백꽃 횟수를 처음으로 돌릴까요?'))return;sb.rpc('admin_reset_today',{target:u}).then(function(r){if(r.error)throw r.error;done('오늘 하루 제한을 풀어 줬어요')}).catch(fail);return}
+  if(a==='admin'){var on=!(AM.d?AM.d.is_admin:m.is_admin);if(!confirm(on?nm+' 님을 관리자로 정할까요?\n\n관리자는 회원 지우기·코인 주기 같은 모든 관리자 기능을 써요.':nm+' 님을 관리자에서 뺄까요?'))return;
+    sb.rpc('admin_set_admin',{target:u,on_:on}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){done(on?'관리자로 정했어요':'관리자에서 뺐어요')}).catch(fail);return}
+  if(a==='vip'){var vo=!(AM.d?AM.d.vip:m.vip);sb.rpc('set_vip',{target:u,on_:vo}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){done(vo?'VIP를 줬어요':'VIP를 뺐어요')}).catch(function(e){toast('VIP를 바꾸지 못했어요')});return}
+  if(a==='region'){regionSheet(null,u===C.uid?null:u);return}
+  if(a==='pw'){var np=prompt(nm+' 님의 새 비밀번호 (4자 이상). 정해서 본인에게 알려 주세요.');if(!np)return;
+    sb.rpc('admin_set_pw',{target:u,pw:np}).then(function(r){if(r.error)throw r.error;toast('비밀번호를 바꿨어요. 본인에게 알려 주세요')}).catch(function(x){var t=String(x&&x.message||'');toast(/no login/.test(t)?'이 회원은 아직 로그인을 안 정했어요':/admin_set_pw|PGRST202/.test(t)?'아직 서버에 안 열렸어요':lgErr(x))});return}
+  if(a==='kick'||a==='ban'){closeSheet();kickDo(u,a==='ban');return}}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-am]');if(b&&C.ready&&isAdmin()){e.preventDefault();amDo(b.getAttribute('data-am'),b);return}
+  var o=e.target.closest&&e.target.closest('[data-amopen]');if(o&&C.ready&&isAdmin()){e.preventDefault();amOpen(o.getAttribute('data-amopen'))}});
+function amTools(){return '<h2>관리자 도구</h2><div class="me-box"><p class="cnt" style="margin:0 0 8px">보라색 버튼은 관리자만 보여요. 회원마다 아래 목록의 <b>⚙️ 관리</b>에서 코인·물건·글쓰기 막기·관리자 정하기를 해요. 관리자는 하루 횟수·점수 제한이 없고, 모든 글·답·방명록을 고치고 지울 수 있어요.</p>'+
+  '<div class="amg"><button class="btn s adm" data-amopen="'+esc(C.uid)+'">⚙️ 내 계정 관리(코인·물건)</button><button class="btn s adm" id="amAll">🪙 모두에게 코인 주기</button><button class="btn s adm" id="amLog">📜 관리자 기록</button></div><div id="amLogBox"></div></div>'}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#amAll,#amLog');if(!t||!C.ready||!isAdmin())return;
+  if(t.id==='amAll'){var v=prompt('회원 모두에게 줄 코인 수를 적어 주세요');if(v==null)return;var n=Math.floor(+String(v).replace(/[^0-9]/g,''));if(!(n>0)){toast('숫자를 적어 주세요');return}
+    if(!confirm('회원 '+Object.keys(C.members).length+'명 모두에게 '+n+'코인씩 줄까요?\n\n한 번 주면 되돌리기 어려워요.'))return;t.disabled=true;
+    C.sb.rpc('admin_coin_all',{delta:n}).then(function(r){t.disabled=false;if(r.error)throw r.error;C.wallet=(C.wallet||0)+n;toast((+r.data||0)+'명에게 '+n+'코인씩 줬어요')}).catch(function(e){t.disabled=false;toast(amErr(e))});return}
+  var bx=$('amLogBox');if(!bx)return;bx.innerHTML='<p class="cnt">불러오는 중이에요…</p>';
+  var AN={coin:'코인',coin_all:'모두에게 코인',item_on:'물건 주기',item_off:'물건 거두기',admin_on:'관리자로 정함',admin_off:'관리자에서 뺌',mute:'글쓰기 막기',unmute:'막기 풀기',reset_today:'오늘 제한 풀기'};
+  C.sb.rpc('admin_log_list').then(function(r){if(r.error)throw r.error;var L=r.data||[];bx.innerHTML=L.length?'<div class="list" style="margin-top:8px">'+L.map(function(x){return '<div class="qc" style="padding:8px 10px"><b style="margin:0;font-size:14px">'+esc(AN[x.act]||x.act)+(x.target?' · '+esc(nick(x.target)):'')+(x.detail?' · '+esc(x.act.indexOf('item')===0?amName(x.detail):x.detail):'')+'</b><small style="color:var(--t2)">'+esc(nick(x.by_uid))+' · '+ago(x.at)+'</small></div>'}).join('')+'</div>':'<p class="cnt">아직 기록이 없어요.</p>'}).catch(function(e){bx.innerHTML='<p class="cnt">'+esc(amErr(e))+'</p>'})});
 function a2hsStand(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
 function a2hsShow(){var a=$('a2hs');if(!a)return;var x=0;try{x=+localStorage.getItem('db-a2hs-x')||0}catch(_){}
   a.hidden=a2hsStand()||Date.now()-x<3*864e5||!/^#?\/?$/.test(location.hash.replace(/^#/,''))&&location.hash!=='#/';
@@ -819,7 +872,7 @@ function pcCard(p,big){var im=pcImg(p),x=PC.m[p],d=x&&x.at?new Date(x.at):null,c
   return '<div class="pcard'+(big?' big':'')+'">'+(im?(sp?'<a href="#/soap/'+sp.id+'">':'<a href="'+esc(pcLink(p))+'" target="_blank" rel="noopener noreferrer">')+'<img src="'+esc(im)+'" alt="'+esc(p)+'" loading="lazy" referrerpolicy="no-referrer"></a>':'<span class="pcn">📦<small>제품 사진<br>없음</small></span>')+
     '<div class="pct"><b>'+esc(p)+'</b>'+(x&&x.price?'<small>'+(d?(d.getMonth()+1)+'월 '+d.getDate()+'일 ':'')+'최저가 '+won(x.price)+(x.mall?' · '+esc(x.mall):'')+'</small>':'')+
     '<a class="pcgo" href="'+esc(pcLink(p))+'" target="_blank" rel="noopener noreferrer">🛒 '+(x&&x.link?'판매 페이지 보기':'네이버 쇼핑에서 찾기')+' ›</a>'+(slN(p)?'<a class="pcgo" href="#/guide/'+encodeURIComponent(p)+'">🏪 파는 회원 대표님 '+slN(p)+'명 ›</a>':'')+'<a class="pcgo" href="#/guide/'+encodeURIComponent(p)+'">📄 교육 자료 · 장비 정보 ›</a>'+
-    (can&&(!im||isAdmin()||(x&&x.uid===C.uid))?'<button class="pced" data-pcedit="'+esc(p)+'">'+(im?'제품 사진 바꾸기':'📷 진짜 제품 사진 넣기')+'</button>':!im&&C.ready?'<a class="pced" href="#/soap/new" data-sppre="'+esc(p)+'">📷 진짜 제품 사진 넣기</a>':'')+(sp?'<small class="pcby">'+esc(nick(sp.uid))+' 대표님이 올린 사진</small>':'')+'</div></div>'}
+    (can&&(!im||isAdmin()||(x&&x.uid===C.uid))?'<button class="pced'+(im&&x&&x.uid!==C.uid?' adm':'')+'" data-pcedit="'+esc(p)+'">'+(im?'제품 사진 바꾸기':'📷 진짜 제품 사진 넣기')+'</button>':!im&&C.ready?'<a class="pced" href="#/soap/new" data-sppre="'+esc(p)+'">📷 진짜 제품 사진 넣기</a>':'')+(sp?'<small class="pcby">'+esc(nick(sp.uid))+' 대표님이 올린 사진</small>':'')+'</div></div>'}
 function prodRow(x){if(x.kind!=='tip'||!(x.products||[]).length)return '';return '<div class="pcrow">'+x.products.slice(0,4).map(function(p){return pcCard(p,1)}).join('')+'</div>'}
 function pcPickHTML(){var q=PC.q||'',hit=[];if(q){var n=norm(q);hit=Object.keys(PC.m).filter(function(k){return pcImg(k)&&norm(k).indexOf(n)>-1&&k!==q}).slice(0,6)}
   var has=!PC.edit&&q&&pcImg(q);
@@ -914,7 +967,7 @@ function renderSoap(id){var p=spGet(id);
     canDel=C.ready&&(p.uid===C.uid||isAdmin()),d=(p.created_at||'').slice(0,10);
   vDet.innerHTML=spBack()+'<h1>'+esc(p.title)+'</h1>'+
     '<div class="meta">'+(u?'<em class="dfst sf" style="margin-left:0">'+esc(u)+'</em>':'')+'<span>'+av(nick(p.uid),'sm')+'</span><span>'+esc(nick(p.uid))+' 올림</span>'+(d?'<span>· '+esc(d.replace(/-/g,'.'))+'</span>':'')+
-    (canDel?'<button class="dq" data-delsp="'+p.id+'" style="color:#D23B3B;font-size:13px;margin-left:auto">사진 지우기</button>':'')+'</div>'+
+    (canDel?'<button class="dq'+(p.uid!==C.uid?' adm':'')+'" data-delsp="'+p.id+'" style="color:#D23B3B;font-size:13px;margin-left:auto">사진 지우기</button>':'')+'</div>'+
     (ph.length?'<div class="spbig">'+ph.map(function(x){return '<button type="button" data-spzoom="'+esc(PH[x])+'"><img src="'+esc(PH[x])+'" alt="'+esc(p.title)+' 사진" loading="lazy"></button>'}).join('')+'</div><p class="cnt" style="margin:4px 2px 0;text-align:center">사진을 누르면 크게 볼 수 있어요</p>':'<div class="empty"><b>사진을 불러오지 못했어요</b>잠시 뒤 새로고침해 주세요.</div>')+
     (m?'<div class="dfsec dfbx"><h3>한마디</h3><p>'+esc(m)+'</p></div>':'')+
     '<div class="spact"><a class="btn s" href="#/guide/'+encodeURIComponent(p.title)+'">📄 '+esc(p.title)+' 교육 자료 (A4)</a>'+(rv.n?'<button class="btn p" data-sprv="'+esc(rv.p)+'">⭐ '+esc(rv.p)+' 후기 '+rv.n+'개 보기</button>':'<a class="btn p" href="#/tip" data-rvnew data-spnm="'+esc(p.title)+'">⭐ 이 제품 후기 첫 번째로 쓰기</a>')+
@@ -1157,7 +1210,7 @@ function renderPollDet(x){var I=plInfo(x),a=x._a,pid=x.pid,mx=Math.max.apply(nul
   vDet.innerHTML='<a class="back" href="'+(fromS?'#/s':'#/polls')+'">‹ '+(fromS?'"'+esc(q.value.trim())+'" 검색 결과':'🗳️ 투표')+'</a>'+
     '<h1 style="margin-top:8px">'+esc(x.q)+'</h1>'+
     '<div class="meta">'+(x.asker?'<span>'+av(x.asker,'sm')+'</span><span>'+esc(x.asker)+' 투표</span>':'')+(x.date?'<span>· '+esc(x.date.replace(/-/g,'.'))+'</span>':'')+
-    (canDel?'<button class="dq" data-delq="'+pid+'" style="color:#D23B3B;font-size:13px;margin-left:auto">글 지우기</button>':'')+'</div>'+
+    (canDel?'<button class="dq'+(x.uid!==C.uid?' adm':'')+'" data-delq="'+pid+'" style="color:#D23B3B;font-size:13px;margin-left:auto">글 지우기</button>':'')+'</div>'+
     '<div class="plst"><em class="dfst'+(I.closed?'':' ok')+'" style="margin-left:0">'+plDue(I)+(I.dl&&!I.closed?' · '+plDate(I.dl)+'까지':'')+'</em><em class="dfst sf" style="margin-left:0">🗳️ '+I.n+'명 참여</em>'+(I.multi?'<em class="dfst" style="margin-left:0">여러 개 고르기</em>':'')+'</div>'+
     (I.desc?'<div class="bub" style="margin-top:10px;background:var(--bl)">'+esc(I.desc)+'</div>':'')+
     (I.closed?'<p class="cnt" style="margin:12px 2px 0">마감된 투표예요. 최종 결과예요.</p>':'')+
@@ -1463,7 +1516,7 @@ function bubble(y){
   if(r){var n=C.likes.filter(function(l){return l.answer_id===r.id}).length,on=C.likes.some(function(l){return l.answer_id===r.id&&l.uid===C.uid});
     sub+='<button class="'+(on?'on':'')+'" data-like="'+r.id+'">👍 도움돼요'+(n?' '+n:'')+'</button>';
     if(mine)sub+='<button data-eda="'+r.id+'">고치기</button>';
-    if(mine||isAdmin())sub+='<button data-dela="'+r.id+'" style="color:#D23B3B">지우기</button>';}
+    if(mine||isAdmin())sub+='<button data-dela="'+r.id+'"'+(mine?' style="color:#D23B3B"':' class="adm"')+'>지우기</button>';}
   sub+='</div>';
   if(y.post){mine=y.post.uid===C.uid;nm='<div class="nm">'+esc(y.who)+badges(y.post.uid)+'<em>앱 노하우</em></div>'}
   return '<div class="msg'+(mine?' me':'')+'">'+(mine?'':av(y.who))+'<div class="bx">'+nm+'<div class="bub">'+esc(y.text)+pics(y.photos)+'</div>'+sub+'</div></div>';
@@ -1483,7 +1536,7 @@ function renderPrice(){
     '<p class="cnt">업체 이름은 빼고 모았어요. 지역은 대화에 나온 경우만 적었어요. 금액은 따로 적지 않으면 월 금액이에요.</p>'+
     '<div class="chips" style="margin:0 -16px 12px">'+['',...Object.keys(PK)].map(function(k){return '<button class="chip'+(curPK===k?' on':'')+'" data-pk="'+k+'">'+(k?PK[k]:'전체')+'</button>'}).join('')+'</div>'+
     (C.ready?'<details class="me-box" style="margin:0 0 12px"><summary style="font-weight:700;cursor:pointer">+ 내 단가 익명으로 올리기</summary><form class="form" id="priceF"><label>종류</label><select name="kind">'+Object.keys(PK).map(function(k){return '<option value="'+k+'">'+PK[k]+'</option>'}).join('')+'</select><label>규모·범위</label><input name="scale" maxlength="60" placeholder="예: 40평 사무실 + 화장실 2개"><label>횟수</label><input name="freq" maxlength="20" placeholder="예: 주 1회"><label>금액</label><input name="price" maxlength="30" placeholder="예: 월 30만 원 (부가세 별도)"><label>지역 (시·구까지만)</label><input name="region" maxlength="20" placeholder="예: 김포"><label>메모 (선택)</label><input name="note" maxlength="80" placeholder="예: 2인 1시간"><button class="btn p" type="submit">올리기</button><p class="cnt" style="margin:0">이름 없이 올라가요. 내가 올린 건 내가 지울 수 있어요.</p></form></details>':'<p class="cnt">내 단가를 익명으로 올리는 기능은 곧 열려요.</p>')+
-    '<div class="list">'+L.map(function(r){var own=r.app&&(r.app.uid===C.uid||isAdmin());return '<div class="pr"><span class="k">'+(PK[r.kind]||'')+(r.app?' · 앱':'')+'</span><b>'+esc(r.scale)+'</b><div class="v">'+esc(r.price)+'<small>'+esc(r.freq&&r.freq!=='—'?r.freq:'')+'</small></div>'+(r.note?'<div class="m">'+esc(r.note)+'</div>':'')+'<div class="w">'+[r.region,r.ym].filter(Boolean).map(esc).join(' · ')+(own?' · <button data-delp="'+r.app.id+'" style="color:#D23B3B;font-size:12px">지우기</button>':'')+'</div></div>'}).join('')+'</div>'+
+    '<div class="list">'+L.map(function(r){var own=r.app&&(r.app.uid===C.uid||isAdmin());return '<div class="pr"><span class="k">'+(PK[r.kind]||'')+(r.app?' · 앱':'')+'</span><b>'+esc(r.scale)+'</b><div class="v">'+esc(r.price)+'<small>'+esc(r.freq&&r.freq!=='—'?r.freq:'')+'</small></div>'+(r.note?'<div class="m">'+esc(r.note)+'</div>':'')+'<div class="w">'+[r.region,r.ym].filter(Boolean).map(esc).join(' · ')+(own?' · <button data-delp="'+r.app.id+'"'+(r.app.uid===C.uid?' style="color:#D23B3B;font-size:12px"':' class="adm" style="font-size:12px"')+'>지우기</button>':'')+'</div></div>'}).join('')+'</div>'+
     '<p class="warn">지역·현장·범위마다 다른 참고용 금액이에요. 내 견적은 내 기준으로 정하세요.</p>';
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pk]');if(!b)return;curPK=b.getAttribute('data-pk');renderPrice()});
@@ -1497,14 +1550,14 @@ function edF(s){if(!ED)return s;var e=ED.fail||{};return (e.code==='42501'||e.co
 function edPhotos(paths){if(!ED)return paths;var a=ED.keep.concat(paths).slice(0,3);ED.keepFinal=a;return a}
 function pW(row){if(!ED)return C.sb.from('posts').insert(row).select('id').single().then(function(r){if(r&&!r.error&&r.data)npSend(row,r.data.id);return r});
   var u=Object.assign({},row);delete u.kind;delete u.uid;
-  return C.sb.from('posts').update(u).eq('id',ED.pid).eq('uid',C.uid).select('id').single().then(function(r){
+  return C.sb.from('posts').update(u).eq('id',ED.pid).eq('uid',ED.post&&ED.post.uid||C.uid).select('id').single().then(function(r){
     if(r.error){ED.fail=r.error;return r}
     var keep=ED.keepFinal||u.photos||ED.orig,gone=ED.orig.filter(function(k){return keep.indexOf(k)<0});
     if(gone.length)C.sb.storage.from('photos').remove(gone).catch(function(){});return r})}
 function edType(p){if(p.topic==='defect')return 'defect';if(p.topic==='rec')return 'rec';if(p.kind!=='tip')return 'ask';
   return (p.rating!=null||(/ 후기$/.test(p.title||'')&&(p.products||[]).length===1))?'rv':'tip'}
 function edDelBtns(x,lb){var mine=x.src==='app'&&C.ready&&x.uid===C.uid;if(!(x.src==='app'&&C.ready&&(mine||isAdmin())))return '';
-  return '<span class="edb">'+(mine?'<a class="dq" href="#/edit/'+x.pid+'">✏️ 고치기</a>':'')+'<button class="dq" data-delq="'+x.pid+'" style="color:#D23B3B;font-size:13px">'+lb+'</button></span>'}
+  return '<span class="edb">'+(mine?'<a class="dq" href="#/edit/'+x.pid+'">✏️ 고치기</a>':'<a class="dq adm" href="#/edit/'+x.pid+'">✏️ 고치기</a>')+'<button class="dq'+(mine?'':' adm')+'" data-delq="'+x.pid+'" style="color:#D23B3B;font-size:13px">'+lb+'</button></span>'}
 function edPhDraw(){var w=$('edPh');if(!w||!ED)return;
   w.innerHTML=ED.keep.length?'<label>지금 있는 사진 (빼려면 ✕)</label><div class="edph">'+ED.keep.map(function(k,i){return '<span>'+(PH[k]?'<img src="'+esc(PH[k])+'" alt="">':'<i>사진</i>')+'<button type="button" data-edrm="'+i+'" aria-label="이 사진 빼기">✕</button></span>'}).join('')+'</div>':'';
   var lb=$('edPhL');if(lb)lb.textContent=edRoom()?'사진 더하기 ('+edRoom()+'장 더 넣을 수 있어요)':'사진은 3장까지예요. 더 넣으려면 위에서 먼저 빼 주세요';
@@ -1513,7 +1566,7 @@ function edPhDraw(){var w=$('edPh');if(!w||!ED)return;
 function renderEdit(pid){
   if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty" style="margin-top:12px"><b>'+(C.err?'지금 불러오지 못했어요':'불러오는 중이에요…')+'</b>'+(C.err?'잠시 뒤 새로고침해 주세요.':'')+'</div>';return}
   var p=(C.posts||[]).filter(function(x){return x.id===pid})[0];
-  if(!p||p.uid!==C.uid){ED=null;vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty" style="margin-top:12px"><b>고칠 수 없는 글이에요</b>내가 쓴 글만 고칠 수 있어요.</div>';return}
+  if(!p||(p.uid!==C.uid&&!isAdmin())){ED=null;vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty" style="margin-top:12px"><b>고칠 수 없는 글이에요</b>내가 쓴 글만 고칠 수 있어요.</div>';return}
   if(!ED||ED.pid!==pid)ED={pid:pid,post:p,orig:(p.photos||[]).slice(),keep:(p.photos||[]).slice()};
   var tp=edType(p);document.title='글 고치기 · 청소업 드림빌더';
   if(tp==='defect')renderDefForm();else if(tp==='rec')renderRecForm();else if(tp==='rv')renderRvForm();else if(tp==='tip'){RVNEW=0;renderTip()}else renderAsk();
@@ -1626,7 +1679,7 @@ function renderMe(){
     '<form class="form" id="nickF"><label>닉네임 바꾸기 (처음엔 단톡방 카톡 이름 그대로)</label><input name="nick" maxlength="20" value="'+esc(me.nick||'')+'" placeholder="단톡방 카톡 이름"><button class="btn s" type="submit">저장</button><p class="cnt" style="margin:6px 0 0">닉네임을 바꿔도 계정·글·코인·사무실은 그대로예요. 다른 폰·PC 로그인은 아래 🔐 로그인에 적힌 로그인 아이디로 해요.</p></form>'+
     '<ul class="lvls"><li>새싹 → 일꾼 → 고수 → 달인 순서로 올라가요.</li><li>질문·답 1개는 1점, 내 답에 받은 도움돼요 1개는 2점, 접속 30분마다 1점(하루 최대 2점)이에요. 8점 일꾼, 25점 고수, 60점 달인.</li><li>등급이 오르면 내 사무실이 커지고, 꾸미기 소품·상점 물건이 풀리고, 코인을 더 받아요(일꾼 +10% · 고수 +20% · 달인 +30% · VIP +50%).</li><li>내 코인 <b>'+myCoins()+'</b> · <a href="#/house/'+C.uid+'" style="color:var(--b)">내 사무실 가기 ›</a></li><li>VIP는 운영진이 정해요.</li></ul></div>'+
     lgBox()+(setTimeout(lgBoxFill,0),'')+mgBox()+
-    (isAdmin()?'<h2>관리자: 방문자</h2><div class="me-box" id="visitBox"><p>불러오는 중이에요…</p></div><h2>관리자: 회원 지우기·방출</h2><div class="me-box"><p class="cnt" style="margin:0 0 8px">새로 들어온 순이에요. <b>지우기</b>는 기록만 없애고(내 중복 캐릭터 정리용), <b>방출</b>은 지우고 그 계정이 다시 못 들어오게 막아요.</p><div class="list" id="kickL">'+kickRows()+'</div></div><h2>관리자: 방출된 계정</h2><div class="me-box" id="banBox"><p class="cnt">불러오는 중이에요…</p></div>'+(setTimeout(banFill,0),'')+'<h2>관리자: VIP 정하기</h2><div class="list">'+list.map(function(m){return '<div class="qc" style="display:flex;align-items:center;gap:10px">'+av(m.nick)+'<b style="flex:1;margin:0">'+esc(m.nick)+'</b><button class="btn s" style="flex:0 0 auto;padding:8px 12px" data-vip="'+m.uid+'" data-on="'+(m.vip?0:1)+'">'+(m.vip?'VIP 빼기':'VIP 주기')+'</button></div>'}).join('')+'</div>':'');
+    (isAdmin()?amTools()+'<h2>관리자: 방문자</h2><div class="me-box" id="visitBox"><p>불러오는 중이에요…</p></div><h2>관리자: 회원 지우기·방출</h2><div class="me-box"><p class="cnt" style="margin:0 0 8px">새로 들어온 순이에요. <b>지우기</b>는 기록만 없애고(내 중복 캐릭터 정리용), <b>방출</b>은 지우고 그 계정이 다시 못 들어오게 막아요.</p><div class="list" id="kickL">'+kickRows()+'</div></div><h2>관리자: 방출된 계정</h2><div class="me-box" id="banBox"><p class="cnt">불러오는 중이에요…</p></div>'+(setTimeout(banFill,0),'')+'<h2>관리자: VIP 정하기</h2><div class="list">'+list.map(function(m){return '<div class="qc" style="display:flex;align-items:center;gap:10px">'+av(m.nick)+'<b style="flex:1;margin:0">'+esc(m.nick)+'</b><button class="btn s adm" style="flex:0 0 auto;padding:8px 12px" data-vip="'+m.uid+'" data-on="'+(m.vip?0:1)+'">'+(m.vip?'VIP 빼기':'VIP 주기')+'</button></div>'}).join('')+'</div>':'');
 }
 
 /* ---------- 광장 ---------- */
@@ -1849,19 +1902,19 @@ function fwLocalAdd(){try{localStorage.setItem('db-fw',JSON.stringify({d:fwDay()
 function fwNoFn(er){var m=(er&&(er.message||''))+' '+(er&&er.code||'');return /PGRST202|42883|Could not find the function|does not exist/i.test(m)}
 function fwSync(){if(!C.ready){FW.srv=0;FW.left=FW.max-fwLocal();fwBtn();return}FW.srv=null;
   C.sb.rpc('firework_left').then(function(r){if(r.error)throw r.error;FW.srv=1;FW.left=Math.max(0,+r.data||0);FW.day=fwDay();fwBtn()}).catch(function(er){if(fwNoFn(er))FW.srv=0;FW.left=FW.max-fwLocal();fwBtn()})}
-function fwBtn(){var b=$('fwBtn');if(!b)return;if(FW.day&&FW.day!==fwDay()){FW.day=0;fwSync();return}var l=FW.left==null?FW.max-fwLocal():FW.left;b.textContent=l>0?'🎆 폭죽 '+l+'/'+FW.max:'🎆 내일 또';b.classList.toggle('off',l<=0)}
+function fwBtn(){var b=$('fwBtn');if(!b)return;if(FW.day&&FW.day!==fwDay()){FW.day=0;fwSync();return}var l=FW.left==null?FW.max-fwLocal():FW.left;if(isAdmin()){b.textContent='🎆 폭죽';b.classList.remove('off');return}b.textContent=l>0?'🎆 폭죽 '+l+'/'+FW.max:'🎆 내일 또';b.classList.toggle('off',l<=0)}
 function fwTap(){if(FW.busy)return;if(FW.day&&FW.day!==fwDay())FW.left=null;var l=FW.left==null?FW.max-fwLocal():FW.left;
-  if(l<=0){toast('오늘 폭죽 '+FW.max+'번을 다 썼어요. 내일 다시 터뜨릴 수 있어요');return}
+  if(isAdmin())l=99;if(l<=0){toast('오늘 폭죽 '+FW.max+'번을 다 썼어요. 내일 다시 터뜨릴 수 있어요');return}
   var seed=(Math.random()*1e9)|0;
   function go(left){FW.left=left;fwBtn();fwPlay(seed);fwSnd();wNoteFw(meId());if(C.ready&&ON.ch)ON.ch.send({type:'broadcast',event:'fw',payload:{u:C.uid,s:seed}});
     if(left===0)setTimeout(function(){toast('오늘 폭죽을 다 썼어요. 내일 또 만나요')},1200)}
-  function local(){fwLocalAdd();go(FW.max-fwLocal())}
+  function local(){if(isAdmin()){go(99);return}fwLocalAdd();go(FW.max-fwLocal())}
   if(!C.ready||FW.srv===0){local();return}
   FW.busy=1;C.sb.rpc('firework_fire').then(function(r){FW.busy=0;if(r.error)throw r.error;FW.srv=1;FW.day=fwDay();go(Math.max(0,+r.data||0))}).catch(function(er){FW.busy=0;
     if(fwNoFn(er)){FW.srv=0;local();return}
     if(/다 썼/.test((er&&er.message)||'')){FW.left=0;fwBtn();toast('오늘 폭죽 '+FW.max+'번을 다 썼어요. 내일 다시 터뜨릴 수 있어요');return}
     toast('폭죽을 터뜨리지 못했어요. 잠시 뒤 다시 해 주세요')})}
-function fwRecv(p){if(!p||!p.u||!W.on||p.u===meId())return;var k=p.u+fwDay();FW.seen[k]=(FW.seen[k]||0)+1;if(FW.seen[k]>FW.max)return;fwPlay(+p.s||0);fwSnd();wNoteFw(p.u)}
+function fwRecv(p){if(!p||!p.u||!W.on||p.u===meId())return;var k=p.u+fwDay();FW.seen[k]=(FW.seen[k]||0)+1;if(FW.seen[k]>FW.max&&!ttAdmin(p.u))return;fwPlay(+p.s||0);fwSnd();wNoteFw(p.u)}
 function wNoteFw(u){W.log.push({n:'🎆',t:u===meId()?'폭죽을 터뜨렸어요!':wName(u)+'님이 폭죽을 터뜨렸어요!'});if(W.log.length>6)W.log.shift();wLog();try{wEmo(u,'🎉')}catch(e){}}
 function fwSnd(){try{if(!BGM.on||!BGM.ctx||!BGM.noise||BGM.ctx.state!=='running')return;var c=BGM.ctx;[0,.35,.7].forEach(function(dt,i){var s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter(),t=c.currentTime+dt+.55;s.buffer=BGM.noise;f.type='lowpass';f.frequency.value=900+i*300;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.1);s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);s.stop(t+.12)})}catch(e){}}
 function fwRnd(s){return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
@@ -1901,7 +1954,7 @@ function npcStart(){clearInterval(W.npcT);W.npcT=setInterval(function(){if(!W.on
 var WP=null;
 function waterAsk(){sheet('<div style="text-align:center"><div style="font-size:52px;line-height:1.2">🌊</div><h2 style="margin:4px 0">물가예요</h2><p class="wsub">대표님들의 소원이 종이배로 떠다니는 소원의 물가예요. 들어가시겠습니까?</p>'+
   '<button class="btn p" style="width:100%;margin-top:8px" id="wishIn">⛵ 들어가기</button><button class="btn s" style="width:100%;margin-top:8px" id="fishIn">🎣 낚시하기</button></div>')}
-function wishOpen(){closeSheet();if(WP)return;(window.WishPond?Promise.resolve():loadScript('wish.js?v=20261222042337')).then(function(){if(!W.on||WP)return;
+function wishOpen(){closeSheet();if(WP)return;(window.WishPond?Promise.resolve():loadScript('wish.js?v=20261228100000')).then(function(){if(!W.on||WP)return;
   WP=window.WishPond({sb:C.ready?C.sb:null,admin:isAdmin(),esc:esc,toast:toast,sheet:sheet,closeSheet:closeSheet,myName:(C.me&&C.me.nick)||'',onClose:function(){WP=null}})}).catch(function(){toast('소원의 물가를 불러오지 못했어요')})}
 function wishClose(){if(WP){try{WP.close()}catch(e){}WP=null}}
 /* 낚시 (fish.js): 물가 어디서나. 결과는 서버 pond_cast·pond_pull이 정해요 */
@@ -2141,7 +2194,7 @@ function brSave(n,v){n=String(n||'').trim();if(!n||!C.ready||(v!=='kiehl'&&v!=='
   return (old.length?C.sb.from('answers').delete().in('id',old.map(function(a){return a.id})):Promise.resolve({})).then(function(){return C.sb.from('answers').insert({target:k,body:'[brand]'+v})}).then(function(r){if(r.error)throw r.error;return 1}).catch(function(){return 0})}
 function brPick(){return '<label>브랜드</label><div class="bzchk"><label><input type="radio" name="brand" value="kiehl"> 키엘(KIEHL)</label><label><input type="radio" name="brand" value="etc"> 다른 회사</label><label><input type="radio" name="brand" value="" checked> 잘 모름</label></div>'}
 function slN(p){var k=norm(p),u={};(C.sells||[]).forEach(function(a){try{var o=JSON.parse(String(a.body).slice(6));if(o&&norm(o.n)===k)u[a.uid]=1}catch(e){}});return Object.keys(u).length}
-function gdGo(name){var want=location.hash;if(!window.DBX)window.DBX={get C(){return C},get QS(){return QS},get PH(){return PH},get SZ(){return SZ},get vForm(){return vForm},esc:esc,nick:nick,norm:norm,pcImg:pcImg,isAdmin:isAdmin,szLoad:szLoad,szUrl:szUrl,bzLink:bzLink,toast:toast,sheet:sheet,closeSheet:closeSheet,cLoad:cLoad,brSave:brSave,brKey:brKey,ptsOf:ptsOf,SZMIN:SZMIN,szGate:szGate,dlAsk:dlAsk,dlRuleTxt:dlRuleTxt};Promise.all([window.DBG?0:loadScript('guide.js?v=20261228090000'),C.ready&&!SZ.loaded?szLoad():0]).then(function(){if(location.hash!==want||!window.DBG)return;if(name==='#gears')DBG.gears();else if(name)DBG.show(name);else DBG.list()}).catch(function(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
+function gdGo(name){var want=location.hash;if(!window.DBX)window.DBX={get C(){return C},get QS(){return QS},get PH(){return PH},get SZ(){return SZ},get vForm(){return vForm},esc:esc,nick:nick,norm:norm,pcImg:pcImg,isAdmin:isAdmin,szLoad:szLoad,szUrl:szUrl,bzLink:bzLink,toast:toast,sheet:sheet,closeSheet:closeSheet,cLoad:cLoad,brSave:brSave,brKey:brKey,ptsOf:ptsOf,SZMIN:SZMIN,szGate:szGate,dlAsk:dlAsk,dlRuleTxt:dlRuleTxt};Promise.all([window.DBG?0:loadScript('guide.js?v=20261228100000'),C.ready&&!SZ.loaded?szLoad():0]).then(function(){if(location.hash!==want||!window.DBG)return;if(name==='#gears')DBG.gears();else if(name)DBG.show(name);else DBG.list()}).catch(function(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
 function gbD0(){var d=new Date(Date.now()+9*36e5);return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-9*36e5)}
 function gbMiss(e){var t=String((e&&((e.code||'')+' '+(e.message||'')))||'');return /PGRST205|PGRST200|42P01|guestbook/.test(t)&&!/permission|42501|row-level/i.test(t)}
 function gbRowsA(u){return (C.gbA||[]).filter(function(r){return r.target==='g'+u}).map(function(r){return {id:r.id,owner:u,uid:r.uid,body:String(r.body||'').slice(4),created_at:r.created_at,a:1}}).reverse()}
@@ -2254,8 +2307,8 @@ function szCard(x,adm){var ln=bzLink(x.url),mine=x.uid===C.uid,st=x.status;
     (st==='no'&&x.note&&(mine||adm)?'<p class="szn">보류 이유: '+esc(x.note)+'</p>':'')+
     '<p class="wsub" style="margin:4px 0 0">올린 대표님: '+esc(nick(x.uid))+'</p>'+
     '<div class="szb">'+(ln?'<a class="btn s" href="'+esc(ln)+'" target="_blank" rel="noopener noreferrer nofollow">사이트 열기</a>':'')+
-    (adm&&st!=='ok'?'<button class="btn p" data-szok="'+x.id+'">승인</button>':'')+(adm&&st==='wait'?'<button class="btn s" data-szno="'+x.id+'">보류</button>':'')+
-    (mine?'<button class="btn s" data-szed="'+x.id+'">고치기</button>':'')+(mine||adm?'<button class="btn s" data-szdel="'+x.id+'">지우기</button>':'')+'</div></div>'}
+    (adm&&st!=='ok'?'<button class="btn p adm" data-szok="'+x.id+'">승인</button>':'')+(adm&&st==='wait'?'<button class="btn s adm" data-szno="'+x.id+'">보류</button>':'')+
+    (mine?'<button class="btn s" data-szed="'+x.id+'">고치기</button>':'')+(mine||adm?'<button class="btn s adm" data-szdel="'+x.id+'">지우기</button>':'')+'</div></div>'}
 function renderSites(){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('sites')+'<div class="empty" style="margin-top:12px"><b>입장한 회원만 볼 수 있어요</b>회원 대표님이 운영하는 펜션·청소용품점을 모아요.</div>';return}
   if(!SZ.loaded){vForm.innerHTML='<p class="cnt">불러오는 중…</p>';szLoad().then(renderSites);return}
   if(SZ.err){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('sites')+'<div class="empty" style="margin-top:12px"><b>회원 가게는 곧 열려요</b>서버 준비가 끝나면 바로 쓸 수 있어요.</div>';return}
@@ -2317,7 +2370,7 @@ function bzCard(uid){var c=BZ.co.filter(function(x){return x.uid===uid})[0];if(!
     (c.intro?'<p class="capq">'+esc(c.intro)+'</p>':'')+((c.tags||[]).length?'<b class="lbl2">가능한 작업</b><div class="bztags">'+c.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':'')+
     ((c.regions||[]).length?'<p class="wsub">📍 '+esc(c.regions.join(', '))+'</p>':'')+
     (c.contact?'<p class="wsub">📞 '+esc(c.contact)+'</p>':'')+(ln?'<a class="btn s" style="display:block;text-align:center;margin-top:8px" href="'+esc(ln)+'" target="_blank" rel="noopener noreferrer">'+((c.kinds||[]).indexOf('shop')>-1?'🛒 상품 보러 가기':'🔗 홈페이지 열기')+'</a>':'')+
-    '<p class="wsub" style="margin-top:8px">등록한 대표님: '+esc(nick(c.uid))+'</p>'+(mine?'<button class="btn s" style="width:100%;margin-top:6px" id="bzMe">고치기</button>':'')+(!mine&&isAdmin()?'<button class="btn s" style="width:100%;margin-top:6px" data-bzdel="'+esc(c.uid)+'">관리자: 이 업체 지우기</button>':'')+bzNote())}
+    '<p class="wsub" style="margin-top:8px">등록한 대표님: '+esc(nick(c.uid))+'</p>'+(mine?'<button class="btn s" style="width:100%;margin-top:6px" id="bzMe">고치기</button>':'')+(!mine&&isAdmin()?'<button class="btn s adm" style="width:100%;margin-top:6px" data-bzdel="'+esc(c.uid)+'">관리자: 이 업체 지우기</button>':'')+bzNote())}
 function bzForm(){var c=bzMine()||{kinds:[],tags:[],regions:[]};
   sheet('<h2 style="margin:0 0 6px">🏢 우리 업체</h2><form class="form" id="bzF"><label>업체 이름</label><input name="name" maxlength="40" required value="'+esc(c.name||'')+'">'+
     '<label>하는 일 (여러 개 골라도 돼요)</label><div class="bzchk">'+Object.keys(BKIND).map(function(k){return '<label><input type="checkbox" name="kind" value="'+k+'"'+(c.kinds.indexOf(k)>-1?' checked':'')+'> '+BKIND[k]+'</label>'}).join('')+'</div>'+
@@ -2351,7 +2404,7 @@ function jbCard(id){var j=BZ.jobs.filter(function(x){return x.id===id})[0];if(!j
     '<p class="wsub">'+esc([j.region?'📍 '+j.region:'',j.fee?'💰 '+j.fee:''].filter(Boolean).join(' · '))+'</p>'+((j.tags||[]).length?'<div class="bztags">'+j.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':'')+
     (j.detail?'<p class="capq">'+esc(j.detail)+'</p>':'')+(j.contact?'<p class="wsub">📞 '+esc(j.contact)+'</p>':'')+
     '<p class="wsub">올린 대표님: '+esc(nick(j.uid))+(co?' · <a href="#" data-bzc="'+esc(co.uid)+'" onclick="return false">'+esc(co.name)+'</a>':'')+' · '+ago(j.created_at)+'</p>'+
-    (mine?'<button class="btn s" style="width:100%;margin-top:6px" data-jbed="'+j.id+'">✏️ 고치기</button><button class="btn s" style="width:100%;margin-top:6px" data-jbdone="'+j.id+'">'+(j.status==='done'?'다시 열기':'마감하기')+'</button><button class="btn s" style="width:100%;margin-top:6px" data-jbdel="'+j.id+'">지우기</button>':(isAdmin()?'<button class="btn s" style="width:100%;margin-top:6px" data-jbdel="'+j.id+'">관리자: 지우기</button>':''))+bzNote())}
+    (mine?'<button class="btn s" style="width:100%;margin-top:6px" data-jbed="'+j.id+'">✏️ 고치기</button><button class="btn s" style="width:100%;margin-top:6px" data-jbdone="'+j.id+'">'+(j.status==='done'?'다시 열기':'마감하기')+'</button><button class="btn s" style="width:100%;margin-top:6px" data-jbdel="'+j.id+'">지우기</button>':(isAdmin()?'<button class="btn s adm" style="width:100%;margin-top:6px" data-jbdel="'+j.id+'">관리자: 지우기</button>':''))+bzNote())}
 function jbForm(j){var me=bzMine();sheet('<h2 style="margin:0 0 6px">'+(j?'✏️ 일감 고치기':'📋 일감 올리기')+'</h2><form class="form" id="jbF"'+(j?' data-jid="'+j.id+'"':'')+'><label>종류</label><div class="bzchk"><label><input type="radio" name="kind" value="once" checked> 일회성 (해 줄 대표님 구해요)</label><label><input type="radio" name="kind" value="regular"> 정기 (넘길게요)</label></div>'+
   '<label>어떤 일인가요?</label><input name="title" maxlength="60" required placeholder="예: 김포 공장 바닥 왁스 1회, 300평">'+
   '<label>지역</label><input name="region" maxlength="30" placeholder="예: 김포 양촌">'+
@@ -2932,8 +2985,8 @@ function dash(go){go=go||'';if(!C.ready)return go;var nt0=1;
 /* 공지 */
 function renderNotice(){var L=C.notices||[];
   vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><h2 style="margin-top:8px">공지사항</h2>'+
-    (isAdmin()?'<form class="form me-box" id="ntF"><label>새 공지 제목</label><input name="t" maxlength="120" required><label>내용</label><textarea name="b" rows="4" maxlength="3000"></textarea><button class="btn p" type="submit">공지 올리기</button></form>':'')+
-    (L.length?'<div class="list">'+L.map(function(x){return '<div class="qc"><span class="tp">공지 · '+ago(x.created_at)+'</span><b>'+esc(x.title)+'</b>'+(x.body?'<p style="white-space:pre-wrap;margin:0;color:var(--t2)">'+esc(x.body)+'</p>':'')+(isAdmin()?'<button class="btn s" data-deln="'+x.id+'" style="margin-top:8px">지우기</button>':'')+'</div>'}).join('')+'</div>':'<div class="empty"><b>아직 공지가 없어요</b></div>')}
+    (isAdmin()?'<form class="form me-box" id="ntF"><label>새 공지 제목</label><input name="t" maxlength="120" required><label>내용</label><textarea name="b" rows="4" maxlength="3000"></textarea><button class="btn p adm" type="submit">공지 올리기</button></form>':'')+
+    (L.length?'<div class="list">'+L.map(function(x){return '<div class="qc"><span class="tp">공지 · '+ago(x.created_at)+'</span><b>'+esc(x.title)+'</b>'+(x.body?'<p style="white-space:pre-wrap;margin:0;color:var(--t2)">'+esc(x.body)+'</p>':'')+(isAdmin()?'<button class="btn s adm" data-deln="'+x.id+'" style="margin-top:8px">지우기</button>':'')+'</div>'}).join('')+'</div>':'<div class="empty"><b>아직 공지가 없어요</b></div>')}
 
 /* 집 그림 */
 var DECOR=[['tree','나무',0],['flower','꽃밭',0],['mailbox','우체통',0],['fence','울타리',1],['van','청소차',1],['flag','깃발',2],['lamp','가로등',2],['fountain','분수',3],['trophy','트로피',3],['gold','황금 간판',4]];
@@ -3088,7 +3141,7 @@ function renderRep(u){var back='<a class="back" href="#/reps">‹ 대표님들</
     '<div class="rphero"><div class="ch">'+avatarHTML(lk)+'<small>캐릭터</small></div><div class="of"><span data-offk="'+esc(okey)+'"><i>'+['🏚️','🏠','🏪','🏢','🏙️'][t]+'</i></span><small>'+OFFN[t]+'</small></div></div>'+
     '<h2 style="margin:6px 0 2px">'+(rpOn(u)?'<i class="rpo"></i>':'')+esc(r.nm)+(me?' (나)':'')+'</h2><div>'+rpBdg(u)+(tt?' <span class="tt2">'+esc(tt)+'</span>':'')+'</div>'+
     '<p class="wsub">'+(REGBY[r.reg]&&r.reg!=='etc'?'📍 '+esc(REGBY[r.reg][1])+' · ':'')+(days?'가입 '+days+'일째':'')+(rpOn(u)?' · 지금 광장에 있어요':A.last?' · 마지막 글·답 '+ago(A.last):'')+'</p>'+
-    (me||isAdmin()?'<button type="button" class="btn s" data-regpick="'+(me?'':esc(u))+'" style="padding:4px 10px;font-size:13px;margin:-2px 0 8px">📍 '+(me?'내 지역 바꾸기':'지역 바꾸기 (관리자)')+'</button>':'')+
+    (me||isAdmin()?'<button type="button" class="btn s'+(me?'':' adm')+'" data-regpick="'+(me?'':esc(u))+'" style="padding:4px 10px;font-size:13px;margin:-2px 0 8px">📍 '+(me?'내 지역 바꾸기':'지역 바꾸기 (관리자)')+'</button>':'')+(isAdmin()&&C.ready&&C.members[u]?' <button type="button" class="btn s adm" data-amopen="'+esc(u)+'" style="padding:4px 10px;font-size:13px;margin:-2px 0 8px">⚙️ 관리 (코인·물건·글쓰기)</button>':'')+
     (r.bd?'<div class="bdview">🪧 '+esc(r.bd)+'</div>':(me?'<p class="wsub">입간판이 비어 있어요. 광장에서 내 사무실을 누르면 한마디를 세울 수 있어요.</p>':''))+
     rpGear(lk)+(isAdmin()?'<div id="kkRep" data-u="'+esc(u)+'"></div>':'')+
     '<h2>활동도</h2><div class="rpbig"><b>'+A.p+'점</b><span>'+['🏚️','🏠','🏪','🏢','🏙️'][t]+' '+OFFN[t]+'</span></div>'+

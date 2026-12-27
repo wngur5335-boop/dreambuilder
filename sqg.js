@@ -75,7 +75,7 @@ function rankView(d){if(!d.n)return '<div class="sqcd sqempty"><b>아직 올라�
     '<p class="sqnote" style="margin:12px 0 0">한 대표님이 조합 2개에 같은 걸 적어도 1명으로 세요. 이름이 조금 달라도(에토레·에또르, 웅거 닌자 채널·웅거 닌자) 같은 걸로 묶어요.</p></div>'}
 function allView(d){if(!d.n)return '<div class="sqcd sqempty"><b>아직 올라온 조합이 없어요</b>첫 번째로 대표님 조합을 알려 주세요.</div>';var adm=X.isAdmin();
   return d.L.slice().sort(function(a,b){return String(b.at).localeCompare(String(a.at))}).map(function(u){var nm=X.nick(u.uid);
-    return '<div class="sqcd"><div class="sqmem">'+X.av(nm,'sm')+'<b>'+e(nm)+'</b><small>'+(u.at?e(X.ago(u.at)):'')+'</small>'+(adm&&u.uid!==X.C.uid?'<button data-sqdel="'+e(u.uid)+'">지우기</button>':'')+'</div>'+[1,2].filter(function(n){return u.c[n]}).map(function(n){return cbRow(n,u.c[n])}).join('')+'</div>'}).join('')}
+    return '<div class="sqcd"><div class="sqmem">'+X.av(nm,'sm')+'<b>'+e(nm)+'</b><small>'+(u.at?e(X.ago(u.at)):'')+'</small>'+(adm&&u.uid!==X.C.uid?'<button class="adm" data-sqdel="'+e(u.uid)+'">지우기</button>':'')+'</div>'+[1,2].filter(function(n){return u.c[n]}).map(function(n){return cbRow(n,u.c[n])}).join('')+'</div>'}).join('')}
 function render(){css();var C=X.C,vF=X.vForm,d=data(),me=d.me,on=X.on();
   var h='<div class="sqw"><a class="back" href="#/">‹ 처음으로</a>'+X.hero(1);
   if(!C.ready){vF.innerHTML=h+'<div class="sqcd sqempty" style="margin-top:14px"><b>입장한 회원만 참여할 수 있어요</b>입장 코드를 넣으면 조합을 적고 대표님들 순위를 볼 수 있어요.</div></div>';return}

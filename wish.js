@@ -28,7 +28,7 @@ window.WishPond=function(o){
     o.sheet('<div class="wpcard"><div class="wpcs">'+boatSVG(b)+'</div><p class="wpbody">'+esc(b.body)+'</p><p class="wsub" style="text-align:center">'+(b.nick?esc(b.nick)+' 대표님':'이름 없이 띄운 소원')+' · '+(d.getMonth()+1)+'월 '+d.getDate()+'일</p>'+
       '<button class="btn '+(b.cheered?'s':'p')+'" style="width:100%" id="wpCheer" data-w="'+esc(b.id)+'">'+(b.cheered?'🙌 응원했어요 ':'🙌 응원해요 ')+(b.cheers||0)+'</button>'+
       '<p class="wsub" style="text-align:center;margin-top:6px">응원이 3개 넘으면 배에 등불이 켜지고, 10개 넘으면 금빛 배가 돼요.</p>'+
-      (b.mine||o.admin&&!b.demo?'<button class="btn s" style="width:100%;margin-top:6px" id="wpDel" data-w="'+esc(b.id)+'">'+(b.mine?'내 소원 거두기':'관리자: 이 소원 지우기')+'</button>':'')+'</div>')}
+      (b.mine||o.admin&&!b.demo?'<button class="btn s'+(b.mine?'':' adm')+'" style="width:100%;margin-top:6px" id="wpDel" data-w="'+esc(b.id)+'">'+(b.mine?'내 소원 거두기':'관리자: 이 소원 지우기')+'</button>':'')+'</div>')}
   function cheer(id){var b=find(id);if(!b)return;if(b.demo||!W.remote){b.cheered=!b.cheered;b.cheers=(b.cheers||0)+(b.cheered?1:-1);if(b.local)saveLocal();lay();open(id);return}
     sb.rpc('wish_cheer',{id_:+id}).then(function(r){if(r.error)throw r.error;b.cheered=!b.cheered;b.cheers=r.data;lay();open(id)}).catch(function(){toast('응원하지 못했어요')})}
   function saveLocal(){localStorage.setItem(LS,JSON.stringify(W.list.filter(function(x){return x.local})))}
