@@ -936,7 +936,7 @@ window.DBWorld3D=function(THREE,o){
   // 투명 망토(옷 7): 입은 사람의 캐릭터·탈것·펫을 거의 투명하게. 재질은 복사해서 바꿈(공유 재질은 그대로)
   function ghost(root,list,op){root.traverse(function(n){if(!n.isMesh)return;if(n.geometry===gBlob){n.visible=false;return}var m=n.material;if(!m||m.userData&&m.userData.ck)return;m=m.clone();m.transparent=true;m.opacity=op;m.depthWrite=false;m.userData={ck:1,b:op};n.material=m;n.castShadow=false;list.push(m)})}
   // 이동 빠르기: 탈것 속도, 투명 망토는 가장 빠른 용(3.3)·로드스터(3.4)보다 빠른 CKSP. 둘 중 빠른 쪽
-  var CKSP=3.7;function spdOf(a,b){return a.ck?Math.max(CKSP,b):b}
+  var CKSP=3.7,GBSP=3.3;function spdOf(a,b){return a.ck?Math.max(CKSP,b):a.gb?Math.max(GBSP,b):b}
   function ckTick(){for(var k in A){var a=A[k];if(!a.ck||!a.ckM||!a.ckM.length)continue;var ph=(a.ph||0)*.07,f=.62+.5*(.5+.5*Math.sin(clock*2.3+ph))+.18*Math.sin(clock*5.1+ph*3);for(var i=0;i<a.ckM.length;i++){var m=a.ckM[i];m.opacity=m.userData.b*f}}}
   function build(a){var L=o.parse(a.look),c=cols[L.c],c2=cols[(L.c+3)%8],g=a.g;while(g.children.length)g.remove(g.children[0]);
     var op=a.away?{transparent:true,opacity:.5}:null,mat=function(col){return op?new THREE.MeshLambertMaterial(Object.assign({color:col},op)):M(col)};
@@ -1010,7 +1010,7 @@ window.DBWorld3D=function(THREE,o){
     else if(L.i===9){it=mesh(new THREE.OctahedronGeometry(.17,0),new THREE.MeshPhongMaterial({color:'#4FC3F7',shininess:120,specular:'#FFFFFF',emissive:'#1E88E5',emissiveIntensity:.35,transparent:true,opacity:.92}),0,-.72,.1,0)}
     if(it){hand.add(it);it.userData.item=1}a.itemG=it||null;
     a.spark=null;if(L.i===6){a.spark=mesh(new THREE.OctahedronGeometry(.14,0),M('#FFD43B',{emissive:'#FFB800',emissiveIntensity:.6}),.5,2.45,0,0);g.add(a.spark)}
-    if(L.s){var SHC=L.s===1?['#6F8AA6','#FFFFFF']:['#E0483A','#FF8A6A'];a.legs.forEach(function(p2){p2.add(mesh(new THREE.BoxGeometry(.26,.16,.34),mat(SHC[0]),0,-.43,.04,0));p2.add(mesh(new THREE.BoxGeometry(.26,.05,.03),mat(SHC[1]),0,-.47,.215,0));
+    a.gb=L.s===3;if(L.s===3){var gold=M('#E9B825',{emissive:'#B8860B',emissiveIntensity:.35}),gl2=M('#FFF1A8',{emissive:'#FFD43B',emissiveIntensity:.5});a.legs.forEach(function(p2,li){p2.add(mesh(new THREE.BoxGeometry(.28,.26,.36),gold,0,-.4,.05,0));p2.add(mesh(new THREE.BoxGeometry(.3,.05,.38),gl2,0,-.27,.05,0));p2.add(mesh(new THREE.BoxGeometry(.28,.05,.05),gl2,0,-.5,.235,0));var sd=li?-1:1,wg=mesh(new THREE.BoxGeometry(.02,.12,.2),gl2,sd*.15,-.33,-.06,0);wg.rotation.x=-.6;p2.add(wg);var wg2=mesh(new THREE.BoxGeometry(.02,.08,.14),gl2,sd*.15,-.27,-.12,0);wg2.rotation.x=-.9;p2.add(wg2)})}else if(L.s){var SHC=L.s===1?['#6F8AA6','#FFFFFF']:['#E0483A','#FF8A6A'];a.legs.forEach(function(p2){p2.add(mesh(new THREE.BoxGeometry(.26,.16,.34),mat(SHC[0]),0,-.43,.04,0));p2.add(mesh(new THREE.BoxGeometry(.26,.05,.03),mat(SHC[1]),0,-.47,.215,0));
       if(L.s===1){var ff=mesh(new THREE.BoxGeometry(.04,.12,.12),mat('#4A6580'),0,-.31,-.04,0);ff.rotation.x=-.5;p2.add(ff)}else{p2.add(mesh(new THREE.SphereGeometry(.07,8,6),mat(SHC[0]),.12,-.38,.17,0));p2.add(mesh(new THREE.SphereGeometry(.07,8,6),mat(SHC[0]),-.12,-.38,.17,0))}})}
     a.ck=O===7;a.ckM=[];if(a.ck)ghost(g,a.ckM,a.id==='thumb'?.42:.075);
     g.traverse(function(n){if(n.isMesh)n.userData.who=a.id});a.hitM=[];g.traverse(function(n){if(n.isMesh)a.hitM.push(n)});a.built=a.look+(a.away?'a':'');a.bn=(a.bn||0)+1}
