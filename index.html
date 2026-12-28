@@ -581,7 +581,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261229080702';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261229081500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -3004,8 +3004,8 @@ function renderNotice(){var L=C.notices||[];
 
 /* 집 그림 */
 var DECOR=[['tree','나무',0],['flower','꽃밭',0],['mailbox','우체통',0],['fence','울타리',1],['van','청소차',1],['flag','깃발',2],['lamp','가로등',2],['fountain','분수',3],['trophy','트로피',3],['gold','황금 간판',4]];
-var SHOP=[{id:'o1',n:'형광 작업조끼',k:'cloth',p:150,t:0},{id:'o2',n:'정장',k:'cloth',p:250,t:0},{id:'o3',n:'후드티',k:'cloth',p:200,t:0},{id:'o4',n:'방역복',k:'cloth',p:300,t:0},{id:'o5',n:'파워 슈트 🚀',k:'cloth',p:2500,t:0},{id:'o7',n:'투명 망토 👻',k:'cloth',p:3000,t:0},
-  {id:'v1',n:'자전거',k:'veh',p:100,t:0},{id:'v2',n:'경차',k:'veh',p:400,t:0},{id:'v3',n:'승합차',k:'veh',p:900,t:0},{id:'v6',n:'전기 밴 ⚡',k:'veh',p:1200,t:0},{id:'v12',n:'로드스터 GT 🏎️',k:'veh',p:3000,t:0},
+var SHOP=[{id:'o1',n:'형광 작업조끼',k:'cloth',p:150,t:0},{id:'o2',n:'정장',k:'cloth',p:250,t:0},{id:'o3',n:'후드티',k:'cloth',p:200,t:0},{id:'o4',n:'방역복',k:'cloth',p:300,t:0},{id:'o5',n:'파워 슈트 🚀',k:'cloth',p:10000,t:0},{id:'o7',n:'투명 망토 👻',k:'cloth',p:10000,t:0},
+  {id:'v1',n:'자전거',k:'veh',p:100,t:0},{id:'v2',n:'경차',k:'veh',p:400,t:0},{id:'v3',n:'승합차',k:'veh',p:900,t:0},{id:'v6',n:'전기 밴 ⚡',k:'veh',p:1200,t:0},{id:'v12',n:'로드스터 GT 🏎️',k:'veh',p:10000,t:0},
   {id:'i10',n:'밀대 걸레',k:'tool',p:120,t:0},{id:'i11',n:'진공청소기',k:'tool',p:350,t:0},{id:'i12',n:'고압세척기',k:'tool',p:900,t:0},
   {id:'h4',n:'밀짚모자',k:'wear',p:90,t:0},{id:'h5',n:'셰프 모자',k:'wear',p:250,t:0},{id:'h6',n:'왕관',k:'wear',p:800,t:0},
   {id:'r1',n:'카본 낚싯대',k:'rod',p:250,t:0},{id:'r2',n:'프로 릴낚싯대',k:'rod',p:600,t:0},{id:'r3',n:'황금 낚싯대',k:'rod',p:1200,t:0},{id:'r4',n:'용왕의 낚싯대',k:'rod',p:3000,t:0},
