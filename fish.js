@@ -40,7 +40,7 @@ var CSS='.fshb{position:absolute;left:50%;bottom:150px;transform:translateX(-50%
 'body.fishing .wjoy,body.fishing .fshb{display:none!important}'+
 '.fsh{position:absolute;left:10px;right:10px;bottom:30px;z-index:7;border-radius:24px;padding:12px 12px 14px;background:rgba(20,30,44,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}'+
 '.fsh .hd{display:flex;align-items:center;gap:5px;margin-bottom:9px;white-space:nowrap}.fsh .hd b{font-size:14.5px;flex:none}.fsh .pl{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 9px;flex:none;white-space:nowrap;border-radius:999px;background:rgba(255,255,255,.12);border:0;color:#fff;font:inherit;font-size:12px;font-weight:800}'+
-'.fsh .pl.cn{background:rgba(255,236,170,.16);color:#FFE38A}.fsh .sp{flex:1;min-width:0}.fsh .pl.rd{flex:0 1 auto;min-width:0;max-width:118px;overflow:hidden;text-overflow:ellipsis;display:block;line-height:28px}.fsh .x{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:15px}'+
+'.fsh .pl.cn{background:rgba(255,236,170,.16);color:#FFE38A}.fsh .sp{flex:1;min-width:0}.fsh .pl.rd{flex:0 1 auto;min-width:0;max-width:96px;overflow:hidden;text-overflow:ellipsis;display:block;line-height:28px}.fsh .x{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:15px}'+
 '.fsh .stk{display:flex;gap:5px;margin:0 0 10px}.fsh .stk button{flex:1;height:32px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:#DCE7F3;font:inherit;font-size:12.5px;font-weight:800}.fsh .stk button.on{background:#FFD24A;color:#3A2A00}'+
 '.fsh .msg{min-height:20px;text-align:center;font-weight:800;font-size:14px;margin:2px 0 10px}.fsh .msg.hot{color:#FF8A7A}.fsh .msg.ok{color:#8CF0B4}.fsh .msg .sub{display:block;font-size:11.5px;font-weight:600;color:#B9C8D8;margin-top:2px}'+
 '.fsh .big{position:relative;display:block;width:100%;height:58px;border-radius:18px;border:0;font:inherit;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(135deg,#1E9BD6,#1466B8);box-shadow:0 6px 16px rgba(20,102,184,.4),inset 0 1px 0 rgba(255,255,255,.3);overflow:hidden;touch-action:none}'+
@@ -49,6 +49,13 @@ var CSS='.fshb{position:absolute;left:50%;bottom:150px;transform:translateX(-50%
 '.fsh .big.gr{background:linear-gradient(135deg,#2FBF78,#14936A)}.fsh .big:disabled{opacity:.55}'+
 '.fsh.boss{background:linear-gradient(160deg,rgba(70,16,14,.86),rgba(34,14,30,.86));box-shadow:0 0 0 2px #FFC21A,0 0 26px rgba(255,120,40,.55);animation:fshb 1s ease-in-out infinite alternate}@keyframes fshb{to{box-shadow:0 0 0 2px #FF6A2A,0 0 40px rgba(255,70,40,.75)}}'+
 '.fsh .bt{text-align:center;font-weight:900;font-size:12px;letter-spacing:.5px;color:#3A2200;background:linear-gradient(90deg,#FFC21A,#FF8A2A);border-radius:999px;padding:4px 10px;margin:0 auto 8px;width:max-content}.fsh.boss .ten{height:22px}.fsh.boss .ten .z{background:rgba(255,190,40,.4);border-color:#FFC21A}.fsh.boss .big.gr{background:linear-gradient(135deg,#FF8A2A,#E0302C)}.fsh.boss .msg{color:#FFE08A}'+
+'.fgd{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,16,28,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fgin .2s ease}@keyframes fgin{from{opacity:0}}'+
+'.fgd .bx{width:100%;max-width:440px;background:#fff;border-radius:26px 26px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));color:#16202E;box-shadow:0 -10px 30px rgba(0,0,0,.25)}'+
+'.fgd .tp{display:flex;align-items:center;gap:8px;margin-bottom:10px}.fgd .tp b{font-size:16px;flex:1}.fgd .tp .n{font-size:12px;font-weight:800;color:#1466B8;background:#E6F1FC;border-radius:999px;padding:4px 9px}.fgd .tp .sk{border:0;background:none;color:#7A8796;font:inherit;font-size:13px;font-weight:700}'+
+'.fgd .im{position:relative;border-radius:18px;overflow:hidden;background:#CFE6F5;aspect-ratio:360/562;max-height:46vh;margin:0 auto 12px;box-shadow:0 4px 14px rgba(20,60,100,.18)}.fgd .im img{display:block;width:100%;height:100%;object-fit:cover;object-position:bottom}'+
+'.fgd h4{margin:0 0 4px;font-size:18px}.fgd p{margin:0 0 12px;font-size:14px;line-height:1.5;color:#4A5768}.fgd p em{font-style:normal;font-weight:800;color:#1466B8}'+
+'.fgd .dt{display:flex;justify-content:center;gap:6px;margin:0 0 12px}.fgd .dt i{width:7px;height:7px;border-radius:4px;background:#D5DEE8}.fgd .dt i.on{width:20px;background:#1E9BD6}'+
+'.fgd .bt{display:flex;gap:8px}.fgd .bt button{flex:1;height:50px;border-radius:15px;border:0;font:inherit;font-size:16px;font-weight:800}.fgd .bt .pv{flex:0 0 96px;background:#EEF2F6;color:#3A4756}.fgd .bt .nx{background:linear-gradient(135deg,#1E9BD6,#1466B8);color:#fff}'+
 '#wStage.fshk{animation:fshk .09s linear infinite}@keyframes fshk{0%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-3px)}100%{transform:translate(2px,3px)}}'+
 '.fsh .ten{position:relative;height:18px;border-radius:9px;background:rgba(255,255,255,.12);margin:2px 0 6px;overflow:hidden}.fsh .ten .z{position:absolute;top:0;bottom:0;background:rgba(80,220,140,.38);border-left:2px solid #5BE39A;border-right:2px solid #5BE39A}'+
 '.fsh .ten .n{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}.fsh .ten .n.hi{background:#FF6A55;box-shadow:0 0 10px #FF6A55}'+
@@ -71,10 +78,23 @@ function hideBtn(){if(BTN)BTN.hidden=true}
 function open(){var sp=spot();if(!sp){X.toast('물가에 서면 낚시할 수 있어요');return}hideBtn();var W0=X.W(),wp=W0.R&&W0.R.where&&W0.R.where(X.meId());if(wp&&W0.me){W0.me.x=wp.x;W0.me.y=wp.y}document.body.classList.add('fishing');
   F={sp:sp,st:'ready',stake:+(localStorage.getItem('db-fstake')||0),rod:rodK(),pow:0};if(!X.ready())F.stake=0;if(STK.indexOf(F.stake)<0)F.stake=0;
   var m=mid();if(!m)return;if(EL)EL.remove();EL=document.createElement('div');EL.className='fsh';EL.id='fshP';m.appendChild(EL);
-  var t=target(sp,.45);R3('aim',{x:t.x,y:t.y,rod:F.rod});bc('aim',{x:+t.x.toFixed(2),y:+t.y.toFixed(2),r:F.rod});draw()}
+  var t=target(sp,.45);R3('aim',{x:t.x,y:t.y,rod:F.rod});bc('aim',{x:+t.x.toFixed(2),y:+t.y.toFixed(2),r:F.rod});draw();var seen=1;try{seen=localStorage.getItem('db-fguide')}catch(e){}if(!seen)setTimeout(guide,250)}
 function close(){stopLoop();shake(0);muStop(false);landOff();if(F){R3('off');bc('off')}F=null;if(EL){EL.remove();EL=null}document.body.classList.remove('fishing');check()}
+/* 처음 낚시하는 분께 단계별 안내 (다시 보기: 낚시 창 ❔) */
+var GD=[['g1','1. 던지기','아래 <em>꾹 눌러서 던지기</em>를 누르고 있으면 힘 막대가 오르내려요. 원하는 만큼 찼을 때 손을 떼면 찌가 날아가요. 코인을 걸지 고를 수도 있어요.'],
+ ['g2','2. 찌 지켜보기','물속 <em>물고기 그림자</em>가 찌로 다가와요. 찌가 톡톡 까딱이는 건 아직 건드리는 중이에요. 이때 당기면 놓쳐요.'],
+ ['g3','3. 챔질','찌가 <em>쏙 잠기고</em> 빨간 <em>⚡ 챔질!</em> 버튼이 뜨면 바로 누르세요. 조금만 늦어도 물고기가 도망가요.'],
+ ['g4','4. 감기','<em>꾹 눌러서 감기</em>를 누르면 줄이 팽팽해지고, 떼면 느슨해져요. 하얀 줄을 <em>초록 칸</em> 안에 두면 끌려와요. 너무 세면 끊어지고 느슨하면 빠져요. S급은 훨씬 세요.'],
+ ['g5','5. 잡았다!','잡은 물고기는 도감에 모이고, 코인을 걸었다면 크기에 따라 돌려받아요. <em>다시 던지기</em>로 바로 이어서 할 수 있어요.']];
+function guide(){if($('fgd'))return;var o=document.createElement('div');o.className='fgd';o.id='fgd';var i=0;document.body.appendChild(o);
+  var end=function(){try{localStorage.setItem('db-fguide','1')}catch(e){}o.remove()};
+  var dr=function(){var g=GD[i],last=i===GD.length-1;o.innerHTML='<div class="bx"><div class="tp"><span class="n">낚시 방법</span><b></b><button class="sk" data-g="x">건너뛰기</button></div>'+
+    '<div class="im"><img src="img/fish/'+g[0]+'.jpg?v=1" alt=""></div><h4>'+g[1]+'</h4><p>'+g[2]+'</p><div class="dt">'+GD.map(function(_,j){return '<i'+(j===i?' class="on"':'')+'></i>'}).join('')+'</div>'+
+    '<div class="bt">'+(i?'<button class="pv" data-g="p">이전</button>':'')+'<button class="nx" data-g="n">'+(last?'🎣 낚시 시작!':'다음')+'</button></div></div>'};
+  GD.forEach(function(x){var im=new Image();im.src='img/fish/'+x[0]+'.jpg?v=1'});
+  o.addEventListener('click',function(e){var b=e.target.closest('[data-g]');e.stopPropagation();if(!b){if(e.target===o)end();return}var a=b.getAttribute('data-g');if(a==='x')end();else if(a==='p'){i=Math.max(0,i-1);dr()}else{if(i>=GD.length-1)end();else{i++;dr()}}});dr()}
 function hdr(){var R=RODS[F.rod],left=X.ready()?'<span class="pl cn">🪙 '+X.coins()+'</span>':'<span class="pl">미리보기</span>';
-  return '<div class="hd"><b>'+(F.sp.k==='lake'?'🏞️ 호수':'🌊 바다')+'</b><span class="sp"></span>'+left+'<button class="pl rd" data-fs="rod">🎣 '+esc(R.n)+'</button><button class="pl" data-fs="dex" aria-label="물고기 도감">📖</button><button class="x" data-fs="x" aria-label="낚시 그만하기">✕</button></div>'}
+  return '<div class="hd"><b>'+(F.sp.k==='lake'?'🏞️ 호수':'🌊 바다')+'</b><span class="sp"></span>'+left+'<button class="pl rd" data-fs="rod">🎣 '+esc(R.n)+'</button><button class="pl" data-fs="guide" aria-label="낚시 방법">❔</button><button class="pl" data-fs="dex" aria-label="물고기 도감">📖</button><button class="x" data-fs="x" aria-label="낚시 그만하기">✕</button></div>'}
 function draw(){if(!EL||!F)return;var h=hdr(),st=F.st;
   if(st==='ready'){h+=(X.ready()?'<div class="stk">'+STK.map(function(v){return '<button data-fstk="'+v+'" class="'+(v===F.stake?'on':'')+'">'+(v?v+'코인':'연습')+'</button>'}).join('')+'</div>':'')+
     '<div class="msg">'+(F.note||'꾹 누르고 있다가 손을 떼면 던져요')+'<div class="sub">'+(F.stake?'큰 물고기일수록 많이 돌려받고 S급이 가장 커요. 물때는 날마다 달라요. 입는 바다 옷과 상어 펫도 나와요':'연습은 코인 없이 해 봐요. 바다 옷·상어 펫은 코인을 걸어야 나와요')+'</div></div><button class="big" id="fsBig" data-fs="cast"><i class="pw" id="fsPw"></i><span>🎣 꾹 눌러서 던지기</span></button>'}
@@ -176,7 +196,7 @@ function click(e){if(e.target.closest('.fsh [data-ride]')){setTimeout(close,0);r
   if(t.hasAttribute('data-frod')){var k=+t.getAttribute('data-frod');localStorage.setItem('db-rod',String(k));if(F){F.rod=k;if(F.st==='ready'||F.st==='res'){var tg=target(F.sp,.45);R3('aim',{x:tg.x,y:tg.y,rod:k});bc('aim',{x:+tg.x.toFixed(2),y:+tg.y.toFixed(2),r:k})}draw()}X.closeSheet();X.toast('🎣 '+RODS[k].n+'로 바꿨어요');return true}
   if(t.hasAttribute('data-fdx')){dexSheet(t.getAttribute('data-fdx'));return true}
   if(t.hasAttribute('data-fgo')){X.closeSheet();X.openShop();return true}
-  var a=t.getAttribute('data-fs');if(a==='x'){close();return true}if(a==='rod'){rodSheet();return true}if(a==='dex'){dexSheet();return true}if(a==='again'){again();return true}if(a==='wear'){var wi=F&&F.res&&F.res.it;close();if(wi&&X.wear)setTimeout(function(){X.wear(wi)},150);return true}return false}
+  var a=t.getAttribute('data-fs');if(a==='x'){close();return true}if(a==='rod'){rodSheet();return true}if(a==='dex'){dexSheet();return true}if(a==='guide'){guide();return true}if(a==='again'){again();return true}if(a==='wear'){var wi=F&&F.res&&F.res.it;close();if(wi&&X.wear)setTimeout(function(){X.wear(wi)},150);return true}return false}
 // 다른 회원 낚시 보여 주기
 function hear(p){var W=X.W();if(!p||!p.u||p.u===X.meId()||!W.on||!W.R||!W.R.fishing)return;var s=p.s,o={};if(p.x!=null){o.x=+p.x;o.y=+p.y}if(p.r!=null)o.rod=Math.max(0,Math.min(4,+p.r|0));
   if(s==='reel'&&p.b)o.boss=String(p.b).slice(0,10);if(s==='catch'){o.fish=String(p.f||'붕어').slice(0,10);o.cm=+p.cm||0;o.gr=['일반','희귀','영웅','전설','S급'].indexOf(p.g)>-1?p.g:''}
