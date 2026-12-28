@@ -22,7 +22,7 @@ var REGC={gimpo:'#2F9E5B',goyang:'#7A5AF0',uijeongbu:'#D6577F',gangwon:'#0F9BAE'
 var OFF=[],RL=REG.map(function(r){return {id:r[0],name:r[1],col:REGC[r[0]],x:pc(r[2]),y:pc(r[3]),w:7,h:7}});
 REG.forEach(function(r,i){PTS.slice(0,r[0]==='etc'?2:3).forEach(function(q,k){var o={id:r[0]+k,x:pc(r[2]+q[0]),y:pc(r[3]+q[1])};o.rn=r[0]==='etc'?'지역 미정':r[1].split('·')[0];o.rc=REGC[r[0]];if(k<(/full/.test(location.search)?3:1)&&(/full/.test(location.search)||i%3===0||r[0]==='seoul')){o.name=r[1]+'클린';o.tier=r[0]==='seoul'?0:i%5;o.board=['김포 정기청소 문의 환영','오늘도 반짝반짝!','','계단청소 전문'][i%4];o.col='#1E7BE6';o.mine=r[0]==='gimpo'?1:0}else o.empty=1;OFF.push(o)})});
 var COLS=['#1E7BE6','#14A37F','#F08C2B','#E0527A','#7A5AF0','#2C3E5A','#D9A400','#0FA3B1'];
-function parse(s){var a=String(s).split(',').map(function(n){return parseInt(n,10)||0});return {c:a[0],h:a[1],i:a[2],o:a[5]||0,v:a[6]||0,p:a[7]||0}}
+function parse(s){var a=String(s).split(',').map(function(n){return parseInt(n,10)||0});return {c:a[0],h:a[1],i:a[2],o:a[5]||0,v:a[6]||0,p:a[7]||0,s:a[8]||0}}
 import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js').then(function(T){
   var t0=performance.now();
   var R=window.DBWorld3D(T,{el:document.getElementById('s'),S:SS,zones:Z,cols:COLS,parse:parse,onGround:function(x,y){R.go('me',x,y)},onZone:function(id){document.getElementById('o').textContent='zone '+id},onBoat:function(id){document.getElementById('o').textContent='boat '+id},onPerson:function(id){document.getElementById('o').textContent='person '+id}});
