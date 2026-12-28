@@ -578,7 +578,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261228164000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261228170500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1802,7 +1802,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=101')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=102')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();joyOff();if(window.DBFish)DBFish.leave();if(window.DBSnow)DBSnow.leave();snowLoad();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -2499,7 +2499,7 @@ function giftCheck(){if(!W.on)return;var k='db-gift-'+meId();if(localStorage.get
 var PFISH=[['붕어',15,38],['잉어',30,72],['메기',25,60],['송어',25,52],['금붕어',6,14],['쏘가리',20,48],['향어',30,65]],PJUNK=['낡은 장화','빈 깡통','걸레 한 장','스펀지 하나'],PF={st:0};
 var STAKES=[0,5,10,20,50],PCAT=[[],[['붕어',15,30],['금붕어',6,14]],[['잉어',35,60],['송어',30,52]],[['메기',45,70],['쏘가리',38,55],['향어',50,72]],[['황금잉어',60,100]]];
 function fishSheet(){var best=null;try{best=JSON.parse(localStorage.getItem('db-fish')||'null')}catch(e){}clearTimeout(PF.t);PF={st:0,stake:PF.stake||0};
-  sheet('<h2 style="margin:0 0 4px">🎣 낚시터</h2><p class="wsub">코인을 걸고 던져요. "입질!"이 뜨면 바로 당기세요. 꽝이면 건 코인을 잃고, 작은 물고기는 본전, 큰 물고기 1.5배, 대어 2.5배, 황금잉어는 7배예요.</p>'+
+  sheet('<h2 style="margin:0 0 4px">🎣 낚시터</h2><p class="wsub">코인을 걸고 던져요. "입질!"이 뜨면 바로 당기세요. 꽝이면 건 코인을 잃고, 큰 물고기일수록 많이 돌려받아요. 물때는 날마다 달라요.</p>'+
     (C.ready?'<div class="stk" id="fStk">'+STAKES.map(function(v){return '<button data-stk="'+v+'" class="'+(v===PF.stake?'on':'')+'">'+(v?v+'코인':'연습')+'</button>'}).join('')+'</div><p class="wsub" style="margin:6px 0 0">내 코인 <b id="fCoin2">'+myCoins()+'</b> · 하루 50번까지</p>':'')+
     '<div class="fishbox" id="fishBox"><div class="fwater"><span class="ffloat" id="fFloat">🔴</span></div><p id="fMsg">준비됐어요</p></div><button class="btn p" id="fBtn" style="width:100%;margin-top:10px">찌 던지기</button>'+
     '<p class="wsub" id="fBest" style="margin-top:8px">'+(best?'내 최고 기록: '+esc(best.n)+' '+best.cm+'cm':'아직 잡은 물고기가 없어요')+'</p>')}
