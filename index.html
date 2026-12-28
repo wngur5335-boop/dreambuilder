@@ -578,7 +578,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261228112000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261228164000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1991,7 +1991,8 @@ function camSheet(){var c=camSt(),f=Math.min(c.f,10),is2=!(W.R&&W.R.mode==='3d')
 function yeBanner(){return Date.now()<Date.parse('2027-01-11T00:00:00+09:00')?{t1:'🎉 한 해 동안 고생 많으셨습니다',t2:'2027년에도 함께 성장해요 · 드림빌더'}:null}
 function pondW(){var S=W.S||67.5;return KOREA?POND:[S/2-3.8,S/2-3.8]}
 /* 광장 눈싸움 (snow.js) — 조준해서 던지고, 맞은 사람 화면이 판정해 서버 snow_got으로 알림. 코인 이동은 서버 snowball.sql */
-function snowLoad(){(window.DBSnow?Promise.resolve():loadScript('snow.js?v='+(window.DB_BUILD||Date.now()))).then(function(){DBSnow.init({W:function(){return W},meId:meId,uid:function(){return C.uid},ready:function(){return !!C.ready},ch:function(){return ON.ch&&ON.sub?ON.ch:null},toast:toast,esc:esc,wName:wName,online:function(){return ON.meta||{}},track:track,rpc:function(f,a){return C.sb.rpc(f,a)},setCoins:function(n){C.wallet=n;if(typeof fishCoin==='function')fishCoin()},closeSheet:closeSheet,
+var SNOW_ON=false; /* 12-28 대표님: 눈 던지기 보류. true로 바꾸면 다시 켜져요(snow.js·snowball.sql 그대로 있음) */
+function snowLoad(){if(!SNOW_ON)return;(window.DBSnow?Promise.resolve():loadScript('snow.js?v='+(window.DB_BUILD||Date.now()))).then(function(){DBSnow.init({W:function(){return W},meId:meId,uid:function(){return C.uid},ready:function(){return !!C.ready},ch:function(){return ON.ch&&ON.sub?ON.ch:null},toast:toast,esc:esc,wName:wName,online:function(){return ON.meta||{}},track:track,rpc:function(f,a){return C.sb.rpc(f,a)},setCoins:function(n){C.wallet=n;if(typeof fishCoin==='function')fishCoin()},closeSheet:closeSheet,
   fishStop:function(){try{fishStop()}catch(e){}if(window.DBFish)try{DBFish.leave()}catch(e){}},emo:function(e){wEmo(meId(),e)},log:function(t){W.log.push({n:'📣',t:t});if(W.log.length>6)W.log.shift();wLog()},
   home:function(){var o=(W.offL||[]).filter(function(x){return x.mine})[0];return o?offFront(o):null}})}).catch(function(){})}
 function fishLoad(){(window.DBFish?Promise.resolve():loadScript('fish.js?v='+(window.DB_BUILD||Date.now()))).then(function(){if(!W.on||!W.R||!W.R.fishing)return;DBFish.init({W:function(){return W},meId:meId,uid:function(){return C.uid},POND:pondW,PONDR:function(){return KOREA?[5,4.46]:[3.15,2.85]},STREAM:function(){return null},LANDP:LPOLY,JEJU:function(){return KOREA?JEJU:OJEJU},landIn:landIn,esc:esc,owns:owns,toast:toast,
