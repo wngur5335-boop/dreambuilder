@@ -603,7 +603,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261230173000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261230174500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1828,7 +1828,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=105')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=106')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();joyOff();if(window.DBFish)DBFish.leave();if(window.DBSnow)DBSnow.leave();snowLoad();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
@@ -1978,7 +1978,7 @@ var WXP={gimpo:[37.615,126.716],goyang:[37.658,126.832],uijeongbu:[37.738,127.03
 var WX={code:-1,temp:null,rise:'07:40',set:'17:20',at:0};
 function wxNight(){var k=new Date(Date.now()+9*36e5),m=k.getUTCHours()*60+k.getUTCMinutes(),f=function(t){var a=String(t).slice(-5).split(':');return (+a[0])*60+(+a[1])},r=f(WX.rise),st=f(WX.set);
   if(m>=r+30&&m<=st-30)return 0;if(m>=st+30||m<=r-30)return 1;return m<720?Math.max(0,Math.min(1,(r+30-m)/60)):Math.max(0,Math.min(1,(m-st+30)/60))}
-function wxApply(){var q=(location.search.match(/[?&]wx=([a-z]+)/)||[])[1],c=WX.code,rain=(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95,snow=(c>=71&&c<=77)||c===85||c===86,n=wxNight();
+function wxApply(){if(W.sunPrev)return;var q=(location.search.match(/[?&]wx=([a-z]+)/)||[])[1],c=WX.code,rain=(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95,snow=(c>=71&&c<=77)||c===85||c===86,n=wxNight();
   if(q==='rain'){rain=true;snow=false}if(q==='snow'){snow=true;rain=false}if(q==='night')n=1;if(q==='day')n=0;
   if(W.R&&W.R.setEnv)W.R.setEnv({night:n,rain:rain,snow:snow});var ch=$('wxChip');if(ch){var r=REGBY[myRegion()||'gimpo']||REGBY.gimpo;ch.hidden=false;
     ch.textContent=(snow?'❄️':rain?'🌧️':n>.5?'🌙':c>=1&&c<=3?'⛅':c>=45&&c<=48?'🌫️':'☀️')+' '+r[1].split('·')[0]+(WX.temp!=null?' '+Math.round(WX.temp)+'°':'')}}
@@ -2331,17 +2331,24 @@ function bandRot(){yeDraw();var md=$('sqBan')&&$('sqBan').parentNode;if(!md)retu
   if(!W.brI)W.brI=setInterval(function(){W.brK=(W.brK||0)+1;bandRot()},5000)}
 /* 2026년 마무리 인사 + 2027년 첫 해 카운트다운. 첫 해 시각은 한국천문연구원 발표 서울 기준 오전 7시 47분(독도 7시 26분이 가장 빠름) */
 var SUN_T=Date.parse('2027-01-01T07:47:00+09:00'),YE_END=Date.parse('2027-01-11T00:00:00+09:00');
-function sunM(){if(W.sunPrev){var el=(Date.now()-W.sunPrev)/1000;if(el<45)return -30+el*2.2;W.sunPrev=0}return (Date.now()-SUN_T)/6e4}
+function sunM(){if(W.sunPrev){var el=Math.max(0,(Date.now()-W.sunPrev)/1000);if(el<90)return -30+el*1.1;W.sunPrev=0;W.sunEnd=1}return (Date.now()-SUN_T)/6e4}
+/* 미리 보기: 어두운 새벽부터. 실제 해 뜰 때(앞 40분~뒤 2시간)는 미리 보기 없이 바닷가로만 데려가요 */
+function sunReal(){var m=(Date.now()-SUN_T)/6e4;return m>-40&&m<120}
+function sunGo(prev){if(location.hash!=='#/w')location.hash='#/w';setTimeout(function(){if(!W.on||!W.R)return;if(!W.R.sunrise){toast('🌅 해 뜨는 장면은 3D 화면에서 보여요 · 위쪽 \'3D로\'를 눌러 주세요');return}var R=W.R,ms=0,tx=62,ty=5;
+  if(R.setView&&wViewOf()!=='fp'){W.sunView=wViewOf();R.setView('fp');viewBtn()}fishStop&&fishStop();W.me.x=tx;W.me.y=ty;ms=R.go(meId(),tx,ty)||0;track();
+  if(prev){W.sunPrev=Date.now()+ms+600;W.sunDark=1}var fc=function(){if(W.R&&W.R.face&&W.R.sunYaw!=null)W.R.face(meId(),W.R.sunYaw)};setTimeout(fc,ms+150);setTimeout(fc,ms+500);
+  if(W.sunView){clearTimeout(W.sunVT);W.sunVT=setTimeout(function(){if(W.sunView&&W.R&&W.R.setView&&!sunReal()){W.R.setView(W.sunView);W.sunView=0;viewBtn()}},ms+(prev?92000:60000))}
+  toast(prev?'🌅 바닷가로 걸어가요 · 새벽 하늘부터 해가 떠요':'🌅 바닷가로 걸어가요 · 앞쪽 바다 위로 해가 떠요')},350)}
 function sunTxt(){var ms=SUN_T-Date.now();if(ms<=0)return Date.now()-SUN_T<3*36e5?'새해 첫 해가 떴어요!':'';var t=Math.floor(ms/1e3),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sc=t%60,p=function(n){return (n<10?'0':'')+n};return (d?d+'일 ':'')+p(h)+':'+p(m)+':'+p(sc)}
 function yeOn(){return Date.now()<YE_END}
 function yeHome(){if(!yeOn())return '';var st=sunTxt(),pre=SUN_T>Date.now();return '<a class="yeh" href="#/w" data-yeh><span class="yetx"><em>2026년을 마무리하며</em><b>한 해 동안 정말<br>고생 많으셨습니다</b><small>2027년에도 드림빌더와 함께 성장해요</small>'+(st?'<span class="yesun">🌅 '+(pre?'2027년 첫 해까지 <strong data-sunc>'+st+'</strong>':'<strong data-sunc>'+st+'</strong> 새해 복 많이 받으세요')+'</span><span class="yemini">'+(pre?'1월 1일 서울 오전 7시 47분 · 광장에서 같이 봐요':'광장 하늘에 해가 떠 있어요')+'</span>':'<span class="yesun">🌅 새해 복 많이 받으세요</span>')+'</span><i class="yeart" aria-hidden="true"></i></a>'}
 function yeDraw(){var b=$('yeBan');if(!b)return;var on=yeOn();b.hidden=!on;if(!on)return;var st=sunTxt(),pre=SUN_T>Date.now();b.innerHTML='<i>🎉</i><span><small>2026년 한 해 고생 많으셨습니다</small><b>'+(st?(pre?'🌅 첫 해까지 <strong data-sunc>'+st+'</strong>':'🌅 <strong data-sunc>'+st+'</strong>'):'🌅 새해 복 많이 받으세요')+'</b></span><em>보기 ›</em>'}
 function yeSheet(){var pre=SUN_T>Date.now();sheet('<div style="text-align:center"><div style="font-size:54px;line-height:1.2">🌅</div><h2 style="margin:4px 0">한 해 동안 고생 많으셨습니다</h2><p class="wsub" style="text-align:center">2026년, 드림빌더를 같이 채워 주셔서 고마워요.<br>2027년에도 함께 성장해요.</p></div>'+
   '<div class="me-box" style="text-align:center">'+(pre?'<p class="wsub" style="margin:0">2027년 첫 해까지</p><p style="margin:2px 0;font-size:26px;font-weight:900;color:#C2410C" data-sunc>'+sunTxt()+'</p>':'<p style="margin:0;font-size:18px;font-weight:900;color:#C2410C">새해 복 많이 받으세요</p>')+'<p class="wsub" style="margin:4px 0 0">1월 1일 첫 해: 서울 오전 7시 47분 · 독도 7시 26분이 가장 빨라요<br><small>한국천문연구원 발표 기준 · 광장 해는 서울 시각에 맞춰 떠요</small></p></div>'+
-  '<button class="btn p" style="width:100%;margin-top:8px" id="yePrev">🌅 광장에서 해 뜨는 장면 미리 보기</button><button class="btn s" style="width:100%;margin-top:6px" data-close>닫기</button>')}
+  '<button class="btn p" style="width:100%;margin-top:8px" id="yePrev">'+(sunReal()?'🌅 바닷가로 가서 첫 해 보기':'🌅 바닷가에서 해 뜨는 장면 미리 보기')+'</button><button class="btn s" style="width:100%;margin-top:6px" data-close>닫기</button>')}
 function sunLoop(){clearInterval(W.sunI);W.sunI=setInterval(function(){var st=sunTxt();document.querySelectorAll('[data-sunc]').forEach(function(e){e.textContent=st||'새해 복 많이 받으세요'});
   var c=$('sunClk'),pre=SUN_T>Date.now();if(c){var pv=W.sunPrev&&W.R&&W.R.sunrise,show=W.on&&yeOn()&&(!!st||pv);c.hidden=!show;if(show)c.textContent=pv?'🌅 미리 보기 · 해 뜨는 중':pre?'🌅 첫 해까지 '+st:'🌅 '+st}
-  if(W.on&&W.R&&W.R.sunrise)W.R.sunrise(sunM());var mm=(Date.now()-SUN_T)/6e4;if(W.on&&mm>=-1&&mm<30&&!W.sunToast){W.sunToast=1;toast('🌅 2027년 첫 해가 떠요! \'내 시점\'으로 바다 위 하늘을 보세요')}},1000)}
+  var sm=sunM();if(W.on&&W.R&&W.R.sunrise)W.R.sunrise(sm);if(W.sunPrev&&W.R&&W.R.setEnv)W.R.setEnv({night:Math.max(0,Math.min(1,(30-sm)/60)),rain:false,snow:false});if(W.sunEnd){W.sunEnd=0;W.sunDark=0;wxApply()}var mm=(Date.now()-SUN_T)/6e4;if(W.on&&mm>=-1&&mm<30&&!W.sunToast){W.sunToast=1;toast('🌅 2027년 첫 해가 떠요! \'내 시점\'으로 바다 위 하늘을 보세요')}},1000)}
 sunLoop();
 function fsNews(){sheet('<div style="text-align:center"><div style="font-size:52px;line-height:1.2">🎣</div><h2 style="margin:4px 0">낚시가 새로워졌어요</h2></div>'+
   '<p class="wsub">🎁 <b>모든 대표님께 기본 낚싯대를 드렸어요.</b></p><p class="wsub">🌊 '+(KOREA?'호수공원이나 바닷가':'섬 바닷가나 낚시터 연못')+' 어디서든, 물가에 서면 <b>🎣 낚시하기</b> 버튼이 떠요.</p><p class="wsub">⚡ 꾹 눌러 던지고, 찌가 쑥 들어가면 챔질! 초록 칸에 맞춰 감아 올려요.</p><p class="wsub">🛍️ 상점에 카본·프로 릴·황금·용왕의 낚싯대가 새로 나왔어요. 좋을수록 입질이 빨리 오고 덜 놓쳐요.</p><p class="wsub">📖 호수·바다 물고기 27종을 도감에 모아 보세요.</p>'+
@@ -2916,7 +2923,7 @@ document.addEventListener('click',function(e){var b;
   if(e.target.closest('#ntBan')){noticeSheet();return}
   if(e.target.closest('#sqBan')){if(camOn())camSheet();else location.hash='#/sqg';return}
   if(e.target.closest('#yeBan')){yeSheet();return}
-  if(e.target.id==='yePrev'){closeSheet&&closeSheet();if(location.hash!=='#/w')location.hash='#/w';W.sunPrev=Date.now();setTimeout(function(){if(W.R&&W.R.setView&&wViewOf()!=='fp'){W.sunView=wViewOf();W.R.setView('fp');viewBtn();setTimeout(function(){if(W.sunView&&W.R&&W.R.setView){W.R.setView(W.sunView);W.sunView=0;viewBtn()}},46000)}},300);toast('🌅 해 뜨는 장면을 미리 보여 드려요 · 앞쪽 바다 위 하늘을 보세요');return}
+  if(e.target.id==='yePrev'){closeSheet&&closeSheet();sunGo(!sunReal());return}
   if(e.target.closest('#camB')){camBtnTap();return}if(e.target.closest('#cmGo')){camGo();return}if(e.target.closest('#cmPick')){closeSheet();camPick();return}if(e.target.closest('#cmMake')){camCraft();return}if(e.target.closest('#cmWear')){camWear();return}if(e.target.closest('.cam2')){camSheet();return}
   if(e.target.closest('#sqWear')){sqWear();return}
   if(e.target.closest('#evBan')){try{localStorage.setItem('db-evban1k','1')}catch(_){}ntDraw();if(!e.target.closest('[data-evx]'))evNews();return}
