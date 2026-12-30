@@ -214,10 +214,10 @@ function gears(){injectCss();document.title='장비 추천 · 청소업 드림�
   var L=allNames().filter(function(o){return !o.edu}),q=G.eq||'';
   if(q)L=L.filter(function(o){return norm(o.n).indexOf(norm(q))>-1});
   L.sort(function(a,b){return (b.rv-a.rv)||a.n.localeCompare(b.n)});
-  X.vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+tabs('e')+'<h2 style="margin:8px 0 2px">🔧 장비 추천</h2><p class="cnt">써 보니 좋았던 장비를 사진·모델명·후기로 모았어요. 파는 회원 대표님이 있으면 가게로 바로 가요. 쓰는 법을 배워야 하는 장비는 교육 자료에 있어요.</p>'+
+  keep('gdEQ','<a class="back" href="#/">‹ 처음으로</a>'+tabs('e')+'<h2 style="margin:8px 0 2px">🔧 장비 추천</h2><p class="cnt">써 보니 좋았던 장비를 사진·모델명·후기로 모았어요. 파는 회원 대표님이 있으면 가게로 바로 가요. 쓰는 법을 배워야 하는 장비는 교육 자료에 있어요.</p>'+
     (X.C.ready?'<a class="btn p" style="display:block;text-align:center" href="#/tip" data-rvnew data-gdtool="1">🔧 써 본 장비 후기 쓰기</a>':'')+
     '<input id="gdEQ" placeholder="장비 이름·모델명 찾기" value="'+E(q)+'" style="width:100%;box-sizing:border-box;margin:10px 0">'+
-    '<div class="gdl">'+(L.length?L.slice(0,200).map(function(o){var im=pcImg(o.n),sn=sellsOf(o.n).length;return '<a href="#/guide/'+enc(o.n)+'">'+(im?'<img src="'+E(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="ni">🔧</span>')+'<span><b>'+E(o.n)+'</b><small>후기 '+o.rv+'개'+(sn?' · 파는 대표님 '+sn+'명':'')+'</small></span></a>'}).join(''):'<div class="empty"><b>아직 장비 후기가 없어요</b>제품 후기를 쓸 때 종류를 \'장비·도구\'로 고르면 여기 모여요.</div>')+'</div>'}
+    '<div class="gdl">'+(L.length?L.slice(0,200).map(function(o){var im=pcImg(o.n),sn=sellsOf(o.n).length;return '<a href="#/guide/'+enc(o.n)+'">'+(im?'<img src="'+E(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="ni">🔧</span>')+'<span><b>'+E(o.n)+'</b><small>후기 '+o.rv+'개'+(sn?' · 파는 대표님 '+sn+'명':'')+'</small></span></a>'}).join(''):'<div class="empty"><b>아직 장비 후기가 없어요</b>제품 후기를 쓸 때 종류를 \'장비·도구\'로 고르면 여기 모여요.</div>')+'</div>')}
 function gearShow(m){document.title=m.name+' · 장비 추천';var o=m.off,adm=X.C.ready&&isAdmin();
   var h='<a class="back" href="#/gears">‹ 🔧 장비 추천</a><div class="gear">'+(m.img?'<img class="gimg" src="'+E(m.img)+'" alt="'+E(m.name)+'" referrerpolicy="no-referrer">':'<div class="gimg gno">🔧<small>장비 사진 없음</small></div>')+
     '<h1 style="margin:10px 0 2px">'+E(m.name)+'</h1><p class="cnt" style="margin:0">'+E([o.model?'모델명 '+o.model:'',o.maker||'',o.type||''].filter(Boolean).join(' · ')||'대표님들이 써 본 장비예요')+'</p>'+
@@ -271,7 +271,7 @@ function list(){injectCss();document.title='교육 자료 · 청소업 드림빌
       h+='<h4 class="gsub">'+g[0]+' '+E(g[1])+' <span>'+xs.length+'</span></h4><div class="ggrid">'+xs.map(gCard).join('')+'</div>'})}
   if(showTool){h+='<h3 class="gsec">🔧 장비 <span>쓰는 법을 배우는 장비</span></h3>'+(tool.length?'<div class="ggrid">'+tool.sort(sorter).map(gCard).join('')+'</div>':'<p class="cnt" style="margin:2px 2px 0">아직 없어요. 돌돌이처럼 쓰는 법이 있는 장비는 장비 추천 화면에서 관리자가 교육 자료로 옮길 수 있어요. <a href="#/gears">🔧 장비 추천 보기 ›</a></p>')}
   if(!L.length)h+='<div class="empty"><b>찾는 제품이 없어요</b>제품 후기가 올라오면 여기 생겨요.</div>';
-  X.vForm.innerHTML=h}
+  keep('gdQ',h)}
 
 /* ---- 인쇄·파일 ---- */
 function prSkip(){try{return localStorage.getItem('db-gdpr-x')==='1'}catch(e){return false}}
@@ -324,14 +324,15 @@ document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='gdF'
   var keepRv=m.sv&&Array.isArray(m.sv.rv)?m.sv.rv:m.all.map(function(x){return String(x.id)});
   closeSheet();saveNow(null,{k:k,off:off,nt:nt,memo:memo,rv:keepRv})});
 
+/* 검색창에 입력하는 동안은 검색창을 그대로 두고 나머지만 다시 그려요(한글 조합 깨짐 막기, index.html paintKeep) */
+function keep(id,h){if(X.paintKeep)X.paintKeep(X.vForm,id,h);else X.vForm.innerHTML=h}
 /* ---- 판매 중이에요 ---- */
 function inShop(u,su){var a=String(u||'').toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[?#].*$/,''),b=String(su||'').toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[?#].*$/,'').replace(/\/+$/,'');return !!b&&(a===b||a.indexOf(b+'/')===0)}
 function sellSheet(){var m=G.m;if(!m||!X.C.ready)return;var mine=(X.C.sells||[]).filter(function(a){var o=null;try{o=JSON.parse(String(a.body).slice(6))}catch(e){}return a.uid===X.C.uid&&o&&same(o.n||'',m.name)})[0];
-  /* 2026-12-27 대표님: 자기 가게 등록은 100점부터, 관리자 승인 뒤 공개 → 판매 표시도 승인된 내 가게가 있어야 하고, 주소는 그 가게 사이트 안 주소만 */
-  var adm=X.isAdmin(),min=X.SZMIN||100,pts=Math.floor(X.ptsOf(X.C.uid)||0);
-  if(!mine&&!adm&&pts<min){X.szGate('판매 등록');return}
+  /* 2026-12-30 대표님: 점수 조건 없이, 관리자가 승인한(공개된) 내 가게가 있어야 판매 표시. 주소는 그 가게 사이트 안 주소만 */
+  var adm=X.isAdmin();
   var go=function(){var shops=(X.SZ.L||[]).filter(function(x){return x.uid===X.C.uid&&x.status==='ok'});
-    if(!shops.length&&!adm){sheet('<h2 style="margin:0 0 4px">🛒 '+E(m.name)+' 팔고 있어요</h2><p class="cnt">판매하는 대표님으로 보이려면 <b>공개된 내 가게</b>가 있어야 해요. 가게 등록은 활동 점수 '+min+'점부터 신청할 수 있고, 관리자 승인 뒤에 보여요.</p>'+
+    if(!shops.length&&!adm){sheet('<h2 style="margin:0 0 4px">🛒 '+E(m.name)+' 팔고 있어요</h2><p class="cnt">판매하는 대표님으로 보이려면 <b>공개된 내 가게</b>가 있어야 해요. 가게는 회원 누구나 올릴 수 있고, 관리자 승인 뒤에 보여요.</p>'+
       '<a class="btn p" href="#/sites" data-close style="display:block;text-align:center;width:100%;margin-top:12px">🏡 회원 가게에 내 가게 올리기</a>'+(mine?'<button class="btn s" type="button" style="width:100%;margin-top:8px" data-gdunsell="'+mine.id+'">판매 표시 빼기</button>':''));return}
     sheet('<h2 style="margin:0 0 4px">🛒 '+E(m.name)+' 팔고 있어요</h2><p class="cnt">자료와 제품 화면에 판매하는 회원 대표님으로 보여요. 공개된 내 가게를 고르고, 원하면 그 가게 안의 상품 페이지 주소를 적어 주세요.</p><form class="gdf" id="gdSF">'+
       (shops.length?'<label>내 가게 (공개된 곳)</label><div class="bzchk">'+shops.map(function(s,i){return '<label><input type="radio" name="s" value="'+s.id+'"'+(i===0?' checked':'')+'> '+E(s.name)+'</label>'}).join('')+'</div>':'<p class="cnt" style="margin:6px 0 0">관리자라서 가게 없이 주소만 적을 수 있어요.</p>')+
@@ -350,7 +351,7 @@ document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='gdSF
   [].forEach.call(f.querySelectorAll('button'),function(b){b.disabled=true});
   var del=old.length?X.C.sb.from('answers').delete().in('id',old.map(function(a){return a.id})):Promise.resolve({});
   Promise.resolve(del).then(function(){return X.C.sb.from('answers').insert({target:'sl'+norm(m.name).slice(0,60),body:body})}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){closeSheet();toast('판매하는 대표님으로 올렸어요');show(m.ask)})
-    .catch(function(er){var em=(er&&er.message)||'';toast(/점수|100점/.test(em)?'활동 점수 '+(X.SZMIN||100)+'점부터 올릴 수 있어요':/승인|공개된/.test(em)?'공개된 내 가게가 있어야 해요':'올리지 못했어요. 다시 해 주세요');[].forEach.call(f.querySelectorAll('button'),function(b){b.disabled=false})})});
+    .catch(function(er){var em=(er&&er.message)||'';toast(/승인|공개된/.test(em)?'공개된 내 가게가 있어야 해요':'올리지 못했어요. 다시 해 주세요');[].forEach.call(f.querySelectorAll('button'),function(b){b.disabled=false})})});
 
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b;
   if((b=t.closest('[data-gdf]'))){var v=b.getAttribute('data-gdf');G.f=G.f===v&&v?'':v;list();return}
@@ -369,7 +370,7 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
   if(t.closest('#gdSell')){sellSheet();return}
   if((b=t.closest('#gdBadge'))){if(!isAdmin())return;var v=badgeOn()?'0':'1';b.disabled=true;X.C.sb.rpc('set_setting',{k_:'sell_badge',v_:v}).then(function(r){if(r.error)throw r.error;X.C.settings=X.C.settings||{};X.C.settings.sell_badge=v;toast(v==='1'?'판매자 후기 표시를 켰어요':'판매자 후기 표시를 껐어요');if(G.m)show(G.m.ask)}).catch(function(){b.disabled=false;toast('바꾸지 못했어요')});return}
   if((b=t.closest('[data-gdunsell]'))){var id=+b.getAttribute('data-gdunsell');b.disabled=true;X.C.sb.from('answers').delete().eq('id',id).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){closeSheet();toast('판매 표시를 뺐어요');if(G.m)show(G.m.ask)}).catch(function(){b.disabled=false;toast('빼지 못했어요')});return}});
-document.addEventListener('input',function(e){if(e.target&&e.target.id==='gdEQ'){G.eq=e.target.value;clearTimeout(G.qt);G.qt=setTimeout(function(){var p=e.target.selectionStart;gears();var i=document.getElementById('gdEQ');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(er){}}},250);return}if(e.target&&e.target.id==='gdQ'){G.q=e.target.value;clearTimeout(G.qt);G.qt=setTimeout(function(){var p=e.target.selectionStart;list();var i=document.getElementById('gdQ');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(er){}}},250)}});
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='gdEQ'){G.eq=e.target.value;clearTimeout(G.qt);G.qt=setTimeout(gears,200);return}if(e.target&&e.target.id==='gdQ'){G.q=e.target.value;clearTimeout(G.qt);G.qt=setTimeout(list,200)}});
 
 window.DBG={show:show,list:list,gears:gears,model:model,docHTML:docHTML,sellsOf:sellsOf,OFF:OFF,offKey:offKey};
 })();
