@@ -603,7 +603,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261230181000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261230184000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -1800,7 +1800,7 @@ function R2D(st){st.classList.add('d2');W.ys=1;var Y=function(y){return (+y).toF
   var b=ZONES.map(function(z){var n=T[z.id]?QS.filter(function(x){return x.topic===z.id}).length:0;return '<button class="bld'+(z.id==='fame'?' fame':z.id==='pond'?' pond':'')+'" data-z="'+z.id+'" style="left:'+(P2D[z.id]?P2D[z.id][0]:z.x)+'%;top:'+Y(P2D[z.id]?P2D[z.id][1]:z.y)+'%'+(z.id==='market'?';border-color:#FFC58A;box-shadow:0 2px 0 #FFD9B0':'')+'"><i>'+z.em+'</i>'+esc(z.name)+(n?'<small>질문 '+n+'</small>':'')+'</button>'}).join('');
   var pz=ZONES[0]||{x:89,y:89};
   var KL=true,KJ=KOREA?JEJU:OJEJU,S0=W.S||45,lp=KL?'<svg class="land2" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="'+LPOLY().map(function(q){return ((q[0]/S0+.5)*100).toFixed(1)+','+((q[1]/S0+.5)*100).toFixed(1)}).join(' ')+'"/><ellipse cx="'+((KJ[0]/S0+.5)*100).toFixed(1)+'" cy="'+((KJ[1]/S0+.5)*100).toFixed(1)+'" rx="'+(KJ[2]/S0*100).toFixed(1)+'" ry="'+(KJ[2]/S0*100).toFixed(1)+'"/></svg>':'';
-  var yb=yeBanner();st.innerHTML='<div class="world'+(KOREA?' kland':' isle')+'" id="wMap">'+lp+'<div class="plz2" style="border-color:#FFC58A;background:#FFF6EC"></div>'+(yb?'<div class="yeb2"><b>'+esc(yb.t1)+'</b><i>'+esc(yb.t2)+'</i></div>':'')+(!KOREA&&camOn()?'<button class="cam2">🌺 동백꽃길 · 제주</button>':'')+'<div class="offs"></div>'+b+'<div class="wl2"></div></div>';
+  var yb=yeBanner();st.innerHTML='<div class="world'+(KOREA?' kland':' isle')+'" id="wMap">'+lp+'<div class="plz2" style="border-color:#FFC58A;background:#FFF6EC"></div>'+(yb&&!yeOn()?'<div class="yeb2"><b>'+esc(yb.t1)+'</b><i>'+esc(yb.t2)+'</i></div>':'')+(!KOREA&&camOn()?'<button class="cam2">🌺 동백꽃길 · 제주</button>':'')+'<div class="offs"></div>'+b+'<div class="wl2"></div></div>';
   var map=st.querySelector('.world'),layer=st.querySelector('.wl2'),offs=st.querySelector('.offs'),P={},offK='';
   map.onclick=function(e){var pp=e.target.closest('.pp');if(pp){wTapPerson(pp.getAttribute('data-who'));return}var of=e.target.closest('.off');if(of){wTapOffice(of.getAttribute('data-o'));return}var bd=e.target.closest('.bld');if(bd){wTapZone(bd.getAttribute('data-z'));return}
     var r=map.getBoundingClientRect();if(!r.width)return;wTapGround((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)};
@@ -1828,7 +1828,7 @@ function av3Fill(){var els=[].slice.call(document.querySelectorAll('[data-av3]')
 function av3Free(){if(AV3.R){try{AV3.R.destroy()}catch(e){}AV3.R=null;if(AV3.d)AV3.d.remove()}}
 function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
 function load3D(){if(!hasGL())return Promise.reject(new Error('nogl'));
-  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=106')]).then(function(r){return r[0]});
+  if(!T3)T3=Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'),window.DBWorld3D?0:loadScript('world3d.js?v=107')]).then(function(r){return r[0]});
   var to=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},15000)});
   return Promise.race([T3,to]).catch(function(e){T3=null;throw e})}
 function wStart(st){av3Free();joyOff();if(window.DBFish)DBFish.leave();if(window.DBSnow)DBSnow.leave();snowLoad();if(W.R){W.R.destroy();W.R=null}st.classList.remove('d2');
