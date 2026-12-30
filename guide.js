@@ -327,11 +327,10 @@ document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='gdF'
 /* ---- 판매 중이에요 ---- */
 function inShop(u,su){var a=String(u||'').toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[?#].*$/,''),b=String(su||'').toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[?#].*$/,'').replace(/\/+$/,'');return !!b&&(a===b||a.indexOf(b+'/')===0)}
 function sellSheet(){var m=G.m;if(!m||!X.C.ready)return;var mine=(X.C.sells||[]).filter(function(a){var o=null;try{o=JSON.parse(String(a.body).slice(6))}catch(e){}return a.uid===X.C.uid&&o&&same(o.n||'',m.name)})[0];
-  /* 2026-12-27 대표님: 자기 가게 등록은 100점부터, 관리자 승인 뒤 공개 → 판매 표시도 승인된 내 가게가 있어야 하고, 주소는 그 가게 사이트 안 주소만 */
-  var adm=X.isAdmin(),min=X.SZMIN||100,pts=Math.floor(X.ptsOf(X.C.uid)||0);
-  if(!mine&&!adm&&pts<min){X.szGate('판매 등록');return}
+  /* 2026-12-30 대표님: 점수 조건 없이, 관리자가 승인한(공개된) 내 가게가 있어야 판매 표시. 주소는 그 가게 사이트 안 주소만 */
+  var adm=X.isAdmin();
   var go=function(){var shops=(X.SZ.L||[]).filter(function(x){return x.uid===X.C.uid&&x.status==='ok'});
-    if(!shops.length&&!adm){sheet('<h2 style="margin:0 0 4px">🛒 '+E(m.name)+' 팔고 있어요</h2><p class="cnt">판매하는 대표님으로 보이려면 <b>공개된 내 가게</b>가 있어야 해요. 가게 등록은 활동 점수 '+min+'점부터 신청할 수 있고, 관리자 승인 뒤에 보여요.</p>'+
+    if(!shops.length&&!adm){sheet('<h2 style="margin:0 0 4px">🛒 '+E(m.name)+' 팔고 있어요</h2><p class="cnt">판매하는 대표님으로 보이려면 <b>공개된 내 가게</b>가 있어야 해요. 가게는 회원 누구나 올릴 수 있고, 관리자 승인 뒤에 보여요.</p>'+
       '<a class="btn p" href="#/sites" data-close style="display:block;text-align:center;width:100%;margin-top:12px">🏡 회원 가게에 내 가게 올리기</a>'+(mine?'<button class="btn s" type="button" style="width:100%;margin-top:8px" data-gdunsell="'+mine.id+'">판매 표시 빼기</button>':''));return}
     sheet('<h2 style="margin:0 0 4px">🛒 '+E(m.name)+' 팔고 있어요</h2><p class="cnt">자료와 제품 화면에 판매하는 회원 대표님으로 보여요. 공개된 내 가게를 고르고, 원하면 그 가게 안의 상품 페이지 주소를 적어 주세요.</p><form class="gdf" id="gdSF">'+
       (shops.length?'<label>내 가게 (공개된 곳)</label><div class="bzchk">'+shops.map(function(s,i){return '<label><input type="radio" name="s" value="'+s.id+'"'+(i===0?' checked':'')+'> '+E(s.name)+'</label>'}).join('')+'</div>':'<p class="cnt" style="margin:6px 0 0">관리자라서 가게 없이 주소만 적을 수 있어요.</p>')+
@@ -350,7 +349,7 @@ document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='gdSF
   [].forEach.call(f.querySelectorAll('button'),function(b){b.disabled=true});
   var del=old.length?X.C.sb.from('answers').delete().in('id',old.map(function(a){return a.id})):Promise.resolve({});
   Promise.resolve(del).then(function(){return X.C.sb.from('answers').insert({target:'sl'+norm(m.name).slice(0,60),body:body})}).then(function(r){if(r.error)throw r.error;return cLoad()}).then(function(){closeSheet();toast('판매하는 대표님으로 올렸어요');show(m.ask)})
-    .catch(function(er){var em=(er&&er.message)||'';toast(/점수|100점/.test(em)?'활동 점수 '+(X.SZMIN||100)+'점부터 올릴 수 있어요':/승인|공개된/.test(em)?'공개된 내 가게가 있어야 해요':'올리지 못했어요. 다시 해 주세요');[].forEach.call(f.querySelectorAll('button'),function(b){b.disabled=false})})});
+    .catch(function(er){var em=(er&&er.message)||'';toast(/승인|공개된/.test(em)?'공개된 내 가게가 있어야 해요':'올리지 못했어요. 다시 해 주세요');[].forEach.call(f.querySelectorAll('button'),function(b){b.disabled=false})})});
 
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b;
   if((b=t.closest('[data-gdf]'))){var v=b.getAttribute('data-gdf');G.f=G.f===v&&v?'':v;list();return}

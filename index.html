@@ -581,7 +581,7 @@ function normCode(c){return String(c||'').normalize('NFC').replace(/\s+/g,'').to
 (function(){
 var dp,ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;window.DBDP=e;ib.style.display='block'});window.addEventListener('appinstalled',function(){window.DBDP=null;try{localStorage.setItem('db-a2hs-x','9e15')}catch(_){}var a=document.getElementById('a2hs');if(a)a.hidden=true});
 ib.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;ib.style.display='none'})};
-var BUILD_ID='20261229162500';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
+var BUILD_ID='20261230162000';window.DB_BUILD=BUILD_ID;/* 새 버전을 올릴 때 BUILD_ID와 version.txt를 같은 값으로 같이 바꿔 주세요 */
 /* 새 버전 확인: 앱을 켤 때와 다른 앱에 갔다가 돌아올 때만, 작은 version.txt 하나만 봐요. 새 버전이 있으면 저절로 새로고침하지 않고 위에 띠만 띄워요(누르면 바뀜) */
 function verCheck(){if(location.protocol!=='https:'||document.getElementById('verBar'))return;
   fetch('./version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){t=String(t||'').trim();if(!/^\d{14}$/.test(t)||t<=BUILD_ID)return;
@@ -2207,7 +2207,7 @@ function brSave(n,v){n=String(n||'').trim();if(!n||!C.ready||(v!=='kiehl'&&v!=='
   return (old.length?C.sb.from('answers').delete().in('id',old.map(function(a){return a.id})):Promise.resolve({})).then(function(){return C.sb.from('answers').insert({target:k,body:'[brand]'+v})}).then(function(r){if(r.error)throw r.error;return 1}).catch(function(){return 0})}
 function brPick(){return '<label>브랜드</label><div class="bzchk"><label><input type="radio" name="brand" value="kiehl"> 키엘(KIEHL)</label><label><input type="radio" name="brand" value="etc"> 다른 회사</label><label><input type="radio" name="brand" value="" checked> 잘 모름</label></div>'}
 function slN(p){var k=norm(p),u={};(C.sells||[]).forEach(function(a){try{var o=JSON.parse(String(a.body).slice(6));if(o&&norm(o.n)===k)u[a.uid]=1}catch(e){}});return Object.keys(u).length}
-function gdGo(name){var want=location.hash;if(!window.DBX)window.DBX={get C(){return C},get QS(){return QS},get PH(){return PH},get SZ(){return SZ},get vForm(){return vForm},esc:esc,nick:nick,norm:norm,pcImg:pcImg,isAdmin:isAdmin,szLoad:szLoad,szUrl:szUrl,bzLink:bzLink,toast:toast,sheet:sheet,closeSheet:closeSheet,cLoad:cLoad,brSave:brSave,brKey:brKey,ptsOf:ptsOf,SZMIN:SZMIN,szGate:szGate,dlAsk:dlAsk,dlRuleTxt:dlRuleTxt};Promise.all([window.DBG?0:loadScript('guide.js?v=20261229082000'),C.ready&&!SZ.loaded?szLoad():0]).then(function(){if(location.hash!==want||!window.DBG)return;if(name==='#gears')DBG.gears();else if(name)DBG.show(name);else DBG.list()}).catch(function(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
+function gdGo(name){var want=location.hash;if(!window.DBX)window.DBX={get C(){return C},get QS(){return QS},get PH(){return PH},get SZ(){return SZ},get vForm(){return vForm},esc:esc,nick:nick,norm:norm,pcImg:pcImg,isAdmin:isAdmin,szLoad:szLoad,szUrl:szUrl,bzLink:bzLink,toast:toast,sheet:sheet,closeSheet:closeSheet,cLoad:cLoad,brSave:brSave,brKey:brKey,ptsOf:ptsOf,dlAsk:dlAsk,dlRuleTxt:dlRuleTxt};Promise.all([window.DBG?0:loadScript('guide.js?v=20261230162000'),C.ready&&!SZ.loaded?szLoad():0]).then(function(){if(location.hash!==want||!window.DBG)return;if(name==='#gears')DBG.gears();else if(name)DBG.show(name);else DBG.list()}).catch(function(){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a><div class="empty"><b>불러오지 못했어요</b>잠시 뒤 다시 열어 주세요.</div>'})}
 function gbD0(){var d=new Date(Date.now()+9*36e5);return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-9*36e5)}
 function gbMiss(e){var t=String((e&&((e.code||'')+' '+(e.message||'')))||'');return /PGRST205|PGRST200|42P01|guestbook/.test(t)&&!/permission|42501|row-level/i.test(t)}
 function gbRowsA(u){return (C.gbA||[]).filter(function(r){return r.target==='g'+u}).map(function(r){return {id:r.id,owner:u,uid:r.uid,body:String(r.body||'').slice(4),created_at:r.created_at,a:1}}).reverse()}
@@ -2319,7 +2319,7 @@ function bzLink(u){return /^https:\/\/[^\s"'<>]+$/.test(u||'')?u:''}
 function bzTabs(on){return '<div class="seg s4"><a href="#/biz" class="'+(on==='biz'?'on':'')+'">🏢 업체 찾기</a><a href="#/recs" class="'+(on==='recs'?'on':'')+'">👍 추천 업체</a><a href="#/jobs" class="'+(on==='jobs'?'on':'')+'">📋 일감</a><a href="#/sites" class="'+(on==='sites'?'on':'')+'">🏡 회원 가게</a></div>'}
 /* 회원 가게: 펜션·청소용품점 등, 관리자 승인 뒤 공개 */
 var SK={pension:'🏡 펜션·숙소',shop:'🧴 청소용품점',etc:'🏪 그 밖의 가게'},SZ={L:[],err:0,loaded:0,f:'',auto:0,ac:0};
-function szLoad(){if(!C.ready)return Promise.resolve();if(!SZ.ac){SZ.ac=1;C.sb.rpc('site_auto_on').then(function(r){SZ.auto=!r.error&&r.data===true?1:0;if(SZ.auto&&/^#\/sites/.test(location.hash)&&typeof renderSites==='function')renderSites()},function(){})}return C.sb.from('sites').select('*').order('created_at',{ascending:false}).limit(300).then(function(r){if(r.error)throw r.error;SZ.L=r.data||[];SZ.err=0;SZ.loaded=1}).catch(function(){SZ.err=1;SZ.loaded=1})}
+function szLoad(){if(!C.ready)return Promise.resolve();return C.sb.from('sites').select('*').order('created_at',{ascending:false}).limit(300).then(function(r){if(r.error)throw r.error;SZ.L=r.data||[];SZ.err=0;SZ.loaded=1}).catch(function(){SZ.err=1;SZ.loaded=1})}
 function szCard(x,adm){var ln=bzLink(x.url),mine=x.uid===C.uid,st=x.status;
   return '<div class="szc'+(st!=='ok'?' wait':'')+'"><div class="szh"><b>'+esc(x.name)+'</b><em class="tb" style="background:'+(st==='ok'?'#14A37F':st==='no'?'#C0392B':'#E0A100')+'">'+(st==='ok'?(SK[x.kind]||'').replace(/^\S+ /,''):st==='no'?(/^회원 신고/.test(x.note||'')?'숨김':'보류'):'확인 중')+'</em></div>'+
     '<small>'+esc([SK[x.kind]||'',x.region||''].filter(Boolean).join(' · '))+'</small>'+(x.intro?'<p>'+esc(x.intro)+'</p>':'')+(x.perk?'<p class="szp">🎁 회원 혜택: '+esc(x.perk)+'</p>':'')+
@@ -2327,36 +2327,31 @@ function szCard(x,adm){var ln=bzLink(x.url),mine=x.uid===C.uid,st=x.status;
     '<p class="wsub" style="margin:4px 0 0">올린 대표님: '+esc(nick(x.uid))+'</p>'+
     '<div class="szb">'+(ln?'<a class="btn s" href="'+esc(ln)+'" target="_blank" rel="noopener noreferrer nofollow">사이트 열기</a>':'')+
     (adm&&st!=='ok'?'<button class="btn p adm" data-szok="'+x.id+'">승인</button>':'')+(adm&&st==='wait'?'<button class="btn s adm" data-szno="'+x.id+'">보류</button>':'')+
-    (SZ.auto&&!mine&&!adm&&st==='ok'?'<button class="btn s szrep" data-szrep="'+x.id+'">'+(szRepd(x.id)?'🚩 신고함':'🚩 신고')+'</button>':'')+(mine?'<button class="btn s" data-szed="'+x.id+'">고치기</button>':'')+(mine||adm?'<button class="btn s adm" data-szdel="'+x.id+'">지우기</button>':'')+'</div></div>'}
+    (!mine&&!adm&&st==='ok'?'<button class="btn s szrep" data-szrep="'+x.id+'">'+(szRepd(x.id)?'🚩 신고함':'🚩 신고')+'</button>':'')+(mine?'<button class="btn s" data-szed="'+x.id+'">고치기</button>':'')+(mine||adm?'<button class="btn s adm" data-szdel="'+x.id+'">지우기</button>':'')+'</div></div>'}
 function renderSites(){if(!C.ready){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('sites')+'<div class="empty" style="margin-top:12px"><b>입장한 회원만 볼 수 있어요</b>회원 대표님이 운영하는 펜션·청소용품점을 모아요.</div>';return}
   if(!SZ.loaded){vForm.innerHTML='<p class="cnt">불러오는 중…</p>';szLoad().then(renderSites);return}
   if(SZ.err){vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('sites')+'<div class="empty" style="margin-top:12px"><b>회원 가게는 곧 열려요</b>서버 준비가 끝나면 바로 쓸 수 있어요.</div>';return}
   var adm=isAdmin(),wait=SZ.L.filter(function(x){return x.status==='wait'}),hid=SZ.L.filter(function(x){return x.status==='no'}),mine=SZ.L.filter(function(x){return x.uid===C.uid&&x.status!=='ok'}),ok=SZ.L.filter(function(x){return x.status==='ok'&&(!SZ.f||x.kind===SZ.f)});
-  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('sites')+'<p class="cnt">회원 대표님이 운영하는 펜션·청소용품점 사이트예요. '+(SZ.auto?'이상한 곳은 🚩 신고를 눌러 주세요. 신고가 3번 모이면 저절로 숨겨져요.':'관리자가 확인한 곳만 보여요.')+'</p>'+
-    '<p class="szgate">'+szGateMsg()+(adm?' 관리자는 점수 없이 올릴 수 있어요.':' 지금 내 점수 <b>'+szPts()+'점</b>.')+'</p>'+
-    '<button class="btn p'+(szCan()?'':' szlk')+'" style="width:100%" id="szNew">'+(szCan()?'🏡 우리 가게 사이트 올리기':'🔒 '+SZMIN+'점부터 올릴 수 있어요')+'</button>'+
+  vForm.innerHTML='<a class="back" href="#/">‹ 처음으로</a>'+bzTabs('sites')+'<p class="cnt">회원 대표님이 운영하는 펜션·청소용품점 사이트예요. 관리자가 승인한 곳만 보여요. 이상한 곳은 🚩 신고를 눌러 주세요. 신고가 3번 모이면 저절로 숨겨져요.</p>'+
+    '<p class="szgate">'+szGateMsg()+'</p>'+
+    '<button class="btn p" style="width:100%" id="szNew">🏡 우리 가게 사이트 올리기</button>'+
     (adm&&wait.length?'<h2 style="margin:14px 0 6px">⏳ 승인 기다리는 곳 '+wait.length+'</h2><div class="szl">'+wait.map(function(x){return szCard(x,1)}).join('')+'</div>':'')+
     (adm&&hid.length?'<h2 style="margin:14px 0 6px">🚩 숨긴 곳 '+hid.length+'</h2><p class="wsub" style="margin:0 0 6px">신고 3번으로 저절로 숨겨졌거나 보류한 곳이에요. 괜찮으면 승인을 누르면 다시 보여요.</p><div class="szl">'+hid.map(function(x){return szCard(x,1)}).join('')+'</div>':'')+
     (!adm&&mine.length?'<h2 style="margin:14px 0 6px">내가 올린 곳</h2><div class="szl">'+mine.map(function(x){return szCard(x,0)}).join('')+'</div>':'')+
     '<div class="kw bzf" style="margin-top:12px">'+[['','전체']].concat(Object.keys(SK).map(function(k){return [k,SK[k]]})).map(function(k){return '<button data-szf="'+k[0]+'" class="'+(SZ.f===k[0]?'on':'')+'">'+k[1]+'</button>'}).join('')+'</div>'+
     '<div class="szl">'+(ok.length?ok.map(function(x){return szCard(x,adm)}).join(''):'<div class="empty"><b>아직 공개된 가게가 없어요</b>펜션이나 청소용품점을 운영하시면 첫 번째로 올려 보세요.</div>')+'</div>'+
     '<p class="warn" style="margin:10px 2px 0">드림빌더는 소개만 해요. 예약과 구매는 각 사이트에서 직접 해요.</p>'}
-/* 가게 등록 조건(2026-12-27 대표님): 활동 점수 SZMIN점부터. 2026-12-29부터 서버 shop_auto.sql이 켜져 있으면(SZ.auto) 승인 없이 바로 공개, 신고 3번이면 저절로 숨김. 관리자는 점수 없이 가능. */
-var SZMIN=100;function szPts(){return C.ready?Math.floor(ptsOf(C.uid)):0}function szCan(){return isAdmin()||szPts()>=SZMIN}
-function szGateMsg(){return SZ.auto?'🔒 활동 점수 <b>'+SZMIN+'점</b>부터 등록할 수 있고, 올리면 <b>바로</b> 다른 대표님께 보여요. 회원 3명이 신고하면 저절로 숨겨져요.':'🔒 활동 점수 <b>'+SZMIN+'점</b>부터 등록할 수 있고, <b>관리자 승인 뒤에</b> 다른 대표님께 보여요.'}
-function szGate(what){var p=szPts(),need=Math.max(0,Math.ceil(SZMIN-ptsOf(C.uid)));
-  sheet('<h2 style="margin:0 0 6px">🔒 '+esc(what||'가게 등록')+'은 '+SZMIN+'점부터예요</h2><p class="wsub">지금 내 활동 점수는 <b>'+p+'점</b>이에요. <b>'+need+'점</b>만 더 모으면 '+(SZ.auto?'올릴 수 있어요. 올리면 바로 다른 대표님께 보여요.':'신청할 수 있어요. 신청한 뒤에는 관리자가 확인하고 승인하면 다른 대표님께 보여요.')+'</p>'+
-    '<div class="szgt"><b>점수 모으는 법</b><ul><li>질문·후기·자료 글 하나 1점</li><li>댓글·답변 하나 1점</li><li>내 답변이 받은 좋아요 하나 2점</li><li>광장에 1시간 머물면 1점</li><li>감귤마켓 매물 1점, 나눔 완료 2점</li></ul></div>'+
-    '<button class="btn p" type="button" style="width:100%;margin-top:12px" data-close>알겠어요</button>')}
-function szForm(id){if(!id&&!szCan()){szGate('가게 등록');return}var x=SZ.L.filter(function(y){return y.id===id})[0]||{kind:'pension'};
-  sheet('<h2 style="margin:0 0 6px">🏡 우리 가게 사이트 '+(x.id?'고치기':'올리기')+'</h2><p class="wsub">'+szGateMsg()+(x.id&&!SZ.auto?' 고치면 다시 확인을 받아요.':'')+'</p><form class="form" id="szF">'+(x.id?'<input type="hidden" name="sid" value="'+x.id+'">':'')+
+/* 가게 등록 조건: 2026-12-30 대표님 "별도 활동점수 없이 가게는 올리도록 하고 승인은 받아야" → 회원 누구나 올리고, 관리자 승인 뒤 공개. 신고 3번이면 저절로 숨김(관리자가 승인하면 다시 보임). 서버 supabase/shop_approve.sql */
+function szGateMsg(){return '회원 누구나 올릴 수 있고, <b>관리자 승인 뒤에</b> 다른 대표님께 보여요.'}
+function szForm(id){var x=SZ.L.filter(function(y){return y.id===id})[0]||{kind:'pension'};
+  sheet('<h2 style="margin:0 0 6px">🏡 우리 가게 사이트 '+(x.id?'고치기':'올리기')+'</h2><p class="wsub">'+szGateMsg()+(x.id?' 고치면 다시 확인을 받아요.':'')+'</p><form class="form" id="szF">'+(x.id?'<input type="hidden" name="sid" value="'+x.id+'">':'')+
     '<label>종류</label><div class="bzchk">'+Object.keys(SK).map(function(k){return '<label><input type="radio" name="kind" value="'+k+'"'+(x.kind===k?' checked':'')+'> '+SK[k]+'</label>'}).join('')+'</div>'+
     '<label>가게 이름</label><input name="name" maxlength="40" required value="'+esc(x.name||'')+'">'+
     '<label>사이트 주소</label><input name="url" maxlength="200" required inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="예: mypension.com, smartstore.naver.com/가게" value="'+esc(x.url||'')+'"><small class="szerr" id="szUrlErr" hidden></small>'+
     '<label>지역</label><input name="region" maxlength="30" placeholder="예: 가평, 온라인" value="'+esc(x.region||'')+'">'+
     '<label>한 줄 소개</label><textarea name="intro" maxlength="200" placeholder="예: 계곡 옆 독채 펜션, 반려견 동반 가능">'+esc(x.intro||'')+'</textarea>'+
     '<label>드림빌더 회원 혜택 (선택)</label><input name="perk" maxlength="60" placeholder="예: 회원 10% 할인" value="'+esc(x.perk||'')+'">'+
-    '<button class="btn p" type="submit" style="margin-top:12px">'+(x.id?(SZ.auto?'고치기':'고쳐서 다시 확인받기'):'올리기')+'</button></form>')}
+    '<button class="btn p" type="submit" style="margin-top:12px">'+(x.id?'고쳐서 다시 확인받기':'올리기')+'</button></form>')}
 /* 사이트 주소: 무엇을 적든 앞의 http(s) 부분은 떼고 https://를 강제로 붙여 받음. 비어 있을 때만 '' */
 function szUrl(u){u=String(u||'').trim().replace(/^h\s*t\s*t\s*p\s*s?(\s*[:;]\s*[\/\\]*|\s*[\/\\]+|\s+)/i,'').replace(/\s+/g,'').replace(/^[\/\\:]+/,'').replace(/["'<>]/g,'');if(!u)return '';
   u='https://'+u.replace(/^[^\/?#]+/,function(h){return h.toLowerCase()});return u.slice(0,200)}
@@ -2369,7 +2364,7 @@ function szSave(f){var E=f.elements,id=E.sid?+E.sid.value:0,raw=E.url.value.trim
   var row={kind:(f.querySelector('input[name=kind]:checked')||{}).value||'etc',name:name,url:url,region:E.region.value.trim()||null,intro:E.intro.value.trim()||null,perk:E.perk.value.trim()||null};busy(f,true);
   askNick().then(function(ok){if(!ok)return 0;row.status='wait';var q=id?C.sb.from('sites').update(row).eq('id',id):C.sb.from('sites').insert(Object.assign({uid:C.uid},row));return q.then(function(r){if(r.error)throw r.error;return 1})})
     .then(function(done){if(!done)return;return szLoad().then(function(){closeSheet();var my=SZ.L.filter(function(y){return y.uid===C.uid&&y.name===name})[0];toast(my&&my.status==='ok'?'올렸어요. 이제 회원 모두에게 보여요':isAdmin()?'올렸어요. 위 목록에서 바로 승인할 수 있어요':'올렸어요. 관리자가 확인하면 공개돼요');renderSites()})})
-    .catch(function(e){var m=(e&&e.message)||'';console.warn('sites',e);toast(/100점|점수/.test(m)?'활동 점수 '+SZMIN+'점부터 올릴 수 있어요':/5곳/.test(m)?'한 사람당 5곳까지 올릴 수 있어요':/url|check/i.test(m)?'주소 모양이 맞지 않아요. 다시 봐 주세요':'올리지 못했어요. 인터넷 연결을 보고 다시 눌러 주세요')}).finally(function(){busy(f,false)})}
+    .catch(function(e){var m=(e&&e.message)||'';console.warn('sites',e);toast(/5곳/.test(m)?'한 사람당 5곳까지 올릴 수 있어요':/url|check/i.test(m)?'주소 모양이 맞지 않아요. 다시 봐 주세요':'올리지 못했어요. 인터넷 연결을 보고 다시 눌러 주세요')}).finally(function(){busy(f,false)})}
 function szReview(id,ok){var note=null;if(!ok){note=prompt('보류 이유 (올린 대표님께만 보여요)','');if(note===null)return}
   C.sb.rpc('site_review',{p_id:id,p_ok:ok,p_note:note||null}).then(function(r){if(r.error)throw r.error;return szLoad()}).then(function(){toast(ok?'승인했어요. 이제 회원 모두에게 보여요':'보류했어요');renderSites()}).catch(function(){toast('처리하지 못했어요')})}
 function szAdminPing(){if(!C.ready||!isAdmin())return;szLoad().then(function(){var n=SZ.L.filter(function(x){return x.status==='wait'}).length;var b=$('szBadge');if(b){b.hidden=!n;b.textContent='승인 대기 '+n}var md=$('menuDot');if(md)md.hidden=!n;if(n&&!sessionStorage.getItem('db-szping')){sessionStorage.setItem('db-szping','1');toast('🏡 회원 가게 '+n+'곳이 승인을 기다려요')}})}
