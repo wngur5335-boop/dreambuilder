@@ -113,6 +113,7 @@ var CSS=
 '.gdoc .src{color:#8A929C;font-size:10.5px;margin:8px 0 0}.gdoc .src a{color:#8A929C}.gdoc .emp{color:#8A929C;font-size:12px;margin:2px 0}'+
 '.gdoc table{width:100%;border-collapse:collapse;font-size:12.5px}.gdoc th{background:var(--nv2);color:var(--nv);font-size:11.5px;text-align:left;padding:5px 8px;border-bottom:1px solid var(--l)}.gdoc td{padding:6px 8px;border-bottom:1px solid var(--l);vertical-align:top}.gdoc td b{white-space:nowrap}.gdoc tr{break-inside:avoid}'+
 '.gdoc .v-o{color:#14715F;font-weight:700}.gdoc .v-x{color:#B23A3A;font-weight:700}.gdoc .v-n{color:#1B2430;font-weight:700}.gdoc .v-m{color:#3A424D}'+
+'.ktip{margin:8px 0 10px;border:1px solid #D5E3F3;background:#F4F8FD;border-radius:12px;padding:10px 12px;font-size:13px;color:#14243B}.ktip b{display:block;font-size:13.5px;color:#17386B}.ktip p{margin:3px 0 6px}.ktip table{width:100%;border-collapse:collapse}.ktip th{text-align:left;font-weight:600;color:#5A6575;padding:4px 8px 4px 0;white-space:nowrap;vertical-align:top;width:1%;border:0;background:none}.ktip td{padding:4px 0;font-weight:700;border:0}.ktip a{color:#0F5AC0;text-decoration:underline}.ktip mark{background:#DCE9FA;color:inherit;padding:0 2px;border-radius:3px}.ktip small{display:block;margin-top:6px;color:#5A6575;font-size:11.5px}'+
 '.gdoc .memo{border-left:3px solid var(--nv);background:#F4F7FB;border-radius:0 8px 8px 0;padding:7px 11px;margin:8px 0 0;font-size:12.5px;white-space:pre-wrap}'+
 '.gdoc .rv{border:1px solid var(--l);border-radius:10px;padding:8px 11px;margin:0 0 7px;break-inside:avoid}.gdoc .rv .rh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:11.5px;color:var(--g)}.gdoc .rv .rh b{color:#1B2430;font-size:12.5px}'+
 '.gdoc .st{color:#F2A900;letter-spacing:-1px}.gdoc .st i{color:#D9DDE2;font-style:normal}.gdoc .tg{background:#F2F3F5;border-radius:6px;padding:0 6px;font-size:11px;color:#3A424D}.gdoc .tg.ok{background:#E6F5F0;color:#14715F}'+
@@ -170,6 +171,7 @@ function docHTML(m,imgs){imgs=imgs||{};var o=m.off,tool=m.k==='tool',n=0,sec=fun
       return '<tr><td><b>'+E(u)+'</b></td><td>'+(c?'된다고 해요':'<span style="color:#8A929C">말 없음</span>')+'</td><td>'+(b&&b.n?b.n+'개'+(b.r?' · '+st(b.t/b.r)+' '+(b.t/b.r).toFixed(1):''):'<span style="color:#8A929C">0개</span>')+'</td><td class="v-'+(v[1]||'m')+'">'+E(v[0]||'—')+'</td></tr>'}).join('')+'</tbody></table>';
   }else h+='<p class="emp">용도를 나눌 만한 후기가 아직 없어요.</p>';
   if(m.memo)h+='<div class="memo"><b>현장 정리</b>\n'+E(m.memo)+'</div>';
+  if(!tool&&ktipHit(m.name)&&brandInfo(m.name).b==='kiehl')h+=ktipBox(m.name);
   h+='<p class="src">현장 후기 수는 대표님들 후기 글에 그 용도 말이 나온 개수예요. 제조사가 된다고 해도 현장에서 쓰는 대표님이 없으면 그렇게 보여요.</p>';
   /* 3. 실제 후기 */
   var R=m.rv.slice(0,12);
@@ -246,6 +248,14 @@ function brandInfo(n){var k=X.brKey(n),L=(X.C.brands||[]).filter(function(a){ret
   var b=OFF[offKey(n)]||{},sv=gData(guidePost(n))||{},mk=String([b.maker||'',(sv.off&&sv.off.maker)||''].join(' ')).toLowerCase();
   return {b:(/kiehl|키엘/.test(mk)||kAuto(n)||(b.alias||[]).some(kAuto))?'kiehl':'etc',by:'auto'}}
 /* 교육 자료 목록 묶음: 세제·약품은 키엘 세제 / 기타 세제, 장비는 따로 */
+/* 단톡방 대표님이 나눠 준 키엘 세제 현장 구분 (2027-01-02, 작성자 이름은 안 붙임, 희석 숫자는 원문에 없어 안 적음) */
+var KTIP={lead:'키엘만 쓰신다면 오염 종류에 따라 희석비율을 조정해서 쓰면 된대요.',
+  rows:[['묵은 먼지, 오일류',[['도포마트',['도포마트','도포맷','dopomat']]]],['동·식물성 오일 오염',[['그라셋',['그라셋','grasset']]]],['일반적인 세정',[['토르반',['토르반','torvan']],['토네이도',['토네이도','tornado']],['에코나',['에코나','econa']]]]],
+  foot:'단톡방 대표님이 현장에서 이렇게 나눠 쓴다고 알려 주셨어요. 희석비율 숫자는 제품마다 제조사 사용법을 보세요.'};
+function ktipHit(name){var k=norm(name);return KTIP.rows.some(function(r){return r[1].some(function(p){return p[1].some(function(a){return k.indexOf(norm(a))>-1})})})}
+function ktipBox(cur,link){var k=norm(cur||'');
+  return '<div class="ktip"><b>🧭 대표님 현장 구분 · 키엘 세제</b><p>'+E(KTIP.lead)+'</p><table>'+KTIP.rows.map(function(r){return '<tr><th>'+E(r[0])+'</th><td>'+r[1].map(function(p){var on=k&&p[1].some(function(a){return k.indexOf(norm(a))>-1}),nm=link?link(p):null;
+      return (nm?'<a href="#/guide/'+encodeURIComponent(nm)+'">':'<span>')+(on?'<mark>'+E(p[0])+'</mark>':E(p[0]))+(nm?'</a>':'</span>')}).join(', ')+'</td></tr>'}).join('')+'</table><small>'+E(KTIP.foot)+'</small></div>'}
 var GRP=[['🏷️','키엘 세제'],['🧴','기타 세제']];
 function grpOf(o){return brandInfo(o.n).b==='kiehl'?0:1}
 function acid(o){var b=OFF[offKey(o.n)],ph=b&&b.ph||'';return /강산성|산성/.test(ph)?(/강산성/.test(ph)?'강산성':'산성'):/강알칼리|알칼리/.test(ph)?(/강알칼리/.test(ph)?'강알칼리':'알칼리'):/중성/.test(ph)?'중성':''}
@@ -268,7 +278,7 @@ function list(){injectCss();document.title='교육 자료 · 청소업 드림빌
   if(G.bk&&isAdmin()&&showChem&&chem.length){h+='<h3 class="gsec">🏷️ 브랜드 고치기 <span>누르면 바로 바뀌어요</span></h3>'+chem.slice().sort(function(a,b){return a.g-b.g||a.n.localeCompare(b.n)}).map(function(o){var bi=brandInfo(o.n);return '<div class="gdbk"><b>'+E(o.n)+'<br><small>'+(bi.by==='admin'?'관리자가 정함':bi.by==='member'?'회원이 고름':'이름으로 자동')+' · 후기 '+o.rv+'</small></b><button class="gcp adm'+(bi.b==='kiehl'?' on':'')+'" data-gdbrand="kiehl" data-gdnm="'+E(o.n)+'">키엘</button><button class="gcp adm'+(bi.b==='etc'?' on':'')+'" data-gdbrand="etc" data-gdnm="'+E(o.n)+'">기타</button></div>'}).join('');showChem=false}
   if(showChem&&chem.length){h+='<h3 class="gsec">🧴 세제·약품 <span>'+chem.length+'개</span></h3>';
     GRP.forEach(function(g,i){if(/^g/.test(f)&&f!=='g'+i)return;var xs=chem.filter(function(o){return o.g===i}).sort(sorter);if(!xs.length)return;
-      h+='<h4 class="gsub">'+g[0]+' '+E(g[1])+' <span>'+xs.length+'</span></h4><div class="ggrid">'+xs.map(gCard).join('')+'</div>'})}
+      h+='<h4 class="gsub">'+g[0]+' '+E(g[1])+' <span>'+xs.length+'</span></h4>'+(i===0?ktipBox('',function(p){var o=xs.filter(function(o){return p[1].some(function(a){return norm(o.n).indexOf(norm(a))>-1})})[0];return o?o.n:null}):'')+'<div class="ggrid">'+xs.map(gCard).join('')+'</div>'})}
   if(showTool){h+='<h3 class="gsec">🔧 장비 <span>쓰는 법을 배우는 장비</span></h3>'+(tool.length?'<div class="ggrid">'+tool.sort(sorter).map(gCard).join('')+'</div>':'<p class="cnt" style="margin:2px 2px 0">아직 없어요. 돌돌이처럼 쓰는 법이 있는 장비는 장비 추천 화면에서 관리자가 교육 자료로 옮길 수 있어요. <a href="#/gears">🔧 장비 추천 보기 ›</a></p>')}
   if(!L.length)h+='<div class="empty"><b>찾는 제품이 없어요</b>제품 후기가 올라오면 여기 생겨요.</div>';
   keep('gdQ',h)}
